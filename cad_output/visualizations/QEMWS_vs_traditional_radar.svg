@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<defs>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+</defs>
+  <rect x="0" y="0" width="1000" height="600" fill="#0a1525" rx="0" opacity="1"/>
+  <text x="500" y="40" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="Arial">TRADITIONAL RADAR vs QEMWS</text>
+  <rect x="20" y="80" width="460" height="480" fill="#1a1a2a" rx="10" opacity="1" stroke="#444466" stroke-width="2"/>
+  <text x="250" y="115" font-size="16" fill="#ff8866" text-anchor="middle" font-weight="bold" font-family="Arial">TRADITIONAL RADAR (S-400, etc.)</text>
+  <rect x="200" y="400" width="100" height="80" fill="#4a4a5a" rx="0" opacity="1"/>
+  <circle cx="250" cy="380" r="40" fill="none" opacity="1" stroke="#ff8844" stroke-width="3"/>
+  <rect x="170" y="200" width="160" height="120" fill="#002211" rx="0" opacity="1" stroke="#004422" stroke-width="2"/>
+  <text x="250" y="225" font-size="10" fill="#00aa44" text-anchor="middle" font-weight="normal" font-family="Arial">RADAR DISPLAY</text>
+  <circle cx="250" cy="280" r="5" fill="#00ff00" opacity="1" filter="url(#glow)"/>
+  <text x="250" y="330" font-size="11" fill="#ff6644" text-anchor="middle" font-weight="normal" font-family="Arial">Only shows: BLIP</text>
+  <text x="250" y="510" font-size="12" fill="#ff6644" text-anchor="middle" font-weight="normal" font-family="Arial">❌ Detects POSITION only</text>
+  <text x="250" y="530" font-size="12" fill="#ff6644" text-anchor="middle" font-weight="normal" font-family="Arial">❌ Cannot identify aircraft TYPE</text>
+  <text x="250" y="550" font-size="12" fill="#ff6644" text-anchor="middle" font-weight="normal" font-family="Arial">❌ Stealth aircraft = invisible</text>
+  <rect x="520" y="80" width="460" height="480" fill="#1a2a1a" rx="10" opacity="1" stroke="#446644" stroke-width="2"/>
+  <text x="750" y="115" font-size="16" fill="#00ff88" text-anchor="middle" font-weight="bold" font-family="Arial">QEMWS QUANTUM SYSTEM</text>
+  <rect x="700" y="400" width="100" height="80" fill="#3a4a3a" rx="0" opacity="1"/>
+  <circle cx="750" cy="370" r="30" fill="#00ffff" opacity="0.3" filter="url(#glow)"/>
+  <circle cx="750" cy="370" r="15" fill="#00ffff" opacity="1" filter="url(#glow)"/>
+  <rect x="670" y="200" width="160" height="120" fill="#001122" rx="0" opacity="1" stroke="#0044aa" stroke-width="2"/>
+  <text x="750" y="225" font-size="10" fill="#00aaff" text-anchor="middle" font-weight="normal" font-family="Arial">SHAPE DISPLAY</text>
+  <polygon points="720,290 750,250 780,290 760,290 750,310 740,290" fill="#00ffff" opacity="1" stroke="#00aaff" stroke-width="2"/>
+  <text x="750" y="330" font-size="11" fill="#00ff88" text-anchor="middle" font-weight="normal" font-family="Arial">Shows: ACTUAL SHAPE!</text>
+  <text x="750" y="510" font-size="12" fill="#00ff88" text-anchor="middle" font-weight="normal" font-family="Arial">✓ Captures full 3D SHAPE</text>
+  <text x="750" y="530" font-size="12" fill="#00ff88" text-anchor="middle" font-weight="normal" font-family="Arial">✓ Identifies aircraft type from shape</text>
+  <text x="750" y="550" font-size="12" fill="#00ff88" text-anchor="middle" font-weight="normal" font-family="Arial">✓ Detects stealth (photon interaction)</text>
+  <circle cx="500" cy="350" r="30" fill="#ffffff" opacity="1" stroke="#000000" stroke-width="2"/>
+  <text x="500" y="358" font-size="16" fill="#000000" text-anchor="middle" font-weight="bold" font-family="Arial">VS</text>
+</svg>

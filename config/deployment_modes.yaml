@@ -1,0 +1,186 @@
+# QEMWS Deployment Mode Configurations
+# Each mode optimized for specific operational environment
+
+# Mode 1: Fixed Site - Strategic Early Warning
+fixed_site:
+  name: "QEMWS-Fixed"
+  description: "Permanent installation for ballistic missile threat monitoring"
+  
+  installation:
+    shelter_type: "hardened"
+    roof: "retractable"
+    tower_height_m: 20
+    receiver_location: "bunker"
+    fiber_link_km: 1
+    power_primary: "grid"
+    power_backup: "diesel_generator"
+    operation_mode: "autonomous_24_7"
+  
+  coverage:
+    azimuth_deg: 120  # sector
+    elevation_deg: [0, 80]
+    range_km: 50
+    overlap_with_adjacent: true
+  
+  mission:
+    primary: "space_surveillance"
+    secondary: ["rocket_launch_detection", "strategic_warning"]
+    warning_time_min: [15, 20]
+    sensor_cueing: ["radar", "satellite"]
+
+# Mode 2: Mobile - Tactical Forward Deployment
+mobile:
+  name: "QEMWS-Mobile"
+  description: "Maneuver warfare support, forward area air defense"
+  
+  platform:
+    type: "6x6_all_terrain"
+    model: "HEMTT_class"
+    transmitter_mount: "pneumatic_mast"
+    mast_height_m: 8
+    receiver_location: "vehicle_shelter"
+    power: "onboard_generator"
+    power_kw: 10
+    data_link: "LINK-16"
+    positioning: "GPS_INS"
+    crew: 3
+  
+  mobility:
+    road_speed_kmh: 80
+    offroad_speed_kmh: 40
+    range_km: 500
+    deploy_time_min: 15
+    relocate_time_min: 10
+  
+  mission:
+    primary: "theater_ballistic_defense"
+    secondary: ["cruise_missile", "air_defense_cueing"]
+    tactics: "shoot_and_scoot"
+    survivability: "relocate_after_detection"
+
+# Mode 3: Maritime - Naval Surface Combatant
+maritime:
+  name: "QEMWS-Maritime"
+  description: "Shipboard air and missile defense"
+  
+  platform:
+    types: ["destroyer", "cruiser", "frigate"]
+    min_displacement_tons: 5000
+    transmitter_mount: "gyro_stabilized"
+    mount_location: "superstructure"
+    receiver_location: "CIC"
+    power: "ship_440V_60Hz"
+    integration: "Aegis_combat_system"
+    horizon_tracking: "automatic"
+  
+  stabilization:
+    pointing_stability_deg: 0.1
+    max_sea_state: 5
+    motion_compensation: "real_time"
+  
+  mission:
+    primary: "horizon_search_sea_skimming"
+    secondary: ["ballistic_boost_phase", "anti_ship_defense"]
+    interceptor_cueing: ["SM-3", "SM-6"]
+    range_advantage: "elevated_sensor_30m"
+
+# Mode 4: Airborne - UAV Mounted
+airborne:
+  name: "QEMWS-Airborne"
+  description: "Persistent surveillance from HALE platform"
+  
+  platform:
+    types: ["MQ-9_Reaper", "RQ-4_Global_Hawk"]
+    category: "HALE_UAV"
+    transmitter_mount: "underbelly_pod"
+    receiver_location: "internal_bay"
+    power: "28V_DC_aircraft_bus"
+    data_link: "SATCOM_high_bandwidth"
+    weight_kg: 10
+  
+  flight_profile:
+    altitude_km: [10, 15]
+    loiter_hours: [20, 30]  # Global Hawk: 30+
+    coverage_diameter_km: 300
+    slant_range_km: 35  # from 15km altitude
+  
+  mission:
+    primary: "wide_area_surveillance"
+    secondary: ["overhead_tracking", "reconnaissance"]
+    target_handoff: "ground_interceptors"
+    absorption_intel: "hardened_target_profiling"
+  
+  operational_concept:
+    loiter_altitude_km: [10, 15]
+    pointing: "downward_60deg_off_nadir"
+    effective_ground_range_km: 25
+    target_types: ["ballistic_missiles", "hypersonic_vehicles", "ships"]
+
+# Mode 5: Space - Exoatmospheric (Future)
+space:
+  name: "QEMWS-Space"
+  description: "LEO satellite constellation for global coverage"
+  
+  platform:
+    type: "LEO_constellation"
+    altitude_km: [500, 800]
+    quantum_source: "space_qualified_laser_spdc"
+    detector: "1m_aperture_telescope"
+    power_kw: 2
+    power_source: "solar_panels"
+  
+  performance:
+    range_km: 1000  # vacuum, no atmosphere
+    propagation: "vacuum_no_loss"
+  
+  mission:
+    primary: "boost_phase_global_tracking"
+    secondary: ["hypersonic_glide", "space_debris", "satellite_inspection"]
+  
+  advantage: "orbital_vantage_extreme_range"
+
+# Mode 6: Lite - Short Range Variant
+lite:
+  name: "QEMWS-Lite"
+  description: "Man-portable tactical variant"
+  
+  target_application: "tactical_maneuver_forward_observers"
+  
+  specifications:
+    range_km: 5
+    mass_kg: 15
+    portable: "2_backpacks"
+    power_watts: 100
+    battery_hours: 4
+    cost_usd: 500000
+  
+  tradeoffs:
+    - "reduced_quantum_camera_aperture"
+    - "simplified_photoacoustic_single_element"
+    - "10x_lower_cost_mass"
+  
+  mission: ["close_air_support", "mortar_spotting", "uav_detection"]
+
+# Mode 7: Undersea Acoustic Variant
+undersea:
+  name: "QEMWS-Undersea"
+  description: "Submarine communication and underwater surveillance"
+  
+  concept: "Replace optical idler with acoustic wave"
+  
+  specifications:
+    acoustic_source: "piezoelectric_projector"
+    acoustic_power_kw: 1
+    quantum_signal: "fiber_optic_tether"
+    range_km: [10, 20]
+    frequency_hz: [100, 500]
+  
+  operation:
+    step_1: "submarine_emits_acoustic_wave"
+    step_2: "acoustic_interacts_with_targets"
+    step_3: "quantum_photons_via_fiber"
+    step_4: "correlation_reveals_pattern"
+    step_5: "3d_underwater_visualization"
+  
+  advantage: "stealth_active_sonar"
+  target_detection: ["ships", "torpedoes", "submarines"]

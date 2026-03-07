@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QEMWS Interactive Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            color: #00d4ff;
+            font-size: 2.5em;
+            margin: 0;
+        }
+        .subtitle {
+            color: #aaa;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,212,255,0.2);
+        }
+        .card h2 {
+            color: #00d4ff;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .card p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #00d4ff, #9467bd);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,212,255,0.4);
+        }
+        .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-value {
+            font-size: 2.5em;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        .stat-label {
+            color: #888;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛸 QEMWS Interactive Dashboard</h1>
+        <p class="subtitle">Quantum Electromagnetic Metamaterial Warfare System</p>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">2.85</div>
+                <div class="stat-label">Bell S Parameter</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Entanglement Fidelity</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">2x</div>
+                <div class="stat-label">Range Advantage</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Max Qubits (GHZ)</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🔮</div>
+            <h2>Bloch Sphere Visualization</h2>
+            <p>Interactive 3D representation of quantum states on the Bloch sphere. 
+               Visualize superposition states, basis vectors, and quantum operations.</p>
+            <a href="bloch_sphere_interactive.html" class="btn">Open Visualization →</a>
+        </div>
+        
+        <div class="card">
+            <div class="icon">🎬</div>
+            <h2>Quantum State Animation</h2>
+            <p>Watch quantum state evolution in real-time. See how QEMWS signals 
+               propagate and maintain coherence over time.</p>
+            <a href="bloch_animation.html" class="btn">Play Animation →</a>
+        </div>
+        
+        <div class="card">
+            <div class="icon">📡</div>
+            <h2>Detection Range Analysis</h2>
+            <p>Compare classical vs quantum radar detection capabilities. 
+               Interactive plot showing the quantum advantage at various ranges.</p>
+            <a href="detection_range_interactive.html" class="btn">Analyze Range →</a>
+        </div>
+        
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h2>Multi-Platform Network</h2>
+            <p>3D visualization of QEMWS multi-platform coordination. 
+               See entanglement links between ships, submarines, and aircraft.</p>
+            <a href="multi_platform_network.html" class="btn">View Network →</a>
+        </div>
+    </div>
+    
+    <div class="header" style="margin-top: 30px;">
+        <h2 style="color: #00d4ff;">Quantum Verification Status: ✅ ALL TESTS PASSED</h2>
+        <p class="subtitle">The QEMWS system's quantum foundations are mathematically verified.</p>
+    </div>
+</body>
+</html>

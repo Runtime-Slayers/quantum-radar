@@ -1,0 +1,13 @@
+# QEMWS Quantum Radar - Requirements for Kaggle
+
+# Core quantum computing
+cirq>=1.0.0
+
+# Numerical computing
+numpy>=1.21.0
+
+# Visualization
+matplotlib>=3.5.0
+
+# Optional (for advanced features)
+scipy>=1.7.0

@@ -1,0 +1,195 @@
+# QEMWS System Configuration
+# Quantum-Enhanced Metamaterial Wave System
+
+system:
+  name: "QEMWS-Tactical"
+  version: "1.0.0"
+  classification: "DEFENSE_GRADE"
+  trl_current: 4
+  trl_target: 8
+
+# Transmitter Module Specifications
+transmitter:
+  power:
+    nominal_watts: 1000
+    voltage_dc: 48
+    min_watts: 100
+    max_watts: 2000
+  
+  mass_kg: 45
+  dimensions_cm: [80, 60, 40]
+  
+  quantum_source:
+    type: "SPDC"
+    crystal: "BBO"  # β-Barium Borate
+    pump_wavelength_nm: 532
+    pump_power_mw: [100, 500]
+    signal_wavelength_nm: 910
+    idler_wavelength_nm: 1550
+    pair_rate_per_sec: 1e11
+    coherence_length_km: 1.0
+  
+  metamaterial_antenna:
+    type: "planar_phased_array"
+    structure: "MIM"  # Metal-Insulator-Metal
+    aperture_diameter_cm: 30
+    beamwidth_deg: 0.5
+    sidelobe_level_db: -40
+    steering_range_deg: 60
+    frequency_bands: ["910nm", "1550nm"]
+  
+  lpi_controller:
+    waveform: "pseudo_random_phase"
+    hop_rate_hz: [100, 1000]
+    time_bandwidth_product: 10000
+    power_range_watts: [0.1, 2.0]
+  
+  environmental:
+    operating_temp_c: [-40, 60]
+    storage_temp_c: [-50, 70]
+    ingress_protection: "IP67"
+    cooling: "passive_forced_air"
+
+# Receiver Module Specifications  
+receiver:
+  power:
+    nominal_watts: 500
+    voltage_dc: 24
+  
+  mass_kg: 30
+  dimensions_cm: [70, 50, 30]
+  
+  quantum_camera:
+    sensor_type: "cooled_cmos"
+    filter_wavelength_nm: 910
+    pixels: [2048, 2048]
+    pixel_pitch_um: 6.5
+    quantum_efficiency: 0.70
+    dark_count_per_pixel_sec: 1000
+    operating_temp_c: -20
+    frame_rate_hz: [4, 100]
+    dynamic_range_bits: 16
+    fov_deg: [10, 10]
+  
+  photoacoustic_array:
+    type: "linear_piezoelectric"
+    elements: 192
+    bandwidth_mhz: [4, 15]
+    sensitivity_db: -220  # re 1V/μPa
+    element_pitch_um: 200
+    spatial_resolution_um: 60
+  
+  signal_processing:
+    fpga: "Xilinx_Ultrascale_Plus"
+    cpu: "Intel_Core_i7"
+    ram_gb: 32
+    storage_tb: 2
+    storage_type: "NVMe_SSD"
+    algorithms:
+      - "phase_shifting_holography"
+      - "quantum_distillation"
+      - "pa_transmission_matrix_svd"
+      - "3d_reconstruction"
+    latency_ms: 100
+    noise_rejection_ratio: 250
+
+# System Performance Specifications
+performance:
+  detection:
+    max_range_ground_km: 25
+    max_range_airborne_km: 50
+    min_range_m: 10
+    range_resolution_m: 1.0
+    angular_resolution_deg: 0.1
+    temporal_resolution_ms: 10
+  
+  spatial_resolution:
+    near_field_um: 60  # < 100m, photoacoustic
+    far_field_nm: 775  # > 100m, quantum λ/2
+  
+  tracking:
+    max_velocity_km_sec: 10  # hypersonic
+    accuracy_m_rms: 0.5  # at 25 km
+    multi_target_capacity: 5
+    track_initiation_sec: 1.0
+    update_rate_hz: 10
+  
+  stealth:
+    rcs_dbsm: -20
+    rf_emissions_dbm: -60
+    ir_reduction_percent: 92
+    acoustic_db_spl: 50  # at 10m
+    detection_probability: 0.01  # vs S-500 class
+
+# Environmental Specifications
+environmental:
+  operating_temp_c: [-40, 60]
+  storage_temp_c: [-50, 70]
+  humidity_percent: [0, 95]
+  vibration_standard: "MIL-STD-810G"
+  shock_standard: "MIL-STD-810G"
+  emi_emc_standard: "MIL-STD-461"
+  max_altitude_km: 15
+
+# Logistics
+logistics:
+  mtbf_hours: 1000
+  mttr_hours: 2
+  calibration_interval: "monthly"
+  total_power_kw: 1.5
+  cooling_threshold_c: 40
+  setup_time_minutes: 30
+  crew_size: 2
+
+# Wavelength Configuration
+wavelengths:
+  signal_photon:
+    wavelength_nm: 910
+    purpose: "detected_quantum_correlation"
+    band: "NIR"
+  
+  idler_photon:
+    wavelength_nm: 1550
+    purpose: "undetected_target_illumination"
+    band: "SWIR"
+    eye_safe: true
+  
+  pump_laser:
+    wavelength_nm: 532
+    purpose: "spdc_pump"
+    band: "visible_green"
+  
+  terahertz:
+    frequency_thz: [0.1, 10]
+    purpose: "obstacle_penetration"
+    band: "THz"
+
+# Atmospheric Transmission Windows
+atmosphere:
+  optimal_windows:
+    - band: "NIR"
+      wavelength_nm: [850, 950]
+      transmission: "high"
+    - band: "SWIR"  
+      wavelength_nm: [1500, 1600]
+      transmission: "high"
+    - band: "THz"
+      frequency_thz: [0.1, 0.5]
+      transmission: "medium"
+      penetration: "partial_obstacles"
+
+# Integration Protocols
+integration:
+  data_links:
+    - protocol: "LINK-16"
+      message_types: ["J-series"]
+    - protocol: "fiber_optic"
+      bandwidth_gbps: 10
+    - protocol: "satcom"
+      purpose: "beyond_los"
+  
+  data_formats:
+    tactical_tracks: "LINK-16_J_series"
+    imagery: "NITF"
+    metadata: "JSON"
+    absorption_profiles: "HDF5"
