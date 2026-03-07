@@ -2,10 +2,34 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Cirq](https://img.shields.io/badge/quantum-Cirq-purple.svg)](https://quantumai.google/cirq)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: PROPRIETARY](https://img.shields.io/badge/License-PROPRIETARY-red.svg)](LICENSE)
 [![Quantum Verified](https://img.shields.io/badge/Bell_Test-S%3D2.85-brightgreen.svg)](quantum_verification/)
+[![Status: DEFENSE GRADE](https://img.shields.io/badge/Status-DEFENSE_GRADE-critical.svg)](LICENSE)
 
 > **A revolutionary quantum-enhanced radar system leveraging entanglement for next-generation detection, IFF, and stealth capabilities.**
+
+---
+
+## ⚠️ **IMPORTANT LEGAL NOTICE - READ BEFORE USE** ⚠️
+
+```
+🔒 PROPRIETARY AND CONFIDENTIAL - DEFENSE TECHNOLOGY
+© 2026 Runtime-Slayers. All Rights Reserved.
+
+⛔ NOT OPEN SOURCE - RESTRICTED LICENSE
+⛔ NO COMMERCIAL USE WITHOUT AUTHORIZATION
+⛔ NO COPYING OR REDISTRIBUTION UNDER OTHER NAMES
+⛔ NO MILITARY/DEFENSE USE WITHOUT LICENSE
+⛔ SENSITIVE QUANTUM TECHNOLOGY - EXPORT CONTROLLED
+
+✓ Educational study permitted with attribution
+✓ Academic research allowed with proper citation
+✓ Contact for commercial/defense licensing
+
+READ FULL LICENSE: LICENSE file
+```
+
+---
 
 **Version:** 3.0.0  
 **Classification:** DEFENSE GRADE | QUANTUM VERIFIED ✅  
@@ -325,19 +349,57 @@ python unified_dashboard.py
 
 ---
 
-## 📜 License
+## 📜 License & Copyright
 
-**RESTRICTED - Defense Application Only**
+**PROPRIETARY LICENSE - ALL RIGHTS RESERVED**
 
-This software is developed for defense and national security applications. 
-Unauthorized distribution or use is prohibited.
+```
+© 2026 Runtime-Slayers Organization
+QEMWS Quantum Radar System - Proprietary Technology
+
+⛔ This is NOT open-source software
+⛔ Commercial use PROHIBITED without license
+⛔ Military/defense use REQUIRES authorization
+⛔ NO redistribution under other names
+⛔ NO copying or replication without permission
+⛔ Contains sensitive defense technology
+
+✓ Educational study permitted (with attribution)
+✓ Academic research allowed (with citation)
+✓ Commercial/defense licensing available
+
+For licensing inquiries:
+- Commercial use: Contact Runtime-Slayers
+- Defense applications: Authorization required
+- Technology transfer: Export control applies
+
+READ FULL LICENSE: See LICENSE file for complete terms
+```
+
+**Developed for defense and national security applications.**  
+**Contains quantum algorithms and AI systems under intellectual property protection.**
+
+**Patent Pending** - Quantum measurement discrimination methods  
+**Trade Secret** - Observer effect detection algorithms
 
 ---
 
-## 🤝 Contributors
+## 🤝 Contributors & Attribution
 
-- **BRR** - System Architecture & Quantum Integration
+**© 2026 Runtime-Slayers Organization**
+
+- **Lead Developer** - BRR
+- **Quantum Systems Architecture**
+- **Defensenet AI Integration**
 - **Advanced Sensor Technology Division**
+
+**Citation Required:**
+```
+QEMWS Quantum Radar System
+Runtime-Slayers Organization (2026)
+https://github.com/Runtime-Slayers/quantum-radar
+Quantum measurement discrimination for defense applications
+```
 
 ---
 
@@ -347,8 +409,15 @@ Unauthorized distribution or use is prohibited.
   <i>Quantum Verification Status: ✅ ALL 5 TESTS PASSED</i>
   <br>
   <i>Bell Test S = 2.8510 | Fidelity = 100% | IFF = 100%</i>
+  <br><br>
+  <b>🔒 PROPRIETARY TECHNOLOGY - © 2026 Runtime-Slayers 🔒</b>
 </p>
 
 ---
 
 *"See without being seen - Revolutionary stealth sensing for the next generation of defense."*
+
+---
+
+**⚠️ LEGAL DISCLAIMER:**  
+Unauthorized use, copying, modification, or distribution of this system violates intellectual property rights and may result in legal action. All quantum algorithms, observer effect discrimination methods, and AI integration techniques are proprietary to Runtime-Slayers.
