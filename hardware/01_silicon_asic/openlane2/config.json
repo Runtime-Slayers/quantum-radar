@@ -1,0 +1,24 @@
+{
+  "DESIGN_NAME": "qtnsd_correlator",
+  "VERILOG_FILES": [
+    "dir::../rtl/qtnsd_pkg.sv",
+    "dir::../rtl/qtnsd_correlator.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "PNR_SDC_FILE": "dir::../constraints/qtnsd_correlator.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../constraints/qtnsd_correlator.sdc",
+  "FP_CORE_UTIL": 45,
+  "PL_TARGET_DENSITY_PCT": 60,
+  "SYNTH_STRATEGY": "DELAY 0",
+  "RUN_CTS": true,
+  "GRT_ALLOW_CONGESTION": false,
+  "pdk::sky130A": {
+    "CLOCK_PERIOD": 10.0,
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd"
+  },
+  "pdk::gf180mcuD": {
+    "CLOCK_PERIOD": 14.0,
+    "STD_CELL_LIBRARY": "gf180mcu_fd_sc_mcu7t5v0"
+  }
+}

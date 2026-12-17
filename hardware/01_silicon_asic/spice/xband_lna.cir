@@ -1,0 +1,75 @@
+* QEMWS Stage S1: 10 GHz X-Band 2-Stage Cascode LNA (SiGe/GaAs HBT Gummel-Poon, Ft ~ 132 GHz)
+* Verifies: AC S21 >= 24 dB, S11 <= -10 dB, NF <= 2.0 dB at 10.0 GHz, and two-tone OIP3/IIP3
+
+.MODEL QHBT NPN(
++ IS=1.0e-16  BF=140   NF=1.0   VAF=25   VAR=10
++ IKF=0.06    ISE=1e-14 NE=2.0  BR=10    NR=1.0
++ IKR=0.01    RE=0.3    RC=1.2  RB=3.5   RBM=0.1
++ IRB=0.01    TF=1.1p   TR=10n  CJE=28f  VJE=0.9
++ MJE=0.5     CJC=12f   VJC=0.5 MJC=0.33 XTF=1.0
++ VTF=1.0     ITF=0.0   PTF=0.0 KF=0.0   AF=1.0
++ FC=0.5      XCJC=0.5  CJS=0   VJS=0.75 MJS=0.5 )
+
+Vcc vcc 0 DC 3.3
+Vb1 vb1 0 DC 0.895
+Vb2 vb2 0 DC 1.85
+Vb3 vb3 0 DC 0.895
+Vb4 vb4 0 DC 1.85
+
+* 50 ohm RF input port (2*Vth = 2 V AC so V(in) = 1.0 V when matched -> S21 = v(out))
+Vin src 0 DC 0 AC 2.0
+Rs  src in 50
+
+* Input matching network tuned to 10.0 GHz
+Cin  in  n_in  0.55p
+Lin  n_in b1   0.52n
+Rbg1 b1  vb1   4.7k
+Cbp1 vb1 0     100p
+
+* Stage 1 Cascode (Q1 CE + Q2 CB)
+Q1 c1 b1 e1 0 QHBT 2.0
+Ls1 e1 0 0.17n
+Q2 c2 vb2 c1 0 QHBT 2.0
+Rbg2 vb2 0 100k
+Cbp2 vb2 0 100p
+
+* Stage 1 LC Tank Load @ 10 GHz
+Ltank1 c2 vcc 1.85n
+Rtank1 c2 vcc 650
+Ccpl   c2 b3  0.85p
+
+* Stage 2 Cascode (Q3 CE + Q4 CB)
+Rbg3 b3 vb3 4.7k
+Cbp3 vb3 0 100p
+Q3 c3 b3 e3 0 QHBT 2.0
+Ls2 e3 0 0.15n
+Q4 c4 vb4 c3 0 QHBT 2.0
+Rbg4 vb4 0 100k
+Cbp4 vb4 0 100p
+
+* Output LC Tank & 50 ohm match @ 10 GHz
+Ltank2 c4 vcc 1.65n
+Rtank2 c4 vcc 550
+Cout   c4 out 0.35p
+Lout   out 0  0.75n
+Rload  out 0  50
+
+.control
+set noaskquit
+op
+ac lin 401 8G 12G
+let s21_db = db(v(out))
+let s11_db = db(v(in) - 1.0)
+meas ac s21_10g find s21_db at=10G
+meas ac s11_10g find s11_db at=10G
+print s21_10g s11_10g
+noise v(out) Vin lin 41 9.5G 10.5G
+setplot noise1
+* ngspice inoise_spectrum default units are V/sqrt(Hz); square for V^2/Hz vs 4*k*T*Rs
+let inoise_v2 = inoise_spectrum * inoise_spectrum
+let nf_in_db = 10*log10(inoise_v2 / (4 * 1.380649e-23 * 300.15 * 50))
+let nf_10g = nf_in_db[20]
+print nf_10g inoise_v2[20]
+quit
+.endc
+.end

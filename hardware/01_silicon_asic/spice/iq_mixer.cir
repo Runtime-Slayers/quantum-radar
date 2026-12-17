@@ -1,0 +1,53 @@
+* QEMWS Stage S1: Double-Balanced Gilbert-Cell X-Band I/Q Downconverter Mixer
+* RF = 10.0 GHz, LO = 9.5 GHz -> IF = 500 MHz (0.5 GHz)
+
+.MODEL QHBT NPN(
++ IS=1.0e-16  BF=140   NF=1.0   VAF=25   VAR=10
++ IKF=0.06    TF=1.1p  CJE=28f  CJC=12f  RB=3.5  RE=0.3  RC=1.2 )
+
+Vcc vcc 0 DC 3.3
+Vee vee 0 DC 0.0
+
+* Differential RF input (10.0 GHz, 10 mV peak differential)
+Vrf_p rfp_s 0 DC 1.35 SIN(1.35 5m 10G)
+Vrf_n rfn_s 0 DC 1.35 SIN(1.35 -5m 10G)
+Rrfp rfp_s rfp 25
+Rrfn rfn_s rfn 25
+
+* Differential LO drive (9.5 GHz, 200 mV peak differential)
+Vlo_p lop 0 DC 2.15 SIN(2.15 200m 9.5G)
+Vlo_n lon 0 DC 2.15 SIN(2.15 -200m 9.5G)
+
+* Tail current source (4 mA)
+Itail tail 0 DC 4m
+
+* Lower RF transconductance differential pair
+Qrf_p c_rfp rfp tail 0 QHBT 2.0
+Qrf_n c_rfn rfn tail 0 QHBT 2.0
+
+* Upper LO switching quad
+Q1 if_p lop c_rfp 0 QHBT 2.0
+Q2 if_n lon c_rfp 0 QHBT 2.0
+Q3 if_p lon c_rfn 0 QHBT 2.0
+Q4 if_n lop c_rfn 0 QHBT 2.0
+
+* IF RC load with realistic 1% resistor mismatch (500 vs 505 ohm) -> finite LO/RF feedthrough
+Rl_p vcc if_p 500
+Rl_n vcc if_n 505
+Cl_p if_p 0 0.4p
+Cl_n if_n 0 0.4p
+
+.control
+set noaskquit
+tran 2p 6n 2n
+let vif = v(if_p) - v(if_n)
+fft vif
+let vif_mag = mag(vif)
+meas sp if_peak MAX vif_mag from=400MEG to=600MEG
+meas sp rf_leak MAX vif_mag from=9.0G to=10.5G
+let conv_gain_db = 20*log10(if_peak / 0.01)
+let lo_rf_rej_db = 20*log10(if_peak / (rf_leak + 1e-12))
+print if_peak rf_leak conv_gain_db lo_rf_rej_db
+quit
+.endc
+.end

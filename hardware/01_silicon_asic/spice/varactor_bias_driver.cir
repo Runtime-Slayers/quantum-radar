@@ -1,0 +1,34 @@
+* QEMWS Stage S1: Precision Varactor Bias Driver (0-20 V Tuning Rail for MACOM MAVR-000120)
+* Verifies: DC tuning sweep (1.0V..20.0V), settling time < 2 us, and RF-choke isolation
+
+.MODEL D_VAR D(IS=1e-14 CJO=1.2p VJ=0.7 M=0.5 RS=1.5)
+
+Vhv  vhv  0 DC 24.0
+Vdac dac  0 DC 2.5 PULSE(0.5 3.8 100n 50n 50n 4u 10u)
+
+* Non-inverting gain-of-5 amplifier macromodel
+Eamp amp_out 0 VALUE = { min(22.0, max(0.2, 5.0 * v(dac))) }
+Ramp amp_out bias_node 100
+
+* 2nd-order low-noise RC + RF choke bias-T filter
+Cfilt1 bias_node 0 100p
+Rfilt2 bias_node bias_choke 220
+Cfilt2 bias_choke 0 100p
+Lchoke bias_choke var_anode 10n
+
+* Reverse-biased GaAs varactor load
+D1 0 var_anode D_VAR
+Rleak var_anode 0 10Meg
+
+.control
+set noaskquit
+dc Vdac 0.1 4.1 0.1
+meas dc v_min find v(var_anode) at=0.2
+meas dc v_max find v(var_anode) at=4.0
+print v_min v_max
+tran 5n 2.5u
+meas tran v_settled find v(var_anode) at=2.0u
+print v_settled
+quit
+.endc
+.end

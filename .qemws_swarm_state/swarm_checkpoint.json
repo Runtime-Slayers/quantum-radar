@@ -9,10 +9,18 @@
       "verifier_cmd": "pytest -q hardware/00_physics_budget/test_link_budget.py",
       "verifier_exit_code": 0,
       "completed_utc": "2026-12-17T15:32:01.283019+00:00"
+    },
+    "S1_SILICON_ASIC_MMIC": {
+      "status": "PASS",
+      "mcts_choice": "Pipelined AXI4-Stream QTNSD MAC + 2-Stage Cascode X-Band LNA",
+      "verifier_cmd": "python hardware/01_silicon_asic/verify_silicon.py",
+      "verifier_exit_code": 0,
+      "completed_utc": "2026-12-17T15:38:22.462302+00:00"
     }
   },
   "reflections": [
-    "[S0_PHYSICS_BUDGET] Exact Tan et al. +6.02 dB QCB advantage requires low-brightness N_B*N_S << 1 and must obey no-signaling partial trace invariance."
+    "[S0_PHYSICS_BUDGET] Exact Tan et al. +6.02 dB QCB advantage requires low-brightness N_B*N_S << 1 and must obey no-signaling partial trace invariance.",
+    "[S1_SILICON_ASIC_MMIC] In ngspice, M is milli (1e-3) not mega (MEG), inoise_spectrum is V/sqrt(Hz), and cfg_frame_len==0 must default to tlast-only framing."
   ],
-  "updated_utc": "2026-12-17T15:32:01.283774+00:00"
+  "updated_utc": "2026-12-17T15:38:22.462617+00:00"
 }
