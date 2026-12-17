@@ -14,6 +14,7 @@ from .quantum_camera import QuantumCamera
 from .entanglement import EntanglementManager
 from .distillation import QuantumDistillation
 from .quantum_core import QuantumImagingCore
+from .illumination import QuantumIllumination, IlluminationConfig
 
 # Alias for backwards compatibility
 EntanglementVerifier = EntanglementManager
@@ -27,5 +28,7 @@ __all__ = [
     'EntanglementVerifier',  # Alias
     'QuantumDistillation',
     'DistillationProtocol',  # Alias
-    'QuantumImagingCore'
+    'QuantumImagingCore',
+    'QuantumIllumination',
+    'IlluminationConfig',
 ]

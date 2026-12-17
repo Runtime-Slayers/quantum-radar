@@ -376,8 +376,12 @@ class AdvancedQuantumTests:
     # VISUALIZATION
     # =========================================================================
     
-    def generate_comprehensive_plots(self, save_path: str = 'advanced_quantum_results.png'):
+    def generate_comprehensive_plots(self, save_path: str = None):
         """Generate comprehensive visualization of all test results."""
+        import os
+        if save_path is None:
+            os.makedirs('output', exist_ok=True)
+            save_path = os.path.join('output', 'advanced_quantum_results.png')
         
         fig, axes = plt.subplots(2, 2, figsize=(14, 12))
         fig.suptitle('QEMWS Advanced Quantum Verification Results', fontsize=16, fontweight='bold')

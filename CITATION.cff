@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Deterministic Quantum Observer-Effect State Discrimination: Non-Cryogenic Microwave Holography for Cross-Section-Free Aerospace Sensing"
+message: "If you use QEMWS or its Diamond-Hull B-Rep CAD assets in your research, please cite the repository and IEEE TAES manuscript below."
+type: software
+authors:
+  - family-names: "Reddy"
+    given-names: "Bhavanam Rajendra"
+    email: "brr1154@amrita.edu"
+    affiliation: "School of Artificial Intelligence, Amrita Vishwa Vidyapeetham"
+repository-code: "https://github.com/Runtime-Slayers/quantum-radar"
+url: "https://github.com/Runtime-Slayers/quantum-radar"
+version: "2.1.0"
+date-released: "2026-04-01"
+keywords:
+  - quantum radar
+  - quantum illumination
+  - observer effect
+  - diamond nitrogen-vacancy
+  - metamaterial phased array
+  - digital holography
+  - CAD STEP GLB
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Reddy"
+      given-names: "Bhavanam Rajendra"
+  title: "Deterministic Quantum Observer-Effect State Discrimination: Non-Cryogenic Microwave Holography for Cross-Section-Free Aerospace Sensing"
+  journal: "IEEE Transactions on Aerospace and Electronic Systems (Submitted Manuscript)"
+  year: 2026

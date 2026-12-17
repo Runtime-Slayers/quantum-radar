@@ -23,7 +23,7 @@ pygame.init()
 # Screen setup
 WIDTH, HEIGHT = 1400, 900
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("QEMWS - Quantum-Enhanced Metamaterial Wave System | 3D Vehicle View")
+pygame.display.set_caption("QEMWS - Quantum Electromagnetic Metamaterial Warfare System | 3D Vehicle View")
 
 # Colors
 BLACK = (0, 0, 0)
@@ -407,8 +407,8 @@ class QEMWSVehicle:
         labels = [
             ((2.5, 9.0, 0), "QUANTUM PHOTON", QUANTUM_CYAN),
             ((2.5, 8.5, 0), "EMITTER ARRAY", QUANTUM_CYAN),
-            ((-2.5, 7.5, 0), "METAMATERIAL LENS", LENS_PURPLE),
-            ((-2.5, 7.0, 0), "CAPTURE SYSTEM", LENS_PURPLE),
+            ((-2.5, 7.5, 0), "DIAMOND-NV WR-90", LENS_PURPLE),
+            ((-2.5, 7.0, 0), "QTNSD CAVITY", LENS_PURPLE),
             ((5.5, 5.5, 0), "SHAPE PROCESSOR", SCREEN_BLUE),
             ((-5.5, 5.5, 0), "DEFENSENET AI", LED_GREEN),
             ((-5.5, 5.0, 0), "COMMAND CENTER", LED_GREEN),
@@ -468,7 +468,7 @@ class QEMWSVehicle:
         tiny_font = pygame.font.Font(None, 20)
         
         # Title
-        title = font.render("QEMWS - QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM", True, QUANTUM_CYAN)
+        title = font.render("QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM", True, QUANTUM_CYAN)
         surface.blit(title, (WIDTH//2 - title.get_width()//2, 20))
         
         subtitle = small_font.render("Revolutionary Shape-Detection Defense Technology", True, (150, 180, 200))
@@ -482,7 +482,7 @@ class QEMWSVehicle:
         surface.blit(inno_title, (30, 110))
         
         innovations = [
-            "• Photons hit metal → reflect/refract",
+            "• Zero return -> observer-effect collapse",
             "• Captures ACTUAL SHAPE (not blip)",
             "• DefenseNet AI predicts strategy",
             "• Works on stealth aircraft",
@@ -499,7 +499,7 @@ class QEMWSVehicle:
         surface.blit(spec_title, (WIDTH - 330, 110))
         
         specs = [
-            "• Range: 600+ km (quantum-enhanced)",
+            "• Ref: 50 km X-band (P^1/4 scaling)",
             "• Shape Resolution: Sub-meter",
             "• DefenseNet Accuracy: 91-95%",
             "• Platform: 8x8 Mobile TEL",

@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qemws-quantum-radar"
+version = "2.1.0"
+description = "Deterministic Quantum Observer-Effect Radar & Metamaterial Sensing Framework with OpenCASCADE B-Rep CAD Suite"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Bhavanam Rajendra Reddy", email = "brr1154@amrita.edu" },
+]
+keywords = [
+  "quantum-radar",
+  "quantum-illumination",
+  "observer-effect",
+  "diamond-nv",
+  "metamaterial",
+  "holography",
+  "cad",
+  "build123d",
+  "cirq",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "plotly>=5.18",
+  "pyyaml>=6.0",
+  "cirq>=1.3",
+  "qiskit>=1.0",
+  "qiskit-aer>=0.14",
+]
+
+[project.optional-dependencies]
+cad = [
+  "build123d>=0.14.0",
+  "trimesh>=4.4",
+  "ezdxf>=1.3",
+  "pillow>=10.0",
+  "pygltflib>=1.16",
+]
+ai = [
+  "torch>=2.0",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/Runtime-Slayers/quantum-radar"
+Repository = "https://github.com/Runtime-Slayers/quantum-radar"
+Issues = "https://github.com/Runtime-Slayers/quantum-radar/issues"
+
+[tool.setuptools.packages.find]
+include = ["qemws_core*", "simulation*", "cad_models*", "defensenet_integration*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"

@@ -127,6 +127,10 @@ class Display3D:
         self._initialized = True
         logger.info(f"3D display initialized: {self.config.backend.name}")
     
+    @property
+    def tracks(self) -> Dict[int, TrackData]:
+        return self._tracks
+    
     def _setup_colors(self):
         """Setup color scheme"""
         if self.config.color_scheme == ColorScheme.TACTICAL:
@@ -263,7 +267,7 @@ class Display3D:
         }
         return threat_colors.get(threat_level.upper(), self._colors['unknown'])
     
-    def render_plotly(self) -> go.Figure:
+    def render_plotly(self) -> 'go.Figure':
         """Render using Plotly"""
         if not PLOTLY_AVAILABLE:
             raise RuntimeError("Plotly not available")

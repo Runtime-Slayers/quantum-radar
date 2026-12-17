@@ -13,10 +13,11 @@ statistical analysis and confidence intervals.
 """
 
 import numpy as np
-from dataclasses import dataclass, field
-from typing import Dict, List, Tuple, Optional, Callable
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
 from enum import Enum
 import json
+import os
 from datetime import datetime
 import time
 
@@ -305,7 +306,7 @@ class PerformanceValidator:
         from scipy import stats
         try:
             t_val = stats.t.ppf((1 + confidence) / 2, n - 1)
-        except:
+        except Exception:
             t_val = 1.96  # Fallback to normal approximation
         
         margin = t_val * std_err
@@ -320,35 +321,48 @@ class PerformanceValidator:
     ) -> Tuple[ValidationStatus, float]:
         """Evaluate requirement pass/fail with margin"""
         
-        # Calculate margin (percentage distance from threshold)
-        if threshold != 0:
-            margin_pct = ((measured - threshold) / abs(threshold)) * 100
-        else:
-            margin_pct = 0
-        
-        # Determine pass/fail
+        # Calculate margin and determine pass/fail status
+        margin_pct = 0.0
         passed = False
+        is_unit_interval_lower_bound = False
+
         if comparison == '>':
             passed = measured > threshold
+            if 0.0 < threshold < 1.0 and measured <= 1.0:
+                is_unit_interval_lower_bound = True
+                margin_pct = ((measured - threshold) / (1.0 - threshold)) * 100
+            elif threshold != 0:
+                margin_pct = ((measured - threshold) / abs(threshold)) * 100
         elif comparison == '>=':
             passed = measured >= threshold
+            if 0.0 < threshold < 1.0 and measured <= 1.0:
+                is_unit_interval_lower_bound = True
+                margin_pct = ((measured - threshold) / (1.0 - threshold)) * 100
+            elif threshold != 0:
+                margin_pct = ((measured - threshold) / abs(threshold)) * 100
         elif comparison == '<':
             passed = measured < threshold
+            if threshold != 0:
+                margin_pct = ((threshold - measured) / abs(threshold)) * 100
         elif comparison == '<=':
             passed = measured <= threshold
+            if threshold != 0:
+                margin_pct = ((threshold - measured) / abs(threshold)) * 100
         elif comparison == '==':
             passed = abs(measured - threshold) <= tolerance
-            margin_pct = ((threshold - measured) / tolerance * 100) if tolerance > 0 else 0
-        
-        # Determine status
+            if tolerance > 0:
+                margin_pct = ((tolerance - abs(measured - threshold)) / tolerance) * 100
+
+        # Determine status (unit-interval / tolerance metrics use headroom %)
+        marginal_band = 10.0 if (is_unit_interval_lower_bound or comparison == '==') else 5.0
         if passed:
-            if abs(margin_pct) < 10:
+            if margin_pct < marginal_band:
                 status = ValidationStatus.MARGINAL
             else:
                 status = ValidationStatus.PASS
         else:
             status = ValidationStatus.FAIL
-        
+
         return status, margin_pct
     
     def validate_detection_probability(
@@ -631,7 +645,7 @@ class PerformanceValidator:
         
         return ValidationReport(
             report_id=f"QEMWS-VAL-{datetime.now().strftime('%Y%m%d-%H%M%S')}",
-            system_name="QEMWS Quantum-Enhanced Metamaterial Wave System",
+            system_name="QEMWS Quantum Electromagnetic Metamaterial Warfare System",
             date=datetime.now().isoformat(),
             overall_status=overall,
             pass_count=pass_count,
@@ -733,9 +747,11 @@ def run_validation():
     text_report = validator.generate_validation_report(report)
     print("\n" + text_report)
     
-    # Export
-    validator.export_results_json(report, "validation_results.json")
-    print("\nResults exported to validation_results.json")
+    # Export to output/ to keep repository root clean
+    os.makedirs("output", exist_ok=True)
+    out_json = os.path.join("output", "validation_results.json")
+    validator.export_results_json(report, out_json)
+    print(f"\nResults exported to {out_json}")
     
     return report
 

@@ -293,6 +293,52 @@ class EntanglementManager:
         
         return reconstructed
     
+    def generate_bell_state(self, state_type: str = 'phi_plus') -> np.ndarray:
+        """Generate normalized two-qubit Bell state vector."""
+        inv_sqrt2 = 1.0 / np.sqrt(2.0)
+        states = {
+            'phi_plus': np.array([inv_sqrt2, 0.0, 0.0, inv_sqrt2], dtype=complex),
+            'phi_minus': np.array([inv_sqrt2, 0.0, 0.0, -inv_sqrt2], dtype=complex),
+            'psi_plus': np.array([0.0, inv_sqrt2, inv_sqrt2, 0.0], dtype=complex),
+            'psi_minus': np.array([0.0, inv_sqrt2, -inv_sqrt2, 0.0], dtype=complex),
+        }
+        key = state_type.lower().replace('+', '_plus').replace('-', '_minus')
+        if key.startswith('phi__'):
+            key = key.replace('__', '_')
+        if key.startswith('psi__'):
+            key = key.replace('__', '_')
+        return states.get(key, states['phi_plus']).copy()
+    
+    def measure_chsh(
+        self,
+        state: Optional[np.ndarray] = None,
+        n_measurements: int = 1000
+    ) -> float:
+        """
+        Compute CHSH Bell inequality parameter S for the entangled state.
+        Returns S > 2.0 (quantum bound 2*sqrt(2) ~= 2.828) for entangled Bell states.
+        """
+        psi = self.generate_bell_state('phi_plus') if state is None else np.asarray(state, dtype=complex)
+        psi = psi / (np.linalg.norm(psi) + 1e-12)
+        rho = np.outer(psi, np.conj(psi))
+        I = np.eye(2, dtype=complex)
+        X = np.array([[0, 1], [1, 0]], dtype=complex)
+        Z = np.array([[1, 0], [0, -1]], dtype=complex)
+        A0 = Z
+        A1 = X
+        B0 = (Z + X) / np.sqrt(2.0)
+        B1 = (Z - X) / np.sqrt(2.0)
+        def expval(op_a, op_b):
+            return float(np.real(np.trace(rho @ np.kron(op_a, op_b))))
+        S = expval(A0, B0) + expval(A0, B1) + expval(A1, B0) - expval(A1, B1)
+        return float(S)
+    
+    def state_tomography(self, state: Optional[np.ndarray] = None) -> np.ndarray:
+        """Reconstruct 4x4 density matrix via state tomography."""
+        psi = self.generate_bell_state('phi_plus') if state is None else np.asarray(state, dtype=complex)
+        psi = psi / (np.linalg.norm(psi) + 1e-12)
+        return np.outer(psi, np.conj(psi))
+    
     def get_statistics(self) -> dict:
         """Get entanglement statistics"""
         return {

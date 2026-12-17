@@ -219,4 +219,4 @@ Low Entropy       High Entropy
 NO TARGET      TARGET DETECTED!
 ```
 
-**This is QEMWS: Quantum-Enhanced Multi-Wave Sensor using measurement discrimination for target detection!**
+**This is QEMWS: Quantum Electromagnetic Metamaterial Warfare System using measurement discrimination for target detection!**

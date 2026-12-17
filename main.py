@@ -1,5 +1,5 @@
 """
-QEMWS - Quantum-Enhanced Metamaterial Wave System
+QEMWS - Quantum Electromagnetic Metamaterial Warfare System
 Main Entry Point
 
 This is the primary entry point for the QEMWS defense
@@ -43,7 +43,7 @@ from qemws_core.visualization import Display3D, DisplayConfig, SystemDashboard
 
 class QEMWS:
     """
-    Quantum-Enhanced Metamaterial Wave System
+    Quantum Electromagnetic Metamaterial Warfare System
     
     Main controller class integrating all QEMWS
     subsystems for coordinated operation.
@@ -390,7 +390,7 @@ def main():
     if args.demo:
         # Run demonstration
         print("\n" + "="*60)
-        print("QEMWS - Quantum-Enhanced Metamaterial Wave System")
+        print("QEMWS - Quantum Electromagnetic Metamaterial Warfare System")
         print("="*60)
         
         # Run update cycles

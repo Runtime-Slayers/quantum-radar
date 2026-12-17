@@ -710,7 +710,7 @@ class MilitaryVehicle:
         title = self.font_big.render("QEMWS", True, QUANTUM_CYAN)
         surf.blit(title, (30, 20))
         
-        sub = self.font_sm.render("QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM", True, (100, 150, 200))
+        sub = self.font_sm.render("QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM", True, (100, 150, 200))
         surf.blit(sub, (30, 68))
         
         tag = self.font_xs.render("Revolutionary Shape-Detection Defense Technology", True, (80, 120, 160))
@@ -743,7 +743,7 @@ class MilitaryVehicle:
         surf.blit(spec_t, (WIDTH - 355, 142))
         
         specs = [
-            "• Range: 600+ km (quantum-enhanced)",
+            "• Ref: 50 km X-band (P^1/4 scaling)",
             "• Shape Resolution: Sub-meter",
             "• DefenseNet Accuracy: 91-95%",
             "• Platform: 8x8 Mobile TEL",

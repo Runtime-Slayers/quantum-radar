@@ -12,15 +12,30 @@ Components:
 """
 
 from .intervention import InterceptSequence, DetailedInterventionPlan, InterventionPlanner
-from .gnn_model import MultiDomainThreatGNN, ThreatNetworkOutput, ThreatNetworkLoss
-from .threat_classifier import ThreatClassifier
+from .gnn_model import TORCH_AVAILABLE, MultiDomainThreatGNN, ThreatNetworkOutput, ThreatNetworkLoss
+from .threat_classifier import (
+    ThreatClassifier,
+    ThreatNetworkClassifier,
+    ThreatClassificationResult,
+    InterventionPlan,
+    InterventionRecommendationEngine,
+    ThreatType,
+    SeverityLevel,
+)
 
 __all__ = [
+    'TORCH_AVAILABLE',
     'InterceptSequence',
-    'DetailedInterventionPlan', 
+    'DetailedInterventionPlan',
     'InterventionPlanner',
     'MultiDomainThreatGNN',
     'ThreatNetworkOutput',
     'ThreatNetworkLoss',
-    'ThreatClassifier'
+    'ThreatClassifier',
+    'ThreatNetworkClassifier',
+    'ThreatClassificationResult',
+    'InterventionPlan',
+    'InterventionRecommendationEngine',
+    'ThreatType',
+    'SeverityLevel',
 ]

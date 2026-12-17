@@ -5,19 +5,103 @@ This module implements the threat classification and
 intervention recommendation engine.
 """
 
-import torch
-import torch.nn as nn
+from __future__ import annotations
+
 from typing import Dict, List, Tuple, Optional
 from dataclasses import dataclass
 from enum import Enum
 
-from ..utils.threat_signatures import (
-    ThreatType,
-    SeverityLevel,
-    THREAT_SIGNATURES,
-    classify_threat_signature,
-    get_intercept_recommendation
-)
+try:
+    import torch
+    TORCH_AVAILABLE = True
+except ImportError:  # pragma: no cover - fallback when optional torch extra is omitted
+    TORCH_AVAILABLE = False
+    torch = None  # type: ignore[assignment]
+
+
+class ThreatType(Enum):
+    """Supported coordinated multi-domain threat types."""
+    UNKNOWN = "unknown"
+    HIERARCHICAL_COMMAND = "hierarchical_command"
+    CYBER_PHYSICAL = "cyber_physical"
+    SWARM_SATURATION = "swarm_saturation"
+    COORDINATED_FORMATION = "coordinated_formation"
+    DECOY_DECEPTION = "decoy_deception"
+    COMMS_RELAY_NETWORK = "comms_relay_network"
+
+
+class SeverityLevel(Enum):
+    """Threat network severity ratings."""
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+@dataclass
+class ThreatSignature:
+    """Signature profile for a coordinated threat topology."""
+    threat_type: ThreatType
+    severity: SeverityLevel
+    strategy: str
+
+
+THREAT_SIGNATURES: Dict[ThreatType, ThreatSignature] = {
+    ThreatType.HIERARCHICAL_COMMAND: ThreatSignature(
+        ThreatType.HIERARCHICAL_COMMAND, SeverityLevel.CRITICAL, "target_master_first"
+    ),
+    ThreatType.CYBER_PHYSICAL: ThreatSignature(
+        ThreatType.CYBER_PHYSICAL, SeverityLevel.HIGH, "target_cyber_first"
+    ),
+    ThreatType.SWARM_SATURATION: ThreatSignature(
+        ThreatType.SWARM_SATURATION, SeverityLevel.HIGH, "intercept_all_simultaneously"
+    ),
+    ThreatType.COORDINATED_FORMATION: ThreatSignature(
+        ThreatType.COORDINATED_FORMATION, SeverityLevel.HIGH, "intercept_formation_leader_first"
+    ),
+    ThreatType.DECOY_DECEPTION: ThreatSignature(
+        ThreatType.DECOY_DECEPTION, SeverityLevel.MEDIUM, "identify_and_target_real_threat"
+    ),
+    ThreatType.COMMS_RELAY_NETWORK: ThreatSignature(
+        ThreatType.COMMS_RELAY_NETWORK, SeverityLevel.HIGH, "disrupt_communication_links"
+    ),
+}
+
+
+def classify_threat_signature(
+    network_metrics: Dict,
+) -> Tuple[ThreatType, float, Optional[ThreatSignature]]:
+    """Heuristic signature classifier from graph topology metrics."""
+    num_nodes = int(network_metrics.get("num_nodes", 0) or 0)
+    density = float(network_metrics.get("density", 0.0) or 0.0)
+    has_master = network_metrics.get("master_node_id") is not None
+    cyber_ratio = float(network_metrics.get("cyber_ratio", 0.0) or 0.0)
+    decoy_ratio = float(network_metrics.get("decoy_ratio", 0.0) or 0.0)
+
+    if cyber_ratio > 0.25:
+        ttype, conf = ThreatType.CYBER_PHYSICAL, 0.86
+    elif has_master and num_nodes >= 3:
+        ttype, conf = ThreatType.HIERARCHICAL_COMMAND, 0.88
+    elif num_nodes >= 6 and density >= 0.45:
+        ttype, conf = ThreatType.SWARM_SATURATION, 0.84
+    elif decoy_ratio > 0.3:
+        ttype, conf = ThreatType.DECOY_DECEPTION, 0.80
+    elif density >= 0.35:
+        ttype, conf = ThreatType.COORDINATED_FORMATION, 0.82
+    elif num_nodes >= 2:
+        ttype, conf = ThreatType.COMMS_RELAY_NETWORK, 0.78
+    else:
+        return ThreatType.UNKNOWN, 0.40, None
+
+    return ttype, conf, THREAT_SIGNATURES.get(ttype)
+
+
+def get_intercept_recommendation(threat_type: ThreatType, context: Dict) -> Dict:
+    """Return baseline intercept strategy dictionary for a classified threat type."""
+    sig = THREAT_SIGNATURES.get(threat_type)
+    if sig is not None:
+        return {"strategy": sig.strategy, "context": context}
+    return {"strategy": "individual_asset_tracking", "context": context}
 
 
 @dataclass
@@ -101,7 +185,6 @@ class ThreatNetworkClassifier:
             ThreatClassificationResult
         """
         # Determine if this is a threat network
-        mean_threat = threat_scores.mean().item()
         max_threat = threat_scores.max().item()
         
         if max_threat < self.threat_threshold:
@@ -432,3 +515,7 @@ def classify_and_recommend(
     )
     
     return classification, intervention_plan
+
+
+# Public alias exported by defensenet_integration.__init__
+ThreatClassifier = ThreatNetworkClassifier

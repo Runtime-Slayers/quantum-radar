@@ -67,6 +67,37 @@ class CoordinationType(Enum):
 # =============================================================================
 
 @dataclass
+class SimulatedTarget:
+    """Simulated multi-domain target compatible with pattern analyzer and tests."""
+    id: int
+    position: np.ndarray      # [x, y, z] in meters
+    velocity: np.ndarray      # [vx, vy, vz] in m/s
+    acceleration: Optional[np.ndarray] = None  # [ax, ay, az] in m/s^2
+    rcs: float = 1.0          # Radar cross section (m^2)
+    platform_type: str = "unknown"
+    target_type: Optional[str] = None
+    role: ThreatRole = ThreatRole.PAYLOAD
+
+    def __post_init__(self):
+        if self.acceleration is None:
+            self.acceleration = np.zeros(3, dtype=float)
+        if self.target_type is not None and self.platform_type == "unknown":
+            self.platform_type = self.target_type
+        elif self.target_type is None:
+            self.target_type = self.platform_type
+
+    def get_position(self) -> np.ndarray:
+        return self.position
+
+    def get_velocity(self) -> np.ndarray:
+        return self.velocity
+
+    def update(self, dt: float):
+        self.velocity = self.velocity.astype(float) + self.acceleration * dt
+        self.position = self.position.astype(float) + self.velocity * dt
+
+
+@dataclass
 class ThreatNode:
     """Single threat in the network"""
     track_id: int

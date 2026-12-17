@@ -117,12 +117,12 @@ def create_materials_pdf():
     
     # ==================== METAMATERIAL ELEMENTS ====================
     pdf.add_page()
-    pdf.section("1. METAMATERIAL LENS ELEMENTS")
+    pdf.section("1. METAMATERIAL & DIAMOND HULL ELEMENTS")
     
     pdf.body(
-        "The QEMWS metamaterial lens manipulates electromagnetic waves at sub-wavelength "
-        "scales using precisely engineered nanostructures. The following elements are "
-        "critical to achieving negative refractive index and enhanced photon focusing."
+        "The QEMWS Diamond-Hull metasurface and auxiliary photonic stack manipulate "
+        "electromagnetic waves at sub-wavelength scales using precisely engineered structures. "
+        "The following elements support room-temperature Diamond-NV entanglement and beam steering."
     )
     
     pdf.subsection("1.1 Gold (Au) - Primary Plasmonic Element")
@@ -166,7 +166,26 @@ def create_materials_pdf():
         "High strength-to-weight ratio. Biocompatible.",
         "Ultra-thin (2-5nm) adhesion layer between Au/Ag nanostructures and Si substrate. "
         "Without Ti, gold and silver would delaminate under thermal cycling. "
-        "Also contributes to mechanical durability of the metamaterial lens."
+        "Also contributes to mechanical durability of the Diamond-Hull metasurface stack."
+    )
+    
+    pdf.subsection("1.5 Carbon (C) - Diamond Hull Substrate")
+    pdf.element_box(
+        "C", "Carbon", 6, 12.011,
+        "CVD Synthetic Diamond. Hardness: 10 Mohs. Highest thermal conductivity. "
+        "Optically transparent from UV to microwave.",
+        "Forms the entire stealth conformal radome (Diamond Hull). Acts as the rigid "
+        "housing for the nitrogen-vacancy (NV) centers, enabling room-temperature "
+        "entanglement generation and instantaneous Quantum Tensor Network State Discrimination."
+    )
+    
+    pdf.subsection("1.6 Nitrogen (N) - Quantum Defect Center")
+    pdf.element_box(
+        "N", "Nitrogen", 7, 14.007,
+        "Group V element. Stable in diamond lattice as substitutional defect.",
+        "Creates Nitrogen-Vacancy (NV) centers within the diamond hull. When optically "
+        "pumped, provides the quantum spin states necessary to generate Two-Mode Squeezed "
+        "Vacuum (TMSV) photons for observer-effect holography."
     )
     
     # ==================== DETECTOR ELEMENTS ====================
@@ -259,7 +278,7 @@ def create_materials_pdf():
         "nature of each element used."
     )
     
-    pdf.subsection("3.1 InGaAsP Laser Diode Elements")
+    pdf.subsection("3.1 532 nm Diode & Diamond-NV Optics (Non-Radioactive)")
     
     pdf.body("INDIUM (In-49):")
     pdf.body(
@@ -328,17 +347,22 @@ def create_materials_pdf():
         "and seawater erosion."
     )
     
-    pdf.subsection("4.2 Zinc Selenide Window (ZnSe)")
-    pdf.body("ZINC (Zn-30):")
+    pdf.subsection("4.2 CVD Diamond Radome & Optional IR Window (ZnSe)")
+    pdf.body("CARBON (C-6, CVD Diamond):")
+    pdf.body(
+        "Chemical-vapor-deposited diamond (98.9% C-12, 1.1% C-13, completely STABLE) "
+        "forms the QEMWS pod tangent-ogive radome and WR-90 NV spin cavity, providing "
+        "extreme thermal conductivity (>2000 W/mK) and room-temperature (300 K) operation."
+    )
+    pdf.body("ZINC (Zn-30) & SELENIUM (Se-34) (Optional FLIR Aperture):")
     pdf.body(
         "Natural zinc has 5 stable isotopes. ALL are STABLE. Zn-64 is most abundant "
         "at 48.6%. Used in ZnSe windows for aircraft FLIR pods."
     )
     pdf.body("SELENIUM (Se-34):")
     pdf.body(
-        "Natural selenium has 6 stable isotopes. Se-82 (8.7%) has extremely long "
-        "half-life and is effectively STABLE. ZnSe transmits 0.5-20 um, ideal for "
-        "thermal imaging."
+        "Natural selenium has 6 stable isotopes; all primary ZnSe channels used for optional "
+        "co-located IR apertures are completely stable and non-radioactive."
     )
     
     pdf.subsection("4.3 Titanium Housing (Ti-6Al-4V)")
@@ -371,6 +395,8 @@ def create_materials_pdf():
         ('Silver (Ag)', '47', 'YES', 'Infinite', 'None'),
         ('Silicon (Si)', '14', 'YES', 'Infinite', 'None'),
         ('Titanium (Ti)', '22', 'YES', 'Infinite', 'None'),
+        ('Carbon (C)', '6', 'YES', 'Infinite', 'None'),
+        ('Nitrogen (N)', '7', 'YES', 'Infinite', 'None'),
         ('Indium (In)', '49', 'YES*', '4.4x10^14 yr', 'Negligible'),
         ('Gallium (Ga)', '31', 'YES', 'Infinite', 'None'),
         ('Arsenic (As)', '33', 'YES', 'Infinite', 'Chemical only'),
@@ -423,14 +449,15 @@ def create_materials_pdf():
     pdf.set_text_color(0, 0, 0)
     pdf.multi_cell(0, 5, 
         "This document certifies that the Quantum Electromagnetic Metamaterial Warfare "
-        "System (QEMWS) uses ONLY non-radioactive materials. All laser sources are based "
-        "on semiconductor (InGaAsP) or solid-state (Nd:YAG) technology. No nuclear "
-        "materials, radioactive isotopes, or radiation-emitting components are present "
+        "System (QEMWS) uses ONLY non-radioactive materials. All optical pump and cavity "
+        "sources use solid-state (532 nm diode / Nd:YAG) and synthetic CVD Diamond-NV cores. "
+        "No nuclear materials, radioactive isotopes, or radiation-emitting components are present "
         "in any QEMWS subsystem.", align='C'
     )
     
-    # Save
-    output_dir = os.path.dirname(os.path.abspath(__file__))
+    # Save inside gitignored output/reports
+    output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'output', 'reports')
+    os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, 'QEMWS_Materials_Specification.pdf')
     pdf.output(output_path)
     

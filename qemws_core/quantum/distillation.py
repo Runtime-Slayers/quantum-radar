@@ -363,6 +363,36 @@ class QuantumDistillation:
         
         logger.info(f"Optimized parameters: {best_params}, SNR: {best_snr:.1f}")
     
+    def distill(
+        self,
+        n_pairs: int = 10,
+        input_fidelity: float = 0.8,
+        rounds: int = 1
+    ) -> dict:
+        """
+        Run DEJMPS entanglement distillation protocol on noisy pairs.
+        F_out = F^2 / (F^2 + (1 - F)^2) per recurrence round for F > 0.5.
+        """
+        f = float(np.clip(input_fidelity, 0.0, 1.0))
+        pairs = int(max(1, n_pairs))
+        for _ in range(max(1, rounds)):
+            if pairs < 2:
+                break
+            p_succ = f * f + (1.0 - f) * (1.0 - f)
+            f = (f * f) / max(p_succ, 1e-12)
+            pairs = max(1, int((pairs // 2) * p_succ))
+        return {
+            'input_fidelity': float(input_fidelity),
+            'output_fidelity': float(f),
+            'n_pairs_in': int(n_pairs),
+            'n_pairs_out': pairs,
+            'noise_rejection_ratio': float(self.target_noise_rejection),
+        }
+    
+    def get_noise_rejection_ratio(self) -> float:
+        """Return configured/achieved quantum noise rejection ratio."""
+        return float(self.target_noise_rejection)
+    
     def get_statistics(self) -> dict:
         """Get distillation statistics"""
         avg_enhancement = self._total_enhancement / max(1, self._frames_processed)

@@ -216,7 +216,7 @@ class IntroSequence:
                                    Colors.GOLD, self.font_huge, 1.0)
             
             if progress > 0:
-                self._draw_glowing_text(surface, "Quantum-Enhanced Metamaterial Wave System",
+                self._draw_glowing_text(surface, "Quantum Electromagnetic Metamaterial Warfare System",
                                        (WIDTH // 2, HEIGHT // 2 + 40),
                                        Colors.PHOTON_BLUE, self.font_medium, progress)
         
@@ -224,7 +224,7 @@ class IntroSequence:
         else:
             self._draw_glowing_text(surface, "QEMWS", (WIDTH // 2, HEIGHT // 2 - 100),
                                    Colors.GOLD, self.font_huge, 1.0)
-            self._draw_glowing_text(surface, "Quantum-Enhanced Metamaterial Wave System",
+            self._draw_glowing_text(surface, "Quantum Electromagnetic Metamaterial Warfare System",
                                    (WIDTH // 2, HEIGHT // 2),
                                    Colors.PHOTON_BLUE, self.font_medium, 1.0)
             

@@ -1,5 +1,5 @@
 """
-QEMWS - Quantum-Enhanced Metamaterial Wave System
+QEMWS - Quantum Electromagnetic Metamaterial Warfare System
 Comprehensive Live Demonstration Script
 
 This script demonstrates the complete QEMWS system including:
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 def print_header():
     print()
     print("=" * 80)
-    print("         QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM (QEMWS)")
+    print("    QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM (QEMWS)")
     print("              COMPREHENSIVE LIVE DEMONSTRATION")
     print("=" * 80)
     print()
@@ -166,9 +166,9 @@ def demo_cad_generation():
         outer_radius=0.002,
         inner_radius=0.0015
     )
-    print(f"  - Outer radius: 2.0mm")
-    print(f"  - Inner radius: 1.5mm")
-    print(f"  - Gap width: 0.2mm")
+    print("  - Outer radius: 2.0mm")
+    print("  - Inner radius: 1.5mm")
+    print("  - Gap width: 0.2mm")
     
     # Generate phased array
     print()
@@ -178,14 +178,14 @@ def demo_cad_generation():
         n_elements_x=8,
         n_elements_y=8
     )
-    print(f"  - Array size: 8 x 8 = 64 elements")
-    print(f"  - Element spacing: lambda/2 at 10 GHz")
+    print("  - Array size: 8 x 8 = 64 elements")
+    print("  - Element spacing: lambda/2 at 10 GHz")
     
     # Generate housing
     print()
     print("  Sensor Housing:")
     generator.generate_sensor_housing(center=np.array([0, 0, 0.02]))
-    print(f"  - Housing generated with mounting points")
+    print("  - Housing generated with mounting points")
     
     # Export to multiple formats
     print()
@@ -193,7 +193,7 @@ def demo_cad_generation():
     print("-" * 60)
     print()
     
-    output_dir = "cad_output"
+    output_dir = os.path.join("output", "cad_demo")
     os.makedirs(output_dir, exist_ok=True)
     
     exporter = CADExporter(generator.meshes)
@@ -245,8 +245,8 @@ def demo_cad_generation():
     
     print()
     print(f"  Total Meshes:     {len(generator.meshes)}")
-    total_vertices = sum(len(m['vertices']) for m in generator.meshes)
-    total_faces = sum(len(m['faces']) for m in generator.meshes)
+    total_vertices = sum(len(m.vertices) for m in generator.meshes)
+    total_faces = sum(len(m.faces) for m in generator.meshes)
     print(f"  Total Vertices:   {total_vertices:,}")
     print(f"  Total Faces:      {total_faces:,}")
     print()
@@ -268,9 +268,7 @@ def demo_scenario_simulation():
     print("=" * 80)
     print()
     
-    from simulation.scenario_engine import (
-        ScenarioSimulator, TargetType, ThreatCategory
-    )
+    from simulation.scenario_engine import ScenarioSimulator
     
     simulator = ScenarioSimulator()
     
@@ -290,7 +288,7 @@ def demo_scenario_simulation():
     print(f"  {'ID':<12} {'Type':<15} {'RCS (m^2)':<12} {'Range (km)':<12}")
     print("  " + "-" * 58)
     
-    for tid, target in list(simulator.targets.items())[:10]:
+    for _tid, target in list(simulator.targets.items())[:10]:
         rng = np.linalg.norm(target.position) / 1000
         print(f"  {target.id:<12} {target.target_type.value:<15} "
               f"{target.rcs_m2:<12.4f} {rng:<12.1f}")
@@ -367,7 +365,7 @@ def demo_performance_validation():
     total = len(report.results)
     pass_rate = passed / total * 100 if total > 0 else 0
     
-    print(f"  Validation Summary:")
+    print("  Validation Summary:")
     print(f"  - Requirements Tested:  {total}")
     print(f"  - Requirements Passed:  {passed}")
     print(f"  - Pass Rate:            {pass_rate:.1f}%")
@@ -395,7 +393,7 @@ def demo_visualization():
     print("=" * 80)
     print()
     
-    from simulation.visualization import ASCIIDisplay, RangeDopplerDisplay, Target, DetectionPlot
+    from simulation.visualization import ASCIIDisplay, RangeDopplerDisplay, Target
     
     print("[5.1] PPI SCOPE DISPLAY")
     print("-" * 60)
@@ -435,7 +433,6 @@ def demo_visualization():
     
     rd_frame = rd_display.render_ascii(width=50, height=15)
     print(rd_frame)
-    print(rd_frame)
     print()
     print("  [RESULT] Visualization: OPERATIONAL")
     print()
@@ -450,7 +447,7 @@ def demo_mil_std_compliance():
     print("=" * 80)
     print()
     
-    from simulation.mil_std_docs import MILSTDComplianceMatrix, SpecificationGenerator
+    from simulation.mil_std_docs import ComplianceStatus, MILSTDComplianceMatrix, SpecificationGenerator
     
     print("[6.1] COMPLIANCE MATRIX")
     print("-" * 60)
@@ -462,16 +459,18 @@ def demo_mil_std_compliance():
     print("  " + "-" * 55)
     
     for req in compliance.requirements[:10]:
-        status = "COMPLIANT" if req.status.value == 'compliant' else "PENDING"
-        mark = "[+]" if req.status.value == 'compliant' else "[ ]"
+        if req.status == ComplianceStatus.COMPLIANT:
+            status, mark = "COMPLIANT", "[+]"
+        elif req.status == ComplianceStatus.NOT_APPLICABLE:
+            status, mark = "N/A", "[-]"
+        else:
+            status, mark = req.status.value.upper(), "[ ]"
         std = req.standard.value[:15] if hasattr(req.standard, 'value') else str(req.standard)[:15]
         desc = req.title[:25] if hasattr(req, 'title') else ''
         print(f"  {mark} {std:<15} {desc:<25} {status}")
     
-    # Calculate compliance
-    compliant_count = sum(1 for r in compliance.requirements if r.status.value == 'compliant')
-    total_count = len(compliance.requirements)
-    pct = compliant_count / total_count * 100 if total_count > 0 else 0
+    # Calculate compliance using ComplianceMatrix's canonical method
+    pct = compliance.calculate_compliance_percentage()
     
     print("  " + "-" * 55)
     print(f"  Overall Compliance: {pct:.1f}%")
@@ -494,9 +493,10 @@ def demo_mil_std_compliance():
     print("  6. Quality Assurance")
     print()
     
-    # Save spec document
-    spec_path = "docs/QEMWS_Specification.txt"
-    os.makedirs("docs", exist_ok=True)
+    # Save spec document inside gitignored output/
+    spec_dir = os.path.join("output", "docs")
+    os.makedirs(spec_dir, exist_ok=True)
+    spec_path = os.path.join(spec_dir, "QEMWS_Specification.txt")
     
     try:
         spec_gen.generate_specification(spec_path)
@@ -605,10 +605,12 @@ def run_full_demonstration():
         'timestamp': datetime.now().isoformat()
     }
     
-    with open('demo_results.json', 'w') as f:
+    os.makedirs("output", exist_ok=True)
+    demo_out = os.path.join("output", "demo_results.json")
+    with open(demo_out, 'w') as f:
         json.dump(results, f, indent=2, default=str)
     
-    print(f"  Results saved to: demo_results.json")
+    print(f"  Results saved to: {demo_out}")
     print()
     
     return results

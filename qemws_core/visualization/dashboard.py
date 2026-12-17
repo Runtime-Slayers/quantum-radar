@@ -360,7 +360,7 @@ class SystemDashboard:
         
         return "\n".join(lines)
     
-    def render_plotly(self) -> go.Figure:
+    def render_plotly(self) -> 'go.Figure':
         """Render dashboard using Plotly"""
         if not PLOTLY_AVAILABLE:
             raise RuntimeError("Plotly not available")
@@ -422,6 +422,8 @@ class SystemDashboard:
             'mode': self._mode,
             'overall_health': self.get_overall_health().name,
             'uptime': self.get_uptime_str(),
+            'track_count': self._panels['track_count'].value if 'track_count' in self._panels else 0,
+            'processing_latency': self._panels['processing_latency'].value if 'processing_latency' in self._panels else 0.0,
             'panels': panels_dict,
             'alerts': self._alerts[-10:]
         }

@@ -1,0 +1,179 @@
+{
+  "QEMWS_Diamond_Hull_Pod": {
+    "name": "QEMWS_Diamond_Hull_Pod",
+    "parts_count": 68,
+    "watertight_parts": 68,
+    "combined_watertight": true,
+    "triangles": 29566,
+    "brep_volume_mm3": 37324837.82,
+    "mesh_volume_mm3": 37293073.87,
+    "volume_agreement_err_pct": 0.085,
+    "bounds_mm": {
+      "min": [
+        -24.0,
+        -187.5,
+        -184.0
+      ],
+      "max": [
+        1806.0,
+        187.5,
+        231.0
+      ]
+    },
+    "dimensions_mm": [
+      1830.0,
+      375.0,
+      415.0
+    ],
+    "step_kb": 6415.2,
+    "glb_kb": 489.9,
+    "stl_kb": 1378.9,
+    "obj_kb": 999.2,
+    "svg_kb": 16.9,
+    "renders": [
+      "cad_output/renders/QEMWS_Diamond_Hull_Pod_iso.png"
+    ]
+  },
+  "QEMWS_Diamond_Hull_Pod_Cutaway": {
+    "name": "QEMWS_Diamond_Hull_Pod_Cutaway",
+    "parts_count": 58,
+    "watertight_parts": 58,
+    "combined_watertight": true,
+    "triangles": 23340,
+    "brep_volume_mm3": 31774012.46,
+    "mesh_volume_mm3": 31754860.29,
+    "volume_agreement_err_pct": 0.06,
+    "bounds_mm": {
+      "min": [
+        -24.0,
+        -180.0,
+        -183.98
+      ],
+      "max": [
+        1806.0,
+        187.5,
+        181.2
+      ]
+    },
+    "dimensions_mm": [
+      1830.0,
+      367.5,
+      365.18
+    ],
+    "step_kb": 6118.2,
+    "glb_kb": 422.3,
+    "stl_kb": 1073.0,
+    "obj_kb": 780.4,
+    "svg_kb": 43.5,
+    "renders": [
+      "cad_output/renders/QEMWS_Diamond_Hull_Pod_Cutaway_cutaway.png",
+      "cad_output/renders/QEMWS_Diamond_Hull_Pod_Cutaway_side.png"
+    ]
+  },
+  "QEMWS_Metamaterial_UnitCell": {
+    "name": "QEMWS_Metamaterial_UnitCell",
+    "parts_count": 8,
+    "watertight_parts": 8,
+    "combined_watertight": true,
+    "triangles": 6688,
+    "brep_volume_mm3": 12525.84,
+    "mesh_volume_mm3": 12525.65,
+    "volume_agreement_err_pct": 0.002,
+    "bounds_mm": {
+      "min": [
+        -22.5,
+        -22.5,
+        0.0
+      ],
+      "max": [
+        22.5,
+        22.5,
+        10.3
+      ]
+    },
+    "dimensions_mm": [
+      45.0,
+      45.0,
+      10.3
+    ],
+    "step_kb": 1313.7,
+    "glb_kb": 124.6,
+    "stl_kb": 192.9,
+    "obj_kb": 201.7,
+    "svg_kb": 12.2,
+    "renders": [
+      "cad_output/renders/QEMWS_Metamaterial_UnitCell_macro.png"
+    ]
+  },
+  "QEMWS_Mobile_8x8_TEL": {
+    "name": "QEMWS_Mobile_8x8_TEL",
+    "parts_count": 36,
+    "watertight_parts": 36,
+    "combined_watertight": true,
+    "triangles": 35754,
+    "brep_volume_mm3": 58458991914.98,
+    "mesh_volume_mm3": 58448632220.72,
+    "volume_agreement_err_pct": 0.018,
+    "bounds_mm": {
+      "min": [
+        400.0,
+        -2150.0,
+        -0.0
+      ],
+      "max": [
+        13015.0,
+        2150.0,
+        4754.68
+      ]
+    },
+    "dimensions_mm": [
+      12615.0,
+      4300.0,
+      4754.68
+    ],
+    "step_kb": 8033.2,
+    "glb_kb": 661.0,
+    "stl_kb": 2262.2,
+    "obj_kb": 1271.0,
+    "svg_kb": 88.8,
+    "renders": [
+      "cad_output/renders/QEMWS_Mobile_8x8_TEL_iso.png",
+      "cad_output/renders/QEMWS_Mobile_8x8_TEL_rear.png"
+    ]
+  },
+  "QEMWS_Naval_Mast_Module": {
+    "name": "QEMWS_Naval_Mast_Module",
+    "parts_count": 19,
+    "watertight_parts": 19,
+    "combined_watertight": true,
+    "triangles": 54756,
+    "brep_volume_mm3": 11798782991.75,
+    "mesh_volume_mm3": 11798189126.31,
+    "volume_agreement_err_pct": 0.005,
+    "bounds_mm": {
+      "min": [
+        -1210.28,
+        -1210.28,
+        0.0
+      ],
+      "max": [
+        1210.28,
+        1210.28,
+        5222.0
+      ]
+    },
+    "dimensions_mm": [
+      2420.56,
+      2420.56,
+      5222.0
+    ],
+    "step_kb": 3367.0,
+    "glb_kb": 981.3,
+    "stl_kb": 1909.0,
+    "obj_kb": 1908.8,
+    "svg_kb": 39.5,
+    "renders": [
+      "cad_output/renders/QEMWS_Naval_Mast_Module_iso.png"
+    ]
+  }
+}

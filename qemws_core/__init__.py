@@ -1,6 +1,6 @@
 """
 QEMWS Core Package
-Quantum-Enhanced Metamaterial Wave System
+Quantum Electromagnetic Metamaterial Warfare System
 
 Revolutionary defense sensing technology combining:
 - Quantum Imaging with Undetected Photons
@@ -30,7 +30,7 @@ Performance Specifications:
     - 10,000 time-bandwidth product
 
 Reference:
-    QEMWS Document - Quantum-Enhanced Metamaterial Wave System
+    QEMWS Document - Quantum Electromagnetic Metamaterial Warfare System
     BRR - Advanced Sensor Technology Division
 """
 

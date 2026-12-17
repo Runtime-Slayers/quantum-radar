@@ -6,7 +6,6 @@ Interactive 3D visualization of QEMWS integration on Kolkata-class destroyer
 
 import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import matplotlib.animation as animation
 
@@ -27,10 +26,7 @@ class ShipCADSimulation:
         
     def draw_hull(self):
         """Draw the ship hull"""
-        # Hull parameters (scaled: 1 unit = 10m)
-        length = 16.3  # 163m
-        beam = 1.74    # 17.4m
-        draft = 0.64   # 6.4m
+        # Hull parameters (scaled: 1 unit = 10m; length 163m, beam 17.4m, draft 6.4m)
         
         # Hull vertices - simplified bow shape
         hull_x = np.array([0, 1, 2, 14, 15, 16, 16.3, 16, 15, 14, 2, 1, 0])
@@ -108,27 +104,7 @@ class ShipCADSimulation:
                      color='#718096', linewidth=3)
         
         # QEMWS Array Housing (golden/yellow for visibility)
-        array_size = 0.5
         array_z = mast_height
-        
-        # Four-panel QEMWS array (rotated pyramid shape)
-        panels = [
-            # Front panel
-            [[mast_x - array_size, mast_y, array_z],
-             [mast_x + array_size, mast_y, array_z],
-             [mast_x + array_size, mast_y, array_z + 0.8],
-             [mast_x - array_size, mast_y, array_z + 0.8]],
-            # Back panel
-            [[mast_x - array_size, mast_y, array_z],
-             [mast_x + array_size, mast_y, array_z],
-             [mast_x + array_size, mast_y, array_z + 0.8],
-             [mast_x - array_size, mast_y, array_z + 0.8]],
-            # Port panel
-            [[mast_x, mast_y - array_size, array_z],
-             [mast_x, mast_y + array_size, array_z],
-             [mast_x, mast_y + array_size, array_z + 0.8],
-             [mast_x, mast_y - array_size, array_z + 0.8]],
-        ]
         
         # Draw octagonal QEMWS housing
         n_sides = 8
@@ -220,16 +196,16 @@ class ShipCADSimulation:
         self.ax2.fill(hull_x, hull_y, color='#4a5568', edgecolor='white', linewidth=1)
         
         # Superstructure
-        self.ax2.add_patch(plt.Rectangle((5, 0), 6, 1.5, color='#3d4f5f', edgecolor='white'))
-        self.ax2.add_patch(plt.Rectangle((7, 1.5), 2.5, 0.8, color='#4a6572', edgecolor='white'))
-        self.ax2.add_patch(plt.Rectangle((9, 0), 1.5, 2.2, color='#2d3748', edgecolor='white'))
-        self.ax2.add_patch(plt.Rectangle((11, 0), 1.5, 1.0, color='#3d4f5f', edgecolor='white'))
+        self.ax2.add_patch(plt.Rectangle((5, 0), 6, 1.5, facecolor='#3d4f5f', edgecolor='white'))
+        self.ax2.add_patch(plt.Rectangle((7, 1.5), 2.5, 0.8, facecolor='#4a6572', edgecolor='white'))
+        self.ax2.add_patch(plt.Rectangle((9, 0), 1.5, 2.2, facecolor='#2d3748', edgecolor='white'))
+        self.ax2.add_patch(plt.Rectangle((11, 0), 1.5, 1.0, facecolor='#3d4f5f', edgecolor='white'))
         
         # Mast
         self.ax2.plot([8, 8], [2.3, 4.5], color='#718096', linewidth=3)
         
         # QEMWS Array
-        self.ax2.add_patch(plt.Rectangle((7.6, 4.5), 0.8, 0.6, color='#ffd700', edgecolor='#ff8c00', linewidth=2))
+        self.ax2.add_patch(plt.Rectangle((7.6, 4.5), 0.8, 0.6, facecolor='#ffd700', edgecolor='#ff8c00', linewidth=2))
         self.ax2.text(8, 5.4, 'QEMWS\nARRAY', color='#ffd700', fontsize=9, ha='center', fontweight='bold')
         
         # Dimensions
@@ -260,16 +236,17 @@ class ShipCADSimulation:
             "Draft: 6.4m",
             "Displacement: 7,500 tons",
             "",
-            "QEMWS ARRAY:",
+            "QEMWS ARRAY (300 K):",
             "Height: 45m (above WL)",
             "Aperture: 1.0 m²",
             "Coverage: 360°",
-            "Range: 600+ km"
+            "Ref: 50 km (X-band, 700W)",
+            "Scale: P^1/4 power-law"
         ]
         for i, spec in enumerate(specs):
             color = '#ffd700' if 'QEMWS' in spec else ('cyan' if ':' in spec and 'SPEC' not in spec else 'white')
             weight = 'bold' if spec.endswith(':') else 'normal'
-            self.ax2.text(-1.5, 6 - i * 0.5, spec, color=color, fontsize=8, fontweight=weight)
+            self.ax2.text(-1.5, 6 - i * 0.48, spec, color=color, fontsize=8, fontweight=weight)
         
     def draw_water(self):
         """Draw water surface"""
@@ -296,7 +273,7 @@ class ShipCADSimulation:
         self.ax.zaxis.pane.fill = False
         
         self.ax.set_title('QEMWS NAVAL INTEGRATION - 3D CAD VIEW\nINS Chennai (Kolkata-class Destroyer)', 
-                         color='white', fontsize=14, fontweight='bold', pad=20)
+                         color='white', fontsize=12, fontweight='bold', pad=8)
         
     def animate(self, frame):
         """Animation function for rotating view"""
@@ -304,7 +281,7 @@ class ShipCADSimulation:
         self.ax.view_init(elev=20, azim=frame)
         return []
         
-    def run(self, animate_view=True):
+    def run(self, animate_view=True, save_path=None, show=True):
         """Run the CAD simulation"""
         self.draw_hull()
         self.draw_superstructure()
@@ -313,42 +290,41 @@ class ShipCADSimulation:
         self.draw_water()
         self.draw_side_profile()
         self.setup_view()
-        
+
         self.ax.view_init(elev=25, azim=45)
-        
-        plt.tight_layout()
-        
-        if animate_view:
-            ani = animation.FuncAnimation(self.fig, self.animate, frames=range(0, 360, 2),
-                                         interval=50, blit=True)
-        
-        plt.suptitle('QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM (QEMWS)\nNAVAL SHIP INTEGRATION CAD SIMULATION', 
-                    color='#ffd700', fontsize=16, fontweight='bold', y=0.98)
-        
-        plt.show()
+
+        plt.suptitle('QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM (QEMWS)\nNAVAL SHIP INTEGRATION CAD SIMULATION',
+                    color='#ffd700', fontsize=15, fontweight='bold', y=0.98)
+        plt.tight_layout(rect=[0.075, 0.02, 0.98, 0.90])
+
+        if animate_view and show:
+            self._ani = animation.FuncAnimation(
+                self.fig, self.animate, frames=range(0, 360, 2), interval=50, blit=True
+            )
+
+        if save_path:
+            plt.savefig(save_path, dpi=180, bbox_inches='tight', pad_inches=0.25, facecolor=self.fig.get_facecolor())
+        if show and not save_path:
+            plt.show()
+        else:
+            plt.close(self.fig)
 
 
 def main():
-    print()
+    import argparse
+    import os
+    parser = argparse.ArgumentParser(description="QEMWS Naval Ship CAD Simulation")
+    parser.add_argument("--save", default=None, help="Save render PNG and exit headless")
+    args, _ = parser.parse_known_args()
+    headless = bool(args.save or os.environ.get("QEMWS_HEADLESS"))
+    save_path = args.save or (os.path.join(os.path.dirname(os.path.dirname(__file__)), "cad_output", "renders", "sim_naval_ship.png") if headless else None)
+
+    print("\n" + "=" * 70)
+    print("  QEMWS NAVAL SHIP CAD SIMULATION | Platform: INS Chennai (Kolkata-class)")
     print("=" * 70)
-    print("  QEMWS NAVAL SHIP CAD SIMULATION")
-    print("  Platform: INS Chennai (Kolkata-class Destroyer)")
-    print("=" * 70)
-    print()
-    print("  Loading 3D CAD model...")
-    print("  - Hull geometry")
-    print("  - Superstructure")
-    print("  - QEMWS array integration")
-    print("  - Weapons systems")
-    print()
-    print("  Controls:")
-    print("  - Left mouse: Rotate view")
-    print("  - Right mouse: Zoom")
-    print("  - Middle mouse: Pan")
-    print()
-    
+
     sim = ShipCADSimulation()
-    sim.run(animate_view=False)  # Set True for auto-rotation
+    sim.run(animate_view=False, save_path=save_path, show=not headless)
 
 
 if __name__ == "__main__":

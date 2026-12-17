@@ -12,6 +12,7 @@ Author: QEMWS Verification System
 Framework: Google Cirq Quantum Simulator
 """
 
+import os
 import cirq
 import numpy as np
 from typing import List, Tuple
@@ -421,9 +422,10 @@ class QEMWSQuantumVerification:
         ax.grid(True, alpha=0.3, axis='x')
         
         plt.tight_layout()
-        plt.savefig('c:\\Users\\brr33\\Downloads\\Quantum_radar\\quantum_verification\\verification_results.png', 
-                    dpi=300, bbox_inches='tight')
-        print(f"\n✓ Visualization saved: verification_results.png")
+        out_dir = os.path.dirname(os.path.abspath(__file__))
+        png_path = os.path.join(out_dir, 'verification_results.png')
+        plt.savefig(png_path, dpi=300, bbox_inches='tight')
+        print(f"\n✓ Visualization saved: {png_path}")
         plt.close()
     
     def generate_report(self):
@@ -498,12 +500,19 @@ class QEMWSQuantumVerification:
         
         report_text = "\n".join(report)
         
-        # Save report
-        with open('c:\\Users\\brr33\\Downloads\\Quantum_radar\\quantum_verification\\verification_report.txt', 'w', encoding='utf-8') as f:
+        # Save report into gitignored output directory
+        out_dir = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "output",
+            "quantum_verification",
+        )
+        os.makedirs(out_dir, exist_ok=True)
+        report_path = os.path.join(out_dir, 'verification_report.txt')
+        with open(report_path, 'w', encoding='utf-8') as f:
             f.write(report_text)
         
         print("\n" + report_text)
-        print("\n✓ Report saved: verification_report.txt")
+        print(f"\n✓ Report saved: {report_path}")
         
         return report_text
 
@@ -535,8 +544,8 @@ def main():
     print("✓ Results visualized")
     print("✓ Report generated")
     print("\nFiles created:")
-    print("  - verification_results.png")
-    print("  - verification_report.txt")
+    print("  - output/verification_results.png")
+    print("  - output/quantum_verification/verification_report.txt")
 
 
 if __name__ == "__main__":

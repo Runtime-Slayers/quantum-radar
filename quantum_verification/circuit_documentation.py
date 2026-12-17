@@ -7,12 +7,11 @@ Author: QEMWS Quantum Engineering Team
 Date: February 2026
 """
 
+import os
 import cirq
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Circle, Rectangle, FancyArrow
-from matplotlib.lines import Line2D
-import matplotlib.patches as mpatches
+from matplotlib.patches import FancyBboxPatch, Circle
 
 class QuantumCircuitDocumentation:
     """Generate verified quantum circuit documentation."""
@@ -20,8 +19,18 @@ class QuantumCircuitDocumentation:
     def __init__(self):
         self.simulator = cirq.Simulator()
     
-    def generate_bell_state_diagram(self, save_path='circuit_bell_state.png'):
+    def _default_out(self, filename):
+        out_dir = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "output",
+            "circuits",
+        )
+        os.makedirs(out_dir, exist_ok=True)
+        return os.path.join(out_dir, filename)
+
+    def generate_bell_state_diagram(self, save_path=None):
         """Generate Bell state circuit diagram with verification."""
+        save_path = save_path or self._default_out("circuit_bell_state.png")
         
         fig, axes = plt.subplots(1, 2, figsize=(16, 6), facecolor='white')
         
@@ -124,8 +133,9 @@ Verification:
         print(f"✓ Saved: {save_path}")
         return save_path
     
-    def generate_chsh_circuit_diagram(self, save_path='circuit_chsh.png'):
+    def generate_chsh_circuit_diagram(self, save_path=None):
         """Generate CHSH Bell test circuit diagram."""
+        save_path = save_path or self._default_out("circuit_chsh.png")
         
         fig, axes = plt.subplots(1, 2, figsize=(16, 7), facecolor='white')
         
@@ -226,8 +236,9 @@ Conclusion: Quantum entanglement VERIFIED
         print(f"✓ Saved: {save_path}")
         return save_path
     
-    def generate_ghz_circuit_diagram(self, save_path='circuit_ghz.png'):
+    def generate_ghz_circuit_diagram(self, save_path=None):
         """Generate GHZ state circuit diagram."""
+        save_path = save_path or self._default_out("circuit_ghz.png")
         
         fig, axes = plt.subplots(1, 2, figsize=(16, 8), facecolor='white')
         

@@ -256,7 +256,7 @@ def create_defense_solutions_pdf():
     pdf.problem_box(
         "Current AEW&C aircraft (like A-50, E-3 Sentry, DRDO Netra) use traditional radar and are "
         "vulnerable to ECM jamming. We need QEMWS integration on these platforms for jam-proof "
-        "airborne surveillance covering 400-600km radius."
+        "airborne surveillance (50 km X-band ref @ 700 W, scaling via P^(1/4) at AEW&C rack power)."
     )
     
     pdf.subsection("2.1 Target Platforms for QEMWS Integration")
@@ -290,7 +290,7 @@ def create_defense_solutions_pdf():
     pdf.body(
         "At 30,000 ft (9 km) altitude:\n"
         "- Atmospheric path is thinner (less absorption)\n"
-        "- Detection range: 600+ km for fighter-sized targets\n"
+        "- Reference X-band detection: 50 km @ 700 W (scales via P^1/4 power law)\n"
         "- Can see over Earth's curvature\n"
         "- Above most weather"
     )
@@ -359,7 +359,7 @@ def create_defense_solutions_pdf():
         "ADVANTAGE: Missiles are slowest and most visible during boost.\n\n"
         "QEMWS DETECTION METHOD:\n"
         "- Engine plume emits massive IR at 2.7um and 4.3um (CO2 emission lines)\n"
-        "- QEMWS on AEW&C at 10km altitude can see 2000+ km\n"
+        "- AEW&C boost-phase IR + cueing extends line-of-sight over horizon\n"
         "- Detected within 30 seconds of launch\n"
         "- Track quality sufficient for interceptor launch\n\n"
         "INTERCEPTION:\n"
@@ -478,8 +478,9 @@ def create_defense_solutions_pdf():
         "- Global persistent surveillance"
     )
     
-    # Save
-    output_dir = os.path.dirname(os.path.abspath(__file__))
+    # Save inside gitignored output/reports
+    output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'output', 'reports')
+    os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, 'QEMWS_Advanced_Defense_Solutions.pdf')
     pdf.output(output_path)
     

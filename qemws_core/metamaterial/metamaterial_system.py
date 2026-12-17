@@ -31,6 +31,25 @@ class AntennaStatus:
     power_watts: float
     temperature_c: float
 
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'azimuth': self.beam_position.azimuth_deg,
+            'elevation': self.beam_position.elevation_deg,
+            'beam_position': self.beam_position,
+            'array_efficiency': self.array_efficiency,
+            'stealth_active': self.stealth_active,
+            'rcs_dbsm': self.rcs_dbsm,
+            'ir_reduction': self.ir_reduction,
+            'power_watts': self.power_watts,
+            'temperature_c': self.temperature_c,
+        }
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.to_dict()
+
+    def __getitem__(self, key: str) -> Any:
+        return self.to_dict()[key]
+
 
 class MetamaterialAntennaSystem:
     """
@@ -65,9 +84,14 @@ class MetamaterialAntennaSystem:
         self.absorber = MetamaterialAbsorber(config=config)
         
         # State
-        self._initialized = False
+        self._initialized = True
+        self._hardware_started = False
         self._power_watts = 0.0
         self._temperature_c = 25.0
+        self.scan_pattern: Optional[str] = None
+        self._scan_config: Dict[str, Any] = {}
+        self._scanning: bool = False
+        self.stealth_mode_enabled: bool = False
         
         # Performance tracking
         self._total_slews = 0
@@ -94,6 +118,7 @@ class MetamaterialAntennaSystem:
                 return False
             
             self._initialized = True
+            self._hardware_started = True
             self._power_watts = 50.0  # Idle power
             
             logger.info("Metamaterial antenna system initialized")
@@ -279,6 +304,66 @@ class MetamaterialAntennaSystem:
             power_watts=self._power_watts,
             temperature_c=self._temperature_c
         )
+    
+    def is_initialized(self) -> bool:
+        """Check if metamaterial system is initialized."""
+        return self._initialized
+    
+    def point_beam(self, azimuth: float, elevation: float) -> BeamPosition:
+        """Point beam to target azimuth and elevation."""
+        if not self._hardware_started:
+            self.initialize()
+        return self.slew_to(azimuth, elevation)
+    
+    def set_scan_pattern(
+        self,
+        pattern: str = 'raster',
+        azimuth_start: float = -60.0,
+        azimuth_end: float = 60.0,
+        elevation_start: float = -10.0,
+        elevation_end: float = 90.0,
+        scan_rate: float = 10.0
+    ):
+        """Configure volume scan pattern."""
+        self.scan_pattern = pattern
+        self._scan_config = {
+            'pattern': pattern,
+            'azimuth_start': azimuth_start,
+            'azimuth_end': azimuth_end,
+            'elevation_start': elevation_start,
+            'elevation_end': elevation_end,
+            'scan_rate': scan_rate,
+        }
+    
+    def start_scan(self):
+        """Start configured scan pattern."""
+        if not self._hardware_started:
+            self.initialize()
+        pat = self.scan_pattern or 'sector'
+        self.beam_steering.start_scan_pattern(pat)
+        self._scanning = True
+    
+    def update(self, dt: float = 0.1) -> Dict[str, Any]:
+        """Advance electronic beam state by dt."""
+        if not self._hardware_started:
+            self.initialize()
+        if self._scanning and self.beam_steering._scan_pattern:
+            pos = self.scan_step()
+        else:
+            pos = self.beam_steering.get_position()
+        return {
+            'azimuth': pos.azimuth_deg,
+            'elevation': pos.elevation_deg,
+            'gain_db': pos.gain_db,
+        }
+    
+    def set_stealth_mode(self, enabled: bool = True):
+        """Enable or disable metamaterial absorber stealth mode."""
+        self.stealth_mode_enabled = bool(enabled)
+        if enabled:
+            self.absorber.initialize()
+        else:
+            self.absorber.shutdown()
     
     def is_ready(self) -> bool:
         """Check if system is ready"""

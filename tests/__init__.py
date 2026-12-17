@@ -1,8 +1,8 @@
 """
 QEMWS Test Suite
 
-Comprehensive testing for the Quantum-Enhanced
-Metamaterial Wave System.
+Comprehensive testing for the Quantum Electromagnetic
+Metamaterial Warfare System (QEMWS).
 
 Test Categories:
 - Unit tests for each subsystem

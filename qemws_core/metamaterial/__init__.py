@@ -14,9 +14,12 @@ from .phased_array import PhasedArrayAntenna
 from .absorber import MetamaterialAbsorber
 from .metamaterial_system import MetamaterialAntennaSystem
 
+PhasedArrayController = PhasedArrayAntenna
+
 __all__ = [
     'BeamSteeringController',
     'PhasedArrayAntenna',
+    'PhasedArrayController',
     'MetamaterialAbsorber',
     'MetamaterialAntennaSystem'
 ]

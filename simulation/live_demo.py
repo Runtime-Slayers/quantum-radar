@@ -466,7 +466,7 @@ class LiveDemonstration:
 ║  ██ ▄▄ ██ ██      ██  ██  ██ ██ ███ ██      ██                           ║
 ║   ██████  ███████ ██      ██  ███ ███  ███████                           ║
 ║      ▀▀                                                                  ║
-║   Quantum-Enhanced Metamaterial Wave System                              ║
+║   Quantum Electromagnetic Metamaterial Warfare System                      ║
 ║   Live Technology Demonstration                                          ║
 ║                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════╝
@@ -583,9 +583,12 @@ def run_live_demo():
     demo = LiveDemonstration(mode=DemoMode.INTERACTIVE)
     demo.run_automated()
     
-    # Export results
-    demo.export_results("demo_results.json")
-    print("\nResults exported to demo_results.json")
+    # Export results into gitignored output/
+    import os
+    os.makedirs("output", exist_ok=True)
+    out_path = os.path.join("output", "demo_results.json")
+    demo.export_results(out_path)
+    print(f"\nResults exported to {out_path}")
 
 
 # Export

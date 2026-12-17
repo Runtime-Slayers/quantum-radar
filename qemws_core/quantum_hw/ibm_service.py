@@ -21,12 +21,18 @@ logger = logging.getLogger("QEMWS.QuantumHW.IBMService")
 # Try to import Qiskit
 try:
     from qiskit import QuantumCircuit
-    from qiskit_ibm_runtime import QiskitRuntimeService, Session, Sampler, Estimator
     from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
     QISKIT_AVAILABLE = True
 except ImportError:
     QISKIT_AVAILABLE = False
-    logger.warning("Qiskit not available - IBM Quantum integration disabled")
+    logger.warning("Qiskit not available - quantum circuit features disabled")
+
+try:
+    from qiskit_ibm_runtime import QiskitRuntimeService, Session, Sampler, Estimator
+    IBM_RUNTIME_AVAILABLE = True
+except ImportError:
+    IBM_RUNTIME_AVAILABLE = False
+    logger.debug("qiskit-ibm-runtime not installed - local simulator mode active")
 
 
 class QuantumBackend(Enum):
@@ -105,8 +111,8 @@ class IBMQuantumService:
         Returns:
             Connection success
         """
-        if not QISKIT_AVAILABLE:
-            logger.error("Qiskit not installed - cannot connect")
+        if not QISKIT_AVAILABLE or not IBM_RUNTIME_AVAILABLE:
+            logger.warning("IBM Quantum Runtime not available - using local simulator mode")
             return False
         
         try:
@@ -340,6 +346,10 @@ class IBMQuantumService:
             logger.error(f"Transpilation failed: {e}")
             return circuit
     
+    def is_connected(self) -> bool:
+        """Check whether IBM Quantum Runtime service is connected."""
+        return bool(self._connected)
+
     def get_status(self) -> Dict[str, Any]:
         """Get service status"""
         status = {

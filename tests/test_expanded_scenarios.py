@@ -43,6 +43,7 @@ import cirq
 
 
 class TestStatus(Enum):
+    __test__ = False
     PASSED = "✓"
     FAILED = "✗"
     WARNING = "⚠"

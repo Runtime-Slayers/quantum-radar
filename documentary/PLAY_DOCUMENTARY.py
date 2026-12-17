@@ -1,7 +1,7 @@
 """
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║                                                                              ║
-║     QEMWS - QUANTUM ELECTROMAGNETIC WARFARE SYSTEM                           ║
+║     QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM              ║
 ║                                                                              ║
 ║                    ██████╗ ███████╗███╗   ███╗██╗    ██╗███████╗             ║
 ║                   ██╔═══██╗██╔════╝████╗ ████║██║    ██║██╔════╝             ║
@@ -39,7 +39,7 @@ def print_header():
     print()
     print("╔══════════════════════════════════════════════════════════════════════════════╗")
     print("║                                                                              ║")
-    print("║     QEMWS - QUANTUM ELECTROMAGNETIC WARFARE SYSTEM                           ║")
+    print("║     QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM              ║")
     print("║                                                                              ║")
     print("║                          FULL DOCUMENTARY                                    ║")
     print("║                          18 MINUTES                                          ║")

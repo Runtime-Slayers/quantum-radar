@@ -1,6 +1,6 @@
 """
 QEMWS Main System Controller
-Quantum-Enhanced Metamaterial Wave System
+Quantum Electromagnetic Metamaterial Warfare System
 
 Integrates all subsystems for unified operation:
 - Quantum Imaging
@@ -97,7 +97,7 @@ class SystemStatus:
 
 class QEMWS:
     """
-    Quantum-Enhanced Metamaterial Wave System
+    Quantum Electromagnetic Metamaterial Warfare System
     
     Main system controller integrating all subsystems for
     revolutionary wave visualization and stealth sensing.

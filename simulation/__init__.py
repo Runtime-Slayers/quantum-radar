@@ -2,7 +2,7 @@
 QEMWS Simulation Framework
 
 Industry and Military Standard Simulation System for
-Quantum-Enhanced Metamaterial Wave System
+Quantum Electromagnetic Metamaterial Warfare System (QEMWS)
 
 Capabilities:
 - Full electromagnetic wave propagation simulation

@@ -3,15 +3,15 @@ QEMWS - Complete Technical Explanation PDF Generator
 =====================================================
 
 This script generates a comprehensive PDF document addressing ALL technical
-questions about the Quantum Electromagnetic Warfare System (QEMWS).
+questions about the Quantum Electromagnetic Metamaterial Warfare System (QEMWS).
 
 Topics Covered:
-1. Photon propagation over 600km
+1. Atmospheric propagation & 50 km X-band reference scaling (P^1/4 law)
 2. Human/Maritime safety protocols
 3. Target discrimination (clothing, vehicles, aircraft)
 4. Environmental conditions (snow, heat, humidity, rain)
 5. Maritime multi-water detection
-6. Metamaterial lens composition
+6. Diamond-NV & metamaterial subsystems
 7. Photon source elements (non-radioactive)
 8. Space threat detection
 9. Interior country protection
@@ -165,7 +165,7 @@ def create_qemws_pdf():
     
     pdf.set_font('Helvetica', 'B', 18)
     pdf.set_text_color(50, 50, 50)
-    pdf.cell(0, 10, 'Quantum Electromagnetic Warfare System', 0, 1, 'C')
+    pdf.cell(0, 10, 'Quantum Electromagnetic Metamaterial Warfare System', 0, 1, 'C')
     
     pdf.ln(10)
     pdf.set_font('Helvetica', '', 14)
@@ -183,11 +183,11 @@ def create_qemws_pdf():
     pdf.set_text_color(0, 80, 150)
     
     topics = [
-        "1. Photon Propagation over 600km",
+        "1. Atmospheric Attenuation & P^(1/4) Range Scaling",
         "2. Human Safety & Target Discrimination", 
         "3. Environmental Conditions (All Weather)",
         "4. Maritime Multi-Environment Detection",
-        "5. Metamaterial Lens Composition",
+        "5. Dynamic Metasurface & Diamond-NV Stack",
         "6. Non-Radioactive Photon Sources",
         "7. Space Threat Detection",
         "8. Interior Country Protection",
@@ -206,7 +206,7 @@ def create_qemws_pdf():
     
     # ==================== CHAPTER 1: PHOTON PROPAGATION ====================
     pdf.add_page()
-    pdf.chapter_title('PHOTON PROPAGATION OVER 600KM', 1)
+    pdf.chapter_title('ATMOSPHERIC PROPAGATION & P^(1/4) SCALING', 1)
     
     pdf.section_title('The Challenge: Atmospheric Absorption')
     pdf.body_text(
@@ -256,8 +256,10 @@ def create_qemws_pdf():
     pdf.formula_box('P_pulse = 10^6 to 10^9 Watts (peak)', 'Megawatt to Gigawatt peak power')
     
     pdf.body_text(
-        "Even with 90% atmospheric loss over 600km, a 1 GW pulse still delivers "
-        "100 MW at target - more than sufficient for detection."
+        "Even under severe atmospheric extinction, radar detection range scales with "
+        "transmit power as R ~ R_ref * (P_tx / P_ref)^(1/4). While the 700 W tactical "
+        "pod establishes a 50 km X-band reference envelope, kW-class pulsed emissions "
+        "extend cueing range smoothly along the P^(1/4) scaling curve."
     )
     
     pdf.section_title('Solution 3: Adaptive Optics & Beam Correction')
@@ -270,9 +272,9 @@ def create_qemws_pdf():
     )
     
     pdf.solution_box(
-        "QEMWS achieves 600km range by: (1) Using optimal atmospheric transmission "
-        "windows, (2) High-power pulsed emission, (3) Adaptive optics correction, "
-        "(4) Coherent beam combining from multiple apertures."
+        "QEMWS extends detection across atmospheric windows via: (1) Optimal spectral "
+        "transmission bands, (2) Power scaling from the 50 km @ 700 W reference along "
+        "R ~ P^(1/4), (3) Adaptive wavefront compensation, and (4) Coherent multi-aperture synthesis."
     )
     
     # ==================== CHAPTER 2: HUMAN SAFETY ====================
@@ -520,7 +522,7 @@ def create_qemws_pdf():
     
     # ==================== CHAPTER 5: METAMATERIAL LENS ====================
     pdf.add_page()
-    pdf.chapter_title('METAMATERIAL LENS COMPOSITION', 5)
+    pdf.chapter_title('DIAMOND-NV & METAMATERIAL SUBSYSTEMS', 5)
     
     pdf.section_title('What is a Metamaterial?')
     pdf.body_text(
@@ -529,7 +531,12 @@ def create_qemws_pdf():
         "sub-wavelength scales, NOT through chemical composition alone."
     )
     
-    pdf.section_title('QEMWS Metamaterial Lens Structure')
+    pdf.subsection('CHAPTER 5: DYNAMIC METASURFACE & PHOTONIC SENSOR STACK')
+    pdf.section_title('X-Band Varactor Metasurface & Auxiliary Electro-Optic Stack')
+    pdf.body_text(
+        "The primary QEMWS Diamond-Hull aperture pairs a 16x16 MACOM GaAs varactor "
+        "metasurface and 300 K WR-90 CVD Diamond-NV cavity with optional co-located EO/IR layers:"
+    )
     pdf.body_text(
         "The QEMWS lens consists of MULTIPLE LAYERS, each serving a specific function:"
     )
@@ -614,18 +621,17 @@ def create_qemws_pdf():
     
     pdf.formula_box('E_photon = E_gap = hc/lambda', 'Photon energy equals bandgap energy')
     
-    pdf.section_title('Primary Photon Source: InGaAsP Laser Diodes')
+    pdf.section_title('Primary Optical Source: 532 nm Diode-Pumped Diamond-NV')
     pdf.body_text(
-        "Material: Indium Gallium Arsenide Phosphide (InGaAsP)\n"
-        "Structure: Multiple Quantum Well (MQW) heterostructure\n"
-        "Wavelength: 1.0 - 1.6 um (adjustable by composition)\n"
-        "Power: Up to 100W continuous per diode, arrays reach kilowatts\n\n"
+        "Material: Synthetic CVD Diamond-NV Cavity + 532 nm Diode Pump (700 W Pod)\n"
+        "Waveguide: Room-temperature (300 K) WR-90 microwave resonator + GaAs varactors\n"
+        "Auxiliary Channels: Optional solid-state / Nd:YAG optical cueing links\n"
+        "Power: 700 W continuous nominal pod draw (non-cryogenic thermal purge)\n\n"
         "MECHANISM:\n"
-        "1. Electrical current flows through semiconductor\n"
-        "2. Electrons drop from conduction band to valence band\n"
-        "3. Energy released as PHOTON (light)\n"
-        "4. Mirrors create feedback for stimulated emission (LASER)\n\n"
-        "This is the SAME process in telecom lasers, DVD players, fiber optics."
+        "1. 532 nm green diode laser optically pumps NV spin ensembles\n"
+        "2. Two-mode squeezed vacuum / microwave entanglement generated at 300 K\n"
+        "3. Observer-effect state perturbation detected via QTNSD purity readout\n"
+        "4. Zero radioactive isotopes - 100% solid-state telecom/crystal optics."
     )
     
     pdf.section_title('Secondary Source: Frequency-Doubled Nd:YAG')
@@ -706,16 +712,17 @@ def create_qemws_pdf():
         "UPWARD-LOOKING configuration from ground installations:"
     )
     
-    pdf.subsection('Detection Range: 600km UPWARD')
+    pdf.subsection('Detection Range: Upward Exoatmospheric Envelope')
     pdf.body_text(
-        "The same 600km range applies vertically. QEMWS can detect:\n"
-        "- Re-entry vehicles at 600km altitude (exoatmospheric)\n"
-        "- MRBM/IRBM at apogee\n"
-        "- Descending warheads well before terminal phase\n\n"
-        "Atmosphere is THINNER looking up, so transmission is actually BETTER:\n"
-        "- Sea level to 10km: Dense atmosphere (most absorption)\n"
-        "- 10km to 50km: Stratosphere (minimal absorption)\n"
-        "- 50km to 600km: Near-vacuum (almost zero absorption)"
+        "Looking vertically through thinner upper-atmospheric column mass lowers attenuation "
+        "relative to sea-level horizontal paths, allowing high-power pulsed cueing to track:\n"
+        "- Ascending boost/mid-course stages well above the 50 km stratosphere\n"
+        "- MRBM/IRBM warheads past 100 km Karman line (up to 400+ km with MW-class boosters)\n"
+        "- Descending re-entry vehicles prior to terminal handoff\n\n"
+        "Atmospheric density drops exponentially with altitude:\n"
+        "- Sea level to 12 km: Dense troposphere (primary weather/clutter absorption)\n"
+        "- 12 km to 50 km: Stratosphere (minimal attenuation)\n"
+        "- Above 50 km (Karman transition): Near-vacuum propagation"
     )
     
     pdf.subsection('Interior Country Protection')
@@ -751,7 +758,7 @@ def create_qemws_pdf():
         "1. LAUNCH DETECTION: Infrared satellites detect boost phase heat\n"
         "2. TRAJECTORY PREDICTION: Compute likely impact point\n"
         "3. QEMWS ACTIVATION: Stations in predicted path power up\n"
-        "4. MID-COURSE TRACK: QEMWS acquires target at 400-600km altitude\n"
+        "4. MID-COURSE TRACK: High-power upward station cues re-entry trajectory\n"
         "5. CONTINUOUS TRACK: Follow through re-entry to 50km\n"
         "6. HANDOFF: Pass to terminal defense systems (S-400, AAD, PDV)"
     )
@@ -832,34 +839,32 @@ def create_qemws_pdf():
     
     pdf.subsection('Pod-Mounted Configuration')
     pdf.body_text(
-        "QEMWS-AIR-001 Targeting Pod:\n"
-        "- Mounting: Center-line hardpoint\n"
-        "- Dimensions: 400mm dia x 2.5m length\n"
-        "- Weight: 350 kg\n"
-        "- Power: 25 kW from aircraft generators\n"
-        "- Cooling: Ram air + internal TEC\n\n"
+        "QEMWS Diamond-Hull Tactical Pod:\n"
+        "- Mounting: MIL-STD-1760 centerline/pylon hardpoint\n"
+        "- Dimensions: 1800 mm length x 360 mm OD (1830 x 375 x 415 mm envelope)\n"
+        "- Weight: 72 kg\n"
+        "- Power: 700 W nominal electrical draw (non-cryogenic 300 K Diamond-NV)\n"
+        "- Thermal: Ram air + ambient nitrogen/dry-air purge port\n\n"
         "Coverage:\n"
-        "- Forward hemisphere: +/- 60 deg azimuth\n"
+        "- Forward hemisphere: +/- 60 deg azimuth (tilted 16x16 varactor array)\n"
         "- Elevation: +30 to -60 deg (look down)\n"
-        "- Range: 200 km (reduced for size/power)"
+        "- Reference Range: 50 km X-band @ 700 W (scales via P^(1/4))"
     )
     
     pdf.subsection('CAD Drawing Reference Points')
     pdf.body_text(
-        "Key dimensions for CAD model:\n\n"
-        "SHIP MOUNT:\n"
-        "- Base plate: 600mm x 600mm x 20mm steel\n"
-        "- Pedestal height: 800mm\n"
-        "- Gimbal ring OD: 500mm\n"
-        "- Array face: 500mm x 500mm\n\n"
-        "SUBMARINE MAST:\n"
-        "- Mast OD: 400mm\n"
-        "- QEMWS window: 200mm x 200mm\n"
-        "- Window material: Sapphire, 10mm thick\n\n"
-        "AIRCRAFT POD:\n"
-        "- Nose section: 300mm length, ogive\n"
-        "- Body section: 2000mm length, cylindrical\n"
-        "- Tail section: 200mm, boat-tail"
+        "Key dimensions for B-Rep CAD model:\n\n"
+        "NAVAL MAST MODULE:\n"
+        "- Mast height: 5.22 m octagonal 6 deg tumblehome stealth tower\n"
+        "- Deck anchor ring: 16x M30 bolts + gussets\n"
+        "- Array apertures: 4x conformal Diamond-Hull faces\n\n"
+        "MOBILE 8x8 TEL RADAR:\n"
+        "- Chassis envelope: 12.62 m armored 8x8 carrier (grounded Z=0)\n"
+        "- Aperture: 2.8 m Diamond-Hull parabolic metasurface dish\n\n"
+        "AIRCRAFT POD (1800 mm x 360 mm):\n"
+        "- Nose ogive: 588 mm Diamond-NV + 38 mm Ti-6Al-4V cap (X=1180..1806 mm)\n"
+        "- Body fuselage: 1115 mm Al-Li cylinder (X=65..1180 mm)\n"
+        "- Aft bulkhead: 90 mm QTNSD/Photonic/Purge connectors (X=-25..65 mm)"
     )
     
     # ==================== CHAPTER 9: EDGE CASES ====================
@@ -918,7 +923,7 @@ def create_qemws_pdf():
         "2. Plasma is extremely bright in UV and visible\n"
         "3. QEMWS detects this plasma signature easily\n"
         "4. Doppler shift indicates exact velocity\n"
-        "5. At Mach 10, even 600km range gives 3 minutes warning\n\n"
+        "5. At Mach 10, kW-class upward cueing still affords >90 s tracking before terminal handoff\n\n"
         "Hypersonics are actually EASIER to detect than slow stealth aircraft."
     )
     
@@ -974,7 +979,7 @@ def create_qemws_pdf():
         "1. Detection of ANY object with metal surface > 10 m2\n"
         "2. Tracking through ALL weather conditions (with mode switching)\n"
         "3. Discrimination between natural and artificial objects\n"
-        "4. Range of 600 km horizontal, 600 km vertical\n"
+        "4. Reference range: 50 km X-band @ 700 W (scales via P^1/4 power law)\n"
         "5. Simultaneous tracking of 1000+ targets\n"
         "6. Integration with existing defense systems"
     )
@@ -1005,8 +1010,8 @@ def create_qemws_pdf():
     pdf.section_title('Final Answer to Your Questions')
     
     pdf.body_text(
-        "Q: How can photons travel 600 km?\n"
-        "A: Atmospheric transmission windows + high power + adaptive optics.\n\n"
+        "Q: What is the physical range scaling of QEMWS?\n"
+        "A: 50 km X-band reference at 700 W nominal power; range scales via the radar P^(1/4) equation.\n\n"
         "Q: How to avoid affecting humans?\n"
         "A: Power below harm threshold + size/material discrimination.\n\n"
         "Q: How to distinguish clothes/vehicles/aircraft?\n"
@@ -1017,10 +1022,10 @@ def create_qemws_pdf():
         "A: Water profiling + multi-wavelength operation.\n\n"
         "Q: How to distinguish ice from submarine?\n"
         "A: Work function + temperature + shape + motion analysis.\n\n"
-        "Q: What elements in metamaterial lens?\n"
-        "A: Au, Ag, Si, Ti, In, Ga, As, P, Hg, Cd, Te - all non-radioactive.\n\n"
+        "Q: What elements make up the metasurface and Diamond-NV cavity?\n"
+        "A: CVD carbon (Diamond-NV), copper SRRs, PTFE dielectric, Au/Ag/Ti, all non-radioactive.\n\n"
         "Q: Is photon source radioactive?\n"
-        "A: No - uses semiconductor lasers (InGaAsP, Nd:YAG).\n\n"
+        "A: No - uses non-radioactive 532 nm diode lasers, CVD Diamond-NV, and Nd:YAG optics.\n\n"
         "Q: What about missiles from space?\n"
         "A: Upward-looking QEMWS + layered interior defense.\n\n"
         "Q: Interior country protection?\n"
@@ -1035,8 +1040,9 @@ def create_qemws_pdf():
         "military domains - land, sea, air, and space defense."
     )
     
-    # Save the PDF
-    output_dir = os.path.dirname(os.path.abspath(__file__))
+    # Save the PDF inside gitignored output/reports
+    output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'output', 'reports')
+    os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, 'QEMWS_Complete_Technical_Explanation.pdf')
     pdf.output(output_path)
     
@@ -1058,11 +1064,11 @@ if __name__ == "__main__":
         print(f"  {output_path}")
         print()
         print("  The document covers:")
-        print("  - Chapter 1: Photon Propagation over 600km")
+        print("  - Chapter 1: X-Band 50 km Reference & P^1/4 Scaling")
         print("  - Chapter 2: Human Safety & Target Discrimination")
         print("  - Chapter 3: Environmental Conditions")
         print("  - Chapter 4: Maritime Multi-Environment Detection")
-        print("  - Chapter 5: Metamaterial Lens Composition")
+        print("  - Chapter 5: Dynamic Metasurface & Diamond-NV Stack")
         print("  - Chapter 6: Non-Radioactive Photon Sources")
         print("  - Chapter 7: Space Threat Detection")
         print("  - Chapter 8: Platform Integration")

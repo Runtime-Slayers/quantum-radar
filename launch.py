@@ -16,7 +16,7 @@ import os
 
 def main():
     print("\n" + "="*70)
-    print("  QEMWS - QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM")
+    print("  QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM")
     print("  'See the SHAPE, Not the Blip'")
     print("  ★ INDIA DEFENSE NETWORK EDITION ★")
     print("="*70)
@@ -61,6 +61,9 @@ def main():
     print("")
     print("  [3] ★★★ MULTI-DOMAIN COMMAND CENTER")
     print("      - LAND + MARITIME domains in split screen")
+    print("  [4] S-400 Class Air Defense Demo")
+    print("  [5] Full Simulation Video Demo")
+    print("  [6] Live Radar Track Display")
     print("")
     print("-"*70)
     print("  ★ ADVANCED DETECTION MODULES")
@@ -83,7 +86,7 @@ def main():
     print("  [Q] Quit")
     print("")
     
-    choice = input("Enter choice (1-3, 7-9, A-I, C-D, T or Q): ").strip().upper()
+    choice = input("Enter choice (1-9, A-I, C-D, T or Q): ").strip().upper()
     
     base_dir = os.path.dirname(os.path.abspath(__file__))
     

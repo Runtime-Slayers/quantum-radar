@@ -1,0 +1,55 @@
+name: QEMWS CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-core:
+    name: Core Simulation & CAD Suite (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install runtime, CAD & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[cad,dev]"
+
+      - name: Static lint check (ruff critical & modified packages)
+        run: |
+          ruff check --select E9,F63,F7,F82 .
+          ruff check --select E,F,B --ignore E501,E402,E741 cad_models cad_simulations scripts/generate_publication_figures.py run_demo.py defensenet_integration simulation/validation.py tests/test_cad_models.py tests/test_system_regressions.py tests/test_platform_classification.py tests/benchmark_latency.py
+          python -c "import defensenet_integration as di; assert di.ThreatClassifier is di.ThreatNetworkClassifier"
+
+      - name: Run full pytest unit, infrastructure, scenario & CAD validation suites
+        run: |
+          pytest -v
+
+      - name: Run end-to-end validation, benchmark & demo scripts
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python tests/test_full_infrastructure.py
+          python tests/test_expanded_scenarios.py
+          python tests/test_platform_classification.py
+          python tests/benchmark_latency.py
+          python quantum_verification/cirq_qemws_verification.py
+          python demos/demo_observer_effect.py
+          python demos/demo_quantum_imaging.py
+          python demos/demo_complete_system.py
+          python demos/demo_ibm_quantum.py
+          python main.py --demo
+          python run_demo.py

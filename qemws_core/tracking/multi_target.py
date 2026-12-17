@@ -14,7 +14,7 @@ QEMWS Document: "Rocket Tracking Scenario" with complex trajectories.
 
 import numpy as np
 from dataclasses import dataclass, field
-from typing import Optional, List, Dict, Tuple
+from typing import Optional, List, Dict, Tuple, Any
 from enum import Enum
 import logging
 from .kalman import KalmanFilter, ExtendedKalmanFilter, KalmanConfig
@@ -72,6 +72,9 @@ class Track:
 @dataclass
 class MTTConfig:
     """Multi-target tracker configuration"""
+    # Track limits
+    max_tracks: int = 200
+
     # Track initiation
     init_hits_required: int = 3
     init_window_scans: int = 5
@@ -79,12 +82,17 @@ class MTTConfig:
     # Track deletion
     delete_misses_allowed: int = 5
     coast_time_sec: float = 10.0
+    coast_timeout: Optional[float] = None
     
     # Gating
     gate_threshold: float = 9.21  # Chi-squared 99% for 2 DOF
     
     # Association
     association_method: str = "gnn"  # gnn, jpda, mht
+
+    def __post_init__(self):
+        if self.coast_timeout is not None:
+            self.coast_time_sec = float(self.coast_timeout)
 
 
 class MultiTargetTracker:
@@ -118,6 +126,33 @@ class MultiTargetTracker:
         self._tracks_deleted = 0
         
         logger.info(f"Multi-target tracker initialized: {self.config.association_method}")
+    
+    @property
+    def max_tracks(self) -> int:
+        return self.config.max_tracks
+    
+    def process_detections(
+        self,
+        detections: List[Any],
+        timestamp: Optional[float] = None
+    ) -> List[Track]:
+        """Convenience wrapper accepting detection dicts or position arrays."""
+        ts = self._time + 0.1 if timestamp is None else float(timestamp)
+        measurements: List[np.ndarray] = []
+        for det in detections:
+            if isinstance(det, dict):
+                measurements.append(np.asarray(det.get('position', [0.0, 0.0, 0.0]), dtype=float))
+            else:
+                measurements.append(np.asarray(det, dtype=float))
+        return self.process(measurements, ts)
+    
+    def update(
+        self,
+        dt: float = 0.1,
+        detections: Optional[List[Any]] = None
+    ) -> List[Track]:
+        """Advance tracker by dt with optional detections."""
+        return self.process_detections(detections or [], timestamp=self._time + float(dt))
     
     def process(
         self,
@@ -317,6 +352,10 @@ class MultiTargetTracker:
     def get_all_tracks(self) -> List[Track]:
         """Get all non-deleted tracks"""
         return [t for t in self._tracks.values() if t.state != TrackState.DELETED]
+
+    def get_tracks(self) -> List[Track]:
+        """Alias for get_all_tracks"""
+        return self.get_all_tracks()
     
     def get_track(self, track_id: int) -> Optional[Track]:
         """Get specific track by ID"""

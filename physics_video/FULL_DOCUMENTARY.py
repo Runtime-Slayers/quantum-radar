@@ -244,7 +244,7 @@ class FullDocumentary:
             
             if progress > 0.4:
                 sub_alpha = min(1.0, (progress - 0.4) / 0.2)
-                self.draw_glow_text("Quantum-Enhanced Metamaterial Wave System",
+                self.draw_glow_text("Quantum Electromagnetic Metamaterial Warfare System",
                                    (WIDTH // 2, HEIGHT // 2),
                                    Colors.PHOTON_BLUE, self.font_medium, sub_alpha)
             

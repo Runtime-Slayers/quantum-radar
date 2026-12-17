@@ -29,12 +29,14 @@ sys.path.insert(0, tactical_path)
 
 # Test result tracking
 class TestStatus(Enum):
+    __test__ = False
     PASSED = "✓ PASSED"
     FAILED = "✗ FAILED"
     SKIPPED = "⊘ SKIPPED"
 
 @dataclass
 class TestResult:
+    __test__ = False
     name: str
     status: TestStatus
     duration: float
@@ -100,7 +102,7 @@ class InfrastructureTestSuite:
 # TEST FUNCTIONS
 # ============================================================================
 
-def test_numpy_scipy():
+def _check_numpy_scipy():
     """Test core numerical libraries"""
     import numpy as np
     from scipy import linalg
@@ -116,7 +118,7 @@ def test_numpy_scipy():
     return True, f"NumPy {np.__version__}, {len(eigvals)} eigenvalues computed, FFT OK"
 
 
-def test_qiskit_installation():
+def _check_qiskit_installation():
     """Test Qiskit quantum computing library"""
     from qiskit import QuantumCircuit
     from qiskit_aer import AerSimulator
@@ -133,7 +135,7 @@ def test_qiskit_installation():
     return True, f"Qiskit OK, Bell state counts: {counts}"
 
 
-def test_bell_state_correlation():
+def _check_bell_state_correlation():
     """Test quantum Bell state produces 100% correlation"""
     from qiskit import QuantumCircuit
     from qiskit_aer import AerSimulator
@@ -158,7 +160,7 @@ def test_bell_state_correlation():
     return False, f"Unexpected states: {actual_states - valid_states}"
 
 
-def test_ghz_state():
+def _check_ghz_state():
     """Test 3-qubit GHZ entanglement"""
     from qiskit import QuantumCircuit
     from qiskit_aer import AerSimulator
@@ -182,7 +184,7 @@ def test_ghz_state():
     return False, f"Invalid GHZ states: {actual_states}"
 
 
-def test_variational_circuit():
+def _check_variational_circuit():
     """Test variational quantum circuit for pattern classification"""
     from qiskit import QuantumCircuit
     from qiskit_aer import AerSimulator
@@ -217,7 +219,7 @@ def test_variational_circuit():
     return True, f"VQC with {n_qubits} qubits, {len(counts)} unique states"
 
 
-def test_quantum_verification_module():
+def _check_quantum_verification_module():
     """Test the quantum verification with cirq (our verified backend)"""
     import cirq
     
@@ -240,7 +242,7 @@ def test_quantum_verification_module():
     return correlation_pct > 99.0, f"Cirq verification: Bell correlation={correlation_pct:.1f}%"
 
 
-def test_multi_target_tracker_exists():
+def _check_multi_target_tracker_exists():
     """Test MultiTargetTracker class exists and initializes"""
     from qemws_core.tracking.multi_target import MultiTargetTracker
     
@@ -249,7 +251,7 @@ def test_multi_target_tracker_exists():
     return True, f"MultiTargetTracker initialized with default config"
 
 
-def test_multi_target_tracking():
+def _check_multi_target_tracking():
     """Test tracking multiple simultaneous targets"""
     from qemws_core.tracking.multi_target import MultiTargetTracker, MTTConfig
     import numpy as np
@@ -285,7 +287,7 @@ def test_multi_target_tracking():
     return n_tracks >= 5, f"Tracking {n_tracks} targets after 5 scans"
 
 
-def test_signal_processing():
+def _check_signal_processing():
     """Test signal processing module"""
     from qemws_core.signal_processing.signal_core import SignalProcessingCore
     import numpy as np
@@ -305,7 +307,7 @@ def test_signal_processing():
     return True, f"QuantumSignalProcessor initialized"
 
 
-def test_metamaterial_antenna():
+def _check_metamaterial_antenna():
     """Test metamaterial antenna module"""
     from qemws_core.metamaterial.metamaterial_system import MetamaterialAntennaSystem
     
@@ -318,7 +320,7 @@ def test_metamaterial_antenna():
     return True, f"QuantumMetamaterialAntenna initialized"
 
 
-def test_quantum_illumination():
+def _check_quantum_illumination():
     """Test quantum illumination protocol"""
     from qemws_core.quantum.illumination import QuantumIllumination
     
@@ -327,7 +329,7 @@ def test_quantum_illumination():
     return True, f"QuantumIllumination initialized"
 
 
-def test_attack_pattern_recognition():
+def _check_attack_pattern_recognition():
     """Test quantum attack pattern recognition module"""
     # Direct import to avoid qemws_core __init__ cascade
     from quantum_attack_pattern_recognition import (
@@ -364,7 +366,7 @@ def test_attack_pattern_recognition():
     return True, f"Pattern: {pattern}, Confidence: {confidence:.1f}%"
 
 
-def test_quantum_pattern_classifier():
+def _check_quantum_pattern_classifier():
     """Test quantum circuit-based pattern classifier"""
     from quantum_attack_pattern_recognition import (
         QuantumPatternClassifier,
@@ -380,7 +382,7 @@ def test_quantum_pattern_classifier():
     return True, f"Classified as {pattern.name}, confidence: {confidence*100:.1f}%"
 
 
-def test_coordination_detection():
+def _check_coordination_detection():
     """Test threat coordination detection"""
     from quantum_attack_pattern_recognition import (
         CoordinationDetector,
@@ -419,7 +421,7 @@ def test_coordination_detection():
     return True, f"Coordination detected: {len(edges)} pairs, strength: {strength:.1f}%"
 
 
-def test_defensenet_integration():
+def _check_defensenet_integration():
     """Test full Defensenet integration"""
     # Import from demos since it has the full integration
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'demos'))
@@ -447,7 +449,7 @@ def test_defensenet_integration():
     return True, f"Integrated {len(targets)} targets, pattern: {pattern} ({confidence:.0f}%)"
 
 
-def test_scenario_saturation():
+def _check_scenario_saturation():
     """Test saturation attack scenario"""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'demos'))
     from defensenet_integration_demo import MultiTargetScenarioGenerator
@@ -465,7 +467,7 @@ def test_scenario_saturation():
     return True, f"12 targets generated, position spread: {spread[:2].mean():.0f}m"
 
 
-def test_scenario_pincer():
+def _check_scenario_pincer():
     """Test pincer attack scenario"""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'demos'))
     from defensenet_integration_demo import MultiTargetScenarioGenerator
@@ -482,7 +484,7 @@ def test_scenario_pincer():
     return True, f"{len(targets)} targets in pincer formation, lateral spread: {y_spread:.0f}m"
 
 
-def test_scenario_feint():
+def _check_scenario_feint():
     """Test feint strike scenario"""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'demos'))
     from defensenet_integration_demo import MultiTargetScenarioGenerator
@@ -497,7 +499,7 @@ def test_scenario_feint():
     return True, f"{len(targets)} targets: {high_rcs_count} decoys, {low_rcs_count} stealth"
 
 
-def test_threat_prioritization():
+def _check_threat_prioritization():
     """Test threat prioritization algorithm"""
     from quantum_attack_pattern_recognition import (
         QuantumAttackPatternAnalyzer
@@ -527,7 +529,7 @@ def test_threat_prioritization():
     return True, f"Analyzed {len(threats)} threats, threat level: {result.total_threat_level*100:.0f}%"
 
 
-def test_time_to_impact():
+def _check_time_to_impact():
     """Test time-to-impact calculation"""
     from quantum_attack_pattern_recognition import (
         QuantumAttackPatternAnalyzer
@@ -563,7 +565,7 @@ def test_time_to_impact():
     return abs(tti - expected_tti) < 10, f"TTI: {tti:.1f}s (expected ~{expected_tti:.0f}s)"
 
 
-def test_full_pipeline():
+def _check_full_pipeline():
     """Test complete processing pipeline"""
     from qiskit import QuantumCircuit
     from qiskit_aer import AerSimulator
@@ -617,6 +619,38 @@ def test_full_pipeline():
 
 
 # ============================================================================
+# PYTEST WRAPPERS
+# ============================================================================
+
+def _assert_check(fn):
+    ok, details = fn()
+    assert ok, details
+
+
+def test_numpy_scipy(): _assert_check(_check_numpy_scipy)
+def test_qiskit_installation(): _assert_check(_check_qiskit_installation)
+def test_bell_state_correlation(): _assert_check(_check_bell_state_correlation)
+def test_ghz_state(): _assert_check(_check_ghz_state)
+def test_variational_circuit(): _assert_check(_check_variational_circuit)
+def test_quantum_verification_module(): _assert_check(_check_quantum_verification_module)
+def test_multi_target_tracker_exists(): _assert_check(_check_multi_target_tracker_exists)
+def test_multi_target_tracking(): _assert_check(_check_multi_target_tracking)
+def test_signal_processing(): _assert_check(_check_signal_processing)
+def test_metamaterial_antenna(): _assert_check(_check_metamaterial_antenna)
+def test_quantum_illumination(): _assert_check(_check_quantum_illumination)
+def test_attack_pattern_recognition(): _assert_check(_check_attack_pattern_recognition)
+def test_quantum_pattern_classifier(): _assert_check(_check_quantum_pattern_classifier)
+def test_coordination_detection(): _assert_check(_check_coordination_detection)
+def test_defensenet_integration(): _assert_check(_check_defensenet_integration)
+def test_scenario_saturation(): _assert_check(_check_scenario_saturation)
+def test_scenario_pincer(): _assert_check(_check_scenario_pincer)
+def test_scenario_feint(): _assert_check(_check_scenario_feint)
+def test_threat_prioritization(): _assert_check(_check_threat_prioritization)
+def test_time_to_impact(): _assert_check(_check_time_to_impact)
+def test_full_pipeline(): _assert_check(_check_full_pipeline)
+
+
+# ============================================================================
 # MAIN TEST RUNNER
 # ============================================================================
 
@@ -632,62 +666,62 @@ def main():
     print("─" * 70)
     print("CORE DEPENDENCIES")
     print("─" * 70)
-    suite.run_test("NumPy & SciPy", test_numpy_scipy)
-    suite.run_test("Qiskit Installation", test_qiskit_installation)
+    suite.run_test("NumPy & SciPy", _check_numpy_scipy)
+    suite.run_test("Qiskit Installation", _check_qiskit_installation)
     
     # Quantum Core
     print("\n" + "─" * 70)
     print("QUANTUM CORE")
     print("─" * 70)
-    suite.run_test("Bell State Correlation", test_bell_state_correlation)
-    suite.run_test("GHZ State (3-qubit)", test_ghz_state)
-    suite.run_test("Variational Quantum Circuit", test_variational_circuit)
-    suite.run_test("Quantum Verification Module", test_quantum_verification_module)
+    suite.run_test("Bell State Correlation", _check_bell_state_correlation)
+    suite.run_test("GHZ State (3-qubit)", _check_ghz_state)
+    suite.run_test("Variational Quantum Circuit", _check_variational_circuit)
+    suite.run_test("Quantum Verification Module", _check_quantum_verification_module)
     
     # Multi-Target Tracking
     print("\n" + "─" * 70)
     print("MULTI-TARGET TRACKING")
     print("─" * 70)
-    suite.run_test("MultiTargetTracker Initialization", test_multi_target_tracker_exists)
-    suite.run_test("Multi-Target Tracking (20 targets)", test_multi_target_tracking)
+    suite.run_test("MultiTargetTracker Initialization", _check_multi_target_tracker_exists)
+    suite.run_test("Multi-Target Tracking (20 targets)", _check_multi_target_tracking)
     
     # Signal Processing & Antenna
     print("\n" + "─" * 70)
     print("SIGNAL PROCESSING & ANTENNA")
     print("─" * 70)
-    suite.run_test("Signal Processing Module", test_signal_processing)
-    suite.run_test("Metamaterial Antenna", test_metamaterial_antenna)
-    suite.run_test("Quantum Illumination", test_quantum_illumination)
+    suite.run_test("Signal Processing Module", _check_signal_processing)
+    suite.run_test("Metamaterial Antenna", _check_metamaterial_antenna)
+    suite.run_test("Quantum Illumination", _check_quantum_illumination)
     
     # Attack Pattern Recognition
     print("\n" + "─" * 70)
     print("ATTACK PATTERN RECOGNITION (DEFENSENET)")
     print("─" * 70)
-    suite.run_test("Attack Pattern Analyzer", test_attack_pattern_recognition)
-    suite.run_test("Quantum Pattern Classifier", test_quantum_pattern_classifier)
-    suite.run_test("Coordination Detection", test_coordination_detection)
-    suite.run_test("Defensenet Integration", test_defensenet_integration)
+    suite.run_test("Attack Pattern Analyzer", _check_attack_pattern_recognition)
+    suite.run_test("Quantum Pattern Classifier", _check_quantum_pattern_classifier)
+    suite.run_test("Coordination Detection", _check_coordination_detection)
+    suite.run_test("Defensenet Integration", _check_defensenet_integration)
     
     # Attack Scenarios
     print("\n" + "─" * 70)
     print("ATTACK SCENARIOS")
     print("─" * 70)
-    suite.run_test("Saturation Attack Scenario", test_scenario_saturation)
-    suite.run_test("Pincer Attack Scenario", test_scenario_pincer)
-    suite.run_test("Feint Strike Scenario", test_scenario_feint)
+    suite.run_test("Saturation Attack Scenario", _check_scenario_saturation)
+    suite.run_test("Pincer Attack Scenario", _check_scenario_pincer)
+    suite.run_test("Feint Strike Scenario", _check_scenario_feint)
     
     # Tactical Analysis
     print("\n" + "─" * 70)
     print("TACTICAL ANALYSIS")
     print("─" * 70)
-    suite.run_test("Threat Prioritization", test_threat_prioritization)
-    suite.run_test("Time-to-Impact Calculation", test_time_to_impact)
+    suite.run_test("Threat Prioritization", _check_threat_prioritization)
+    suite.run_test("Time-to-Impact Calculation", _check_time_to_impact)
     
     # Integration
     print("\n" + "─" * 70)
     print("FULL PIPELINE INTEGRATION")
     print("─" * 70)
-    suite.run_test("Complete Processing Pipeline", test_full_pipeline)
+    suite.run_test("Complete Processing Pipeline", _check_full_pipeline)
     
     # Summary
     success = suite.print_summary()

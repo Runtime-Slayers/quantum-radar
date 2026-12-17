@@ -11,6 +11,14 @@ Demonstrates the full QEMWS system operation including:
 Reference: QEMWS Document - System Integration
 """
 
+import os
+import sys
+from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 import numpy as np
 import time
 from datetime import datetime
@@ -302,7 +310,7 @@ def demonstrate_network_operations(qemws):
 def run_complete_demo():
     """Run the complete QEMWS demonstration"""
     print("\n" + "="*70)
-    print("    QEMWS - QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM")
+    print("    QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM")
     print("    COMPLETE SYSTEM DEMONSTRATION")
     print("    " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     print("="*70)

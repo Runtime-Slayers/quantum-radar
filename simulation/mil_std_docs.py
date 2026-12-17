@@ -602,10 +602,10 @@ class SpecificationGenerator:
         doc.append("")
         doc.append("1.1 Purpose")
         doc.append("This specification establishes the performance, environmental, and")
-        doc.append("interface requirements for the Quantum-Enhanced Metamaterial Wave")
-        doc.append("System (QEMWS), a next-generation radar system employing quantum")
-        doc.append("illumination technology for enhanced detection of low-observable")
-        doc.append("targets.")
+        doc.append("interface requirements for the Quantum Electromagnetic")
+        doc.append("Metamaterial Warfare System (QEMWS), a next-generation")
+        doc.append("radar system employing quantum illumination and observer-effect")
+        doc.append("sensing for detection of low-observable targets.")
         doc.append("")
         doc.append("1.2 System Overview")
         doc.append("QEMWS integrates four core technologies:")
@@ -698,6 +698,14 @@ class SpecificationGenerator:
         
         return "\n".join(doc)
     
+    def generate_specification(self, filepath: str) -> str:
+        """Generate specification document and save to filepath."""
+        content = self.generate_specification_document()
+        os.makedirs(os.path.dirname(os.path.abspath(filepath)), exist_ok=True)
+        with open(filepath, 'w', encoding='utf-8') as f:
+            f.write(content)
+        return content
+
     def export_spec_json(self, filepath: str):
         """Export specification as JSON"""
         data = {

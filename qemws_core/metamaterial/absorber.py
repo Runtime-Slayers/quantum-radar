@@ -248,30 +248,41 @@ class MetamaterialAbsorber:
         
         return angles, absorption
     
+    def get_absorption(
+        self,
+        frequency: float = 10e9,
+        angle_deg: float = 0.0,
+        polarization: str = "TE"
+    ) -> float:
+        """
+        Convenience wrapper accepting frequency in Hz (if > 1e6) or GHz.
+        """
+        if not self._active:
+            self.initialize()
+        freq_ghz = frequency / 1e9 if frequency > 1e6 else float(frequency)
+        return self.calculate_absorption(freq_ghz, angle_deg, polarization)
+    
     def calculate_rcs_reduction(
         self,
-        base_rcs_dbsm: float,
+        base_rcs_dbsm: Optional[float] = None,
         frequency_ghz: float = 10.0,
         angle_deg: float = 0.0
     ) -> float:
         """
-        Calculate RCS reduction provided by absorber
-        
-        Args:
-            base_rcs_dbsm: Base RCS in dBsm
-            frequency_ghz: Radar frequency
-            angle_deg: Incidence angle
-            
-        Returns:
-            Reduced RCS in dBsm
+        Calculate RCS reduction provided by absorber.
+        If base_rcs_dbsm is None, returns positive RCS reduction magnitude in dB.
+        If base_rcs_dbsm is provided, returns reduced RCS in dBsm.
         """
+        if not self._active:
+            self.initialize()
         absorption = self.calculate_absorption(frequency_ghz, angle_deg)
-        reflection = 1 - absorption
+        reflection = max(1e-6, 1.0 - absorption)
         
-        # RCS reduction in dB
-        reduction_db = 10 * np.log10(reflection + 1e-10)
-        
-        return base_rcs_dbsm + reduction_db
+        # RCS reduction in dB (negative delta)
+        reduction_db = 10.0 * np.log10(reflection)
+        if base_rcs_dbsm is None:
+            return float(-reduction_db)
+        return float(base_rcs_dbsm + reduction_db)
     
     def calculate_ir_reduction(
         self,

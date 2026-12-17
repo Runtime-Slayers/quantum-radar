@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability (Private Advisory)
+    url: https://github.com/Runtime-Slayers/quantum-radar/security/advisories/new
+    about: Please report security findings privately rather than opening a public issue.
+  - name: Interactive B-Rep CAD Viewer Guide
+    url: https://github.com/Runtime-Slayers/quantum-radar/blob/main/cad_output/README.md
+    about: Documentation for STEP/GLB/STL/OBJ/SVG CAD assets and offline browser viewer.

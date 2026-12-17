@@ -574,7 +574,7 @@ class QEMWSVehicle:
         t1 = self.font_lg.render("QEMWS", True, CYAN)
         s.blit(t1, (28, 18))
         
-        t2 = self.font_sm.render("QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM", True, (100, 145, 195))
+        t2 = self.font_sm.render("QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM", True, (100, 145, 195))
         s.blit(t2, (28, 62))
         
         t3 = self.font_xs.render("Revolutionary Shape-Detection Defense Technology", True, (75, 115, 155))
@@ -601,7 +601,7 @@ class QEMWSVehicle:
         
         s.blit(self.font_md.render("SPECIFICATIONS", True, GREEN), (WIDTH-348, 135))
         
-        specs = ["• Range: 600+ km (quantum-enhanced)",
+        specs = ["• Ref: 50 km X-band (P^1/4 scaling)",
                  "• Shape Resolution: Sub-meter",
                  "• DefenseNet Accuracy: 91-95%",
                  "• Platform: 8x8 Mobile TEL"]

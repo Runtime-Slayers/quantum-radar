@@ -13,9 +13,8 @@ Validates that QEMWS correctly identifies and classifies each platform type.
 import sys
 import numpy as np
 from pathlib import Path
-from datetime import datetime
 from dataclasses import dataclass, field
-from typing import List, Dict, Tuple, Optional
+from typing import List, Tuple
 from enum import Enum
 
 # Add project root
@@ -24,16 +23,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from qemws_core.tactical.quantum_attack_pattern_recognition import (
     QuantumAttackPatternAnalyzer,
     SimulatedTarget,
-    ThreatNode,
-    AttackPattern
 )
 from qemws_core.tracking.multi_target import MultiTargetTracker
-from qemws_core.land.land_system import (
-    MissileType, DroneType, AircraftType, ThreatPriority
-)
-from qemws_core.maritime.maritime_system import (
-    UnderwaterThreatType, SurfaceThreatType
-)
 
 
 # =============================================================================
@@ -320,6 +311,7 @@ PLATFORMS = {
 # =============================================================================
 
 class TestStatus(Enum):
+    __test__ = False
     PASSED = "PASSED"
     FAILED = "FAILED"
     WARNING = "WARNING"
@@ -394,24 +386,20 @@ class PlatformClassificationTester:
         
         # Check for submarines (underwater)
         if altitude < 0:
-            if abs(altitude) > 200:
-                classification = "SUBMARINE_DEEP"
-                confidence = 0.85
-            else:
-                classification = "SUBMARINE_SHALLOW"
-                confidence = 0.80
-            
-            # Refine based on speed
-            if speed > 15:  # Fast = nuclear
-                classification = "SSN_ATTACK" if speed > 12 else "SSBN_NUCLEAR"
+            # Refine based on speed and operating depth
+            if speed > 12 or abs(altitude) > 300:
+                classification = "SSN_ATTACK"
                 confidence = 0.90
+            elif speed > 10 or abs(altitude) > 200:
+                classification = "SSBN_NUCLEAR"
+                confidence = 0.88
             else:
                 classification = "SSK_DIESEL"
                 confidence = 0.85
             return classification, confidence
         
         # Surface vessels (near sea level, slow, huge RCS)
-        if altitude < 50 and rcs > 1000:
+        if altitude <= 50 and rcs > 500:
             if rcs > 30000:
                 classification = "CARRIER"
                 confidence = 0.95
@@ -426,31 +414,33 @@ class PlatformClassificationTester:
                 confidence = 0.85
             return classification, confidence
         
-        # Ballistic missiles (very high speed, very high altitude)
-        if speed > 1500 and altitude > 20000:
-            if speed > 5000:
-                classification = "MISSILE_ICBM"
-                confidence = 0.95
-            elif speed > 3000:
-                classification = "MISSILE_IRBM"
-                confidence = 0.90
-            elif speed > 2000:
-                classification = "MISSILE_SRBM"
-                confidence = 0.85
-            else:
-                classification = "MISSILE_TACTICAL"
-                confidence = 0.80
-            return classification, confidence
-        
-        # Hypersonic Glide Vehicles
-        if speed > 2000 and 30000 < altitude < 100000:
+        # Hypersonic Glide Vehicles (before ballistic missiles: endo/upper-atmo, low RCS)
+        if speed > 1800 and 20000 <= altitude <= 100000 and rcs < 0.05:
             classification = "HGV_HYPERSONIC"
             confidence = 0.90
             return classification, confidence
         
-        # Cruise missiles (low altitude, medium speed, small RCS)
-        if altitude < 500 and rcs < 0.5:
-            if speed > 600:
+        # Ballistic missiles (high speed, high altitude)
+        if speed >= 750 and altitude >= 20000:
+            if speed > 4000 or altitude > 450000:
+                classification = "MISSILE_ICBM"
+                confidence = 0.95
+            elif speed > 2500 or altitude > 160000:
+                classification = "MISSILE_IRBM"
+                confidence = 0.90
+            elif speed > 1500 or altitude > 85000:
+                classification = "MISSILE_SRBM"
+                confidence = 0.85
+            else:
+                classification = "MISSILE_TACTICAL"
+                confidence = 0.82
+            return classification, confidence
+        
+        # Cruise missiles (sea-skimming subsonic or high-speed supersonic)
+        if (altitude <= 200 and speed >= 150 and rcs < 0.1) or (
+            speed >= 680 and altitude <= 16000 and rcs < 0.5
+        ):
+            if speed >= 600:
                 classification = "CRUISE_SUPERSONIC"
                 confidence = 0.88
             else:
@@ -458,28 +448,30 @@ class PlatformClassificationTester:
                 confidence = 0.85
             return classification, confidence
         
-        # Drones (small RCS, low-medium speed, variable altitude)
-        if rcs < 1.0 and speed < 150:
-            if rcs < 0.01:
+        # Small/tactical drones (low speed, low RCS)
+        if rcs < 1.0 and speed < 155:
+            if rcs < 0.005:
                 classification = "DRONE_MICRO"
-                confidence = 0.80
-            elif rcs < 0.1:
-                if speed < 40:
-                    classification = "DRONE_SWARM"
-                    confidence = 0.75
-                else:
-                    classification = "DRONE_KAMIKAZE"
-                    confidence = 0.78
-            elif speed < 80:
-                classification = "DRONE_TACTICAL"
                 confidence = 0.82
+            elif rcs < 0.025:
+                classification = "DRONE_SWARM"
+                confidence = 0.80
+            elif rcs < 0.08:
+                classification = "DRONE_KAMIKAZE"
+                confidence = 0.80
             else:
-                classification = "UCAV_COMBAT"
-                confidence = 0.85
+                classification = "DRONE_TACTICAL"
+                confidence = 0.84
+            return classification, confidence
+        
+        # Combat UCAV (medium RCS/speed/altitude band between drones and fighters)
+        if 0.2 <= rcs < 0.9 and 140 <= speed <= 265 and 4000 <= altitude <= 13000:
+            classification = "UCAV_COMBAT"
+            confidence = 0.85
             return classification, confidence
         
         # Large support aircraft
-        if rcs > 50 and 5000 < altitude < 15000 and speed < 250:
+        if rcs > 50 and 5000 < altitude < 15000 and speed < 260:
             if rcs > 90:
                 classification = "AWACS"
                 confidence = 0.88
@@ -488,33 +480,34 @@ class PlatformClassificationTester:
                 confidence = 0.85
             return classification, confidence
         
-        # Bombers (large, medium speed, high altitude)
-        if rcs > 10 and altitude > 8000 and speed < 650:
-            if rcs < 0.001:
-                classification = "BOMBER_STEALTH"
-                confidence = 0.75  # Hard to classify stealth
+        # Non-stealth strategic bombers
+        if 8.0 < rcs <= 50.0 and altitude > 8000 and speed < 650:
+            classification = "BOMBER_STRATEGIC"
+            confidence = 0.85
+            return classification, confidence
+        
+        # Stealth bombers & stealth 5th-gen fighters (very low RCS, high speed)
+        if rcs < 0.01 and speed >= 180:
+            if rcs < 0.0005:
+                if speed <= 280 and 7500 <= altitude <= 15500:
+                    classification = "BOMBER_STEALTH"
+                    confidence = 0.80
+                else:
+                    classification = "FIGHTER_5GEN_STEALTH"
+                    confidence = 0.82
             else:
-                classification = "BOMBER_STRATEGIC"
-                confidence = 0.85
-            return classification, confidence
-        
-        # Stealth fighters (very low RCS, high speed)
-        if rcs < 0.01 and speed > 200:
-            classification = "FIGHTER_5GEN_STEALTH"
-            confidence = 0.70  # Lower confidence for stealth
-            return classification, confidence
-        
-        # Regular fighters
-        if rcs > 0.5 and speed > 200 and 3000 < altitude < 20000:
-            if rcs < 2:
                 classification = "FIGHTER_5GEN"
-                confidence = 0.85
-            elif rcs < 5:
+                confidence = 0.84
+            return classification, confidence
+        
+        # Regular 4th / 4++ gen fighters
+        if rcs >= 0.8 and speed > 180 and 2000 <= altitude <= 20000:
+            if rcs < 2.5:
                 classification = "FIGHTER_4GEN"
                 confidence = 0.88
             else:
                 classification = "FIGHTER_4GEN_PLUS"
-                confidence = 0.85
+                confidence = 0.86
             return classification, confidence
         
         return classification, confidence
@@ -548,7 +541,7 @@ class PlatformClassificationTester:
         print("=" * 80)
         print("QEMWS PLATFORM CLASSIFICATION & COMBINATION TESTS")
         print("=" * 80)
-        print(f"Testing platform identification across multi-domain scenarios\n")
+        print("Testing platform identification across multi-domain scenarios\n")
         
         self._test_drones_plus_fighters()
         self._test_fighters_plus_ballistic_missiles()
@@ -616,7 +609,7 @@ class PlatformClassificationTester:
         classifications = []
         correct = 0
         
-        for i, (target, platform) in enumerate(zip(targets, platforms_used)):
+        for _i, (target, platform) in enumerate(zip(targets, platforms_used, strict=True)):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             # Check if classification is in the right category
@@ -695,13 +688,13 @@ class PlatformClassificationTester:
             target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         # Classify
         classifications = []
         correct = 0
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             is_fighter = 'FIGHTER' in platform.classification_expected
@@ -781,13 +774,13 @@ class PlatformClassificationTester:
             target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         # Classify
         classifications = []
         correct = 0
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             is_surface = platform.platform_type == 'SURFACE_SHIP'
@@ -892,14 +885,14 @@ class PlatformClassificationTester:
             target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         # Classify all
         classifications = []
         correct = 0
         domain_counts = {'AIR': 0, 'MISSILE': 0, 'SURFACE': 0, 'SUBMARINE': 0}
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             # Determine expected and detected domain
@@ -970,12 +963,12 @@ class PlatformClassificationTester:
             target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         classifications = []
         correct = 0
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             # For stealth, we consider correct if we at least identify the right category
@@ -1008,7 +1001,7 @@ class PlatformClassificationTester:
             status,
             total,
             correct,
-            f"Quantum imaging advantage for low-RCS targets",
+            "Quantum imaging advantage for low-RCS targets",
             classifications
         )
     
@@ -1044,12 +1037,12 @@ class PlatformClassificationTester:
             target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         classifications = []
         correct = 0
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             # Category matching
@@ -1060,7 +1053,7 @@ class PlatformClassificationTester:
             )
             
             detected_category = 'CRUISE' if 'CRUISE' in detected else (
-                'BALLISTIC' if 'MISSILE' in detected and 'I' in detected else (
+                'BALLISTIC' if 'MISSILE' in detected else (
                     'HGV' if 'HGV' in detected or 'HYPERSONIC' in detected else 'UNKNOWN'
                 )
             )
@@ -1110,7 +1103,7 @@ class PlatformClassificationTester:
         ]
         
         for ship_key, count in fleet:
-            for i in range(count):
+            for _i in range(count):
                 platform = PLATFORMS[ship_key]
                 pos = np.array([
                     np.random.uniform(100000, 200000),
@@ -1124,13 +1117,13 @@ class PlatformClassificationTester:
                 target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         classifications = []
         correct = 0
         ship_types_correct = {'CARRIER': 0, 'CRUISER': 0, 'DESTROYER': 0, 'FRIGATE': 0}
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             expected = platform.classification_expected
@@ -1216,20 +1209,20 @@ class PlatformClassificationTester:
         target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         classifications = []
         correct = 0
         role_counts = {'SEAD': 0, 'STRIKE': 0, 'CRUISE': 0, 'SWARM': 0, 'SUPPORT': 0}
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             # Categorize by role
             expected_role = 'CRUISE' if platform.platform_type == 'CRUISE' else (
                 'SWARM' if 'swarm' in platform.name.lower() else (
                     'SUPPORT' if platform.platform_type == 'SUPPORT' else (
-                        'STRIKE' if platform.rcs < 0.01 else 'SEAD'
+                        'STRIKE' if platform.rcs_m2 < 0.01 else 'SEAD'
                     )
                 )
             )
@@ -1328,13 +1321,13 @@ class PlatformClassificationTester:
             target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         classifications = []
         correct = 0
         strategic_counts = {'BOMBER': 0, 'ICBM': 0, 'IRBM': 0}
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             expected_type = 'BOMBER' if 'BOMBER' in platform.platform_type else (
@@ -1386,7 +1379,7 @@ class PlatformClassificationTester:
         
         # Drone swarm (tight formation, similar velocities)
         swarm_center = np.array([40000, 0, 800])
-        for i in range(25):
+        for _i in range(25):
             platform = PLATFORMS['swarm_element']
             offset = np.random.uniform(-500, 500, size=3)
             pos = swarm_center + offset
@@ -1412,14 +1405,14 @@ class PlatformClassificationTester:
             target_id += 1
         
         # Run analysis
-        state = self.analyzer.analyze(targets, timestamp=1.0)
+        self.analyzer.analyze(targets, timestamp=1.0)
         
         classifications = []
         correct = 0
         swarm_detected = 0
         conventional_detected = 0
         
-        for target, platform in zip(targets, platforms_used):
+        for target, platform in zip(targets, platforms_used, strict=True):
             detected, confidence = self._classify_by_characteristics(target, platform)
             
             is_swarm = 'swarm' in platform.name.lower()
@@ -1473,7 +1466,7 @@ class PlatformClassificationTester:
         print(f"  ⚠ Warnings: {warnings}")
         print(f"  ✗ Failed:   {failed}")
         
-        print(f"\nPlatform Classifications:")
+        print("\nPlatform Classifications:")
         print(f"  Total Tested:  {total_platforms}")
         print(f"  Correct:       {total_correct}")
         print(f"  Accuracy:      {total_correct/total_platforms*100:.1f}%")

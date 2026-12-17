@@ -671,6 +671,17 @@ class CADExporter:
     def __init__(self, meshes: List[Mesh]):
         self.meshes = meshes
     
+    def export_stl(self, filepath: str, binary: bool = True):
+        """Export to binary or ASCII STL format."""
+        if binary:
+            self.export_stl_binary(filepath)
+        else:
+            self.export_stl_ascii(filepath)
+
+    def export_fusion360(self, filepath: str):
+        """Alias for export_fusion360_json."""
+        self.export_fusion360_json(filepath)
+
     def export_stl_binary(self, filepath: str):
         """Export to binary STL format"""
         with open(filepath, 'wb') as f:

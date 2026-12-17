@@ -5,10 +5,9 @@ This module provides detailed intervention planning and
 resource allocation for threat network neutralization.
 """
 
-import torch
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 
 @dataclass

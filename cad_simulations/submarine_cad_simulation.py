@@ -6,9 +6,7 @@ Interactive 3D visualization of QEMWS integration on Kalvari-class submarine
 
 import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-import matplotlib.animation as animation
 
 class SubmarineCADSimulation:
     def __init__(self):
@@ -142,7 +140,6 @@ class SubmarineCADSimulation:
         # QEMWS sensor head (cylindrical)
         n_sides = 12
         sensor_radius = 0.2
-        sensor_height = 0.4
         sensor_z = sail_top + mast_height
         
         # Sensor housing
@@ -194,9 +191,10 @@ class SubmarineCADSimulation:
         housing.set_edgecolor('#ff8c00')
         self.ax.add_collection3d(housing)
         
-        # Label
-        self.ax.text(mast_x, mast_y, sensor_z + 0.8, 'QEMWS\nSENSOR', 
-                    color='#ffd700', fontsize=10, ha='center', fontweight='bold')
+        # Label (positioned cleanly away from top wireframe z=6 bar)
+        self.ax.text(mast_x - 1.5, mast_y + 1.2, sensor_z + 1.2, 'QEMWS\nSENSOR', 
+                    color='#ffd700', fontsize=10, ha='center', fontweight='bold',
+                    bbox=dict(boxstyle='round,pad=0.2', facecolor='#0a1628', edgecolor='none', alpha=0.84))
         
         # Detection beam (underwater)
         beam_end = -3  # Into water
@@ -316,12 +314,12 @@ class SubmarineCADSimulation:
         window_y = sensor_r * 0.9 * np.sin(window_theta) + 4.7
         self.ax2.plot(window_x, window_y, color='#00ffff', linewidth=3)
         
-        # Periscope depth indicator
-        self.ax2.axhline(y=0, color='#4fc3f7', linestyle='--', alpha=0.5, linewidth=1)
-        self.ax2.text(-2.5, 0.1, 'SURFACE', color='#4fc3f7', fontsize=8)
+        # Periscope depth indicator (stops clear of left specs panel)
+        self.ax2.plot([-1.15, 2.95], [0, 0], color='#4fc3f7', linestyle='--', alpha=0.55, linewidth=1.2)
+        self.ax2.text(2.9, 0.16, 'SURFACE', color='#4fc3f7', fontsize=8, ha='right', fontweight='bold')
         
-        self.ax2.axhline(y=-2, color='#4fc3f7', linestyle=':', alpha=0.3, linewidth=1)
-        self.ax2.text(-2.5, -1.9, 'PERISCOPE DEPTH (10-15m)', color='#4fc3f7', fontsize=8)
+        self.ax2.plot([-1.15, 2.95], [-2, -2], color='#4fc3f7', linestyle=':', alpha=0.45, linewidth=1.2)
+        self.ax2.text(2.9, -1.82, 'PERISCOPE DEPTH (10-15m)', color='#4fc3f7', fontsize=8, ha='right')
         
         # Detection beam
         beam_angles = np.linspace(-np.pi/6, np.pi/6, 20)
@@ -334,13 +332,15 @@ class SubmarineCADSimulation:
         # Dimensions
         self.ax2.annotate('', xy=(1.5, -1.24), xytext=(1.5, 1.24),
                          arrowprops=dict(arrowstyle='<->', color='cyan', lw=1.5))
-        self.ax2.text(1.7, 0, '6.2m\nDIA', color='cyan', fontsize=9, va='center')
+        self.ax2.text(1.72, 0.38, '6.2m\nDIA', color='cyan', fontsize=9, va='center')
         
         self.ax2.annotate('', xy=(0.8, 1.24), xytext=(0.8, 4.7),
                          arrowprops=dict(arrowstyle='<->', color='lime', lw=1.5))
         self.ax2.text(1.0, 3, 'QEMWS\n+3.5m', color='lime', fontsize=9, va='center')
         
-        # Specifications
+        # Framed specifications card (clear of waterline and mast)
+        self.ax2.add_patch(plt.Rectangle((-3.35, -1.35), 2.05, 6.75,
+                                         facecolor='#0a1e33', edgecolor='#2a4a6a', linewidth=1.2, alpha=0.92, zorder=4))
         specs = [
             "KALVARI-CLASS SPECS:",
             "Length: 67.5m",
@@ -350,8 +350,8 @@ class SubmarineCADSimulation:
             "",
             "QEMWS INTEGRATION:",
             "Mast Height: +3.5m",
-            "Sensor: 400mm dia",
-            "Window: Sapphire",
+            "Sensor: 360mm WR-90",
+            "Window: Diamond/Sapphire",
             "Pressure: 60 bar rated",
             "Depth: Periscope only"
         ]
@@ -359,9 +359,9 @@ class SubmarineCADSimulation:
         for i, spec in enumerate(specs):
             color = '#ffd700' if 'QEMWS' in spec else ('cyan' if ':' in spec and 'KALVARI' not in spec else 'white')
             weight = 'bold' if spec.endswith(':') else 'normal'
-            self.ax2.text(-2.8, 5 - i * 0.55, spec, color=color, fontsize=8, fontweight=weight)
+            self.ax2.text(-3.2, 5.05 - i * 0.54, spec, color=color, fontsize=7.6, fontweight=weight, zorder=5)
         
-        self.ax2.set_xlim(-3, 3)
+        self.ax2.set_xlim(-3.5, 3.1)
         self.ax2.set_ylim(-3, 6)
         self.ax2.set_aspect('equal')
         self.ax2.set_title('CROSS-SECTION VIEW - QEMWS MAST INTEGRATION', 
@@ -392,9 +392,9 @@ class SubmarineCADSimulation:
         self.ax.zaxis.pane.fill = False
         
         self.ax.set_title('QEMWS SUBMARINE INTEGRATION - 3D CAD VIEW\nINS Kalvari (Scorpene-class)', 
-                         color='white', fontsize=14, fontweight='bold', pad=20)
+                         color='white', fontsize=12, fontweight='bold', pad=8)
         
-    def run(self):
+    def run(self, save_path=None, show=True):
         """Run the CAD simulation"""
         self.draw_hull()
         self.draw_sail()
@@ -404,37 +404,36 @@ class SubmarineCADSimulation:
         self.draw_water()
         self.draw_cross_section()
         self.setup_view()
-        
+
         self.ax.view_init(elev=15, azim=30)
-        
-        plt.tight_layout()
-        plt.suptitle('QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM (QEMWS)\nSUBMARINE INTEGRATION CAD SIMULATION', 
-                    color='#ffd700', fontsize=16, fontweight='bold', y=0.98)
-        
-        plt.show()
+
+        plt.suptitle('QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM (QEMWS)\nSUBMARINE INTEGRATION CAD SIMULATION',
+                    color='#ffd700', fontsize=15, fontweight='bold', y=0.98)
+        plt.tight_layout(rect=[0.075, 0.02, 0.98, 0.90])
+
+        if save_path:
+            plt.savefig(save_path, dpi=180, bbox_inches='tight', pad_inches=0.25, facecolor=self.fig.get_facecolor())
+        if show and not save_path:
+            plt.show()
+        else:
+            plt.close(self.fig)
 
 
 def main():
-    print()
+    import argparse
+    import os
+    parser = argparse.ArgumentParser(description="QEMWS Submarine CAD Simulation")
+    parser.add_argument("--save", default=None, help="Save render PNG and exit headless")
+    args, _ = parser.parse_known_args()
+    headless = bool(args.save or os.environ.get("QEMWS_HEADLESS"))
+    save_path = args.save or (os.path.join(os.path.dirname(os.path.dirname(__file__)), "cad_output", "renders", "sim_submarine_mast.png") if headless else None)
+
+    print("\n" + "=" * 70)
+    print("  QEMWS SUBMARINE CAD SIMULATION | Platform: INS Kalvari (Scorpene-class)")
     print("=" * 70)
-    print("  QEMWS SUBMARINE CAD SIMULATION")
-    print("  Platform: INS Kalvari (Scorpene-class)")
-    print("=" * 70)
-    print()
-    print("  Loading 3D CAD model...")
-    print("  - Pressure hull geometry")
-    print("  - Sail (conning tower)")
-    print("  - QEMWS mast integration")
-    print("  - Control surfaces")
-    print()
-    print("  Controls:")
-    print("  - Left mouse: Rotate view")
-    print("  - Right mouse: Zoom")
-    print("  - Middle mouse: Pan")
-    print()
-    
+
     sim = SubmarineCADSimulation()
-    sim.run()
+    sim.run(save_path=save_path, show=not headless)
 
 
 if __name__ == "__main__":

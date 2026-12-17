@@ -25,7 +25,7 @@ pygame.init()
 info = pygame.display.Info()
 WIDTH, HEIGHT = min(1920, info.current_w - 100), min(1080, info.current_h - 100)
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("QEMWS - Quantum-Enhanced Metamaterial Wave System | Ultimate View")
+pygame.display.set_caption("QEMWS - Quantum Electromagnetic Metamaterial Warfare System | Ultimate View")
 
 # Colors
 BLACK = (0, 0, 0)
@@ -753,7 +753,7 @@ class QEMWSUltimate:
         title = self.font_large.render("QEMWS", True, QUANTUM_CORE)
         surface.blit(title, (30, 20))
         
-        subtitle = self.font_small.render("QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM", True, (100, 150, 200))
+        subtitle = self.font_small.render("QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM", True, (100, 150, 200))
         surface.blit(subtitle, (30, 65))
         
         tagline = self.font_tiny.render("Revolutionary Shape-Detection Defense Technology", True, (80, 120, 160))
@@ -786,7 +786,7 @@ class QEMWSUltimate:
         surface.blit(spec_title, (WIDTH - 345, 140))
         
         specs = [
-            "• Range: 600+ km (quantum-enhanced)",
+            "• Ref: 50 km X-band (P^1/4 scaling)",
             "• Shape Resolution: Sub-meter",
             "• DefenseNet Accuracy: 91-95%",
             "• Platform: 8x8 Mobile TEL",
@@ -907,7 +907,7 @@ def main():
     
     print("\n" + "="*70)
     print("   QEMWS ULTIMATE 3D VISUALIZATION")
-    print("   Quantum-Enhanced Metamaterial Wave System")
+    print("   Quantum Electromagnetic Metamaterial Warfare System")
     print("="*70)
     print("\n   Controls:")
     print("   ← →     : Rotate view")

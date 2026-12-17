@@ -1225,7 +1225,7 @@ class S400QEMWSDemo:
         
         # Subtitle
         sub_font = pygame.font.SysFont('consolas', 14)
-        sub = sub_font.render("Quantum-Enhanced Metamaterial Wave System + DefenseNet AI Integration", True, Colors.CYAN)
+        sub = sub_font.render("Quantum Electromagnetic Metamaterial Warfare System + DefenseNet AI Integration", True, Colors.CYAN)
         self.screen.blit(sub, (20, 35))
         
         # Time

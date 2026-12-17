@@ -108,7 +108,7 @@ def run_physics_demo():
     return True
 
 
-def run_cad_export_demo(output_dir: str = "cad_output"):
+def run_cad_export_demo(output_dir: str = os.path.join("output", "cad_demo")):
     """Demonstrate CAD export capabilities"""
     print("\n" + "=" * 70)
     print("CAD/3D MODEL EXPORT DEMONSTRATION")
@@ -252,8 +252,9 @@ def run_live_demonstration(mode: str = "automated"):
     
     demo.run_automated()
     
-    # Export demo results
-    demo.export_results("demo_results.json")
+    # Export demo results into gitignored output/
+    os.makedirs("output", exist_ok=True)
+    demo.export_results(os.path.join("output", "demo_results.json"))
     
     return True
 
@@ -270,20 +271,23 @@ def run_validation_suite():
     # Generate detailed report
     text_report = validator.generate_validation_report(report)
     
-    # Save to file
-    with open("validation_report.txt", 'w') as f:
+    # Save to output/ to keep repository root clean
+    os.makedirs("output", exist_ok=True)
+    report_path = os.path.join("output", "validation_report.txt")
+    json_path = os.path.join("output", "validation_results.json")
+    with open(report_path, 'w') as f:
         f.write(text_report)
     
-    validator.export_results_json(report, "validation_results.json")
+    validator.export_results_json(report, json_path)
     
     print("\nReports generated:")
-    print("  • validation_report.txt")
-    print("  • validation_results.json")
+    print(f"  • {report_path}")
+    print(f"  • {json_path}")
     
     return report
 
 
-def run_documentation_generation(output_dir: str = "docs"):
+def run_documentation_generation(output_dir: str = os.path.join("output", "docs")):
     """Generate military standard documentation"""
     print("\n" + "=" * 70)
     print("MILITARY STANDARD DOCUMENTATION")
@@ -392,7 +396,7 @@ def main():
 ║   ██████  ███████ ██      ██  ███ ███  ███████                               ║
 ║      ▀▀                                                                      ║
 ║                                                                              ║
-║   Quantum-Enhanced Metamaterial Wave System                                  ║
+║   Quantum Electromagnetic Metamaterial Warfare System                          ║
 ║   Comprehensive Simulation & Validation Suite                                ║
 ║                                                                              ║
 ║   Version 1.0.0 | Classification: UNCLASSIFIED                               ║

@@ -72,6 +72,51 @@ class TrackFusion:
         
         logger.info(f"Track fusion initialized: {self.config.fusion_method}")
     
+    @property
+    def fusion_method(self) -> str:
+        return self.config.fusion_method
+    
+    def correlate_tracks(self, track_a: dict, track_b: dict) -> bool:
+        """Check whether two track dicts satisfy position & velocity gating."""
+        pos_a = np.asarray(track_a.get('position', [0, 0, 0]), dtype=float)
+        pos_b = np.asarray(track_b.get('position', [0, 0, 0]), dtype=float)
+        vel_a = np.asarray(track_a.get('velocity', [0, 0, 0]), dtype=float)
+        vel_b = np.asarray(track_b.get('velocity', [0, 0, 0]), dtype=float)
+        pos_dist = np.linalg.norm(pos_a - pos_b)
+        vel_dist = np.linalg.norm(vel_a - vel_b)
+        return bool(pos_dist < self.config.position_gate_m and vel_dist < self.config.velocity_gate_m_s)
+    
+    def fuse_tracks(self, tracks: List[dict]) -> Optional[dict]:
+        """Covariance-weighted fusion of track dicts."""
+        if not tracks:
+            return None
+        p_inv_sum = np.zeros((3, 3), dtype=float)
+        weighted_pos = np.zeros(3, dtype=float)
+        velocities = []
+        for t in tracks:
+            pos = np.asarray(t.get('position', [0, 0, 0]), dtype=float)[:3]
+            cov = np.asarray(t.get('covariance', np.eye(3) * 100.0), dtype=float)[:3, :3]
+            if 'velocity' in t:
+                velocities.append(np.asarray(t['velocity'], dtype=float)[:3])
+            try:
+                p_inv = np.linalg.inv(cov)
+            except np.linalg.LinAlgError:
+                p_inv = np.eye(3) / 100.0
+            p_inv_sum += p_inv
+            weighted_pos += p_inv @ pos
+        try:
+            p_fused = np.linalg.inv(p_inv_sum)
+            pos_fused = p_fused @ weighted_pos
+        except np.linalg.LinAlgError:
+            pos_fused = np.mean([np.asarray(t.get('position', [0, 0, 0]), dtype=float)[:3] for t in tracks], axis=0)
+            p_fused = np.eye(3) * 100.0
+        vel_fused = np.mean(velocities, axis=0) if velocities else np.zeros(3)
+        return {
+            'position': pos_fused,
+            'velocity': vel_fused,
+            'covariance': p_fused,
+        }
+    
     def update_sensor_tracks(
         self,
         sensor_id: str,

@@ -16,8 +16,8 @@
             </filter>
 </defs>
   <rect x="0" y="0" width="1200" height="900" fill="url(#bg_grad)" rx="0" opacity="1"/>
-  <text x="600" y="50" font-size="28" fill="#00d4ff" text-anchor="middle" font-weight="bold" font-family="Arial">QEMWS - QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM</text>
-  <text x="600" y="85" font-size="16" fill="#88aacc" text-anchor="middle" font-weight="normal" font-family="Arial">Revolutionary Shape-Detection Defense Technology</text>
+  <text x="600" y="38" font-size="23" fill="#00d4ff" text-anchor="middle" font-weight="bold" font-family="Arial">QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM</text>
+  <text x="600" y="65" font-size="14" fill="#88aacc" text-anchor="middle" font-weight="normal" font-family="Arial">Non-Cryogenic Room-Temperature Diamond-NV Observer-Effect Sensor</text>
   <circle cx="180" cy="750" r="35" fill="#222" opacity="1" stroke="#444" stroke-width="3"/>
   <circle cx="180" cy="750" r="20" fill="#333" opacity="1" stroke="#555" stroke-width="2"/>
   <circle cx="280" cy="750" r="35" fill="#222" opacity="1" stroke="#444" stroke-width="3"/>
@@ -56,8 +56,8 @@
   <line x1="750" y1="200" x2="750.0" y2="20.0" stroke="#00d4ff" stroke-width="1" opacity="0.5" stroke-dasharray="5,5"/>
   <line x1="750" y1="200" x2="840.0" y2="44.11542731880104" stroke="#00d4ff" stroke-width="1" opacity="0.5" stroke-dasharray="5,5"/>
   <line x1="750" y1="200" x2="905.884572681199" y2="109.99999999999991" stroke="#00d4ff" stroke-width="1" opacity="0.5" stroke-dasharray="5,5"/>
-  <text x="750" y="140" font-size="12" fill="#00ffff" text-anchor="middle" font-weight="bold" font-family="Arial">QUANTUM PHOTON</text>
-  <text x="750" y="155" font-size="12" fill="#00ffff" text-anchor="middle" font-weight="bold" font-family="Arial">EMITTER ARRAY</text>
+  <text x="825" y="138" font-size="12" fill="#00ffff" text-anchor="middle" font-weight="bold" font-family="Arial">QUANTUM PHOTON</text>
+  <text x="825" y="153" font-size="12" fill="#00ffff" text-anchor="middle" font-weight="bold" font-family="Arial">EMITTER ARRAY</text>
   <rect x="375" y="500" width="50" height="180" fill="url(#metal_grad)" rx="0" opacity="1" stroke="#6a6a7a" stroke-width="2"/>
   <path d="M 280 410 Q 400 310 520 410" fill="none" stroke="#8899aa" stroke-width="8" opacity="1"/>
   <path d="M 290 400 Q 400 320 510 400" fill="none" stroke="#6688aa" stroke-width="4" opacity="1"/>
@@ -72,8 +72,8 @@
   <line x1="400.0" y1="50.0" x2="400" y2="350" stroke="#00ffaa" stroke-width="1" opacity="0.6" stroke-dasharray="3,3"/>
   <line x1="500.0" y1="76.79491924311228" x2="400" y2="350" stroke="#00ffaa" stroke-width="1" opacity="0.6" stroke-dasharray="3,3"/>
   <line x1="573.2050807568878" y1="150.0" x2="400" y2="350" stroke="#00ffaa" stroke-width="1" opacity="0.6" stroke-dasharray="3,3"/>
-  <text x="400" y="250" font-size="12" fill="#aa88ff" text-anchor="middle" font-weight="bold" font-family="Arial">METAMATERIAL LENS</text>
-  <text x="400" y="265" font-size="12" fill="#aa88ff" text-anchor="middle" font-weight="bold" font-family="Arial">CAPTURE SYSTEM</text>
+  <text x="400" y="262" font-size="12" fill="#aa88ff" text-anchor="middle" font-weight="bold" font-family="Arial">DIAMOND-NV WR-90</text>
+  <text x="400" y="277" font-size="12" fill="#aa88ff" text-anchor="middle" font-weight="bold" font-family="Arial">QTNSD CAVITY</text>
   <rect x="120" y="500" width="160" height="80" fill="#3a4a3a" rx="5" opacity="1" stroke="#5a6a5a" stroke-width="2" filter="url(#shadow)"/>
   <line x1="250" y1="500" x2="250" y2="440" stroke="#5a5a6a" stroke-width="4" opacity="1"/>
   <circle cx="250" cy="425" r="15" fill="#5a6a7a" opacity="1" stroke="#7a8a9a" stroke-width="2"/>
@@ -92,9 +92,10 @@
   <polygon points="985,555 1000,540 1015,555 1005,555 1000,560 995,555" fill="#00ffff" opacity="1" stroke="#00aaff" stroke-width="1"/>
   <text x="1000" y="510" font-size="12" fill="#00aaff" text-anchor="middle" font-weight="bold" font-family="Arial">SHAPE PROCESSOR</text>
   <text x="1000" y="595" font-size="10" fill="#6688aa" text-anchor="middle" font-weight="normal" font-family="Arial">3D RECONSTRUCTION</text>
-  <text x="880" y="200" font-size="10" fill="#00d4ff" text-anchor="start" font-weight="normal" font-family="Arial">Photons → Target</text>
-  <path d="M 350 180 Q 350 120 400 120 L 550 120 Q 600 120 600 180" fill="none" stroke="#00ffaa" stroke-width="2" opacity="1"/>
-  <text x="475" y="110" font-size="10" fill="#00ffaa" text-anchor="middle" font-weight="normal" font-family="Arial">Reflected Photons</text>
+  <line x1="730" y1="190" x2="588" y2="146" stroke="#00d4ff" stroke-width="2" opacity="1" stroke-dasharray="5,3"/>
+  <text x="662" y="160" font-size="10" fill="#00d4ff" text-anchor="start" font-weight="normal" font-family="Arial">Photons → Target</text>
+  <path d="M 518 136 Q 405 112 400 242" fill="none" stroke="#00ffaa" stroke-width="2" opacity="1"/>
+  <text x="432" y="108" font-size="10" fill="#00ffaa" text-anchor="middle" font-weight="normal" font-family="Arial">Observer-Effect Collapse</text>
   <line x1="520" y1="350" x2="940" y2="550" stroke="#aa88ff" stroke-width="2" opacity="1" stroke-dasharray="5,3"/>
   <text x="700" y="420" font-size="10" fill="#aa88ff" text-anchor="middle" font-weight="normal" font-family="Arial">Shape Data</text>
   <line x1="950" y1="570" x2="280" y2="540" stroke="#88ff88" stroke-width="2" opacity="1" stroke-dasharray="5,3"/>
@@ -102,22 +103,22 @@
   <line x1="120" y1="540" x2="50" y2="620" stroke="#ff8800" stroke-width="2" opacity="1" stroke-dasharray="5,3"/>
   <text x="80" y="580" font-size="12" fill="#ff8800" text-anchor="start" font-weight="bold" font-family="Arial">INTERCEPT</text>
   <text x="80" y="595" font-size="12" fill="#ff8800" text-anchor="start" font-weight="bold" font-family="Arial">COMMAND</text>
-  <polygon points="570,110 600,80 630,110 610,110 600,125 590,110" fill="#445566" opacity="0.8" stroke="#667788" stroke-width="2"/>
-  <circle cx="580" cy="100" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
-  <circle cx="600" cy="90" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
-  <circle cx="620" cy="100" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
-  <circle cx="595" cy="115" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
-  <circle cx="605" cy="115" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
-  <text x="600" y="145" font-size="11" fill="#ff8866" text-anchor="middle" font-weight="bold" font-family="Arial">TARGET: Metal Body Detected</text>
-  <text x="600" y="158" font-size="9" fill="#aabbcc" text-anchor="middle" font-weight="normal" font-family="Arial">Shape captured via photon interaction</text>
+  <polygon points="522,146 552,116 582,146 562,146 552,161 542,146" fill="#445566" opacity="0.8" stroke="#667788" stroke-width="2"/>
+  <circle cx="532" cy="136" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
+  <circle cx="552" cy="126" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
+  <circle cx="572" cy="136" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
+  <circle cx="547" cy="151" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
+  <circle cx="557" cy="151" r="3" fill="#00ffff" opacity="1" filter="url(#glow)"/>
+  <text x="552" y="181" font-size="11" fill="#ff8866" text-anchor="middle" font-weight="bold" font-family="Arial">TARGET: Metal Body Detected</text>
+  <text x="552" y="194" font-size="9" fill="#aabbcc" text-anchor="middle" font-weight="normal" font-family="Arial">State collapse via quantum perturbation</text>
   <rect x="20" y="780" width="350" height="100" fill="#1a2840" rx="5" opacity="1" stroke="#00d4ff" stroke-width="2"/>
   <text x="195" y="805" font-size="14" fill="#00d4ff" text-anchor="middle" font-weight="bold" font-family="Arial">KEY INNOVATION</text>
-  <text x="30" y="830" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• Photons hit metal → reflect/refract/absorb</text>
-  <text x="30" y="848" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• Captures ACTUAL SHAPE (not just blip)</text>
+  <text x="30" y="830" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• Zero return required → observer-effect collapse</text>
+  <text x="30" y="848" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• Holographic QTNSD profile (300 K Diamond-NV)</text>
   <text x="30" y="866" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• DefenseNet AI predicts enemy strategy</text>
   <rect x="830" y="780" width="350" height="100" fill="#1a2840" rx="5" opacity="1" stroke="#88ff88" stroke-width="2"/>
   <text x="1005" y="805" font-size="14" fill="#88ff88" text-anchor="middle" font-weight="bold" font-family="Arial">SYSTEM SPECIFICATIONS</text>
-  <text x="840" y="830" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• Range: 600+ km (quantum-enhanced)</text>
+  <text x="840" y="830" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• Tactical Lock: 6.54 ms QTNSD (50 km X-band)</text>
   <text x="840" y="848" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• Shape Resolution: Sub-meter accuracy</text>
   <text x="840" y="866" font-size="11" fill="#ccddee" text-anchor="start" font-weight="normal" font-family="Arial">• DefenseNet Accuracy: 91-95%</text>
   <text x="600" y="895" font-size="11" fill="#5566aa" text-anchor="middle" font-weight="normal" font-family="Arial">© QEMWS Research | Quantum Defense Technology</text>

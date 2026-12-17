@@ -167,7 +167,7 @@ def create_full_script() -> NarrationScript:
     script.add_chapter(1, "INTRODUCTION TO QEMWS", [
         (
             "Welcome to this comprehensive documentary on QEMWS, "
-            "the Quantum Enhanced Metamaterial Wave System.",
+            "the Quantum Electromagnetic Metamaterial Warfare System.",
             "show_title"
         ),
         (

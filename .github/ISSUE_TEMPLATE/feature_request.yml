@@ -1,0 +1,19 @@
+name: Feature or Research Extension
+description: Propose a new quantum model, CAD assembly, verification benchmark, or visualization enhancement.
+title: "[Feature]: "
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Motivation & Scientific / Engineering Scope
+      description: Describe what capability or physical model you want to add and how it aligns with QEMWS.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Proposed Implementation & Verification Criteria
+      description: List target modules, parametric constraints, or quantitative tests.
+    validations:
+      required: true

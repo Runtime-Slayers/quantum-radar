@@ -11,11 +11,30 @@ Architecture:
 - LSTM for temporal evolution modeling
 """
 
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
+from __future__ import annotations
+
+import types
 from typing import Dict, List, Tuple, Optional
 from dataclasses import dataclass
+
+try:
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
+    TORCH_AVAILABLE = True
+except ImportError:  # pragma: no cover - verified explicitly when torch is absent
+    TORCH_AVAILABLE = False
+    torch = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
+
+    class _TorchStubModule:
+        def __init__(self, *args, **kwargs):
+            raise ImportError(
+                "PyTorch is required for DefenseNet GNN neural modules. "
+                "Install optional AI dependencies with: pip install -e '.[ai]'"
+            )
+
+    nn = types.SimpleNamespace(Module=_TorchStubModule)  # type: ignore[assignment]
 
 
 @dataclass
@@ -173,7 +192,6 @@ class GraphAttentionLayer(nn.Module):
         attention_scores = (q_i * k_j).sum(dim=-1) / (self.head_dim ** 0.5)  # [E, num_heads]
         
         # Softmax over neighbors (per node)
-        attention_weights = torch.zeros(num_nodes, self.num_heads, device=x.device)
         attention_weights_sparse = F.softmax(attention_scores, dim=0)  # Simplified
         
         self.attention_weights = attention_weights_sparse

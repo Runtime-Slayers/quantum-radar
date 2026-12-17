@@ -12,6 +12,14 @@ Prerequisites:
 Reference: QEMWS Document - Quantum Hardware Integration
 """
 
+import os
+import sys
+from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 import numpy as np
 from datetime import datetime
 
@@ -40,10 +48,11 @@ def demo_ibm_connection():
         
         print(f"\n📟 Available Backends:")
         for backend in backends[:5]:  # Show first 5
-            info = service.get_backend_info(backend)
-            print(f"   {backend.name}:")
+            b_name = getattr(backend, "name", str(backend))
+            info = service.get_backend_info(b_name)
+            print(f"   {b_name}:")
             print(f"      Qubits: {info.n_qubits}")
-            print(f"      Status: {info.status}")
+            print(f"      Operational: {info.operational}")
     else:
         print(f"   ⚠️  Not connected (no API token)")
         print(f"   To configure:")

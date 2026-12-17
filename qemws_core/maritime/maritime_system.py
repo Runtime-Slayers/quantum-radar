@@ -1,7 +1,7 @@
 """
 QEMWS Maritime Domain System
 ============================
-Quantum-Enhanced Metamaterial Wave System for Naval Operations
+Quantum Electromagnetic Metamaterial Warfare System for Naval Operations
 
 Deployment Platforms:
 - SUBMARINES: Underwater detection while submerged
@@ -599,7 +599,7 @@ class CoastalDefenseSystem:
         self.alert_count = 0
         
         logger.info(f"Coastal Defense Station '{station_name}' initialized")
-        logger.info(f"  Coverage: {coverage_nm} NM ({coverage_km:.0f} km)")
+        logger.info(f"  Coverage: {coverage_nm} NM ({self.coverage_km:.0f} km)")
     
     def generate_alert(
         self,

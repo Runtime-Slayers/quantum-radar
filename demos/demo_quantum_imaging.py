@@ -10,6 +10,14 @@ Demonstrates the quantum imaging subsystem capabilities:
 Reference: QEMWS Document - Quantum Imaging Subsystem
 """
 
+import os
+import sys
+from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime

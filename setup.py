@@ -1,8 +1,8 @@
 """
 QEMWS Setup Script
 
-Automated setup for the QEMWS (Quantum-Enhanced Metamaterial
-Wave System) development environment.
+Automated setup for the QEMWS (Quantum Electromagnetic Metamaterial
+Warfare System) development environment.
 
 This script:
 1. Creates virtual environment
@@ -27,7 +27,7 @@ def print_banner():
     """Print QEMWS banner"""
     print("""
 ╔══════════════════════════════════════════════════════════════╗
-║     QEMWS - Quantum-Enhanced Metamaterial Wave System        ║
+║   QEMWS - Quantum Electromagnetic Metamaterial Warfare System║
 ║              Setup and Installation Script                    ║
 ╚══════════════════════════════════════════════════════════════╝
     """)
@@ -367,4 +367,12 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    _setuptools_cmds = {
+        'egg_info', 'dist_info', 'build', 'build_py', 'bdist_wheel',
+        'sdist', 'install', 'develop', 'editable_wheel', 'clean',
+    }
+    if any(arg in _setuptools_cmds for arg in sys.argv[1:]):
+        from setuptools import setup
+        setup()
+    else:
+        main()

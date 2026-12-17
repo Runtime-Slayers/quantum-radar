@@ -1,0 +1,47 @@
+name: Bug Report
+description: Report a defect in the QEMWS simulation, quantum verification, or B-Rep CAD pipeline.
+title: "[Bug]: "
+labels: [ "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping improve QEMWS! Please include exact commands and tracebacks so maintainers can reproduce the issue.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Subsystem
+      options:
+        - Quantum Core / Lindblad Discrimination (`qemws_core/quantum`)
+        - Metamaterial / LPI / Tracking (`qemws_core/metamaterial`, `tracking`, `lpi`)
+        - OpenCASCADE B-Rep CAD & Viewer (`cad_models`, `cad_output`)
+        - Tactical Platform Simulations (`cad_simulations`)
+        - Quantum Verification (`quantum_verification` / Cirq / Qiskit)
+        - Documentation / Figures / CI
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact command(s) run and observed traceback or unexpected output.
+      placeholder: |
+        1. python -m pytest -v
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and installed extras (`[cad]`, `[ai]`, `[dev]`).
+      placeholder: |
+        - OS: Windows 11 / Ubuntu 24.04
+        - Python: 3.12
+        - Installed extras: pip install -e ".[cad,dev]"

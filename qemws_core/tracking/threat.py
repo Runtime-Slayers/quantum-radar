@@ -26,6 +26,7 @@ class ThreatLevel(Enum):
     NEUTRAL = auto()
     SUSPECT = auto()
     HOSTILE = auto()
+    HIGH = HOSTILE
     CRITICAL = auto()
 
 
@@ -293,6 +294,43 @@ class ThreatAssessment:
         self._threat_info: Dict[int, ThreatInfo] = {}
         
         logger.info("Threat assessment initialized")
+    
+    def assess_threat(self, track_info: Dict[str, object]) -> ThreatLevel:
+        """Convenience threat assessment from a track dictionary."""
+        rng = float(track_info.get('range', 25000.0))
+        pos = np.asarray(track_info.get('position', [rng, 0.0, 5000.0]), dtype=float)
+        vel = np.asarray(track_info.get('velocity', [-300.0, 0.0, 0.0]), dtype=float)
+        rcs = track_info.get('rcs')
+        iff = track_info.get('iff_response')
+        tid = int(track_info.get('id', 0))
+        info = self.assess_track(
+            track_id=tid,
+            position=pos,
+            velocity=vel,
+            rcs=float(rcs) if rcs is not None else None,
+            iff_response=str(iff) if iff is not None else None,
+        )
+        # Upgrade approaching high-speed targets inside engagement range to HIGH/CRITICAL
+        speed = float(np.linalg.norm(vel))
+        if info.threat_level == ThreatLevel.HOSTILE and (speed >= 400.0 or rng <= self.engagement_range_m):
+            return ThreatLevel.CRITICAL
+        return info.threat_level
+    
+    def calculate_engagement_zone(self, target: Dict[str, object]) -> Dict[str, object]:
+        """Calculate engagement zone metrics (TTI, CPA, range)."""
+        pos = np.asarray(target.get('position', [0.0, 0.0, 0.0]), dtype=float)
+        vel = np.asarray(target.get('velocity', [0.0, 0.0, 0.0]), dtype=float)
+        tti = self._calculate_time_to_impact(pos, vel)
+        cpa_dist, time_to_cpa = self._calculate_cpa(pos, vel)
+        dist = float(np.linalg.norm(pos - self.protected_point))
+        return {
+            'time_to_impact': tti,
+            'time_to_cpa': float(time_to_cpa),
+            'closest_approach_m': float(cpa_dist),
+            'engagement_range': float(self.engagement_range_m),
+            'target_range_m': dist,
+            'in_engagement_zone': dist <= self.engagement_range_m,
+        }
     
     def assess_track(
         self,

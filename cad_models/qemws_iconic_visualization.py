@@ -29,7 +29,7 @@ class SVGGenerator:
         else:
             grad = f'<linearGradient id="{id}" x1="0%" y1="0%" x2="100%" y2="0%">'
         
-        for i, (color, offset) in enumerate(colors):
+        for color, offset in colors:
             grad += f'<stop offset="{offset}%" style="stop-color:{color}"/>'
         grad += '</linearGradient>'
         self.defs.append(grad)
@@ -143,10 +143,10 @@ def create_system_architecture_diagram():
     svg.rect(0, 0, 1200, 900, fill="url(#bg_grad)")
     
     # Title
-    svg.text(600, 50, "QEMWS - QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM", 
-             font_size=28, fill="#00d4ff", anchor="middle", weight="bold")
-    svg.text(600, 85, "Revolutionary Shape-Detection Defense Technology", 
-             font_size=16, fill="#88aacc", anchor="middle")
+    svg.text(600, 38, "QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM", 
+             font_size=23, fill="#00d4ff", anchor="middle", weight="bold")
+    svg.text(600, 65, "Non-Cryogenic Room-Temperature Diamond-NV Observer-Effect Sensor", 
+             font_size=14, fill="#88aacc", anchor="middle")
     
     # ========== VEHICLE BASE ==========
     # Wheels
@@ -161,7 +161,6 @@ def create_system_architecture_diagram():
     
     # ========== QUANTUM PHOTON ARRAY (center-right) ==========
     array_x = 750
-    array_y = 400
     
     # Tower base
     svg.rect(array_x - 40, 580, 80, 100, fill="#4a4a5a", stroke="#6a6a7a", stroke_width=2)
@@ -191,9 +190,9 @@ def create_system_architecture_diagram():
         svg.line(array_x, 200, x2, y2, stroke="#00d4ff", stroke_width=1, 
                 dash="5,5", opacity=0.5)
     
-    # Label
-    svg.text(array_x, 140, "QUANTUM PHOTON", font_size=12, fill="#00ffff", anchor="middle", weight="bold")
-    svg.text(array_x, 155, "EMITTER ARRAY", font_size=12, fill="#00ffff", anchor="middle", weight="bold")
+    # Label (positioned cleanly right of core above chassis)
+    svg.text(array_x + 75, 138, "QUANTUM PHOTON", font_size=12, fill="#00ffff", anchor="middle", weight="bold")
+    svg.text(array_x + 75, 153, "EMITTER ARRAY", font_size=12, fill="#00ffff", anchor="middle", weight="bold")
     
     # ========== METAMATERIAL LENS (center-left) ==========
     lens_x = 400
@@ -226,8 +225,8 @@ def create_system_architecture_diagram():
                 dash="3,3", opacity=0.6)
     
     # Label
-    svg.text(lens_x, 250, "METAMATERIAL LENS", font_size=12, fill="#aa88ff", anchor="middle", weight="bold")
-    svg.text(lens_x, 265, "CAPTURE SYSTEM", font_size=12, fill="#aa88ff", anchor="middle", weight="bold")
+    svg.text(lens_x, 262, "DIAMOND-NV WR-90", font_size=12, fill="#aa88ff", anchor="middle", weight="bold")
+    svg.text(lens_x, 277, "QTNSD CAVITY", font_size=12, fill="#aa88ff", anchor="middle", weight="bold")
     
     # ========== DEFENSENET COMMAND CENTER (left) ==========
     cmd_x = 200
@@ -274,13 +273,14 @@ def create_system_architecture_diagram():
     svg.text(proc_x, proc_y + 75, "3D RECONSTRUCTION", font_size=10, fill="#6688aa", anchor="middle")
     
     # ========== DATA FLOW ARROWS ==========
-    # Photon Array → Targets (bidirectional)
-    svg.text(880, 200, "Photons → Target", font_size=10, fill="#00d4ff", anchor="start")
+    # Photon Array → Target (directed entanglement channel)
+    svg.line(730, 190, 588, 146, stroke="#00d4ff", stroke_width=2, dash="5,3")
+    svg.text(662, 160, "Photons → Target", font_size=10, fill="#00d4ff", anchor="start")
     
-    # Targets → Lens
-    svg.path("M 350 180 Q 350 120 400 120 L 550 120 Q 600 120 600 180",
+    # Target → Diamond-NV Receiver (observer-effect state collapse, clear of labels)
+    svg.path("M 518 136 Q 405 112 400 242",
             stroke="#00ffaa", stroke_width=2, fill="none")
-    svg.text(475, 110, "Reflected Photons", font_size=10, fill="#00ffaa", anchor="middle")
+    svg.text(432, 108, "Observer-Effect Collapse", font_size=10, fill="#00ffaa", anchor="middle")
     
     # Lens → Processor
     svg.line(520, lens_y, proc_x - 60, proc_y + 30, stroke="#aa88ff", stroke_width=2, dash="5,3")
@@ -296,8 +296,8 @@ def create_system_architecture_diagram():
     svg.text(80, 595, "COMMAND", font_size=12, fill="#ff8800", anchor="start", weight="bold")
     
     # ========== AIRCRAFT TARGET (top) ==========
-    target_x = 600
-    target_y = 100
+    target_x = 552
+    target_y = 136
     
     # Aircraft silhouette
     svg.polygon([(target_x - 30, target_y + 10), (target_x, target_y - 20), 
@@ -315,20 +315,20 @@ def create_system_architecture_diagram():
     
     svg.text(target_x, target_y + 45, "TARGET: Metal Body Detected", font_size=11, 
             fill="#ff8866", anchor="middle", weight="bold")
-    svg.text(target_x, target_y + 58, "Shape captured via photon interaction", 
+    svg.text(target_x, target_y + 58, "State collapse via quantum perturbation", 
             font_size=9, fill="#aabbcc", anchor="middle")
     
     # ========== KEY INNOVATION BOX ==========
     svg.rect(20, 780, 350, 100, fill="#1a2840", stroke="#00d4ff", stroke_width=2, rx=5)
     svg.text(195, 805, "KEY INNOVATION", font_size=14, fill="#00d4ff", anchor="middle", weight="bold")
-    svg.text(30, 830, "• Photons hit metal → reflect/refract/absorb", font_size=11, fill="#ccddee")
-    svg.text(30, 848, "• Captures ACTUAL SHAPE (not just blip)", font_size=11, fill="#ccddee")
+    svg.text(30, 830, "• Zero return required → observer-effect collapse", font_size=11, fill="#ccddee")
+    svg.text(30, 848, "• Holographic QTNSD profile (300 K Diamond-NV)", font_size=11, fill="#ccddee")
     svg.text(30, 866, "• DefenseNet AI predicts enemy strategy", font_size=11, fill="#ccddee")
     
     # ========== SPECS BOX ==========
     svg.rect(830, 780, 350, 100, fill="#1a2840", stroke="#88ff88", stroke_width=2, rx=5)
     svg.text(1005, 805, "SYSTEM SPECIFICATIONS", font_size=14, fill="#88ff88", anchor="middle", weight="bold")
-    svg.text(840, 830, "• Range: 600+ km (quantum-enhanced)", font_size=11, fill="#ccddee")
+    svg.text(840, 830, "• Tactical Lock: 6.54 ms QTNSD (50 km X-band)", font_size=11, fill="#ccddee")
     svg.text(840, 848, "• Shape Resolution: Sub-meter accuracy", font_size=11, fill="#ccddee")
     svg.text(840, 866, "• DefenseNet Accuracy: 91-95%", font_size=11, fill="#ccddee")
     
@@ -397,7 +397,7 @@ def create_comparison_diagram():
     # Advantages
     svg.text(750, 510, "✓ Captures full 3D SHAPE", font_size=12, fill="#00ff88", anchor="middle")
     svg.text(750, 530, "✓ Identifies aircraft type from shape", font_size=12, fill="#00ff88", anchor="middle")
-    svg.text(750, 550, "✓ Detects stealth (photon interaction)", font_size=12, fill="#00ff88", anchor="middle")
+    svg.text(750, 550, "✓ Detects stealth (observer-effect collapse)", font_size=12, fill="#00ff88", anchor="middle")
     
     # VS divider
     svg.circle(500, 350, 30, fill="#ffffff", stroke="#000000", stroke_width=2)
@@ -416,15 +416,15 @@ def create_dataflow_diagram():
     svg.rect(0, 0, 1200, 700, fill="#0d1520")
     
     # Title
-    svg.text(600, 40, "QEMWS DATA FLOW: From Photon to Intercept Command", 
-            font_size=22, fill="#00d4ff", anchor="middle", weight="bold")
+    svg.text(600, 40, "QEMWS DATA FLOW: Observer-Effect Collapse to Intercept Command", 
+            font_size=21, fill="#00d4ff", anchor="middle", weight="bold")
     
     # Flow boxes
     boxes = [
-        (100, 150, "1. PHOTON\nEMISSION", "#00aaff", "Quantum entangled\nphotons released"),
-        (300, 150, "2. TARGET\nINTERACTION", "#ffaa00", "Photons hit metal\n→ reflect/refract"),
-        (500, 150, "3. LENS\nCAPTURE", "#aa00ff", "Metamaterial lens\ncaptures pattern"),
-        (700, 150, "4. SHAPE\nRECONSTRUCT", "#00ffaa", "3D shape built\nfrom photon data"),
+        (100, 150, "1. PHOTON\nEMISSION", "#00aaff", "532 nm pumped\nentangled pairs"),
+        (300, 150, "2. OBSERVER\nPERTURBATION", "#ffaa00", "Target triggers\nwavefunction collapse"),
+        (500, 150, "3. DIAMOND-NV\nCAVITY", "#aa00ff", "300 K WR-90\nQTNSD readout"),
+        (700, 150, "4. HOLOGRAPHIC\nSHAPE", "#00ffaa", "3D silhouette built\nfrom collapse data"),
         (900, 150, "5. DEFENSENET\nANALYSIS", "#ff0088", "GNN identifies\nthreat network"),
         (1100, 150, "6. INTERCEPT\nCOMMAND", "#ff4400", "Optimal response\ncommanded"),
     ]
@@ -451,15 +451,15 @@ def create_dataflow_diagram():
     # Detailed process boxes below
     process_y = 350
     svg.rect(50, process_y, 350, 280, fill="#1a2535", stroke="#00aaff", stroke_width=2, rx=5)
-    svg.text(225, process_y + 25, "QUANTUM PHOTON PHYSICS", font_size=14, fill="#00aaff", anchor="middle", weight="bold")
-    svg.text(60, process_y + 55, "• Photons pass through non-metal (stealth coating)", font_size=11, fill="#ccddee")
-    svg.text(60, process_y + 75, "• Photons interact with metal (fuselage, wings)", font_size=11, fill="#ccddee")
-    svg.text(60, process_y + 95, "• Interaction points reveal the SHAPE", font_size=11, fill="#ccddee")
-    svg.text(60, process_y + 115, "• Even 'stealth' aircraft have metal internals", font_size=11, fill="#ccddee")
-    svg.text(60, process_y + 145, "Detection modes:", font_size=12, fill="#00aaff", weight="bold")
-    svg.text(60, process_y + 165, "  → Reflection: Surfaces facing emitter", font_size=10, fill="#88aacc")
-    svg.text(60, process_y + 185, "  → Refraction: Edge/curve interactions", font_size=10, fill="#88aacc")
-    svg.text(60, process_y + 205, "  → Absorption: Material identification", font_size=10, fill="#88aacc")
+    svg.text(225, process_y + 25, "OBSERVER-EFFECT PHYSICS", font_size=14, fill="#00aaff", anchor="middle", weight="bold")
+    svg.text(60, process_y + 55, "• Entangled signal probes stealth airframe", font_size=11, fill="#ccddee")
+    svg.text(60, process_y + 75, "• Any interaction collapses retained idler state", font_size=11, fill="#ccddee")
+    svg.text(60, process_y + 95, "• Coherence drop ΔP scales with target bounds", font_size=11, fill="#ccddee")
+    svg.text(60, process_y + 115, "• Immunity to RAM coatings (no return needed)", font_size=11, fill="#ccddee")
+    svg.text(60, process_y + 145, "Detection mechanisms:", font_size=12, fill="#00aaff", weight="bold")
+    svg.text(60, process_y + 165, "  → Purity Drop (Tr[ρ²]): Coherence loss readout", font_size=10, fill="#88aacc")
+    svg.text(60, process_y + 185, "  → QTNSD Gain: Phase-sensitive NV squeezing", font_size=10, fill="#88aacc")
+    svg.text(60, process_y + 205, "  → Diamond-NV Cavities: Room-temp (300 K) ops", font_size=10, fill="#88aacc")
     
     svg.rect(425, process_y, 350, 280, fill="#1a2535", stroke="#00ffaa", stroke_width=2, rx=5)
     svg.text(600, process_y + 25, "SHAPE RECONSTRUCTION", font_size=14, fill="#00ffaa", anchor="middle", weight="bold")

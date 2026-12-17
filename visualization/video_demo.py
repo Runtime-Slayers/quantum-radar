@@ -109,7 +109,7 @@ class IntroSequence:
         
         # Text content
         self.title = "QEMWS"
-        self.full_title = "Quantum-Enhanced Metamaterial Wave System"
+        self.full_title = "Quantum Electromagnetic Metamaterial Warfare System"
         self.classification = "UNCLASSIFIED // FOR DEMONSTRATION ONLY"
         
         self.features = [
@@ -817,7 +817,7 @@ class QEMWSVideoDemo:
     
     def __init__(self):
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-        pygame.display.set_caption("QEMWS - Quantum Enhanced Metamaterial Wave System")
+        pygame.display.set_caption("QEMWS - Quantum Electromagnetic Metamaterial Warfare System")
         
         self.clock = pygame.time.Clock()
         self.running = True
@@ -878,7 +878,7 @@ class QEMWSVideoDemo:
     def run(self):
         print("\n" + "="*70)
         print("  QEMWS VIDEO DEMONSTRATION")
-        print("  Quantum-Enhanced Metamaterial Wave System")
+        print("  Quantum Electromagnetic Metamaterial Warfare System")
         print("="*70)
         print("\nStarting cinematic demonstration...")
         print("\nControls:")

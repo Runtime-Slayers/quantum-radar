@@ -21,11 +21,22 @@ logger = logging.getLogger("QEMWS.QuantumHW.Execution")
 # Try to import Qiskit
 try:
     from qiskit import QuantumCircuit
-    from qiskit_ibm_runtime import Sampler, Estimator, Options
-    from qiskit.primitives import PrimitiveResult
     QISKIT_AVAILABLE = True
 except ImportError:
     QISKIT_AVAILABLE = False
+
+try:
+    from qiskit_ibm_runtime import Sampler, Estimator, Options
+    from qiskit.primitives import PrimitiveResult
+    IBM_RUNTIME_AVAILABLE = True
+except ImportError:
+    IBM_RUNTIME_AVAILABLE = False
+
+try:
+    from qiskit_aer import AerSimulator
+    AER_AVAILABLE = True
+except ImportError:
+    AER_AVAILABLE = False
 
 
 @dataclass
@@ -67,18 +78,22 @@ class QuantumExecutor:
     
     def __init__(
         self,
-        ibm_service: Any,
-        config: Optional[ExecutionConfig] = None
+        ibm_service: Any = None,
+        config: Optional[ExecutionConfig] = None,
+        use_simulator: bool = False
     ):
         """
         Initialize executor
         
         Args:
-            ibm_service: IBMQuantumService instance
+            ibm_service: IBMQuantumService instance (optional in simulator mode)
             config: Execution configuration
+            use_simulator: Use local Aer simulator when True
         """
         self.ibm_service = ibm_service
+        self.use_simulator = use_simulator or (ibm_service is None)
         self.config = config or ExecutionConfig()
+        self._aer_sim = AerSimulator() if (self.use_simulator and AER_AVAILABLE) else None
         
         # Job tracking
         self._submitted_jobs: Dict[str, Any] = {}
@@ -110,12 +125,39 @@ class QuantumExecutor:
             logger.error("Qiskit not available")
             return None
         
+        shots = shots or self.config.shots
+        
+        if self.use_simulator and self._aer_sim is not None:
+            start_time = time.time()
+            qc = circuit.copy()
+            if qc.num_clbits == 0:
+                qc.measure_all()
+            job = self._aer_sim.run(qc, shots=shots)
+            counts = job.result().get_counts()
+            exec_time = time.time() - start_time
+            job_result = JobResult(
+                job_id=f"aer_{int(start_time * 1000)}",
+                success=True,
+                counts=counts,
+                quasi_probabilities=self._counts_to_probs(counts, shots),
+                execution_time_s=exec_time,
+                shots=shots,
+                backend="aer_simulator"
+            )
+            self._completed_jobs.append(job_result)
+            self._total_jobs += 1
+            self._successful_jobs += 1
+            self._total_shots += shots
+            return job_result
+        
+        if self.ibm_service is None:
+            logger.error("No IBM service configured")
+            return None
+        
         sampler = self.ibm_service.get_sampler()
         if sampler is None:
             logger.error("No sampler available")
             return None
-        
-        shots = shots or self.config.shots
         
         try:
             start_time = time.time()
@@ -161,6 +203,14 @@ class QuantumExecutor:
                 counts={},
                 error_message=str(e)
             )
+
+    def execute(
+        self,
+        circuit: 'QuantumCircuit',
+        shots: Optional[int] = None,
+    ) -> Optional[JobResult]:
+        """Alias for ``execute_circuit``."""
+        return self.execute_circuit(circuit, shots=shots)
     
     def execute_circuits_batch(
         self,
@@ -312,6 +362,21 @@ class QuantumExecutor:
                 coincidences[key] = coincidences.get(key, 0) + count
         
         return coincidences
+
+    def extract_coincidences(
+        self,
+        result_or_counts: Any,
+        signal_bits: Optional[List[int]] = None,
+        idler_bits: Optional[List[int]] = None,
+    ) -> Dict[str, int]:
+        """Extract signal-idler coincidence counts from a ``JobResult`` or counts dict."""
+        if isinstance(result_or_counts, dict):
+            res = JobResult(job_id="counts", success=True, counts=result_or_counts)
+        else:
+            res = result_or_counts
+        sig = [0] if signal_bits is None else signal_bits
+        idl = [1] if idler_bits is None else idler_bits
+        return self.extract_coincidence_counts(res, sig, idl)
     
     def get_statistics(self) -> Dict[str, Any]:
         """Get execution statistics"""

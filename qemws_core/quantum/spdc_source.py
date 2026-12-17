@@ -13,7 +13,7 @@ Nature, 512(7515), 409-412.
 
 import numpy as np
 from dataclasses import dataclass, field
-from typing import Tuple, Optional, Generator, List
+from typing import Tuple, Optional, Generator, List, Union
 from enum import Enum
 import logging
 from datetime import datetime
@@ -124,13 +124,27 @@ class SPDCSource:
     - Correlation reveals target information without detecting idler
     """
     
-    def __init__(self, params: Optional[SPDCParameters] = None, config: Optional[dict] = None):
+    def __init__(
+        self,
+        params: Optional[SPDCParameters] = None,
+        config: Optional[dict] = None,
+        pump_wavelength: Optional[float] = None,
+        signal_wavelength: Optional[float] = None,
+        idler_wavelength: Optional[float] = None,
+        pump_power: Optional[float] = None,
+        crystal_type: Optional[Union[CrystalType, str]] = None,
+    ):
         """
         Initialize SPDC source
         
         Args:
             params: SPDC configuration parameters
             config: System configuration dictionary
+            pump_wavelength: Pump wavelength in meters (or nm if > 1e-3)
+            signal_wavelength: Signal wavelength in meters (or nm if > 1e-3)
+            idler_wavelength: Idler wavelength in meters (or nm if > 1e-3)
+            pump_power: Pump power in Watts (or mW if > 10)
+            crystal_type: Nonlinear crystal type
         """
         self.params = params or SPDCParameters()
         self.config = config or {}
@@ -143,6 +157,52 @@ class SPDCSource:
             self.params.pump_power_mw = qs.get('pump_power_mw', [100, 500])[1]
             self.params.pair_rate_per_sec = qs.get('pair_rate_per_sec', 1e11)
         
+        # Apply explicit keyword overrides
+        if pump_wavelength is not None:
+            if pump_wavelength < 1e-3:
+                self._pump_wavelength_m = float(pump_wavelength)
+                self.params.pump_wavelength_nm = float(pump_wavelength) * 1e9
+            else:
+                self.params.pump_wavelength_nm = float(pump_wavelength)
+                self._pump_wavelength_m = float(pump_wavelength) / 1e9
+        else:
+            self._pump_wavelength_m = self.params.pump_wavelength_nm / 1e9
+        if signal_wavelength is not None:
+            if signal_wavelength < 1e-3:
+                self._signal_wavelength_m = float(signal_wavelength)
+                self.params.signal_wavelength_nm = float(signal_wavelength) * 1e9
+            else:
+                self.params.signal_wavelength_nm = float(signal_wavelength)
+                self._signal_wavelength_m = float(signal_wavelength) / 1e9
+        else:
+            self._signal_wavelength_m = self.params.signal_wavelength_nm / 1e9
+        if idler_wavelength is not None:
+            if idler_wavelength < 1e-3:
+                self._idler_wavelength_m = float(idler_wavelength)
+                self.params.idler_wavelength_nm = float(idler_wavelength) * 1e9
+            else:
+                self.params.idler_wavelength_nm = float(idler_wavelength)
+                self._idler_wavelength_m = float(idler_wavelength) / 1e9
+        else:
+            self._idler_wavelength_m = self.params.idler_wavelength_nm / 1e9
+        if crystal_type is not None:
+            if isinstance(crystal_type, CrystalType):
+                self.params.crystal_type = crystal_type
+            else:
+                try:
+                    self.params.crystal_type = CrystalType[str(crystal_type).upper()]
+                except KeyError:
+                    self.params.crystal_type = CrystalType.BBO
+        if pump_power is not None:
+            if pump_power <= 10.0:
+                self.params.pump_power_mw = float(np.clip(pump_power * 1000.0, 10.0, 2000.0))
+                self._pump_power_w = float(pump_power)
+            else:
+                self.params.pump_power_mw = float(np.clip(pump_power, 10.0, 2000.0))
+                self._pump_power_w = self.params.pump_power_mw / 1000.0
+        else:
+            self._pump_power_w = self.params.pump_power_mw / 1000.0
+        
         # State
         self._pair_counter = 0
         self._active = False
@@ -152,6 +212,22 @@ class SPDCSource:
         self._calculate_phase_matching()
         
         logger.info(f"SPDC source initialized: {self.params.crystal_type.value}")
+    
+    @property
+    def pump_wavelength(self) -> float:
+        return self._pump_wavelength_m
+    
+    @property
+    def signal_wavelength(self) -> float:
+        return self._signal_wavelength_m
+    
+    @property
+    def idler_wavelength(self) -> float:
+        return self._idler_wavelength_m
+    
+    @property
+    def pump_power(self) -> float:
+        return self._pump_power_w
     
     def _calculate_phase_matching(self):
         """Calculate phase matching conditions"""
@@ -290,10 +366,31 @@ class SPDCSource:
         return list(self.generate_pairs(duration))[:n_pairs]
     
     def set_pump_power(self, power_mw: float):
-        """Adjust pump laser power"""
-        self.params.pump_power_mw = np.clip(power_mw, 10, 1000)
+        """Adjust pump laser power (accepts Watts if <=10 or mW if >10)."""
+        if power_mw <= 10.0:
+            self._pump_power_w = float(max(0.01, power_mw))
+            self.params.pump_power_mw = float(np.clip(power_mw * 1000.0, 10, 2000))
+        else:
+            self.params.pump_power_mw = float(np.clip(power_mw, 10, 2000))
+            self._pump_power_w = self.params.pump_power_mw / 1000.0
         self._calculate_phase_matching()
         logger.info(f"Pump power set to {self.params.pump_power_mw} mW")
+    
+    def get_pair_rate(self) -> float:
+        """Get current photon pair generation rate (pairs/sec)."""
+        return float(self._actual_pair_rate)
+    
+    def enable(self) -> bool:
+        """Enable SPDC source."""
+        return self.start()
+    
+    def disable(self):
+        """Disable SPDC source."""
+        self.stop()
+    
+    def is_enabled(self) -> bool:
+        """Check if SPDC source is enabled."""
+        return self._active
     
     def get_statistics(self) -> dict:
         """Get source performance statistics"""

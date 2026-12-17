@@ -312,6 +312,36 @@ class QEMWSCircuits:
         self._circuits: Dict[str, Any] = {}
         logger.info("QEMWS circuit library initialized")
     
+    def create_bell_state(self, state_type: str = 'phi+') -> Optional['QuantumCircuit']:
+        """Create a Bell state circuit."""
+        qc = EntanglementCircuit().create_bell_state(state_type)
+        if qc is not None:
+            self._circuits[f'bell_{state_type}'] = qc
+        return qc
+    
+    def create_ghz_state(self, n_qubits: int = 3) -> Optional['QuantumCircuit']:
+        """Create a GHZ state circuit."""
+        qc = EntanglementCircuit().create_ghz_state(n_qubits)
+        if qc is not None:
+            self._circuits[f'ghz_{n_qubits}'] = qc
+        return qc
+    
+    def create_entanglement_verification(self) -> Optional['QuantumCircuit']:
+        """Create a Bell-CHSH entanglement verification circuit."""
+        if not QISKIT_AVAILABLE:
+            return None
+        qc = QuantumCircuit(2, 2)
+        qc.h(0)
+        qc.cx(0, 1)
+        qc.ry(-np.pi / 4, 1)
+        qc.measure([0, 1], [0, 1])
+        self._circuits['verification'] = qc
+        return qc
+    
+    def create_qpe_circuit(self, n_counting: int = 4) -> Optional['QuantumCircuit']:
+        """Create Quantum Phase Estimation circuit alias."""
+        return self.create_phase_estimation_circuit(n_precision=n_counting)
+    
     def create_imaging_circuit(
         self,
         n_signal_qubits: int = 4,

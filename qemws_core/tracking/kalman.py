@@ -49,8 +49,23 @@ class KalmanFilter:
     Measurement: z[k] = H*x[k] + v, v ~ N(0, R)
     """
     
-    def __init__(self, config: Optional[KalmanConfig] = None):
-        self.config = config or KalmanConfig()
+    def __init__(
+        self,
+        config: Optional[KalmanConfig] = None,
+        dim_x: Optional[int] = None,
+        dim_z: Optional[int] = None,
+    ):
+        if config is None:
+            config = KalmanConfig(
+                state_dim=dim_x if dim_x is not None else 6,
+                measurement_dim=dim_z if dim_z is not None else 3,
+            )
+        else:
+            if dim_x is not None:
+                config.state_dim = int(dim_x)
+            if dim_z is not None:
+                config.measurement_dim = int(dim_z)
+        self.config = config
         
         # State dimensions
         self.n = self.config.state_dim
@@ -73,6 +88,33 @@ class KalmanFilter:
         self._updates = 0
         
         logger.debug(f"Kalman filter initialized: state_dim={self.n}")
+    
+    @property
+    def dim_x(self) -> int:
+        return self.n
+    
+    @property
+    def dim_z(self) -> int:
+        return self.m
+    
+    @property
+    def x(self) -> np.ndarray:
+        return self._x.reshape(-1, 1)
+    
+    @x.setter
+    def x(self, value: np.ndarray):
+        arr = np.asarray(value, dtype=float).flatten()
+        if len(arr) != self.n:
+            raise ValueError(f"Expected state vector of length {self.n}, got {len(arr)}")
+        self._x = arr.copy()
+    
+    @property
+    def P(self) -> np.ndarray:
+        return self._P
+    
+    @P.setter
+    def P(self, value: np.ndarray):
+        self._P = np.asarray(value, dtype=float).copy()
     
     def _setup_default_matrices(self):
         """Setup default system matrices for position-velocity tracking"""
@@ -161,8 +203,9 @@ class KalmanFilter:
         Returns:
             Updated state
         """
+        z_vec = np.asarray(z, dtype=float).flatten()
         # Innovation (measurement residual)
-        y = z - self._H @ self._x
+        y = z_vec - self._H @ self._x
         
         # Innovation covariance
         S = self._H @ self._P @ self._H.T + self._R
@@ -219,8 +262,13 @@ class ExtendedKalmanFilter(KalmanFilter):
     Measurement: z[k] = h(x[k]) + v
     """
     
-    def __init__(self, config: Optional[KalmanConfig] = None):
-        super().__init__(config)
+    def __init__(
+        self,
+        config: Optional[KalmanConfig] = None,
+        dim_x: Optional[int] = None,
+        dim_z: Optional[int] = None,
+    ):
+        super().__init__(config=config, dim_x=dim_x, dim_z=dim_z)
         
         # Nonlinear functions
         self._f = None  # State transition function
@@ -229,6 +277,17 @@ class ExtendedKalmanFilter(KalmanFilter):
         self._jacobian_H = None  # Jacobian of h
         
         logger.debug("Extended Kalman filter initialized")
+    
+    def compute_F_jacobian(self, dt: float = 0.1) -> np.ndarray:
+        """Compute state-transition Jacobian matrix F."""
+        if self._jacobian_F is not None:
+            return self._jacobian_F(self._x, dt)
+        F = self._F.copy()
+        if self.n >= 6:
+            F[0, 3] = dt
+            F[1, 4] = dt
+            F[2, 5] = dt
+        return F
     
     def set_state_function(self, f, jacobian_F):
         """Set nonlinear state transition function"""
@@ -297,8 +356,13 @@ class UnscentedKalmanFilter(KalmanFilter):
     No Jacobian computation required.
     """
     
-    def __init__(self, config: Optional[KalmanConfig] = None):
-        super().__init__(config)
+    def __init__(
+        self,
+        config: Optional[KalmanConfig] = None,
+        dim_x: Optional[int] = None,
+        dim_z: Optional[int] = None,
+    ):
+        super().__init__(config=config, dim_x=dim_x, dim_z=dim_z)
         
         # UKF parameters
         self._alpha = 1e-3  # Spread of sigma points
@@ -313,6 +377,14 @@ class UnscentedKalmanFilter(KalmanFilter):
         self._h = None
         
         logger.debug("Unscented Kalman filter initialized")
+    
+    @property
+    def n_sigma_points(self) -> int:
+        return 2 * self.n + 1
+    
+    def compute_sigma_points(self) -> np.ndarray:
+        """Return sigma points with shape (dim_x, 2*dim_x + 1)."""
+        return self._compute_sigma_points().T
     
     def set_state_function(self, f):
         """Set nonlinear state transition function"""

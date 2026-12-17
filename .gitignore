@@ -37,9 +37,6 @@ env/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# PyCharm
-.idea/
-
 # Unit test / coverage
 htmlcov/
 .tox/
@@ -52,7 +49,16 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 
-# Documentation
+# LaTeX build intermediates
+docs/*.aux
+docs/*.bbl
+docs/*.blg
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.fls
+docs/*.fdb_latexmk
+docs/*.synctex.gz
 docs/_build/
 
 # OS
@@ -60,7 +66,12 @@ docs/_build/
 Thumbs.db
 *.log
 
-# Project specific
+# Editor / agent scratch caches
+.qodo/
+.zencoder/
+.zenflow/
+
+# Generated scratch & test run artifacts
 *.pdf
 *.png
 *.jpg
@@ -70,12 +81,23 @@ Thumbs.db
 output/
 temp/
 logs/
-
-# Quantum simulation outputs
 quantum_results/
 simulation_data/
-
-# Ignore large generated files
+demo_results.json
+validation_report.txt
+validation_results.json
+scenario_results.json
+cad_output/qemws_model*
+cad_output/qemws_antenna.stl
+cad_output/qemws_antenna_fusion360.json
 *.h5
 *.hdf5
 *.nc
+
+# Explicitly track curated publication figures, manuscript PDF, and CAD renders
+!docs/manuscript.pdf
+!docs/figures/
+!docs/figures/*.png
+!docs/figures/*.pdf
+!cad_output/renders/
+!cad_output/renders/*.png

@@ -80,7 +80,9 @@ class BeamSteeringController:
     def __init__(
         self,
         params: Optional[SteeringParameters] = None,
-        config: Optional[dict] = None
+        config: Optional[dict] = None,
+        max_steering_angle: Optional[float] = None,
+        response_time: Optional[float] = None,
     ):
         """
         Initialize beam steering controller
@@ -88,6 +90,8 @@ class BeamSteeringController:
         Args:
             params: Steering parameters
             config: System configuration
+            max_steering_angle: Max scan angle in degrees
+            response_time: Settling response time in seconds
         """
         self.params = params or SteeringParameters()
         self.config = config or {}
@@ -99,6 +103,15 @@ class BeamSteeringController:
                 self.params.beamwidth_deg = ma.get('beamwidth_deg', 0.5)
                 self.params.sidelobe_level_db = ma.get('sidelobe_level_db', -40)
                 self.params.max_azimuth_deg = ma.get('steering_range_deg', 60)
+        
+        if max_steering_angle is not None:
+            self.params.max_azimuth_deg = float(max_steering_angle)
+            self.params.max_elevation_deg = float(max_steering_angle)
+        if response_time is not None:
+            self.params.settling_time_us = float(response_time) * 1e6
+            self._response_time_s = float(response_time)
+        else:
+            self._response_time_s = self.params.settling_time_us * 1e-6
         
         # Current state
         self._current_az = 0.0
@@ -118,6 +131,38 @@ class BeamSteeringController:
         self._scan_index = 0
         
         logger.info(f"Beam steering initialized: ±{self.params.max_azimuth_deg}°")
+    
+    @property
+    def max_steering_angle(self) -> float:
+        return self.params.max_azimuth_deg
+    
+    @property
+    def response_time(self) -> float:
+        return self._response_time_s
+    
+    @property
+    def steering_rate(self) -> float:
+        return self.params.slew_rate_deg_per_sec
+    
+    def set_azimuth(self, azimuth_deg: float):
+        """Set commanded azimuth within steering limits."""
+        self.slew_to(azimuth_deg, self._current_el)
+    
+    def get_azimuth(self) -> float:
+        """Get current azimuth in degrees."""
+        return float(self._current_az)
+    
+    def set_elevation(self, elevation_deg: float):
+        """Set commanded elevation within steering limits."""
+        self.slew_to(self._current_az, elevation_deg)
+    
+    def get_elevation(self) -> float:
+        """Get current elevation in degrees."""
+        return float(self._current_el)
+    
+    def set_steering_rate(self, rate_deg_per_sec: float):
+        """Set electronic steering rate in deg/sec."""
+        self.params.slew_rate_deg_per_sec = float(rate_deg_per_sec)
     
     def initialize(self) -> bool:
         """Initialize beam steering system"""

@@ -556,7 +556,7 @@ class QEMWSLiveDisplay:
         self.width = width
         self.height = height
         self.screen = pygame.display.set_mode((width, height))
-        pygame.display.set_caption("QEMWS - Quantum Enhanced Metamaterial Wave System - LIVE DISPLAY")
+        pygame.display.set_caption("QEMWS - Quantum Electromagnetic Metamaterial Warfare System - LIVE DISPLAY")
         
         # Fonts
         self.font = pygame.font.SysFont('consolas', 16, bold=True)
@@ -643,7 +643,7 @@ class QEMWSLiveDisplay:
         self.screen.fill(BLACK)
         
         # Main title
-        title = self.title_font.render("QEMWS - QUANTUM ENHANCED METAMATERIAL WAVE SYSTEM", True, BRIGHT_GREEN)
+        title = self.title_font.render("QEMWS - QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM", True, BRIGHT_GREEN)
         self.screen.blit(title, (self.width // 2 - title.get_width() // 2, 20))
         
         subtitle = self.font.render("MIL-STD COMPLIANT • LPI/LPD ACTIVE • QUANTUM ADVANTAGE ENABLED", True, DIM_GREEN)

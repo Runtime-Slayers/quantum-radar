@@ -284,7 +284,7 @@ class DocumentaryChapter1_2:
             self.draw_glow_text("QEMWS", (WIDTH // 2, HEIGHT // 2 - 100),
                                Colors.GOLD, self.font_huge)
             sub_alpha = min(1.0, (progress - 0.5) * 2)
-            self.draw_glow_text("QUANTUM-ENHANCED METAMATERIAL WAVE SYSTEM",
+            self.draw_glow_text("QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM",
                                (WIDTH // 2, HEIGHT // 2), Colors.PHOTON_BLUE, 
                                self.font_medium, sub_alpha)
             self.draw_glow_text("A COMPREHENSIVE PHYSICS DOCUMENTARY",

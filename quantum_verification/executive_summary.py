@@ -224,9 +224,9 @@ Generated Verification Files:
       ├── circuit_chsh.png
       └── circuit_ghz.png
 
-  visualizations/
+  visualization/
   ├── professional_visuals.py     - Platform renderings
-  └── Generated Images:
+  └── Generated Images (output/professional_visuals/):
       ├── ship_professional.png
       ├── submarine_professional.png
       ├── fighter_professional.png

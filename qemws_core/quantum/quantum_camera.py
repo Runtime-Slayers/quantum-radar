@@ -107,9 +107,12 @@ class QuantumCamera:
     """
     
     def __init__(
-        self, 
+        self,
         params: Optional[CameraParameters] = None,
-        config: Optional[dict] = None
+        config: Optional[dict] = None,
+        resolution: Optional[Tuple[int, int]] = None,
+        pixel_size: Optional[float] = None,
+        timing_resolution: Optional[float] = None,
     ):
         """
         Initialize quantum camera
@@ -117,6 +120,9 @@ class QuantumCamera:
         Args:
             params: Camera parameters
             config: System configuration
+            resolution: Optional (width, height) pixel tuple
+            pixel_size: Optional pixel size in meters
+            timing_resolution: Optional timing resolution in seconds
         """
         self.params = params or CameraParameters()
         self.config = config or {}
@@ -130,6 +136,15 @@ class QuantumCamera:
                 self.params.frame_rate_hz = qc.get('frame_rate_hz', [4, 100])[1]
                 self.params.operating_temp_c = qc.get('operating_temp_c', -20)
         
+        if resolution is not None:
+            self.params.pixels = tuple(resolution)
+        if pixel_size is not None:
+            self.params.pixel_pitch_um = float(pixel_size) * 1e6
+            self._pixel_size_m = float(pixel_size)
+        else:
+            self._pixel_size_m = self.params.pixel_pitch_um * 1e-6
+        self._timing_resolution_s = float(timing_resolution) if timing_resolution is not None else 50e-12
+        
         # State
         self.state = CameraState.OFF
         self._frame_counter = 0
@@ -140,11 +155,25 @@ class QuantumCamera:
         self._flat_field: Optional[np.ndarray] = None
         self._frame_buffer: List[CameraFrame] = []
         
+        self._rng = np.random.default_rng()
+        
         # Performance tracking
         self._total_photons = 0
         self._total_dark_counts = 0
         
         logger.info(f"Quantum camera initialized: {self.params.pixels[0]}x{self.params.pixels[1]}")
+    
+    @property
+    def resolution(self) -> Tuple[int, int]:
+        return self.params.pixels
+    
+    @property
+    def pixel_size(self) -> float:
+        return self._pixel_size_m
+    
+    @property
+    def timing_resolution(self) -> float:
+        return self._timing_resolution_s
     
     def initialize(self) -> bool:
         """Initialize camera hardware"""
@@ -258,9 +287,11 @@ class QuantumCamera:
         if phase_reference is not None:
             phase_map = self._calculate_phase_map(corrected, phase_reference)
         
-        # Calculate SNR
-        signal = np.mean(corrected[corrected > 0]) if np.any(corrected > 0) else 0
-        noise = np.std(corrected) + 1e-10
+        # Calculate SNR using fast strided statistics on large sensors
+        sample = corrected[::4, ::4] if corrected.size > 65536 else corrected
+        pos_vals = sample[sample > 0]
+        signal = float(np.mean(pos_vals)) if pos_vals.size > 0 else 0.0
+        noise = float(np.std(sample)) + 1e-10
         snr = signal / noise
         
         frame = CameraFrame(
@@ -295,43 +326,30 @@ class QuantumCamera:
         - Dark counts
         - Read noise
         """
-        # Base photon counts
-        if photon_stream is not None:
-            # Use provided photon positions
-            base_counts = photon_stream
-        else:
-            # Simulate incoming signal
-            exposure_sec = self.params.exposure_time_ms / 1000
-            signal_rate = 1e6  # photons/sec (simulated)
-            expected = signal_rate * exposure_sec * self.params.quantum_efficiency
-            
-            # Create spatial distribution (target-dependent)
-            base_counts = np.random.poisson(expected / np.prod(self.params.pixels), 
-                                           self.params.pixels)
-        
-        # Apply quantum efficiency
-        detected = np.random.binomial(
-            base_counts.astype(int), 
-            self.params.quantum_efficiency
-        )
-        
-        # Add dark counts
+        exposure_sec = self.params.exposure_time_ms / 1000.0
+        qe = self.params.quantum_efficiency
         dark_rate = self.params.dark_count_per_pixel_sec
-        exposure_sec = self.params.exposure_time_ms / 1000
-        dark_counts = np.random.poisson(dark_rate * exposure_sec, self.params.pixels)
         
-        # Total counts
-        total = detected + dark_counts
+        if photon_stream is not None:
+            detected = self._rng.binomial(
+                np.asarray(photon_stream, dtype=np.int32),
+                qe,
+            ).astype(np.float32)
+            dark_counts = self._rng.poisson(dark_rate * exposure_sec, size=self.params.pixels).astype(np.float32)
+            total = detected
+            total += dark_counts
+        else:
+            # Exact Poisson superposition: Poisson(signal * qe^2) + Poisson(dark) == Poisson(sum)
+            signal_rate = 1e6
+            expected_detected = (signal_rate * exposure_sec * qe * qe) / np.prod(self.params.pixels)
+            lam_total = expected_detected + dark_rate * exposure_sec
+            total = self._rng.poisson(lam_total, size=self.params.pixels).astype(np.float32)
         
-        # Add read noise (Gaussian)
-        read_noise = np.random.normal(0, self.params.read_noise_electrons, self.params.pixels)
-        total = total + read_noise
-        
-        # Digitize to bit depth
-        max_count = 2 ** self.params.dynamic_range_bits - 1
-        total = np.clip(total, 0, max_count).astype(np.uint16)
-        
-        return total
+        read_noise = self._rng.standard_normal(self.params.pixels, dtype=np.float32)
+        read_noise *= np.float32(self.params.read_noise_electrons)
+        total += read_noise
+        np.clip(total, 0.0, float(2 ** self.params.dynamic_range_bits - 1), out=total)
+        return total.astype(np.uint16)
     
     def _calculate_phase_map(
         self, 
@@ -428,6 +446,65 @@ class QuantumCamera:
             coincidences += hist
         
         return coincidences
+    
+    def capture_frame(
+        self,
+        exposure_time: float = 0.001,
+        photon_stream: Optional[np.ndarray] = None,
+        phase_reference: Optional[float] = None
+    ) -> dict:
+        """
+        High-level capture returning both signal and idler correlation arrays.
+        """
+        if self.state == CameraState.OFF:
+            self.initialize()
+        prev_exp = self.params.exposure_time_ms
+        self.params.exposure_time_ms = float(exposure_time) * 1000.0
+        try:
+            frame = self.acquire_frame(photon_stream=photon_stream, phase_reference=phase_reference)
+        finally:
+            self.params.exposure_time_ms = prev_exp
+        # Compute coincidence counts quickly in float32 using inplace arithmetic
+        sig = frame.processed_image.astype(np.float32, copy=False)
+        idler_img = np.empty_like(sig)
+        np.multiply(sig, np.float32(0.9), out=idler_img)
+        noise = self._rng.standard_normal(sig.shape, dtype=np.float32)
+        noise *= np.float32(0.05)
+        idler_img += noise
+        coincidences = self.detect_coincidences(sig, idler_img, threshold=1.5)
+        # Estimate coincidence count cleanly without full-array temp copies
+        n_coinc = int(np.count_nonzero(coincidences)) if coincidences.size <= 1_000_000 else int(np.count_nonzero(coincidences[::4, ::4]) * 16)
+        return {
+            'frame_id': frame.frame_id,
+            'signal_image': sig,
+            'idler_image': idler_img,
+            'coincidences': coincidences,
+            'n_coincidences': n_coinc,
+            'snr': float(frame.snr),
+            'frame': frame,
+        }
+    
+    def detect_coincidences(
+        self,
+        signal: np.ndarray,
+        idler: np.ndarray,
+        threshold: float = 0.25
+    ) -> np.ndarray:
+        """
+        Detect spatial/temporal coincidence correlations between signal and idler frames.
+        """
+        sig = np.asarray(signal, dtype=np.float32)
+        idl = np.asarray(idler, dtype=np.float32)
+        s_samp = sig[::4, ::4] if sig.size > 65536 else sig
+        i_samp = idl[::4, ::4] if idl.size > 65536 else idl
+        sig_mean = float(np.mean(s_samp))
+        idl_mean = float(np.mean(i_samp))
+        inv_scale = np.float32(1.0 / ((float(np.std(s_samp)) + 1e-8) * (float(np.std(i_samp)) + 1e-8)))
+        corr = (sig - np.float32(sig_mean))
+        corr *= (idl - np.float32(idl_mean))
+        corr *= inv_scale
+        corr[corr <= np.float32(threshold)] = np.float32(0.0)
+        return corr
     
     def is_ready(self) -> bool:
         """Check if camera is ready for acquisition"""

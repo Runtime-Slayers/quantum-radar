@@ -3,10 +3,10 @@ Generate PDF Report: Quantum Observer Effect Discrimination
 Explains how we distinguish measurement-induced collapse from target-induced decoherence
 """
 
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
-import matplotlib.patches as mpatches
 from datetime import datetime
 
 # Set style
@@ -35,8 +35,12 @@ def calculate_entropy(rho):
     eigenvalues = eigenvalues[eigenvalues > 1e-10]
     return -np.sum(eigenvalues * np.log2(eigenvalues + 1e-10))
 
-def generate_pdf_report(filename="Observer_Effect_Discrimination_Report.pdf"):
+def generate_pdf_report(filename=None):
     """Generate comprehensive PDF report"""
+    if filename is None:
+        out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+        os.makedirs(out_dir, exist_ok=True)
+        filename = os.path.join(out_dir, "Observer_Effect_Discrimination_Report.pdf")
     
     with PdfPages(filename) as pdf:
         

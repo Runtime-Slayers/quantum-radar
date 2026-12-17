@@ -19,7 +19,7 @@ import logging
 import time
 import json
 import struct
-from datetime import datetime
+from datetime import datetime, timezone
 
 logger = logging.getLogger("QEMWS.Network.C4ISR")
 
@@ -210,7 +210,7 @@ class C4ISRInterface:
             timestamp=time.time(),
             sequence_num=self._get_next_sequence(),
             payload={
-                'report_time': datetime.utcnow().isoformat()
+                'report_time': datetime.now(timezone.utc).isoformat()
             },
             track_id=track_id,
             position=position,
@@ -237,7 +237,7 @@ class C4ISRInterface:
             payload={
                 'threat_type': threat_type,
                 'tti': time_to_impact,
-                'warning_time': datetime.utcnow().isoformat()
+                'warning_time': datetime.now(timezone.utc).isoformat()
             },
             track_id=track_id,
             position=position,

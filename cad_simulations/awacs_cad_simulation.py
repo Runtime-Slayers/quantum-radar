@@ -6,9 +6,7 @@ Interactive 3D visualization of QEMWS integration on A-50 / IL-76 platform
 
 import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-import matplotlib.patches as mpatches
 
 class AEWCADSimulation:
     def __init__(self):
@@ -270,7 +268,7 @@ class AEWCADSimulation:
             (15, 0, 2.0, 270),      # Top aft
         ]
         
-        for x, y, z, angle in array_positions:
+        for x, y, z, _angle in array_positions:
             # Array panel (1.2m x 0.6m scaled)
             panel_w = 0.6
             panel_h = 0.3
@@ -315,8 +313,10 @@ class AEWCADSimulation:
                 self.ax.plot([x, end_x], [y, end_y], [z, end_z],
                            color='#00ff00', alpha=0.15, linewidth=1)
         
-        # Label
-        self.ax.text(10, 3.5, 0.5, 'QEMWS\nARRAY', 
+        # Label elevated and offset right of Phalcon radome with leader line
+        self.ax.plot([10, 8], [0, 6.2], [3.6, 4.8],
+                    color='#ffd700', linestyle=':', linewidth=1.1, alpha=0.85)
+        self.ax.text(8, 6.8, 5.0, 'QEMWS\nARRAY', 
                     color='#ffd700', fontsize=10, ha='center', fontweight='bold')
     
     def draw_coverage_diagram(self):
@@ -362,46 +362,52 @@ class AEWCADSimulation:
         enemy_x = -15
         enemy_y = 3
         self.ax2.scatter([enemy_x], [enemy_y], color='red', s=100, marker='>', zorder=10)
-        self.ax2.text(enemy_x, enemy_y + 1.5, 'ENEMY\n(ECM ON)', 
-                     color='red', fontsize=8, ha='center')
+        self.ax2.text(enemy_x - 2.0, enemy_y - 1.6, 'ENEMY\n(ECM ON)', 
+                     color='red', fontsize=8, ha='right', va='top',
+                     bbox=dict(boxstyle='round,pad=0.2', facecolor='#0a1a2e', edgecolor='none', alpha=0.84))
         
         # ECM jamming cone
         jam_theta = np.linspace(np.pi/3, 2*np.pi/3, 20)
-        jam_range = 12
+        jam_range = 10.5
         jam_x = enemy_x + jam_range * np.cos(jam_theta)
         jam_y = enemy_y + jam_range * np.sin(jam_theta)
         self.ax2.fill(np.append(jam_x, enemy_x), np.append(jam_y, enemy_y), 
-                     color='#ff8800', alpha=0.3)
-        self.ax2.text(enemy_x + 5, enemy_y + 8, 'ECM\nJAMMING', 
-                     color='#ff8800', fontsize=8, ha='center')
+                     color='#ff8800', alpha=0.25)
+        self.ax2.text(enemy_x - 0.5, enemy_y + 11.2, 'ECM\nJAMMING', 
+                     color='#ff8800', fontsize=8, ha='center',
+                     bbox=dict(boxstyle='round,pad=0.18', facecolor='#0a1a2e', edgecolor='none', alpha=0.82))
         
         # Detection lines
         # Radar blocked by ECM
         self.ax2.plot([0, enemy_x + 3], [aircraft_alt, enemy_y + 2], 
-                     color='#ff4444', linewidth=1, linestyle=':', alpha=0.5)
-        self.ax2.text(-5, 7, 'RADAR\nJAMMED', color='#ff4444', fontsize=7, ha='center')
+                     color='#ff4444', linewidth=1, linestyle=':', alpha=0.6)
+        self.ax2.text(-4.8, 5.6, 'RADAR\nJAMMED', color='#ff4444', fontsize=7.5, ha='center',
+                     bbox=dict(boxstyle='round,pad=0.18', facecolor='#0a1a2e', edgecolor='none', alpha=0.84))
         
         # QEMWS sees through
         self.ax2.plot([0, enemy_x], [aircraft_alt, enemy_y], 
                      color='#00ff00', linewidth=2)
-        self.ax2.text(-8, 5, 'QEMWS\nTRACKS', color='#00ff00', fontsize=7, ha='center')
+        self.ax2.text(-8.6, 3.6, 'QEMWS\nTRACKS', color='#00ff00', fontsize=7.5, ha='center',
+                     bbox=dict(boxstyle='round,pad=0.18', facecolor='#0a1a2e', edgecolor='none', alpha=0.84))
         
         # Friendly aircraft
         friendly_x = 10
         friendly_y = 5
         self.ax2.scatter([friendly_x], [friendly_y], color='cyan', s=100, marker='^', zorder=10)
-        self.ax2.text(friendly_x, friendly_y + 1.5, 'FRIENDLY\n(IFF OK)', 
+        self.ax2.text(friendly_x, friendly_y - 2.2, 'FRIENDLY\n(IFF OK)', 
                      color='cyan', fontsize=8, ha='center')
         
         # S-400 battery on ground
         self.ax2.scatter([5], [-3], color='#ffd700', s=150, marker='s', zorder=10)
-        self.ax2.text(5, -5, 'S-400\n(QEMWS DATA)', color='#ffd700', fontsize=8, ha='center')
+        self.ax2.text(5, -6.5, 'S-400\n(QEMWS DATA)', color='#ffd700', fontsize=8, ha='center')
         
         # Data link
         self.ax2.plot([0, 5], [aircraft_alt, -3], color='#ffd700', 
                      linewidth=1, linestyle='-.', alpha=0.7)
         
-        # Specifications
+        # Framed specifications card on right (clear of 30 km coverage arc)
+        self.ax2.add_patch(plt.Rectangle((22.0, -5.0), 21.0, 21.0,
+                                         facecolor='#0f2238', edgecolor='#2a4a6a', linewidth=1.2, alpha=0.92, zorder=5))
         specs = [
             "A-50EI PHALCON + QEMWS:",
             "",
@@ -410,33 +416,33 @@ class AEWCADSimulation:
             "  Tracks: 100 targets",
             "  VULNERABLE TO ECM",
             "",
-            "QEMWS ARRAYS:",
-            "  Range: 600+ km",
-            "  Coverage: 360 deg",
-            "  ECM IMMUNE",
+            "QEMWS ARRAYS (300 K):",
+            "  Ref: 50 km X-band (700 W)",
+            "  Scale: P^1/4 power-law",
+            "  ECM IMMUNE (QTNSD)",
             "",
             "COMBINED CAPABILITY:",
-            "  - True target ID",
-            "  - See through jamming",
+            "  - Holographic ID",
+            "  - Jamming penetration",
             "  - Quantum IFF",
-            "  - Guide S-400 missiles"
+            "  - Photonic Bus handoff"
         ]
         
         for i, spec in enumerate(specs):
             if 'VULNERABLE' in spec:
-                color = 'red'
+                color = '#ff5555'
             elif 'IMMUNE' in spec or 'QEMWS' in spec:
-                color = '#00ff00'
+                color = '#00ff88'
             elif ':' in spec:
                 color = 'cyan'
             else:
                 color = 'white'
-            self.ax2.text(20, 12 - i * 0.9, spec, color=color, fontsize=7)
+            self.ax2.text(23.0, 14.5 - i * 1.12, spec, color=color, fontsize=7.2, zorder=6)
         
-        self.ax2.set_xlim(-30, 35)
-        self.ax2.set_ylim(-8, 20)
+        self.ax2.set_xlim(-29, 44.5)
+        self.ax2.set_ylim(-8.5, 22)
         self.ax2.set_aspect('equal')
-        self.ax2.legend(loc='upper left', fontsize=8)
+        self.ax2.legend(loc='upper left', fontsize=8, framealpha=0.85, facecolor='#0a1a2e', edgecolor='#2a4a6a')
         self.ax2.set_title('OPERATIONAL COVERAGE - ECM IMMUNITY', 
                           color='white', fontsize=12, fontweight='bold')
         self.ax2.axis('off')
@@ -457,9 +463,9 @@ class AEWCADSimulation:
         self.ax.zaxis.pane.fill = False
         
         self.ax.set_title('QEMWS AEW&C INTEGRATION - 3D CAD VIEW\nA-50EI Phalcon (IL-76 based)', 
-                         color='white', fontsize=14, fontweight='bold', pad=20)
+                         color='white', fontsize=12, fontweight='bold', pad=8)
     
-    def run(self):
+    def run(self, save_path=None, show=True):
         """Run simulation"""
         self.draw_fuselage()
         self.draw_wings()
@@ -472,34 +478,36 @@ class AEWCADSimulation:
         
         self.ax.view_init(elev=20, azim=45)
         
-        plt.tight_layout()
         plt.suptitle('QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM (QEMWS)\nAEW&C INTEGRATION - AIRBORNE EARLY WARNING', 
-                    color='#ffd700', fontsize=16, fontweight='bold', y=0.98)
+                    color='#ffd700', fontsize=15, fontweight='bold', y=0.98)
+        plt.tight_layout(rect=[0.075, 0.02, 0.98, 0.90])
         
-        plt.show()
+        if save_path:
+            plt.savefig(save_path, dpi=180, bbox_inches='tight', pad_inches=0.25, facecolor=self.fig.get_facecolor())
+        if show and not save_path:
+            plt.show()
+        else:
+            plt.close(self.fig)
 
 
 def main():
+    import argparse
+    import os
+    parser = argparse.ArgumentParser(description="QEMWS AEW&C CAD Simulation")
+    parser.add_argument("--save", default=None, help="Save render PNG and exit headless")
+    args, _ = parser.parse_known_args()
+    headless = bool(args.save or os.environ.get("QEMWS_HEADLESS"))
+    save_path = args.save or (os.path.join(os.path.dirname(os.path.dirname(__file__)), "cad_output", "renders", "sim_awacs.png") if headless else None)
+
     print()
     print("=" * 70)
     print("  QEMWS AEW&C (AIRBORNE EARLY WARNING) CAD SIMULATION")
     print("  Platform: A-50EI Phalcon (IL-76 based)")
     print("=" * 70)
     print()
-    print("  Loading 3D CAD model...")
-    print("  - IL-76 airframe")
-    print("  - Phalcon radar rotodome")
-    print("  - QEMWS conformal arrays")
-    print("  - Coverage diagram")
-    print()
-    print("  Controls:")
-    print("  - Left mouse: Rotate view")
-    print("  - Right mouse: Zoom")
-    print("  - Middle mouse: Pan")
-    print()
     
     sim = AEWCADSimulation()
-    sim.run()
+    sim.run(save_path=save_path, show=not headless)
 
 
 if __name__ == "__main__":

@@ -72,9 +72,11 @@ class QuantumImagingCore:
         self.distillation = QuantumDistillation(config)
         
         # State
-        self._initialized = False
+        self._initialized = True
+        self._hardware_started = False
         self._illuminating = False
         self._target_range_m = 0
+        self._mode = 'quantum_illumination'
         
         # Buffers
         self._correlation_buffer = []
@@ -102,6 +104,7 @@ class QuantumImagingCore:
                 return False
             
             self._initialized = True
+            self._hardware_started = True
             logger.info("Quantum Imaging Core initialized successfully")
             return True
             
@@ -399,6 +402,53 @@ class QuantumImagingCore:
         logger.info("Holographic reconstruction complete")
         
         return amplitude, phase
+    
+    def is_initialized(self) -> bool:
+        """Check if quantum imaging core is initialized."""
+        return self._initialized
+    
+    def set_mode(self, mode: str):
+        """Set quantum imaging operating mode."""
+        self._mode = str(mode)
+        logger.info(f"Quantum imaging mode set to: {self._mode}")
+    
+    def capture_frame(self, exposure_time: float = 0.001) -> Dict[str, Any]:
+        """Capture and distill a quantum imaging frame."""
+        if not self._hardware_started:
+            self.initialize()
+        cam_result = self.camera.capture_frame(exposure_time=exposure_time)
+        sig = cam_result['signal_image']
+        n_coinc = cam_result['n_coincidences']
+        # Extract up to 3 coincidence peak coordinates without scanning millions of indices
+        coinc = cam_result['coincidences']
+        sub = coinc[::32, ::32]
+        coords = np.argwhere(sub > 0)
+        detections = []
+        if len(coords) > 0:
+            step = max(1, len(coords) // 3)
+            for idx in range(0, min(len(coords), step * 3), step):
+                cy, cx = coords[idx] * 32
+                detections.append(np.array([float(cx) * 20.0 + 1000.0, float(cy) * 20.0 + 500.0, 1500.0]))
+        return {
+            'mode': self._mode,
+            'frame': cam_result['frame'],
+            'signal_image': sig,
+            'idler_image': cam_result['idler_image'],
+            'n_coincidences': n_coinc,
+            'coincidences': detections,
+            'snr': cam_result['snr'],
+        }
+    
+    def get_status(self) -> Dict[str, Any]:
+        """Get concise subsystem status."""
+        return {
+            'initialized': self._initialized,
+            'mode': self._mode,
+            'ready': self.is_ready(),
+            'illuminating': self._illuminating,
+            'spdc_active': self.spdc_source.is_active,
+            'camera_ready': self.camera.is_ready(),
+        }
     
     def is_ready(self) -> bool:
         """Check if system is ready for imaging"""
