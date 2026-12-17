@@ -45,8 +45,8 @@ def test_s4_700w_multi_domain_power_tree():
     assert 0.5 < buses["naval_mil_std_1399_440vac_60hz"]["line_current_rms_a"] < 2.0
 
 
-def test_s4_skidl_generates_all_four_kicad_netlists():
-    netlists = schematics.generate_all_netlists(STAGE_DIR / "netlists")
+def test_s4_skidl_generates_all_four_kicad_netlists(tmp_path):
+    netlists = schematics.generate_all_netlists(tmp_path)
     assert set(netlists.keys()) == {
         "rf_frontend",
         "rfsoc_carrier",
