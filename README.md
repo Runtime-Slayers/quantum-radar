@@ -243,6 +243,15 @@ python tests/test_platform_classification.py
 python tests/benchmark_latency.py
 ```
 
+### 5. Run Full-Stack Chip-to-Platform Hardware Audit (Stages S0–S7)
+
+```bash
+# Execute S0-S6 deterministic verifiers (link budget, Verilator/Yosys/ngspice, RFSoC DSP, scikit-rf EM, SKiDL/BOM, build123d+Gmsh FEM, platform ICDs)
+python hardware/07_system_verification/run_full_hardware_audit.py
+```
+
+See [`hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md`](hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md) for full S0–S7 specifications and traceability.
+
 ---
 
 ## Repository Structure
@@ -255,6 +264,7 @@ quantum-radar/
 │   ├── tracking/                 # EKF/UKF Kalman filters, JPDA/MTT multi-target tracker, track fusion, threat engine
 │   ├── quantum_hw/               # Qiskit 2.x / AerSimulator quantum circuits & measurement error mitigation
 │   └── visualization/            # Holographic 3D point cloud display & telemetry dashboard
+├── hardware/                     # Full-stack chip-to-platform hardware architecture (Stages S0-S7; see HARDWARE_ARCHITECTURE_MASTER.md)
 ├── cad_models/                   # OpenCASCADE B-Rep CAD generator (qemws_brep_cad.py), Fusion 360 & Blender scripts
 ├── cad_output/                   # Generated CAD packages: README.md, step/, glb/, stl/, obj/, drawings/, renders/ & web viewer
 ├── cad_simulations/              # Platform integration scenes (Ship, Submarine, Su-30MKI, AWACS, BMD) with --save-all CLI

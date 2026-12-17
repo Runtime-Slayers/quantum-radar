@@ -53,3 +53,27 @@ jobs:
           python demos/demo_ibm_quantum.py
           python main.py --demo
           python run_demo.py
+
+  hardware-architecture:
+    name: Hardware Architecture Audit (S0-S7)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install open-source EDA, HDL, SPICE & Python hardware toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator yosys iverilog ngspice libgl1
+          python -m pip install --upgrade pip
+          pip install -e ".[cad,dev]"
+          pip install scikit-rf skidl qutip gmsh
+
+      - name: Run full S0-S7 hardware architecture audit
+        run: |
+          python qemws_swarm_orchestrator.py --check-env
+          python hardware/07_system_verification/run_full_hardware_audit.py
