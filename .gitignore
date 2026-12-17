@@ -101,3 +101,7 @@ cad_output/qemws_antenna_fusion360.json
 !docs/figures/*.pdf
 !cad_output/renders/
 !cad_output/renders/*.png
+
+# SKiDL auto-generated scratch ERC/library files
+*.erc
+*_sklib.py
