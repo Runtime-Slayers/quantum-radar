@@ -1,0 +1,22 @@
+ref_des,subsystem,part_description,manufacturer,mpn,package,qty,unit_cost_usd,extended_cost_usd,power_budget_w
+U_RFSOC,RFSoC_DSP,Xilinx Zynq UltraScale+ RFSoC 16x16 ADC/DAC,AMD/Xilinx,XCZU49DR-2FFVF1760I,FFVF1760-BGA,1,11850.00,11850.00,92.0
+U_DDR4,RFSoC_DSP,8Gb DDR4 SDRAM 3200MT/s Industrial,Micron,MT40A512M16LY-062E,FBGA-96,4,14.50,58.00,4.5
+U_CLK,RFSoC_DSP,Dual-Loop Jitter Cleaner Clock Synthesizer,Texas Instruments,LMK04828BISQE,WQFN-64,1,24.80,24.80,2.2
+J_QSFP,Photonic_Bus,100GBASE-SR4 QSFP28 Optical Transceiver,Finisar/Coherent,FTLC9558REPM,QSFP28,2,89.00,178.00,7.0
+U_TPX,Photonic_Bus,Timepix3 Hybrid Pixel Detector ASIC,ASI/CERN,Timepix3-Wafer-Assembly,BGA-Module,1,4200.00,4200.00,18.0
+U_LNA,RF_Frontend,X-Band 8-12 GHz Low-Noise Amplifier MMIC,Qorvo,QPA2609,QFN-16_3x3mm,16,38.00,608.00,18.0
+U_PA,RF_Frontend,X-Band 8.5-11 GHz GaN Power Amplifier MMIC,Qorvo,QPA2628D,QFN-24_4x4mm,16,95.00,1520.00,210.0
+U_MIX,RF_Frontend,400 MHz-10 GHz Quadrature I/Q Demodulator,Analog Devices,ADL5380ACPZ-R7,LFCSP-24,4,12.60,50.40,4.0
+U_PLL,RF_Frontend,13.6 GHz Fractional-N Wideband Synthesizer,Analog Devices,ADF5355BCPZ,LFCSP-32,1,28.50,28.50,1.8
+D_VAR,Metasurface,X-Band GaAs Hyperabrupt Tuning Varactor,MACOM,MAVR-000120-1141,0402-FlipChip,256,6.80,1740.80,0.5
+U_DAC,Metasurface,32-Channel 16-Bit Varactor Control DAC,Analog Devices,AD5372ABCZ,LQFP-64,8,64.00,512.00,4.2
+U_VAR_DRV,Metasurface,Low-Noise Precision 36V Op-Amp Driver,Texas Instruments,OPA211AIDR,SOIC-8,32,4.40,140.80,3.5
+D_PUMP,Optical_Pump,532 nm CW DPSS Pump Laser Subsystem,Coherent,OBIS-532nm-LS-Series,OEM-Block,1,3450.00,3450.00,130.0
+U_TEC,Optical_Pump,Monolithic Thermoelectric Cooler Controller,Analog Devices,ADN8834ACPZ-R7,LFCSP-24,2,11.20,22.40,6.0
+U_LD_BUCK,Optical_Pump,4-Switch Synchronous Buck-Boost Controller,Analog Devices,LTC3780EG,SSOP-24,2,14.90,29.80,4.0
+U_SURGE,Power_Mgmt,MIL-STD-704F/1275E Surge Stopper Controller,Analog Devices,LTC4364IDE-1,DFN-14,2,7.10,14.20,1.2
+U_BRICK_48V,Power_Mgmt,320W Isolated 28V-to-48V ChiP DC-DC Brick,Vicor,DCM4623TD2H53E0T00,ChiP-4623,2,215.00,430.00,38.0
+U_BRICK_28V,Power_Mgmt,320W Isolated 28V-to-28V ChiP DC-DC Brick,Vicor,DCM4623TD2H31E0T00,ChiP-4623,2,215.00,430.00,30.8
+PCB_RF,PCB_Stackup,12-Layer Rogers RO4350B + Isola FR408HR Hybrid PCB,Rogers Corp,RO4350B-0100,12L-240x240mm,2,420.00,840.00,0.0
+L_COIL,Helmholtz_Bias,SmCo Recoma-28 Halbach + Cu Trim Coil,Arnold Magnetic,RECOMA-28,Toroid-Assembly,1,680.00,680.00,25.0
+PUMP_COOL,Thermal_Cooling,24V Magnetic-Drive Micro-Gear Coolant Pump,Micropump,GA-T23.PFS.B,Inline-24V,1,390.00,390.00,55.0

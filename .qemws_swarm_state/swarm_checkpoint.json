@@ -30,13 +30,21 @@
       "verifier_cmd": "pytest -q hardware/03_metamaterial_em/test_em_specs.py",
       "verifier_exit_code": 0,
       "completed_utc": "2026-12-17T15:43:29.633065+00:00"
+    },
+    "S4_PCB_POWER_BOM": {
+      "status": "PASS",
+      "mcts_choice": "12L Rogers RO4350B + FR408HR Hybrid Stackup & 700W Vicor DCM Multi-Domain Power Tree",
+      "verifier_cmd": "pytest -q hardware/04_pcb_electronics/test_power_bom.py",
+      "verifier_exit_code": 0,
+      "completed_utc": "2026-12-17T15:45:09.341327+00:00"
     }
   },
   "reflections": [
     "[S0_PHYSICS_BUDGET] Exact Tan et al. +6.02 dB QCB advantage requires low-brightness N_B*N_S << 1 and must obey no-signaling partial trace invariance.",
     "[S1_SILICON_ASIC_MMIC] In ngspice, M is milli (1e-3) not mega (MEG), inoise_spectrum is V/sqrt(Hz), and cfg_frame_len==0 must default to tlast-only framing.",
     "[S2_FPGA_RFSOC_DSP] SystemVerilog self-determined concatenation widths truncate multipliers and non-blocking shift registers add 1-cycle lag unless post-shift wires are evaluated.",
-    "[S3_METAMATERIAL_EM] X-band varactor Q requires Cj0~0.45 pF (not 1.2 pF) so X_C >> Rs=1.2 ohm, and steered array mainlobe width scales as 1/cos(theta0)."
+    "[S3_METAMATERIAL_EM] X-band varactor Q requires Cj0~0.45 pF (not 1.2 pF) so X_C >> Rs=1.2 ohm, and steered array mainlobe width scales as 1/cos(theta0).",
+    "[S4_PCB_POWER_BOM] SKiDL 3.0 uses reset() and Pin.types.PWRIN/PWROUT; 0.523mm trace on 10mil RO4350B hits 50.075 ohm at 10 GHz."
   ],
-  "updated_utc": "2026-12-17T15:43:29.633302+00:00"
+  "updated_utc": "2026-12-17T15:45:09.341573+00:00"
 }

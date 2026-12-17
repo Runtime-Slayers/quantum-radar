@@ -1,0 +1,267 @@
+(export 
+  (version "D")
+  (design
+    (source "test_power_bom.py")
+    (date "12/17/2026 09:15 PM")
+    (tool "SKiDL (3.0.0)")
+    (sheet
+      (number 1)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "..\..\test_power_bom.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value "")))))
+  (components
+    (comp
+      (ref "C1")
+      (value "22uF")
+      (description "")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "LD_12V_C")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+      (libsource
+        (lib "NO_LIB")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "f5862516-45eb-5727-aa14-afedfec1a9f1"))
+    (comp
+      (ref "C2")
+      (value "100nF")
+      (description "")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TEC_5V_C")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+      (libsource
+        (lib "NO_LIB")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "80666449-ccab-5d0b-8a48-a90d0add4908"))
+    (comp
+      (ref "D1")
+      (value "532nm_50W_Module")
+      (description "")
+      (footprint "OptoDevice:Laser_Module_TO220")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "OptoDevice:Laser_Module_TO220")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "D_PUMP")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:233"))
+      (libsource
+        (lib "NO_LIB")
+        (part "LD_532NM_50W"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "1e842e0c-c5f5-5d1a-83c2-35754f72b5ad"))
+    (comp
+      (ref "R1")
+      (value "2.5")
+      (description "")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_TEC_LOAD")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:243"))
+      (libsource
+        (lib "NO_LIB")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "c536657d-d00d-5bd9-bd87-cbc52a2b4947"))
+    (comp
+      (ref "U1")
+      (value "LTC3780EG")
+      (description "")
+      (footprint "Package_SO:SSOP-24")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Package_SO:SSOP-24")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "U_LD_BUCK")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:228"))
+      (libsource
+        (lib "NO_LIB")
+        (part "LTC3780"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "6eb8bd7c-8dfa-5535-9c22-88a9cc9af8bf"))
+    (comp
+      (ref "U2")
+      (value "ADN8834ACPZ")
+      (description "")
+      (footprint "Package_DFN_QFN:LFCSP-24_4x4mm")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Package_DFN_QFN:LFCSP-24_4x4mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "U_TEC")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:237"))
+      (libsource
+        (lib "NO_LIB")
+        (part "ADN8834"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "46a94d06-892a-5e50-933a-78c0152ab144")))
+  (nets
+    (net
+      (code 1)
+      (name "GND")
+      (class "Default")
+      (node
+        (ref "C1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "2")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U2")
+        (pin "2")
+        (pintype "POWER-IN")))
+    (net
+      (code 2)
+      (name "LD_532NM_ANODE")
+      (class "Default")
+      (node
+        (ref "D1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "3")
+        (pintype "OUTPUT")))
+    (net
+      (code 3)
+      (name "TEC_N")
+      (class "Default")
+      (node
+        (ref "R1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "4")
+        (pintype "OUTPUT")))
+    (net
+      (code 4)
+      (name "TEC_P")
+      (class "Default")
+      (node
+        (ref "R1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "3")
+        (pintype "OUTPUT")))
+    (net
+      (code 5)
+      (name "VCC_12V_LD")
+      (class "Default")
+      (node
+        (ref "C1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "1")
+        (pintype "POWER-IN")))
+    (net
+      (code 6)
+      (name "VCC_5V_TEC")
+      (class "Default")
+      (node
+        (ref "C2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "1")
+        (pintype "POWER-IN")))))

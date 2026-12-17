@@ -1,0 +1,55 @@
+{
+  "stackup_name": "QEMWS_12L_RO4350B_FR408HR_Hybrid",
+  "board_thickness_mm": 1.686,
+  "surface_finish": "ENIG",
+  "solder_mask": "Taiyo PSR-4000 (RF keepout over X-band microstrip)",
+  "controlled_impedances": {
+    "L1_microstrip_50ohm": {
+      "layer": "L1_TOP_RF",
+      "ref_plane": "L2_GND1",
+      "dielectric": "Rogers_RO4350B",
+      "er": 3.66,
+      "tan_d": 0.0037,
+      "h_mm": 0.254,
+      "trace_width_mm": 0.523,
+      "copper_thickness_mm": 0.035,
+      "target_z0_ohm": 50.0
+    },
+    "L12_microstrip_50ohm": {
+      "layer": "L12_BOT_RF",
+      "ref_plane": "L11_GND4",
+      "dielectric": "Rogers_RO4350B",
+      "er": 3.66,
+      "tan_d": 0.0037,
+      "h_mm": 0.254,
+      "trace_width_mm": 0.523,
+      "copper_thickness_mm": 0.035,
+      "target_z0_ohm": 50.0
+    },
+    "L5_stripline_100ohm_diff": {
+      "layer": "L5_SIG_HS",
+      "ref_planes": ["L4_GND2", "L6_PWR1"],
+      "dielectric": "Isola_FR408HR",
+      "er": 3.68,
+      "tan_d": 0.0092,
+      "b_mm": 0.360,
+      "trace_width_mm": 0.125,
+      "trace_spacing_mm": 0.150,
+      "target_zdiff_ohm": 100.0
+    }
+  },
+  "layers": [
+    {"idx": 1,  "name": "L1_TOP_RF",      "type": "signal", "copper_oz": 1.0, "thickness_mm": 0.035, "dielectric_below": "Rogers_RO4350B_10mil", "er": 3.66, "dielectric_mm": 0.254},
+    {"idx": 2,  "name": "L2_GND1",        "type": "plane",  "copper_oz": 1.0, "thickness_mm": 0.035, "dielectric_below": "FR408HR_Prepreg",      "er": 3.68, "dielectric_mm": 0.127},
+    {"idx": 3,  "name": "L3_SIG_CTRL",    "type": "signal", "copper_oz": 0.5, "thickness_mm": 0.018, "dielectric_below": "FR408HR_Core",         "er": 3.68, "dielectric_mm": 0.150},
+    {"idx": 4,  "name": "L4_GND2",        "type": "plane",  "copper_oz": 1.0, "thickness_mm": 0.035, "dielectric_below": "FR408HR_Prepreg",      "er": 3.68, "dielectric_mm": 0.162},
+    {"idx": 5,  "name": "L5_SIG_HS",      "type": "signal", "copper_oz": 0.5, "thickness_mm": 0.018, "dielectric_below": "FR408HR_Core",         "er": 3.68, "dielectric_mm": 0.180},
+    {"idx": 6,  "name": "L6_PWR1_48V_5V", "type": "plane",  "copper_oz": 2.0, "thickness_mm": 0.070, "dielectric_below": "FR408HR_Core",         "er": 3.68, "dielectric_mm": 0.150},
+    {"idx": 7,  "name": "L7_PWR2_CORE",   "type": "plane",  "copper_oz": 2.0, "thickness_mm": 0.070, "dielectric_below": "FR408HR_Core",         "er": 3.68, "dielectric_mm": 0.180},
+    {"idx": 8,  "name": "L8_SIG_AXI",     "type": "signal", "copper_oz": 0.5, "thickness_mm": 0.018, "dielectric_below": "FR408HR_Prepreg",      "er": 3.68, "dielectric_mm": 0.162},
+    {"idx": 9,  "name": "L9_GND3",        "type": "plane",  "copper_oz": 1.0, "thickness_mm": 0.035, "dielectric_below": "FR408HR_Core",         "er": 3.68, "dielectric_mm": 0.150},
+    {"idx": 10, "name": "L10_SIG_LOW",   "type": "signal", "copper_oz": 0.5, "thickness_mm": 0.018, "dielectric_below": "FR408HR_Prepreg",      "er": 3.68, "dielectric_mm": 0.127},
+    {"idx": 11, "name": "L11_GND4",      "type": "plane",  "copper_oz": 1.0, "thickness_mm": 0.035, "dielectric_below": "Rogers_RO4350B_10mil", "er": 3.66, "dielectric_mm": 0.254},
+    {"idx": 12, "name": "L12_BOT_RF",    "type": "signal", "copper_oz": 1.0, "thickness_mm": 0.035, "dielectric_below": "Air",                  "er": 1.00, "dielectric_mm": 0.000}
+  ]
+}

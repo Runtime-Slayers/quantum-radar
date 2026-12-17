@@ -1,0 +1,400 @@
+(export 
+  (version "D")
+  (design
+    (source "test_power_bom.py")
+    (date "12/17/2026 09:15 PM")
+    (tool "SKiDL (3.0.0)")
+    (sheet
+      (number 1)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "..\..\test_power_bom.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value "")))))
+  (components
+    (comp
+      (ref "C1")
+      (value "47uF")
+      (description "")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SOC_INT_C")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+      (libsource
+        (lib "NO_LIB")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "00ecf784-4b16-5917-8491-6741a1511dd0"))
+    (comp
+      (ref "C2")
+      (value "100nF")
+      (description "")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SOC_1V8_C")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+      (libsource
+        (lib "NO_LIB")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "6a36ea45-a99b-55a1-a2b8-a774364fcdf5"))
+    (comp
+      (ref "C3")
+      (value "100nF")
+      (description "")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SOC_1V2_C")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+      (libsource
+        (lib "NO_LIB")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "bb10a849-092a-5482-876a-904e58fa3487"))
+    (comp
+      (ref "C4")
+      (value "100nF")
+      (description "")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SOC_3V3_C")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+      (libsource
+        (lib "NO_LIB")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "81bd92d9-e266-5a66-8ae3-9b5750101bf5"))
+    (comp
+      (ref "J1")
+      (value "QSFP28_100G_SR4")
+      (description "")
+      (footprint "Connector_QSFP:QSFP28_Cage")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Connector_QSFP:QSFP28_Cage")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "J_QSFP")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:188"))
+      (libsource
+        (lib "NO_LIB")
+        (part "QSFP28_100G"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "e00d8561-6c92-51ce-bb61-77471694a3aa"))
+    (comp
+      (ref "R1")
+      (value "1k")
+      (description "")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_DDR_ZQ")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:193"))
+      (libsource
+        (lib "NO_LIB")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "bae6494e-3899-501c-bf35-c9c5bab2ceb9"))
+    (comp
+      (ref "U1")
+      (value "XCZU49DR-2FFVF1760I")
+      (description "")
+      (footprint "Package_BGA:FFVF1760")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Package_BGA:FFVF1760")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "U_RFSOC")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:167"))
+      (libsource
+        (lib "NO_LIB")
+        (part "XCZU49DR"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "4f8a83aa-8d4a-585a-91ff-63d4703a82a1"))
+    (comp
+      (ref "U2")
+      (value "LMK04828BISQE")
+      (description "")
+      (footprint "Package_DFN_QFN:WQFN-64_9x9mm")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Package_DFN_QFN:WQFN-64_9x9mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "U_CLK")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:177"))
+      (libsource
+        (lib "NO_LIB")
+        (part "LMK04828B"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "22a03551-73cc-5064-bec7-0590e491b0ce"))
+    (comp
+      (ref "U3")
+      (value "MT40A512M16LY")
+      (description "")
+      (footprint "Package_BGA:FBGA-96")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Package_BGA:FBGA-96")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "U_DDR4")
+        (field
+          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:183"))
+      (libsource
+        (lib "NO_LIB")
+        (part "MT40A512M16"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (tstamps "fb44d69b-e842-5f56-a4ac-73e642eb1687")))
+  (nets
+    (net
+      (code 1)
+      (name "CLK_250M_PL")
+      (class "Default")
+      (node
+        (ref "U1")
+        (pin "5")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "1")
+        (pintype "OUTPUT")))
+    (net
+      (code 2)
+      (name "CLK_2G0_ADC")
+      (class "Default")
+      (node
+        (ref "U1")
+        (pin "6")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "2")
+        (pintype "OUTPUT")))
+    (net
+      (code 3)
+      (name "DDR4_DQ0")
+      (class "Default")
+      (node
+        (ref "R1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "7")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U3")
+        (pin "1")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 4)
+      (name "GND")
+      (class "Default")
+      (node
+        (ref "C1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J1")
+        (pin "3")
+        (pintype "POWER-IN"))
+      (node
+        (ref "R1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "4")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U2")
+        (pin "4")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U3")
+        (pin "3")
+        (pintype "POWER-IN")))
+    (net
+      (code 5)
+      (name "QSFP28_TX0_P")
+      (class "Default")
+      (node
+        (ref "J1")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U1")
+        (pin "8")
+        (pintype "OUTPUT")))
+    (net
+      (code 6)
+      (name "VCCINT_0V85")
+      (class "Default")
+      (node
+        (ref "C1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "1")
+        (pintype "POWER-IN")))
+    (net
+      (code 7)
+      (name "VCC_1V2_DDR")
+      (class "Default")
+      (node
+        (ref "C3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "3")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U3")
+        (pin "2")
+        (pintype "POWER-IN")))
+    (net
+      (code 8)
+      (name "VCC_1V8_ADC")
+      (class "Default")
+      (node
+        (ref "C2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "2")
+        (pintype "POWER-IN")))
+    (net
+      (code 9)
+      (name "VCC_3V3")
+      (class "Default")
+      (node
+        (ref "C4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J1")
+        (pin "2")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U2")
+        (pin "3")
+        (pintype "POWER-IN")))))
