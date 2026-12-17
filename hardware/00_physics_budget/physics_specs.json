@@ -1,0 +1,262 @@
+{
+  "stage": "S0_PHYSICS_BUDGET",
+  "contract": {
+    "frequency_hz": 10000000000.0,
+    "wavelength_m": 0.0299792458,
+    "element_pitch_m": 0.015,
+    "array_rows": 16,
+    "array_cols": 16,
+    "n_elements": 256,
+    "aperture_efficiency": 0.7,
+    "ambient_temp_k": 300.0,
+    "antenna_temp_k": 150.0,
+    "tx_avg_power_w": 100.0,
+    "tx_peak_power_w": 400.0,
+    "duty_cycle": 0.25,
+    "cpi_integration_s": 0.01,
+    "pulse_bw_hz": 100000000.0,
+    "system_loss_db": 3.0,
+    "total_prime_power_w": 700.0,
+    "pod_mass_budget_kg": 72.0
+  },
+  "power_breakdown_w": {
+    "RF_Frontend_256ch_AESA_PA_LNA": 260.0,
+    "Optical_Pump_532nm_Laser": 140.0,
+    "Helmholtz_Bias_Trim_Driver": 25.0,
+    "RFSoC_ZU49DR_QTNSD_DSP": 115.0,
+    "Photonic_Bus_Timepix3_Optics": 35.0,
+    "Cooling_Fans_Pumps_Ancillary": 55.0,
+    "DC_DC_Power_Conversion_Loss": 70.0
+  },
+  "total_power_w": 700.0,
+  "thermal_noise": {
+    "nb_exact_300k_10ghz": 624.5987070121291,
+    "nb_rayleigh_jeans": 625.0985736998273
+  },
+  "receiver_friis_cascade": {
+    "f_rx_linear": 1.8472430302918577,
+    "nf_rx_db": 2.6652403662666355,
+    "t_rec_k": 245.70047878463873,
+    "t_ant_k": 150.0,
+    "t_sys_k": 395.70047878463873,
+    "total_rf_gain_db": 38.8,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Diamond_Radome_And_Feed",
+        "gain_db": -1.2,
+        "nf_db": 1.2,
+        "te_k": 95.477,
+        "cumulative_gain_db": -1.2
+      },
+      {
+        "stage": 2,
+        "name": "XBand_GaAs_LNA_QPA2609",
+        "gain_db": 28.0,
+        "nf_db": 1.4,
+        "te_k": 110.3114,
+        "cumulative_gain_db": 26.8
+      },
+      {
+        "stage": 3,
+        "name": "IQ_Downconverter_Mixer_IF",
+        "gain_db": 12.0,
+        "nf_db": 7.0,
+        "te_k": 1163.443,
+        "cumulative_gain_db": 38.8
+      },
+      {
+        "stage": 4,
+        "name": "RFSoC_ZU49DR_ADC_Stage",
+        "gain_db": 0.0,
+        "nf_db": 18.0,
+        "te_k": 18007.763,
+        "cumulative_gain_db": 38.8
+      }
+    ]
+  },
+  "array_parameters": {
+    "aperture_area_m2": 0.0576,
+    "gain_linear": 563.7531500881975,
+    "gain_dbi": 27.5108898160371,
+    "half_power_beamwidth_deg": 6.341117716625897
+  },
+  "atmospheric_attenuation": {
+    "clear_air_10ghz": {
+      "gamma_clear_db_per_km": 0.0137,
+      "gamma_rain_db_per_km": 0.0,
+      "gamma_total_db_per_km": 0.0137,
+      "gamma_o2_est_db_per_km": 7.955194339246561e-05
+    },
+    "heavy_rain_25mm_hr_10ghz": {
+      "gamma_clear_db_per_km": 0.0137,
+      "gamma_rain_db_per_km": 0.6960508419472354,
+      "gamma_total_db_per_km": 0.7097508419472355,
+      "gamma_o2_est_db_per_km": 7.955194339246561e-05
+    }
+  },
+  "no_signaling_verification": {
+    "no_signaling_holds": true,
+    "rho_i_frobenius_delta": 2.5849394142282115e-26,
+    "rho_si_trace_after_cptp": 0.999999999999058
+  },
+  "quantum_illumination_chernoff": {
+    "ns": 1e-05,
+    "nb": 624.5987070121291,
+    "kappa": 0.01,
+    "s_opt_quantum": 0.5174870477101605,
+    "xi_qcb_exact": 1.5892254180568882e-10,
+    "xi_class_exact": 3.999369014572549e-11,
+    "xi_qcb_asymptotic": 1.601027970076443e-10,
+    "xi_class_asymptotic": 4.002569925191108e-11,
+    "error_exponent_ratio": 3.9736903803230175,
+    "quantum_advantage_db": 5.991940249892739
+  },
+  "quantum_illumination_chernoff_ns_0p01": {
+    "ns": 0.01,
+    "nb": 624.5987070121291,
+    "kappa": 0.01,
+    "s_opt_quantum": 0.5000038420346843,
+    "xi_qcb_exact": 1.3224381576036548e-07,
+    "xi_class_exact": 3.999369014572548e-08,
+    "xi_qcb_asymptotic": 1.601027970076443e-07,
+    "xi_class_asymptotic": 4.0025699251911077e-08,
+    "error_exponent_ratio": 3.3066170007945535,
+    "quantum_advantage_db": 5.193838943167179
+  },
+  "clutter_environments": {
+    "sea_state_4": {
+      "sigma0_db": -32.0,
+      "patch_area_m2": 3319.9269446299963,
+      "clutter_rcs_m2": 2.0947322888519833,
+      "cnr_db": 21.82948463024077
+    },
+    "land_rolling_terrain": {
+      "sigma0_db": -22.0,
+      "patch_area_m2": 3319.9269446299963,
+      "clutter_rcs_m2": 20.94732288851983,
+      "cnr_db": 31.82948463024077
+    }
+  },
+  "classical_aesa_link_scenarios": [
+    {
+      "range_km": 10.0,
+      "rcs_m2": 1.0,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 0.274,
+      "kappa_two_way": 6.773135703103682e-18,
+      "snr_linear": 1239.7665615516491,
+      "snr_db": 30.93339918570287,
+      "detectable_13db_threshold": true
+    },
+    {
+      "range_km": 10.0,
+      "rcs_m2": 0.01,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 0.274,
+      "kappa_two_way": 6.773135703103682e-20,
+      "snr_linear": 12.397665615516491,
+      "snr_db": 10.93339918570287,
+      "detectable_13db_threshold": false
+    },
+    {
+      "range_km": 10.0,
+      "rcs_m2": 0.0001,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 0.274,
+      "kappa_two_way": 6.773135703103682e-22,
+      "snr_linear": 0.1239766561551649,
+      "snr_db": -9.06660081429713,
+      "detectable_13db_threshold": false
+    },
+    {
+      "range_km": 25.0,
+      "rcs_m2": 1.0,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 0.685,
+      "kappa_two_way": 1.5773560733637117e-19,
+      "snr_linear": 28.872200427353587,
+      "snr_db": 14.604798838821365,
+      "detectable_13db_threshold": true
+    },
+    {
+      "range_km": 25.0,
+      "rcs_m2": 0.01,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 0.685,
+      "kappa_two_way": 1.5773560733637119e-21,
+      "snr_linear": 0.2887220042735359,
+      "snr_db": -5.395201161178634,
+      "detectable_13db_threshold": false
+    },
+    {
+      "range_km": 25.0,
+      "rcs_m2": 0.0001,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 0.685,
+      "kappa_two_way": 1.5773560733637118e-23,
+      "snr_linear": 0.002887220042735359,
+      "snr_db": -25.395201161178633,
+      "detectable_13db_threshold": false
+    },
+    {
+      "range_km": 50.0,
+      "rcs_m2": 1.0,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 1.37,
+      "kappa_two_way": 8.419954790821335e-21,
+      "snr_linear": 1.541203197014567,
+      "snr_db": 1.8785990122621177,
+      "detectable_13db_threshold": false
+    },
+    {
+      "range_km": 50.0,
+      "rcs_m2": 0.01,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 1.37,
+      "kappa_two_way": 8.419954790821336e-23,
+      "snr_linear": 0.015412031970145672,
+      "snr_db": -18.121400987737882,
+      "detectable_13db_threshold": false
+    },
+    {
+      "range_km": 50.0,
+      "rcs_m2": 0.0001,
+      "rain_rate_mm_hr": 0.0,
+      "two_way_atm_loss_db": 1.37,
+      "kappa_two_way": 8.419954790821336e-25,
+      "snr_linear": 0.0001541203197014567,
+      "snr_db": -38.12140098773788,
+      "detectable_13db_threshold": false
+    }
+  ],
+  "quantum_source_paths": {
+    "path_a_room_temp_diamond_nv": {
+      "operating_temp_k": 300.0,
+      "zero_field_splitting_ghz": 2.87,
+      "required_bias_field_tesla": 0.2544161412477286,
+      "optical_pump_wavelength_nm": 532.0,
+      "optical_pump_output_w": 50.0,
+      "optical_pump_electrical_w": 140.0,
+      "thermal_photons_per_mode": 624.5987070121291,
+      "entangled_pair_rate_hz": 140000000000.0,
+      "microwave_pair_flux_w": 9.27649821e-13,
+      "quantum_front_end_trl": "TRL 3-4 (experimental NV microwave transduction)",
+      "classical_aesa_rfsoc_trl": "TRL 6-8 (proven GaN PA + ZU49DR RFSoC)",
+      "pod_integration_viable": true,
+      "swap_penalty_kg": 4.2,
+      "notes": "Hybrid cued sensing: 100 W avg classical X-band AESA handles 25-50 km detection; Diamond-NV + QTNSD operates as LPI quantum-correlated discrimination layer without cryogenics."
+    },
+    "path_b_cryogenic_jpa_twpa": {
+      "operating_temp_k": 0.05,
+      "cryocooler_stage_temp_k": 4.0,
+      "thermal_photons_per_mode": 6.783594691135261e-05,
+      "cryocooler_electrical_w": 450.0,
+      "cryocooler_mass_kg": 27.0,
+      "cooldown_time_min": 30.0,
+      "quantum_front_end_trl": "TRL 3 (lab JPA/TWPA + vibration-sensitive ADR)",
+      "pod_integration_viable": false,
+      "notes": "Provides N_B < 1e-3 cavity noise, but 450 W + 27 kg + 30 min cooldown exceeds the 72 kg / 700 W fighter pod SWaP-C envelope; suited only for fixed/large maritime hulls."
+    }
+  }
+}

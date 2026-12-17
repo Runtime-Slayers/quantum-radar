@@ -1,0 +1,18 @@
+{
+  "project": "QEMWS-Hardware-Architecture",
+  "repo": "Runtime-Slayers/quantum-radar",
+  "created_utc": "2026-12-17T15:32:01.282990+00:00",
+  "stages": {
+    "S0_PHYSICS_BUDGET": {
+      "status": "PASS",
+      "mcts_choice": "Hybrid Cued 100W X-band AESA + Path A 300K Diamond-NV",
+      "verifier_cmd": "pytest -q hardware/00_physics_budget/test_link_budget.py",
+      "verifier_exit_code": 0,
+      "completed_utc": "2026-12-17T15:32:01.283019+00:00"
+    }
+  },
+  "reflections": [
+    "[S0_PHYSICS_BUDGET] Exact Tan et al. +6.02 dB QCB advantage requires low-brightness N_B*N_S << 1 and must obey no-signaling partial trace invariance."
+  ],
+  "updated_utc": "2026-12-17T15:32:01.283774+00:00"
+}
