@@ -1,0 +1,95 @@
+{
+  "stage": "S3_METAMATERIAL_EM",
+  "frequency_ghz": 10.0,
+  "unit_cell_pitch_mm": 15.0,
+  "unit_cell_nominal_8v": {
+    "v_bias_v": 8.0,
+    "c_var_pf": 0.12764444150951448,
+    "s11_10ghz_db": -33.45369588483217,
+    "min_s11_db": -59.908987561848484,
+    "min_s11_freq_ghz": 10.06
+  },
+  "varactor_bias_sweep": {
+    "voltages_v": [
+      1.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0
+    ],
+    "phases_deg": [
+      -144.89587081272393,
+      -92.24360381745514,
+      77.18139269836263,
+      117.31106897829423,
+      130.22273537265457,
+      140.32203181192213,
+      144.67667376582827,
+      147.15166347640437
+    ],
+    "unwrapped_phases_deg": [
+      -144.89587081272393,
+      -92.24360381745514,
+      77.18139269836263,
+      117.31106897829423,
+      130.22273537265457,
+      140.32203181192213,
+      144.67667376582827,
+      147.15166347640437
+    ],
+    "phase_agility_deg": 292.0475342891283,
+    "s11_10ghz_db_by_v": [
+      -10.16642940429639,
+      -14.659885259110585,
+      -23.102434370373803,
+      -36.99379892663831,
+      -33.45369588483217,
+      -24.12590890596031,
+      -21.242994488641152,
+      -19.719008613583412
+    ]
+  },
+  "wr90_feed_transition": {
+    "fc_te10_ghz": 6.557140376202975,
+    "fc_te20_ghz": 13.11428075240595,
+    "z_te10_10ghz_ohm": 498.97437630852386,
+    "s11_10ghz_db": -61.5046127089652,
+    "s21_10ghz_db": -0.003933813414773038,
+    "worst_s11_9p5_10p5_db": -28.538333925201936
+  },
+  "array_16x16_patterns": {
+    "broadside_0deg": {
+      "scan_theta_cmd_deg": 0.0,
+      "actual_peak_deg": 0.0,
+      "d_over_lambda": 0.5003461427972281,
+      "grating_lobe_free_limit_deg": 86.9856402173587,
+      "grating_lobe_free_at_60deg": true,
+      "max_sidelobe_db": -30.197626395060844,
+      "scan_loss_db": 0.0,
+      "taper_efficiency": 0.728267452197898
+    },
+    "steered_plus_60deg": {
+      "scan_theta_cmd_deg": 60.0,
+      "actual_peak_deg": 58.30000000000001,
+      "d_over_lambda": 0.5003461427972281,
+      "grating_lobe_free_limit_deg": 86.9856402173587,
+      "grating_lobe_free_at_60deg": true,
+      "max_sidelobe_db": -18.261931269133324,
+      "scan_loss_db": -3.913389943631755,
+      "taper_efficiency": 0.728267452197898
+    },
+    "steered_minus_60deg": {
+      "scan_theta_cmd_deg": -60.0,
+      "actual_peak_deg": -58.3,
+      "d_over_lambda": 0.5003461427972281,
+      "grating_lobe_free_limit_deg": 86.9856402173587,
+      "grating_lobe_free_at_60deg": true,
+      "max_sidelobe_db": -18.26193126913331,
+      "scan_loss_db": -3.913389943631755,
+      "taper_efficiency": 0.728267452197898
+    }
+  }
+}
