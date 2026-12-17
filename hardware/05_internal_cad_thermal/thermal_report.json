@@ -3,94 +3,118 @@
     "ambient_temp_c": -40.0,
     "total_load_w": 700.0,
     "fem_coldplate": {
-      "n_nodes": 701,
-      "n_tetrahedra": 1952,
-      "coldplate_min_temp_c": -32.222222222222285,
-      "coldplate_mean_top_temp_c": -31.02461743180305,
-      "coldplate_max_temp_c": -31.024617431802987,
+      "n_nodes": 1501,
+      "n_tetrahedra": 4367,
+      "coldplate_min_temp_c": -34.279456269849106,
+      "coldplate_mean_top_temp_c": -32.26263450479573,
+      "coldplate_max_temp_c": -29.693221273284646,
+      "footprint_plate_temps_c": {
+        "RFSoC_ZU49DR": -30.324863687184475,
+        "GaN_PA_Array_16ch": -31.75487068618219,
+        "Optical_Pump_532nm_Waste": -31.665153804910926,
+        "Vicor_DCDC_Bricks": -32.52317899646032,
+        "Aux_LNA_Mix_Helm_Cool": -31.3485774780206
+      },
       "coolant_temp_c": -35.0,
       "heat_load_w": 700.0
     },
     "ic_junction_temps": {
       "RFSoC_ZU49DR": {
         "power_w": 115.0,
-        "case_temp_c": -26.425,
-        "junction_temp_c": -17.225,
-        "margin_to_85c": 102.225
+        "local_plate_temp_c": -30.325,
+        "case_temp_c": -25.725,
+        "junction_temp_c": -16.525,
+        "margin_to_85c": 101.525
       },
       "GaN_PA_Array_16ch": {
-        "power_w": 210.0,
-        "case_temp_c": -24.725,
-        "junction_temp_c": -12.125,
-        "margin_to_85c": 97.125
+        "power_w": 224.0,
+        "local_plate_temp_c": -31.755,
+        "case_temp_c": -26.155,
+        "junction_temp_c": -13.835,
+        "margin_to_85c": 98.835
       },
       "Optical_Pump_532nm_Waste": {
-        "power_w": 90.0,
-        "case_temp_c": -27.425,
-        "junction_temp_c": -18.425,
-        "margin_to_85c": 103.425
+        "power_w": 140.0,
+        "local_plate_temp_c": -31.665,
+        "case_temp_c": -26.765,
+        "junction_temp_c": -16.965,
+        "margin_to_85c": 101.965
       },
       "Vicor_DCDC_Bricks": {
         "power_w": 70.0,
-        "case_temp_c": -28.925,
-        "junction_temp_c": -24.025,
-        "margin_to_85c": 109.025
+        "local_plate_temp_c": -32.523,
+        "case_temp_c": -30.423,
+        "junction_temp_c": -25.523,
+        "margin_to_85c": 110.523
       },
-      "Aux_LNA_Mixer_Helmholtz_Cool": {
-        "power_w": 165.0,
-        "case_temp_c": -26.075,
-        "junction_temp_c": -17.825,
-        "margin_to_85c": 102.825
+      "Aux_LNA_Mix_Helm_Cool": {
+        "power_w": 151.0,
+        "local_plate_temp_c": -31.349,
+        "case_temp_c": -26.819,
+        "junction_temp_c": -19.269,
+        "margin_to_85c": 104.269
       }
     },
-    "max_junction_temp_c": -12.125,
+    "max_junction_temp_c": -13.835,
     "all_below_85c": true
   },
   "hot_p55c": {
     "ambient_temp_c": 55.0,
     "total_load_w": 700.0,
     "fem_coldplate": {
-      "n_nodes": 701,
-      "n_tetrahedra": 1952,
-      "coldplate_min_temp_c": 62.77777777777764,
-      "coldplate_mean_top_temp_c": 63.97538256819691,
-      "coldplate_max_temp_c": 63.975382568197055,
+      "n_nodes": 1501,
+      "n_tetrahedra": 4367,
+      "coldplate_min_temp_c": 60.72054373015091,
+      "coldplate_mean_top_temp_c": 62.737365495204244,
+      "coldplate_max_temp_c": 65.30677872671532,
+      "footprint_plate_temps_c": {
+        "RFSoC_ZU49DR": 64.67513631281548,
+        "GaN_PA_Array_16ch": 63.24512931381774,
+        "Optical_Pump_532nm_Waste": 63.3348461950891,
+        "Vicor_DCDC_Bricks": 62.4768210035397,
+        "Aux_LNA_Mix_Helm_Cool": 63.6514225219793
+      },
       "coolant_temp_c": 60.0,
       "heat_load_w": 700.0
     },
     "ic_junction_temps": {
       "RFSoC_ZU49DR": {
         "power_w": 115.0,
-        "case_temp_c": 68.575,
-        "junction_temp_c": 77.775,
-        "margin_to_85c": 7.225
+        "local_plate_temp_c": 64.675,
+        "case_temp_c": 69.275,
+        "junction_temp_c": 78.475,
+        "margin_to_85c": 6.525
       },
       "GaN_PA_Array_16ch": {
-        "power_w": 210.0,
-        "case_temp_c": 70.275,
-        "junction_temp_c": 82.875,
-        "margin_to_85c": 2.125
+        "power_w": 224.0,
+        "local_plate_temp_c": 63.245,
+        "case_temp_c": 68.845,
+        "junction_temp_c": 81.165,
+        "margin_to_85c": 3.835
       },
       "Optical_Pump_532nm_Waste": {
-        "power_w": 90.0,
-        "case_temp_c": 67.575,
-        "junction_temp_c": 76.575,
-        "margin_to_85c": 8.425
+        "power_w": 140.0,
+        "local_plate_temp_c": 63.335,
+        "case_temp_c": 68.235,
+        "junction_temp_c": 78.035,
+        "margin_to_85c": 6.965
       },
       "Vicor_DCDC_Bricks": {
         "power_w": 70.0,
-        "case_temp_c": 66.075,
-        "junction_temp_c": 70.975,
-        "margin_to_85c": 14.025
+        "local_plate_temp_c": 62.477,
+        "case_temp_c": 64.577,
+        "junction_temp_c": 69.477,
+        "margin_to_85c": 15.523
       },
-      "Aux_LNA_Mixer_Helmholtz_Cool": {
-        "power_w": 165.0,
-        "case_temp_c": 68.925,
-        "junction_temp_c": 77.175,
-        "margin_to_85c": 7.825
+      "Aux_LNA_Mix_Helm_Cool": {
+        "power_w": 151.0,
+        "local_plate_temp_c": 63.651,
+        "case_temp_c": 68.181,
+        "junction_temp_c": 75.731,
+        "margin_to_85c": 9.269
       }
     },
-    "max_junction_temp_c": 82.875,
+    "max_junction_temp_c": 81.165,
     "all_below_85c": true
   }
 }

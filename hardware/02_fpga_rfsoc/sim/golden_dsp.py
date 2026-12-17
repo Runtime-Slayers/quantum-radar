@@ -14,7 +14,7 @@ def golden_beamform(
     """Bit-exact complex conjugate beamformer sum_{k} x_k * conj(w_k)."""
     acc_i = 0
     acc_q = 0
-    for xi, xq, wi, wq in zip(x_i, x_q, w_i, w_q):
+    for xi, xq, wi, wq in zip(x_i, x_q, w_i, w_q, strict=True):
         acc_i += xi * wi + xq * wq
         acc_q += xq * wi - xi * wq
     return acc_i, acc_q
@@ -51,7 +51,7 @@ def golden_ca_cfar(
     n_guard: int = 2,
     n_train: int = 4,
 ) -> List[Tuple[int, int, bool]]:
-    """Bit-exact sliding-window CA-CFAR matching cfar_detector.sv."""
+    """Bit-exact sliding-window CA-CFAR matching cfar_detector.sv (cfg_os_mode=0)."""
     win_len = 2 * (n_train + n_guard) + 1
     cut_idx = n_train + n_guard
     shift = [0] * win_len
@@ -63,4 +63,28 @@ def golden_ca_cfar(
             cut_val = shift[cut_idx]
             det = (cut_val * 16 * (2 * n_train)) > (train_sum * alpha_q4)
             results.append((cut_val, train_sum, det))
+    return results
+
+
+def golden_os_cfar(
+    powers: Sequence[int],
+    alpha_q4: int = 48,
+    os_rank: int = 5,
+    n_guard: int = 2,
+    n_train: int = 4,
+) -> List[Tuple[int, int, bool]]:
+    """Bit-exact sliding-window OS-CFAR matching cfar_detector.sv (cfg_os_mode=1)."""
+    win_len = 2 * (n_train + n_guard) + 1
+    cut_idx = n_train + n_guard
+    shift = [0] * win_len
+    results = []
+    rank = min(os_rank, 2 * n_train - 1)
+    for step, pwr in enumerate(powers):
+        shift = [pwr] + shift[:-1]
+        if step >= win_len - 1:
+            train_cells = sorted(shift[:n_train] + shift[cut_idx + n_guard + 1:])
+            os_val = train_cells[rank]
+            cut_val = shift[cut_idx]
+            det = (cut_val * 16) > (os_val * alpha_q4)
+            results.append((cut_val, os_val, det))
     return results

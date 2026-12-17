@@ -50,7 +50,7 @@
       "cooling": {
         "method": "Engine ECS Bleed-Air + Closed-Loop Liquid-to-Air Heat Exchanger",
         "max_bleed_temp_c": 45.0,
-        "max_ic_junction_temp_c": 82.9
+        "max_ic_junction_temp_c": 81.165
       }
     }
   }

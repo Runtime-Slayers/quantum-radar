@@ -7,8 +7,6 @@ import json
 import sys
 from pathlib import Path
 
-import pytest
-
 
 STAGE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = STAGE_DIR.parent.parent
@@ -38,6 +36,7 @@ def test_s5_all_internal_breps_watertight_and_low_delta():
     }
     for asm, info in summary.items():
         assert info["all_watertight"] is True
+        assert info["zero_collisions"] is True
         assert info["part_count"] >= 3
         for p in info["parts"]:
             assert p["delta_pct"] < 0.1, f"{asm}:{p['part']} mesh delta {p['delta_pct']}%"

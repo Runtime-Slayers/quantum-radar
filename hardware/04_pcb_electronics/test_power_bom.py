@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -27,6 +28,10 @@ schematics = _load_module("s4_schematics", STAGE_DIR / "schematics_skidl.py")
 
 
 def test_s4_controlled_impedance_ro4350b_50ohm():
+    stack = json.loads((STAGE_DIR / "stackup_12layer.json").read_text(encoding="utf-8"))
+    summed_mm = sum(float(l["thickness_mm"]) + float(l["dielectric_mm"]) for l in stack["layers"])
+    assert stack["board_thickness_mm"] == pytest.approx(summed_mm, abs=1e-4)
+
     imp = power_tree.verify_microstrip_impedance_skrf()
     assert 48.0 <= imp["z0_10ghz_ohm"] <= 52.0, f"RO4350B microstrip Z0 out of tolerance: {imp['z0_10ghz_ohm']}"
     assert imp["z0_error_ohm"] <= 2.0
@@ -77,5 +82,8 @@ def test_s4_bom_complete_integrity():
         assert uc > 0.0
         assert ec == pytest.approx(qty * uc, rel=1e-4)
         total_bom_power += pw
-    # BOM components span the full ~640-700 W system load
-    assert 640.0 <= total_bom_power <= 710.0
+    # BOM components match the canonical 700.0 W system prime power tree
+    assert total_bom_power == pytest.approx(700.0, abs=1e-4)
+    mpns = {r["mpn"].strip() for r in rows}
+    assert "QPA1111" in mpns and "HMC521ALC4" in mpns
+    assert "DCM3623T50M53C2T70" in mpns and "DCM3623T50M26C2T70" in mpns

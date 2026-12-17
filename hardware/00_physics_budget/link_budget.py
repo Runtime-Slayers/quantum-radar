@@ -230,15 +230,7 @@ def _two_mode_gaussian_trace_rho0s_rho1_1ms(
     b1 = ns + 0.5
     c1 = math.sqrt(kappa * ns * (ns + 1.0))
 
-    # Build 2x2 covariance for single quadrature (x_R, x_I) in vacuum=1/2 units (2V has vacuum=1)
-    # Wait: Pirandola & Lloyd (Phys. Rev. A 78, 012331, 2008) Eq. (17)-(21) uses V in vacuum=1 units:
-    # V = 2 * V_half
-    v0_q = np.array([[2.0 * a0, 0.0], [0.0, 2.0 * b0]])
-    v0_p = np.array([[2.0 * a0, 0.0], [0.0, 2.0 * b0]])
-    v1_q = np.array([[2.0 * a1, 2.0 * c1], [2.0 * c1, 2.0 * b1]])
-    v1_p = np.array([[2.0 * a1, -2.0 * c1], [-2.0 * c1, 2.0 * b1]])
-
-    # Symplectic eigenvalues via det/trace for 2-mode (q,p) state:
+    # Symplectic eigenvalues via det/trace for 2-mode (q,p) state in vacuum=1 units (V = 2 * V_half):
     # For H0: nu0_R = 2*a0, nu0_I = 2*b0
     nu0_1 = 2.0 * a0
     nu0_2 = 2.0 * b0

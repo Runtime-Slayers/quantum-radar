@@ -7,7 +7,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 from typing import Any, Dict, List
@@ -114,9 +113,13 @@ def run_ngspice_suite() -> Dict[str, Any]:
     s21_10g = _parse_spice_scalar(p_lna.stdout, "s21_10g")
     s11_10g = _parse_spice_scalar(p_lna.stdout, "s11_10g")
     nf_10g = _parse_spice_scalar(p_lna.stdout, "nf_10g")
+    iip3_dbm = _parse_spice_scalar(p_lna.stdout, "iip3_dbm")
+    oip3_dbm = _parse_spice_scalar(p_lna.stdout, "oip3_dbm")
     assert s21_10g >= 20.0, f"LNA S21 too low: {s21_10g} dB"
     assert s11_10g <= -10.0, f"LNA S11 too high: {s11_10g} dB"
     assert 0.3 <= nf_10g <= 1.8, f"LNA NF out of spec: {nf_10g} dB"
+    assert iip3_dbm >= -25.0, f"LNA IIP3 too low: {iip3_dbm} dBm"
+    assert oip3_dbm >= 0.0, f"LNA OIP3 too low: {oip3_dbm} dBm"
 
     # 2. Gilbert IQ Mixer
     p_mix = subprocess.run([ngspice, "-b", str(STAGE_DIR / "spice" / "iq_mixer.cir")], capture_output=True, text=True)
@@ -134,15 +137,28 @@ def run_ngspice_suite() -> Dict[str, Any]:
     v_min = _parse_spice_scalar(p_var.stdout, "v_min")
     v_max = _parse_spice_scalar(p_var.stdout, "v_max")
     v_settled = _parse_spice_scalar(p_var.stdout, "v_settled")
+    rf_choke_iso_db = _parse_spice_scalar(p_var.stdout, "rf_choke_iso_db")
     assert 0.9 <= v_min <= 1.1, f"Varactor v_min out of range: {v_min}"
     assert 19.5 <= v_max <= 20.5, f"Varactor v_max out of range: {v_max}"
     assert 18.8 <= v_settled <= 19.2, f"Varactor v_settled out of range: {v_settled}"
+    assert rf_choke_iso_db >= 25.0, f"Varactor RF choke isolation too low: {rf_choke_iso_db} dB"
 
     return {
         "tool": ngspice,
-        "lna": {"s21_db": s21_10g, "s11_db": s11_10g, "nf_db": nf_10g},
+        "lna": {
+            "s21_db": s21_10g,
+            "s11_db": s11_10g,
+            "nf_db": nf_10g,
+            "iip3_dbm": iip3_dbm,
+            "oip3_dbm": oip3_dbm,
+        },
         "iq_mixer": {"conv_gain_db": conv_gain_db, "lo_rf_rej_db": lo_rf_rej_db},
-        "varactor_bias_driver": {"v_min": v_min, "v_max": v_max, "v_settled": v_settled},
+        "varactor_bias_driver": {
+            "v_min": v_min,
+            "v_max": v_max,
+            "v_settled": v_settled,
+            "rf_choke_iso_10ghz_db": rf_choke_iso_db,
+        },
     }
 
 

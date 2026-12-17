@@ -71,9 +71,11 @@ jobs:
           sudo apt-get install -y verilator yosys iverilog ngspice libgl1
           python -m pip install --upgrade pip
           pip install -e ".[cad,dev]"
-          pip install scikit-rf skidl qutip gmsh
+          pip install scikit-rf skidl qutip gmsh networkx cocotb pyvista numba openai
 
       - name: Run full S0-S7 hardware architecture audit
         run: |
+          ruff check --select E9,F63,F7,F82 hardware qemws_swarm_orchestrator.py
+          ruff check --select E,F,B --ignore E501,E402,E741 hardware qemws_swarm_orchestrator.py
           python qemws_swarm_orchestrator.py --check-env
           python hardware/07_system_verification/run_full_hardware_audit.py

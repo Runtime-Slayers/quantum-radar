@@ -17,8 +17,10 @@ Vb3 vb3 0 DC 0.895
 Vb4 vb4 0 DC 1.85
 
 * 50 ohm RF input port (2*Vth = 2 V AC so V(in) = 1.0 V when matched -> S21 = v(out))
-Vin src 0 DC 0 AC 2.0
-Rs  src in 50
+* Two-tone -50 dBm/tone (V_oc = 2.0 mV peak each @ 10.0 GHz & 10.1 GHz) for small-signal IIP3/OIP3
+Vin  src mid DC 0 AC 2.0 SIN(0 2.0m 10.0G)
+Vin2 mid 0   DC 0 AC 0   SIN(0 2.0m 10.1G)
+Rs   src in  50
 
 * Input matching network tuned to 10.0 GHz
 Cin  in  n_in  0.55p
@@ -65,11 +67,32 @@ meas ac s11_10g find s11_db at=10G
 print s21_10g s11_10g
 noise v(out) Vin lin 41 9.5G 10.5G
 setplot noise1
-* ngspice inoise_spectrum default units are V/sqrt(Hz); square for V^2/Hz vs 4*k*T*Rs
+* ngspice inoise_spectrum default units are V/sqrt(Hz); convert to IEEE T0=290.0 K NF
 let inoise_v2 = inoise_spectrum * inoise_spectrum
-let nf_in_db = 10*log10(inoise_v2 / (4 * 1.380649e-23 * 300.15 * 50))
+let f_27c = inoise_v2 / (4 * 1.380649e-23 * 300.15 * 50)
+let f_ieee = 1.0 + (f_27c - 1.0) * (300.15 / 290.0)
+let nf_in_db = 10*log10(f_ieee)
 let nf_10g = nf_in_db[20]
 print nf_10g inoise_v2[20]
+
+* Two-tone transient + Blackman FFT (linearized 40.96 ns window -> 16384 pts, zero padding, df=24.414 MHz)
+tran 2.5p 50.96n 10n 2.5p
+linearize v(out)
+set specwindow=blackman
+fft v(out)
+let vout_mag = mag(v(out))
+meas sp v_fund1 MAX vout_mag from=9.97G to=10.03G
+meas sp v_fund2 MAX vout_mag from=10.07G to=10.13G
+meas sp v_im3_lo MAX vout_mag from=9.87G to=9.93G
+meas sp v_im3_hi MAX vout_mag from=10.17G to=10.23G
+let p_in_dbm = -50.0
+let v_fund = 0.5 * (v_fund1 + v_fund2)
+let v_im3 = max(v_im3_lo, v_im3_hi)
+let imd3_dbc = 20*log10(v_fund / (v_im3 + 1e-18))
+let p_fund_dbm = 10*log10((v_fund * v_fund) / (2 * 50) * 1000)
+let iip3_dbm = p_in_dbm + 0.5 * imd3_dbc
+let oip3_dbm = p_fund_dbm + 0.5 * imd3_dbc
+print v_fund v_im3 imd3_dbc p_fund_dbm iip3_dbm oip3_dbm
 quit
 .endc
 .end

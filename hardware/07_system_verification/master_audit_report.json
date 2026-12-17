@@ -13,11 +13,11 @@
     "power_700w_consistent": true,
     "frequency_10ghz_and_15mm_pitch_consistent": true,
     "lna_nf_db_actual_vs_budget": [
-      1.152682,
+      1.187972,
       1.4
     ],
     "pod_mass_kg": 72.0,
-    "max_junction_temp_p55c": 82.875,
+    "max_junction_temp_p55c": 81.165,
     "fpga_pipeline_ms": 0.0165,
     "total_modeled_lock_ms": 6.543564,
     "submarine_60bar_window_clamped_sf": 5.362880886426591

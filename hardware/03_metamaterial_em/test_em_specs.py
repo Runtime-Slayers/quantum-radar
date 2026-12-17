@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import importlib.util
-import json
 import sys
 from pathlib import Path
 
@@ -12,22 +11,6 @@ import pytest
 
 STAGE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(STAGE_DIR.parent.parent))
-
-_UC_SPEC = importlib.util.spec_from_file_location("s3_unit_cell", STAGE_DIR / "unit_cell_sim.py")
-assert _UC_SPEC is not None and _UC_SPEC.loader is not None
-uc = importlib.util.module_from_spec(_UC_SPEC)
-sys.modules["s3_unit_cell"] = uc
-_UC_SPEC.loader.exec_module(uc)
-
-_AF_SPEC = importlib.util.spec_from_file_location("s3_array_factor", STAGE_DIR / "array_factor.py")
-assert _AF_SPEC is not None and _AF_SPEC.loader is not None
-# Inject relative import package context cleanly
-af = importlib.util.module_from_spec(
-    importlib.util.spec_from_file_location(
-        "hardware.s3_em.array_factor",
-        STAGE_DIR / "array_factor.py",
-    )
-)
 
 
 def _load_s3_modules():

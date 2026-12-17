@@ -29,14 +29,15 @@ module tb_dsp_pipeline;
     .ch2_i(ch2_i), .ch2_q(ch2_q), .ch3_i(ch3_i), .ch3_q(ch3_q)
   );
 
-  // 3. CFAR Detector + EKF Tracker Interface
-  logic cfar_in_valid, cfar_out_valid, cfar_det;
+  // 3. CFAR Detector (CA-CFAR & OS-CFAR) + EKF Tracker Interface
+  logic cfar_in_valid, cfar_out_valid, cfar_det, cfar_os_mode;
   logic [31:0] cfar_in_pwr, cfar_cut_pwr;
   logic [39:0] cfar_noise_sum;
 
   cfar_detector u_cfar (
     .clk(clk), .rst_n(rst_n), .in_valid(cfar_in_valid),
     .in_power(cfar_in_pwr), .cfg_alpha_q4(16'd48),
+    .cfg_os_mode(cfar_os_mode), .cfg_os_rank(4'd5),
     .out_valid(cfar_out_valid), .det_flag(cfar_det),
     .cut_power(cfar_cut_pwr), .noise_sum_out(cfar_noise_sum)
   );
@@ -58,6 +59,7 @@ module tb_dsp_pipeline;
     bf_in_valid = 1'b0;
     pc_in_valid = 1'b0;
     cfar_in_valid = 1'b0;
+    cfar_os_mode = 1'b0;
     bf_in_i = '0; bf_in_q = '0; bf_w_i = '0; bf_w_q = '0;
     pc_in_i = '0; pc_in_q = '0; cfar_in_pwr = '0;
     repeat (3) @(posedge clk);
@@ -99,7 +101,8 @@ module tb_dsp_pipeline;
       end
     end
 
-    // Drive CFAR: 15 range bins with noise=100 and spike=1000 at bin 6
+    // Drive CA-CFAR: 15 range bins with noise=100 and spike=1000 at bin 6
+    cfar_os_mode = 1'b0;
     for (i = 0; i < 15; i = i + 1) begin
       @(negedge clk);
       cfar_in_valid = 1'b1;
@@ -118,6 +121,28 @@ module tb_dsp_pipeline;
     @(posedge clk);
     if (ekf_tvalid) begin
       $display("EKF_PKT:%032h", ekf_tdata);
+    end
+
+    // Reset CFAR & test OS-CFAR with strong interferer (5000 at bin 2) masking bin 6 (1000) in CA-CFAR
+    @(negedge clk);
+    rst_n = 1'b0;
+    cfar_os_mode = 1'b1;
+    repeat (2) @(posedge clk);
+    rst_n = 1'b1;
+    for (i = 0; i < 15; i = i + 1) begin
+      @(negedge clk);
+      cfar_in_valid = 1'b1;
+      cfar_in_pwr = (i == 2) ? 32'd5000 : ((i == 6) ? 32'd1000 : 32'd100);
+      @(posedge clk);
+      if (cfar_out_valid) begin
+        $display("OSCFAR_OUT:%0d,%0d,%0d", cfar_cut_pwr, cfar_noise_sum, cfar_det);
+      end
+    end
+    @(negedge clk);
+    cfar_in_valid = 1'b0;
+    @(posedge clk);
+    if (cfar_out_valid) begin
+      $display("OSCFAR_OUT:%0d,%0d,%0d", cfar_cut_pwr, cfar_noise_sum, cfar_det);
     end
 
     $display("PASS_TB_DSP");

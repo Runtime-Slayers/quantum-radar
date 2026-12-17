@@ -105,15 +105,29 @@ def test_s2_bit_exact_rtl_vs_python_golden():
         assert rtl_c1 == gold_pc[idx][1]
 
     # 3. Verify CA-CFAR bit-exactness (including target spike detection at bin 6)
-    cfar_lines = re.findall(r"CFAR_OUT:(\d+),(\d+),([01])", sim.stdout)
+    cfar_lines = re.findall(r"(?<!OS)CFAR_OUT:(\d+),(\d+),([01])", sim.stdout)
     powers = [1000 if i == 6 else 100 for i in range(15)]
     gold_cfar = golden.golden_ca_cfar(powers, alpha_q4=48, n_guard=2, n_train=4)
     assert len(cfar_lines) == len(gold_cfar)
-    for (rcut, rnsum, rdet), (gcut, gnsum, gdet) in zip(cfar_lines, gold_cfar):
+    for (rcut, rnsum, rdet), (gcut, gnsum, gdet) in zip(cfar_lines, gold_cfar, strict=True):
         assert int(rcut) == gcut
         assert int(rnsum) == gnsum
         assert bool(int(rdet)) is gdet
     assert any(det for _, _, det in gold_cfar)
+
+    # 4. Verify OS-CFAR bit-exactness under interfering target masking (bin 2=5000, bin 6=1000)
+    os_lines = re.findall(r"OSCFAR_OUT:(\d+),(\d+),([01])", sim.stdout)
+    powers_masked = [5000 if i == 2 else (1000 if i == 6 else 100) for i in range(15)]
+    gold_os = golden.golden_os_cfar(powers_masked, alpha_q4=48, os_rank=5, n_guard=2, n_train=4)
+    assert len(os_lines) == len(gold_os)
+    for (rcut, rnsum, rdet), (gcut, gnsum, gdet) in zip(os_lines, gold_os, strict=True):
+        assert int(rcut) == gcut
+        assert int(rnsum) == gnsum
+        assert bool(int(rdet)) is gdet
+    # CA-CFAR would mask bin 6 here (sum=5700, 3*5700/8=2137 > 1000), whereas OS-CFAR detects it!
+    gold_ca_masked = golden.golden_ca_cfar(powers_masked, alpha_q4=48, n_guard=2, n_train=4)
+    assert gold_ca_masked[0][2] is False
+    assert gold_os[0][2] is True
 
 
 def test_s2_latency_budget_separation_and_totals():

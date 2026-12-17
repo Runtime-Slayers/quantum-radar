@@ -1,8 +1,8 @@
 (export 
   (version "D")
   (design
-    (source "test_power_bom.py")
-    (date "12/17/2026 09:15 PM")
+    (source "schematics_skidl.py")
+    (date "12/17/2026 09:32 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -13,7 +13,7 @@
         (company)
         (rev)
         (date)
-        (source "..\..\test_power_bom.py")
+        (source "..\..\..\..\AppData\Local\Temp\tmp70yl0i4_\schematics_skidl.py")
         (comment
           (number "1")
           (value ""))
@@ -57,7 +57,7 @@
         (field
           (name "SKiDL Tag") "SOC_INT_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -80,7 +80,7 @@
         (field
           (name "SKiDL Tag") "SOC_1V8_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -103,7 +103,7 @@
         (field
           (name "SKiDL Tag") "SOC_1V2_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -126,7 +126,7 @@
         (field
           (name "SKiDL Tag") "SOC_3V3_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -149,7 +149,7 @@
         (field
           (name "SKiDL Tag") "J_QSFP")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:188"))
+          (name "SKiDL Line") "schematics_skidl.py:216"))
       (libsource
         (lib "NO_LIB")
         (part "QSFP28_100G"))
@@ -172,7 +172,7 @@
         (field
           (name "SKiDL Tag") "R_DDR_ZQ")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:193"))
+          (name "SKiDL Line") "schematics_skidl.py:221"))
       (libsource
         (lib "NO_LIB")
         (part "R"))
@@ -195,7 +195,7 @@
         (field
           (name "SKiDL Tag") "U_RFSOC")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:167"))
+          (name "SKiDL Line") "schematics_skidl.py:195"))
       (libsource
         (lib "NO_LIB")
         (part "XCZU49DR"))
@@ -218,7 +218,7 @@
         (field
           (name "SKiDL Tag") "U_CLK")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:177"))
+          (name "SKiDL Line") "schematics_skidl.py:205"))
       (libsource
         (lib "NO_LIB")
         (part "LMK04828B"))
@@ -241,7 +241,7 @@
         (field
           (name "SKiDL Tag") "U_DDR4")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:183"))
+          (name "SKiDL Line") "schematics_skidl.py:211"))
       (libsource
         (lib "NO_LIB")
         (part "MT40A512M16"))

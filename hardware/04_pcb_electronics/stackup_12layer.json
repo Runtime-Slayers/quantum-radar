@@ -1,6 +1,6 @@
 {
   "stackup_name": "QEMWS_12L_RO4350B_FR408HR_Hybrid",
-  "board_thickness_mm": 1.686,
+  "board_thickness_mm": 2.318,
   "surface_finish": "ENIG",
   "solder_mask": "Taiyo PSR-4000 (RF keepout over X-band microstrip)",
   "controlled_impedances": {

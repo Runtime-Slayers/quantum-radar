@@ -1,8 +1,8 @@
 (export 
   (version "D")
   (design
-    (source "test_power_bom.py")
-    (date "12/17/2026 09:15 PM")
+    (source "schematics_skidl.py")
+    (date "12/17/2026 09:32 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -13,7 +13,7 @@
         (company)
         (rev)
         (date)
-        (source "..\..\test_power_bom.py")
+        (source "..\..\..\..\AppData\Local\Temp\tmpv24bj9vr\schematics_skidl.py")
         (comment
           (number "1")
           (value ""))
@@ -57,7 +57,7 @@
         (field
           (name "SKiDL Tag") "LD_12V_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -80,7 +80,7 @@
         (field
           (name "SKiDL Tag") "TEC_5V_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -103,7 +103,7 @@
         (field
           (name "SKiDL Tag") "D_PUMP")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:233"))
+          (name "SKiDL Line") "schematics_skidl.py:258"))
       (libsource
         (lib "NO_LIB")
         (part "LD_532NM_50W"))
@@ -126,7 +126,7 @@
         (field
           (name "SKiDL Tag") "R_TEC_LOAD")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:243"))
+          (name "SKiDL Line") "schematics_skidl.py:268"))
       (libsource
         (lib "NO_LIB")
         (part "R"))
@@ -149,7 +149,7 @@
         (field
           (name "SKiDL Tag") "U_LD_BUCK")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:228"))
+          (name "SKiDL Line") "schematics_skidl.py:253"))
       (libsource
         (lib "NO_LIB")
         (part "LTC3780"))
@@ -172,7 +172,7 @@
         (field
           (name "SKiDL Tag") "U_TEC")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:237"))
+          (name "SKiDL Line") "schematics_skidl.py:262"))
       (libsource
         (lib "NO_LIB")
         (part "ADN8834"))

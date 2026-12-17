@@ -21,7 +21,9 @@
     "lna": {
       "s21_db": 25.76946,
       "s11_db": -10.6724,
-      "nf_db": 1.152682
+      "nf_db": 1.187972,
+      "iip3_dbm": -22.1923,
+      "oip3_dbm": 3.286942
     },
     "iq_mixer": {
       "conv_gain_db": 24.02463,
@@ -30,7 +32,8 @@
     "varactor_bias_driver": {
       "v_min": 0.999968,
       "v_max": 19.99936,
-      "v_settled": 18.99941
+      "v_settled": 18.99939,
+      "rf_choke_iso_10ghz_db": 134.7371
     }
   }
 }

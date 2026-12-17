@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict
 
 import numpy as np
 import skrf as rf
@@ -38,7 +38,7 @@ def compute_power_tree() -> Dict[str, object]:
             "transient_clamp_v": 50.0,
             "input_current_nom_a": total_input_w / 28.0,
             "input_current_worst_22v_a": total_input_w / 22.0,
-            "front_end_stage": "EMI Filter + TVS (58V clamp) + Vicor DCM4623 28V->48V/24V isolated brick",
+            "front_end_stage": "EMI Filter + TVS (58V clamp) + Vicor DCM3623T50M53C2T70/26C2T70 (16-50V->48V/24V) isolated ChiP",
         },
         "naval_mil_std_1399_440vac_60hz": {
             "nominal_v_ll": 440.0,
@@ -46,7 +46,7 @@ def compute_power_tree() -> Dict[str, object]:
             "phases": 3,
             "pf_assumed": 0.96,
             "line_current_rms_a": total_input_w / (math.sqrt(3.0) * 440.0 * 0.96),
-            "front_end_stage": "3-phase Vienna PFC rectifier -> 400 VDC -> Vicor DCM3623 48 VDC bus",
+            "front_end_stage": "3-phase Vienna PFC rectifier -> 300-400 VDC -> Vicor DCM4623TD2H53E0T00 (200-420V->48V) ChiP",
         },
         "land_mil_std_1275e_24vdc": {
             "nominal_v": 24.0,

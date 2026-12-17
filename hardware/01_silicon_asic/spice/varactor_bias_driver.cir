@@ -16,9 +16,11 @@ Rfilt2 bias_node bias_choke 220
 Cfilt2 bias_choke 0 100p
 Lchoke bias_choke var_anode 10n
 
-* Reverse-biased GaAs varactor load
+* Reverse-biased GaAs varactor load + 10 GHz RF injection test port (AC-coupled)
 D1 0 var_anode D_VAR
 Rleak var_anode 0 10Meg
+Vrf_test rf_inj 0 DC 0 AC 1.0
+Cac_rf   rf_inj var_anode 10p
 
 .control
 set noaskquit
@@ -29,6 +31,10 @@ print v_min v_max
 tran 5n 2.5u
 meas tran v_settled find v(var_anode) at=2.0u
 print v_settled
+ac lin 21 8G 12G
+let iso_db = db(v(var_anode)) - db(v(bias_node))
+meas ac rf_choke_iso_db find iso_db at=10G
+print rf_choke_iso_db
 quit
 .endc
 .end

@@ -28,5 +28,8 @@ def test_s1_openlane2_and_ngspice_circuits():
     assert sp["lna"]["s21_db"] >= 24.0
     assert sp["lna"]["s11_db"] <= -10.0
     assert sp["lna"]["nf_db"] <= 1.5
+    assert sp["lna"]["iip3_dbm"] >= -25.0
+    assert sp["lna"]["oip3_dbm"] >= 0.0
     assert sp["iq_mixer"]["conv_gain_db"] >= 15.0
     assert sp["varactor_bias_driver"]["v_max"] >= 19.5
+    assert sp["varactor_bias_driver"]["rf_choke_iso_10ghz_db"] >= 25.0

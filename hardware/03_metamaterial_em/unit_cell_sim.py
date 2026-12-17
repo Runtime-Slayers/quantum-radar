@@ -64,7 +64,6 @@ def simulate_unit_cell_skrf(
 
     # Parallel radiating conductance (matched to 50 ohm feed via edge/probe transform) +
     # parallel LC tank representing the patch + varactor capacitance
-    c_var_f = varactor_capacitance_pf(v_bias) * 1e-12
     # MACOM MAVR-000120 varactor impedance including realistic Rs=1.2 ohm, Lp=0.18 nH
     c_var_f = varactor_capacitance_pf(v_bias) * 1e-12
     z_var = 1.2 + 1j * w * 0.18e-9 + 1.0 / (1j * w * c_var_f)
@@ -132,7 +131,7 @@ def simulate_wr90_transition_skrf(
     z3 = 72.7
 
     med_wg = rf.media.DefinedGammaZ0(frequency=freq, z0=z_te10, gamma=1j * (2.0 * math.pi * f / C_LIGHT) * root)
-    gamma_ro = 1j * (2.0 * math.pi * f / C_LIGHT) * math.sqrt(3.66) + 0.02
+    gamma_ro = (1j * 2.0 * math.pi * f / C_LIGHT) * np.sqrt(3.66 * (1.0 - 1j * 0.0037))
     med_q1 = rf.media.DefinedGammaZ0(frequency=freq, z0=z1, gamma=gamma_ro)
     med_q2 = rf.media.DefinedGammaZ0(frequency=freq, z0=z2, gamma=gamma_ro)
     med_q3 = rf.media.DefinedGammaZ0(frequency=freq, z0=z3, gamma=gamma_ro)

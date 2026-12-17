@@ -78,9 +78,14 @@ def verify_cross_stage_consistency() -> Dict[str, Any]:
     # 5. Mass Consistency: S0 == S6 Pod
     assert math.isclose(float(s0["contract"]["pod_mass_budget_kg"]), float(s6["air_pod_structural"]["mass_kg"]), abs_tol=1e-6)
 
-    # 6. Thermal Margin: S5 Max Tj < 85 C at +55 C
+    # 6. Thermal Margin: S5 Max Tj < 85 C at +55 C and <= S6 AEW&C ICD ceiling
     assert s5["hot_p55c"]["all_below_85c"] is True
     assert float(s5["hot_p55c"]["max_junction_temp_c"]) < 85.0
+    assert math.isclose(
+        float(s5["hot_p55c"]["max_junction_temp_c"]),
+        float(icd_air["platforms"]["aewc_conformal_array"]["cooling"]["max_ic_junction_temp_c"]),
+        abs_tol=0.05,
+    )
 
     # 7. Latency Separation: S2 FPGA fabric < Total Modeled < 150 ms
     fpga_ms = float(s2["fpga_fabric_deterministic_latency"]["total_fpga_pipeline_ms"])

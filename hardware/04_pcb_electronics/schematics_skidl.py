@@ -1,10 +1,10 @@
 """Stage S4: Programmatic SKiDL Schematic & KiCad Netlist Generator for QEMWS 4-Board Suite.
 
 Generates deterministic KiCad-compatible (.net) netlists with zero ERC errors for:
-1. RF Front-End Board (X-band LNA QPA2609, IQ Mixer ADL5380, PLL ADF5355, Varactor Bias DAC)
-2. RFSoC Carrier Board (XCZU49DR, DDR4 MT40A512M16, QSFP28 100G Photonic Bus, LMK04828B)
+1. RF Front-End Board (X-band LNA QPA2609, X-band GaN PA QPA1111, X-band IQ Mixer HMC521ALC4, PLL ADF5355, Varactor Bias DAC)
+2. RFSoC Carrier Board (XCZU49DR, DDR4 MT40A512M16, QSFP28 100G Photonic Bus, LMK04828B, LTM4644IY POL)
 3. 532 nm Optical-Pump Driver Board (ADN8834 TEC Controller, Constant-Current Buck, Interlock)
-4. 700 W Multi-Domain Power Management Board (MIL-STD-704F/1275E/1399 Front-End + POL Regulators)
+4. 700 W Multi-Domain Power Management Board (MIL-STD-704F/1275E/1399 Front-End + Vicor DCM3623 16-50V Bricks)
 """
 
 from __future__ import annotations
@@ -81,8 +81,9 @@ def build_rf_frontend_netlist(out_dir: Path) -> Path:
     var_bias = Net("VAR_BIAS_20V")
 
     smp_t = _make_ic_template("SMP_CONN", "J", "Connector_Coaxial:SMP_Edge", [("1", "SIG", Pin.types.PASSIVE), ("2", "GND", Pin.types.PASSIVE)])
-    lna_t = _make_ic_template("QPA2609", "U", "Package_DFN_QFN:QFN-16_3x3mm", [("1", "RFIN", Pin.types.INPUT), ("2", "RFOUT", Pin.types.OUTPUT), ("3", "VDD", Pin.types.PWRIN), ("4", "GND", Pin.types.PWRIN)])
-    mix_t = _make_ic_template("ADL5380", "U", "Package_DFN_QFN:QFN-24_4x4mm", [("1", "RFIN", Pin.types.INPUT), ("2", "LOIN", Pin.types.INPUT), ("3", "IF_I", Pin.types.OUTPUT), ("4", "IF_Q", Pin.types.OUTPUT), ("5", "VCC", Pin.types.PWRIN), ("6", "GND", Pin.types.PWRIN)])
+    lna_t = _make_ic_template("QPA2609", "U", "Package_DFN_QFN:QFN-16_4x4mm", [("1", "RFIN", Pin.types.INPUT), ("2", "RFOUT", Pin.types.OUTPUT), ("3", "VDD", Pin.types.PWRIN), ("4", "GND", Pin.types.PWRIN)])
+    pa_t = _make_ic_template("QPA1111", "U", "Package_DFN_QFN:VFQFN-40_6x6mm", [("1", "RFIN", Pin.types.INPUT), ("2", "RFOUT", Pin.types.OUTPUT), ("3", "VDRAIN", Pin.types.PWRIN), ("4", "GND", Pin.types.PWRIN)])
+    mix_t = _make_ic_template("HMC521ALC4", "U", "Package_DFN_QFN:LCC-24_4x4mm", [("1", "RFIN", Pin.types.INPUT), ("2", "LOIN", Pin.types.INPUT), ("3", "IF_I", Pin.types.OUTPUT), ("4", "IF_Q", Pin.types.OUTPUT), ("5", "GND", Pin.types.PWRIN)])
     pll_t = _make_ic_template("ADF5355", "U", "Package_DFN_QFN:LFCSP-32_5x5mm", [("1", "RFOUT", Pin.types.OUTPUT), ("2", "VCC", Pin.types.PWRIN), ("3", "GND", Pin.types.PWRIN)])
     dac_t = _make_ic_template("AD5372", "U", "Package_QFP:LQFP-64_10x10mm", [("1", "VOUT0", Pin.types.OUTPUT), ("2", "AVDD", Pin.types.PWRIN), ("3", "GND", Pin.types.PWRIN)])
     amp_t = _make_ic_template("OPA211", "U", "Package_SO:SOIC-8_3.9x4.9mm", [("1", "INP", Pin.types.INPUT), ("2", "OUT", Pin.types.OUTPUT), ("3", "VP", Pin.types.PWRIN), ("4", "VN", Pin.types.PWRIN)])
@@ -90,6 +91,22 @@ def build_rf_frontend_netlist(out_dir: Path) -> Path:
     j_rf = smp_t(value="SMP_10G", tag="J_RF_IN")
     j_rf[1] += rf_in
     j_rf[2] += gnd
+
+    tx_in = Net("TX_10G_DRIVE")
+    tx_out = Net("TX_10G_PA_OUT")
+    j_tx = smp_t(value="SMP_TX_10G", tag="J_TX_IN")
+    j_tx[1] += tx_in
+    j_tx[2] += gnd
+
+    u_pa = pa_t(value="QPA1111", tag="U_PA")
+    u_pa["RFIN"] += tx_in
+    u_pa["RFOUT"] += tx_out
+    u_pa["VDRAIN"] += vcc_24v
+    u_pa["GND"] += gnd
+
+    r_tx_load = r_t(value="50", tag="R_TX_ANT")
+    r_tx_load[1] += tx_out
+    r_tx_load[2] += gnd
 
     u_lna = lna_t(value="QPA2609", tag="U_LNA")
     u_lna["RFIN"] += rf_in
@@ -102,12 +119,11 @@ def build_rf_frontend_netlist(out_dir: Path) -> Path:
     u_pll["VCC"] += vcc_3v3
     u_pll["GND"] += gnd
 
-    u_mix = mix_t(value="ADL5380", tag="U_MIX")
+    u_mix = mix_t(value="HMC521ALC4", tag="U_MIX")
     u_mix["RFIN"] += rf_lna_out
     u_mix["LOIN"] += lo_9g5
     u_mix["IF_I"] += if_i
     u_mix["IF_Q"] += if_q
-    u_mix["VCC"] += vcc_5v
     u_mix["GND"] += gnd
 
     u_dac = dac_t(value="AD5372", tag="U_DAC")
@@ -273,20 +289,20 @@ def build_power_management_netlist(out_dir: Path) -> Path:
     v_28v_pa = Net("RAIL_28V_PA")
 
     surge_t = _make_ic_template("LTC4364", "U", "Package_SO:MSOP-16", [("1", "VCC", Pin.types.PWRIN), ("2", "GND", Pin.types.PWRIN), ("3", "OUT", Pin.types.PWROUT)])
-    dcm_t = _make_ic_template("DCM4623", "U", "Converter_DCDC:Vicor_ChiP_4623", [("1", "VIN_P", Pin.types.PWRIN), ("2", "VIN_N", Pin.types.PWRIN), ("3", "VOUT_P", Pin.types.PWROUT), ("4", "VOUT_N", Pin.types.PWRIN)])
+    dcm_t = _make_ic_template("DCM3623", "U", "Converter_DCDC:Vicor_ChiP_3623", [("1", "VIN_P", Pin.types.PWRIN), ("2", "VIN_N", Pin.types.PWRIN), ("3", "VOUT_P", Pin.types.PWROUT), ("4", "VOUT_N", Pin.types.PWRIN)])
 
     u_surge = surge_t(value="LTC4364IDE-1", tag="U_SURGE")
     u_surge["VCC"] += v_bus_in
     u_surge["GND"] += gnd
     u_surge["OUT"] += v_prot
 
-    u_brick1 = dcm_t(value="DCM4623TD2H53E0T00", tag="U_BRICK_48V")
+    u_brick1 = dcm_t(value="DCM3623T50M53C2T70", tag="U_BRICK_48V")
     u_brick1["VIN_P"] += v_prot
     u_brick1["VIN_N"] += gnd
     u_brick1["VOUT_P"] += v_48v
     u_brick1["VOUT_N"] += gnd
 
-    u_brick2 = dcm_t(value="DCM4623TD2H31E0T00", tag="U_BRICK_28V")
+    u_brick2 = dcm_t(value="DCM3623T50M26C2T70", tag="U_BRICK_24V")
     u_brick2["VIN_P"] += v_prot
     u_brick2["VIN_N"] += gnd
     u_brick2["VOUT_P"] += v_28v_pa

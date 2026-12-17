@@ -1,8 +1,8 @@
 (export 
   (version "D")
   (design
-    (source "test_power_bom.py")
-    (date "12/17/2026 09:15 PM")
+    (source "schematics_skidl.py")
+    (date "12/17/2026 09:32 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -13,7 +13,7 @@
         (company)
         (rev)
         (date)
-        (source "..\..\test_power_bom.py")
+        (source "..\..\..\..\AppData\Local\Temp\tmp5jr4xdgn\schematics_skidl.py")
         (comment
           (number "1")
           (value ""))
@@ -57,7 +57,7 @@
         (field
           (name "SKiDL Tag") "PWR_IN_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -80,7 +80,7 @@
         (field
           (name "SKiDL Tag") "PWR_48V_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -103,7 +103,7 @@
         (field
           (name "SKiDL Tag") "PWR_28V_C")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:29"))
+          (name "SKiDL Line") "schematics_skidl.py:44"))
       (libsource
         (lib "NO_LIB")
         (part "C"))
@@ -126,7 +126,7 @@
         (field
           (name "SKiDL Tag") "R_48V_BLEED")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:289"))
+          (name "SKiDL Line") "schematics_skidl.py:311"))
       (libsource
         (lib "NO_LIB")
         (part "R"))
@@ -149,7 +149,7 @@
         (field
           (name "SKiDL Tag") "R_28V_BLEED")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:292"))
+          (name "SKiDL Line") "schematics_skidl.py:314"))
       (libsource
         (lib "NO_LIB")
         (part "R"))
@@ -172,7 +172,7 @@
         (field
           (name "SKiDL Tag") "U_SURGE")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:272"))
+          (name "SKiDL Line") "schematics_skidl.py:294"))
       (libsource
         (lib "NO_LIB")
         (part "LTC4364"))
@@ -182,50 +182,50 @@
       (tstamps "61a89e29-81a3-5807-bf84-4be5550bfa10"))
     (comp
       (ref "U2")
-      (value "DCM4623TD2H53E0T00")
+      (value "DCM3623T50M53C2T70")
       (description "")
-      (footprint "Converter_DCDC:Vicor_ChiP_4623")
+      (footprint "Converter_DCDC:Vicor_ChiP_3623")
       (fields
         (field
           (name "Description"))
         (field
-          (name "Footprint") "Converter_DCDC:Vicor_ChiP_4623")
+          (name "Footprint") "Converter_DCDC:Vicor_ChiP_3623")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "U_BRICK_48V")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:277"))
+          (name "SKiDL Line") "schematics_skidl.py:299"))
       (libsource
         (lib "NO_LIB")
-        (part "DCM4623"))
+        (part "DCM3623"))
       (sheetpath
         (names "/")
         (tstamps "/"))
       (tstamps "0f3d8edc-01ce-50b4-82bd-81bf841298c6"))
     (comp
       (ref "U3")
-      (value "DCM4623TD2H31E0T00")
+      (value "DCM3623T50M26C2T70")
       (description "")
-      (footprint "Converter_DCDC:Vicor_ChiP_4623")
+      (footprint "Converter_DCDC:Vicor_ChiP_3623")
       (fields
         (field
           (name "Description"))
         (field
-          (name "Footprint") "Converter_DCDC:Vicor_ChiP_4623")
+          (name "Footprint") "Converter_DCDC:Vicor_ChiP_3623")
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "U_BRICK_28V")
+          (name "SKiDL Tag") "U_BRICK_24V")
         (field
-          (name "SKiDL Line") "..\..\..\Users\brr33\Downloads\Quantum_radar\hardware\04_pcb_electronics\schematics_skidl.py:283"))
+          (name "SKiDL Line") "schematics_skidl.py:305"))
       (libsource
         (lib "NO_LIB")
-        (part "DCM4623"))
+        (part "DCM3623"))
       (sheetpath
         (names "/")
         (tstamps "/"))
-      (tstamps "46a9e2ae-3da2-5c66-afa9-20c885bd1656")))
+      (tstamps "5e862c4b-bee1-5482-9fbc-5fdb132447b7")))
   (nets
     (net
       (code 1)

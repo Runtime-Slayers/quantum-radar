@@ -34,5 +34,5 @@
     "total_modeled_fire_control_lock_ms": 6.543564,
     "operational_threshold_ms": 150.0
   },
-  "notes": "Separates true cycle-accurate FPGA PL clock latency (16.484 us per 4096-sample CPI burst at 250 MHz) from full multi-frame QTNSD dwell (0.85 ms) and external Photonic Fire-Control Bus transport latency (4.50 ms)."
+  "notes": "Separates true cycle-accurate FPGA PL clock latency (16.500 us = 4125 cycles per 4096-sample CPI burst at 250 MHz) from full multi-frame QTNSD dwell (0.85 ms) and external Photonic Fire-Control Bus transport latency (4.50 ms)."
 }
