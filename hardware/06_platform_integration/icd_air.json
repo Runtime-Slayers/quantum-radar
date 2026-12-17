@@ -1,0 +1,57 @@
+{
+  "domain": "AIR",
+  "platforms": {
+    "tactical_fighter_pod": {
+      "reference_aircraft": "Su-30MKI / Tactical Fighter Pylon Station",
+      "cad_assembly": "QEMWS_Diamond_Hull_Pod",
+      "envelope_mm": {"length": 1800.0, "outer_diameter": 360.0},
+      "pylon_interface": {
+        "standard": "MIL-STD-1760E",
+        "lug_x_positions_mm": [480.0, 910.0],
+        "lug_spacing_mm": 430.0,
+        "sway_brace_angle_deg": 26.0,
+        "umbilical_power_bus": "28 VDC MIL-STD-704F",
+        "prime_power_w": 700.0,
+        "data_bus": "MIL-STD-1553B + 100G Photonic Fiber Channel"
+      },
+      "mass_budget_kg": {
+        "alli_hull_and_ti_bulkheads": 22.5,
+        "cvd_diamond_nv_ogive_radome": 8.2,
+        "metasurface_256ch_array_and_pa": 11.4,
+        "wr90_cavity_and_532nm_optical_bench": 7.8,
+        "smco_0p254t_bias_and_mumetal_shield": 5.6,
+        "rfsoc_vpx_cage_and_timepix3": 6.4,
+        "vicor_power_bricks_and_harness": 5.3,
+        "liquid_coldplate_and_egw_loop": 4.8,
+        "total_mass_kg": 72.0,
+        "limit_mass_kg": 72.0
+      },
+      "structural_qualification": {
+        "limit_load_factor_g": 9.0,
+        "ultimate_factor_of_safety": 1.5,
+        "lug_pin_diameter_mm": 16.0,
+        "lug_material": "Ti-6Al-4V (sigma_yield=880 MPa, tau_allow=508 MPa)",
+        "altitude_ceiling_m": 15000.0,
+        "ambient_pressure_at_ceiling_kpa": 12.04,
+        "internal_bay_purge": "Dry N2 @ 101.3 kPa differential relief-valved"
+      }
+    },
+    "aewc_conformal_array": {
+      "reference_aircraft": "A-50EI Phalcon / AEW&C Conformal Fuselage",
+      "array_faces": 3,
+      "azimuth_coverage_per_face_deg": 120.0,
+      "multi_face_synchronization": {
+        "protocol": "White-Rabbit IEEE-1588v2 + Optical Phase-Locked LO Fiber",
+        "inter_face_skew_ps": 8.0,
+        "max_allowed_skew_ps": 20.0
+      },
+      "electrical_power_per_face_w": 700.0,
+      "total_3face_power_w": 2100.0,
+      "cooling": {
+        "method": "Engine ECS Bleed-Air + Closed-Loop Liquid-to-Air Heat Exchanger",
+        "max_bleed_temp_c": 45.0,
+        "max_ic_junction_temp_c": 82.9
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "domain": "SEA",
+  "platforms": {
+    "surface_combatants": {
+      "vessel_classes": [
+        "Destroyer (Kolkata-class / DDG)",
+        "Frigate (Nilgiri-class / FFG)",
+        "Offshore Patrol Vessel (OPV)",
+        "Aircraft Carrier (INS Vikrant / CVN)"
+      ],
+      "cad_assembly": "QEMWS_Naval_Mast_Module",
+      "mast_height_m": 5.22,
+      "array_faces": 4,
+      "azimuth_coverage_deg": 360.0,
+      "electrical_interface": {
+        "standard": "MIL-STD-1399-300B",
+        "bus": "440 VAC 60 Hz 3-Phase",
+        "power_per_face_w": 700.0,
+        "total_mast_radar_power_w": 2800.0
+      },
+      "environmental_qualification": {
+        "shock_standard": "MIL-STD-901E Grade A Heavyweight",
+        "ingress_protection": "IP67",
+        "salt_fog_standard": "MIL-STD-810H Method 509.7 (96 hr cyclic)",
+        "cooling_interface": "Shipboard Chilled-Water Loop (12 C supply, 24 L/min)"
+      }
+    },
+    "submarine_periscope_mast": {
+      "reference_hull": "Kalvari / Scorpene-Class SSK Non-Penetrating Optronics Mast",
+      "cad_assembly": "SubMast_Ti6Al4V_Pressure_Hull",
+      "mast_elevation_stroke_m": 3.5,
+      "electrical_power_w": 700.0,
+      "hydrostatic_qualification": {
+        "design_pressure_bar": 60.0,
+        "design_pressure_mpa": 6.0,
+        "test_depth_m": 600.0,
+        "pressure_hull": {
+          "material": "Ti-6Al-4V Grade 5",
+          "yield_strength_mpa": 880.0,
+          "od_mm": 360.0,
+          "id_mm": 304.0,
+          "wall_thickness_mm": 28.0
+        },
+        "radome_window": {
+          "material": "CVD Diamond / Al2O3 Sapphire Composite",
+          "flexural_strength_mpa": 450.0,
+          "clear_aperture_diameter_mm": 190.0,
+          "outer_diameter_mm": 220.0,
+          "thickness_mm": 22.0,
+          "min_safety_factor": 3.0
+        }
+      },
+      "hull_penetrator": {
+        "type": "MIL-DTL-24231 Pressure-Rated Optical Fiber & Power Penetrator",
+        "fiber_channels": 12,
+        "pressure_rating_bar": 80.0
+      }
+    }
+  }
+}

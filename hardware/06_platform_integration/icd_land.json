@@ -1,0 +1,30 @@
+{
+  "domain": "LAND",
+  "platforms": {
+    "mobile_8x8_tel": {
+      "reference_vehicle": "8x8 Heavy High-Mobility Tactical Carrier (TEL)",
+      "cad_assembly": "QEMWS_Mobile_8x8_TEL",
+      "vehicle_length_m": 12.62,
+      "ground_clearance_plane_z_mm": 0.0,
+      "dish_diameter_m": 2.8,
+      "mast_elevation_actuator": {
+        "type": "Twin Hydraulic Cylinder + Azimuth Slewing Ring Gear",
+        "elevation_range_deg": [0.0, 85.0],
+        "azimuth_range_deg": 360.0,
+        "deploy_time_s": 45.0
+      },
+      "power_pack": {
+        "standard": "MIL-STD-1275E",
+        "primary_bus": "24/28 VDC Vehicle Alternator + 15 kWh LiFePO4 Battery Bank",
+        "auxiliary_apu_kw": 12.0,
+        "radar_prime_power_w": 700.0
+      },
+      "environmental_qualification": {
+        "ingress_protection": "IP66",
+        "dust_sand_standard": "MIL-STD-810H Method 510.7",
+        "shock_vibration_standard": "MIL-STD-810H Method 514.8 Cat 20 Tracked/Wheeled Off-Road",
+        "operating_temp_c": [-40.0, 55.0]
+      }
+    }
+  }
+}

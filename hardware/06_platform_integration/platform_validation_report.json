@@ -1,0 +1,25 @@
+{
+  "stage": "S6_MULTI_DOMAIN_PLATFORMS",
+  "domains_verified": [
+    "AIR",
+    "SEA_SURFACE",
+    "SEA_SUBSURFACE_60BAR",
+    "LAND_8x8"
+  ],
+  "air_pod_structural": {
+    "mass_kg": 72.0,
+    "f_ult_9g_n": 9532.0638,
+    "lug_shear_stress_mpa": 23.704297994333057,
+    "lug_safety_factor": 21.43071269697363
+  },
+  "sea_sub_60bar_hydrostatic": {
+    "design_pressure_bar": 60.0,
+    "ti_hull_hoop_mpa": 41.82444061962134,
+    "ti_hull_sf": 21.040329218106997,
+    "window_clamped_stress_mpa": 83.91012396694217,
+    "window_ss_stress_mpa": 138.7314049586777,
+    "window_clamped_sf": 5.362880886426591,
+    "window_ss_sf": 3.243677955499955
+  },
+  "all_passed": true
+}

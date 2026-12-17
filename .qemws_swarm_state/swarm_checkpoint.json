@@ -44,6 +44,13 @@
       "verifier_cmd": "pytest -q hardware/05_internal_cad_thermal/test_cad_thermal.py",
       "verifier_exit_code": 0,
       "completed_utc": "2026-12-17T15:46:28.428247+00:00"
+    },
+    "S6_MULTI_DOMAIN_PLATFORMS": {
+      "status": "PASS",
+      "mcts_choice": "Air 72kg 9g + Sea 440V/IP67 + Sub 60-bar Ti6Al4V/Diamond + Land 8x8 TEL",
+      "verifier_cmd": "python hardware/06_platform_integration/validate_platform_icds.py",
+      "verifier_exit_code": 0,
+      "completed_utc": "2026-12-17T15:47:10.400716+00:00"
     }
   },
   "reflections": [
@@ -52,7 +59,8 @@
     "[S2_FPGA_RFSOC_DSP] SystemVerilog self-determined concatenation widths truncate multipliers and non-blocking shift registers add 1-cycle lag unless post-shift wires are evaluated.",
     "[S3_METAMATERIAL_EM] X-band varactor Q requires Cj0~0.45 pF (not 1.2 pF) so X_C >> Rs=1.2 ohm, and steered array mainlobe width scales as 1/cos(theta0).",
     "[S4_PCB_POWER_BOM] SKiDL 3.0 uses reset() and Pin.types.PWRIN/PWROUT; 0.523mm trace on 10mil RO4350B hits 50.075 ohm at 10 GHz.",
-    "[S5_INTERNAL_CAD_THERMAL] Initial 2200 W/m2K cold plate exceeded 85 C Tj (89.3 C) at +55 C ambient under 700 W; micro-channel skived-fin cold plate (4500 W/m2K, 0.28x0.20 m) keeps Max Tj = 82.88 C across 1952 Gmsh tets."
+    "[S5_INTERNAL_CAD_THERMAL] Initial 2200 W/m2K cold plate exceeded 85 C Tj (89.3 C) at +55 C ambient under 700 W; micro-channel skived-fin cold plate (4500 W/m2K, 0.28x0.20 m) keeps Max Tj = 82.88 C across 1952 Gmsh tets.",
+    "[S6_MULTI_DOMAIN_PLATFORMS] At 60 bar (6 MPa), 22 mm sapphire/diamond 190 mm aperture achieves SF=5.36 clamped / SF=3.24 simply-supported, and 28 mm Ti-6Al-4V wall achieves SF=21.04."
   ],
-  "updated_utc": "2026-12-17T15:46:28.428527+00:00"
+  "updated_utc": "2026-12-17T15:47:10.400938+00:00"
 }
