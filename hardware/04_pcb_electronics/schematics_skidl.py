@@ -22,14 +22,17 @@ STAGE_DIR = Path(__file__).resolve().parent
 NETLIST_DIR = STAGE_DIR / "netlists"
 
 
-def _run_erc_isolated() -> None:
+def _finalize_netlist(out_file: Path) -> Path:
     prev = Path.cwd()
     with tempfile.TemporaryDirectory() as tmp:
         os.chdir(tmp)
         try:
             ERC()
+            net_txt = generate_netlist()
         finally:
             os.chdir(prev)
+    out_file.write_text(net_txt, encoding="utf-8")
+    return out_file
 
 
 def _make_ic_template(name: str, ref_prefix: str, footprint: str, pin_defs: List[Tuple[str, str, object]]) -> Part:
@@ -132,10 +135,7 @@ def build_rf_frontend_netlist(out_dir: Path) -> Path:
     _add_decoupling(c_t, vcc_3v3, gnd, "RF_3V3")
     _add_decoupling(c_t, vcc_24v, gnd, "RF_24V")
 
-    _run_erc_isolated()
-    out_file = out_dir / "rf_frontend_board.net"
-    out_file.write_text(generate_netlist(), encoding="utf-8")
-    return out_file
+    return _finalize_netlist(out_dir / "rf_frontend_board.net")
 
 
 def build_rfsoc_carrier_netlist(out_dir: Path) -> Path:
@@ -211,10 +211,7 @@ def build_rfsoc_carrier_netlist(out_dir: Path) -> Path:
     _add_decoupling(c_t, vcc_1v2, gnd, "SOC_1V2")
     _add_decoupling(c_t, vcc_3v3, gnd, "SOC_3V3")
 
-    _run_erc_isolated()
-    out_file = out_dir / "rfsoc_carrier_board.net"
-    out_file.write_text(generate_netlist(), encoding="utf-8")
-    return out_file
+    return _finalize_netlist(out_dir / "rfsoc_carrier_board.net")
 
 
 def build_optical_pump_driver_netlist(out_dir: Path) -> Path:
@@ -259,10 +256,7 @@ def build_optical_pump_driver_netlist(out_dir: Path) -> Path:
     _add_decoupling(c_t, v_12v, gnd, "LD_12V", value="22uF")
     _add_decoupling(c_t, v_5v, gnd, "TEC_5V")
 
-    _run_erc_isolated()
-    out_file = out_dir / "optical_pump_driver.net"
-    out_file.write_text(generate_netlist(), encoding="utf-8")
-    return out_file
+    return _finalize_netlist(out_dir / "optical_pump_driver.net")
 
 
 def build_power_management_netlist(out_dir: Path) -> Path:
@@ -309,10 +303,7 @@ def build_power_management_netlist(out_dir: Path) -> Path:
     _add_decoupling(c_t, v_48v, gnd, "PWR_48V", value="22uF")
     _add_decoupling(c_t, v_28v_pa, gnd, "PWR_28V", value="22uF")
 
-    _run_erc_isolated()
-    out_file = out_dir / "power_management_700w.net"
-    out_file.write_text(generate_netlist(), encoding="utf-8")
-    return out_file
+    return _finalize_netlist(out_dir / "power_management_700w.net")
 
 
 def generate_all_netlists(out_dir: Path | None = None) -> Dict[str, str]:
