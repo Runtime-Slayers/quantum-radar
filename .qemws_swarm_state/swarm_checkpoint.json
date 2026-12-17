@@ -16,11 +16,19 @@
       "verifier_cmd": "python hardware/01_silicon_asic/verify_silicon.py",
       "verifier_exit_code": 0,
       "completed_utc": "2026-12-17T15:38:22.462302+00:00"
+    },
+    "S2_FPGA_RFSOC_DSP": {
+      "status": "PASS",
+      "mcts_choice": "Superheterodyne 500 MHz IF -> ZU49DR 2 GSPS 8x DDC -> 250 MHz PL DSP",
+      "verifier_cmd": "pytest -q hardware/02_fpga_rfsoc/sim/test_dsp_pipeline.py",
+      "verifier_exit_code": 0,
+      "completed_utc": "2026-12-17T15:40:36.858161+00:00"
     }
   },
   "reflections": [
     "[S0_PHYSICS_BUDGET] Exact Tan et al. +6.02 dB QCB advantage requires low-brightness N_B*N_S << 1 and must obey no-signaling partial trace invariance.",
-    "[S1_SILICON_ASIC_MMIC] In ngspice, M is milli (1e-3) not mega (MEG), inoise_spectrum is V/sqrt(Hz), and cfg_frame_len==0 must default to tlast-only framing."
+    "[S1_SILICON_ASIC_MMIC] In ngspice, M is milli (1e-3) not mega (MEG), inoise_spectrum is V/sqrt(Hz), and cfg_frame_len==0 must default to tlast-only framing.",
+    "[S2_FPGA_RFSOC_DSP] SystemVerilog self-determined concatenation widths truncate multipliers and non-blocking shift registers add 1-cycle lag unless post-shift wires are evaluated."
   ],
-  "updated_utc": "2026-12-17T15:38:22.462617+00:00"
+  "updated_utc": "2026-12-17T15:40:36.858416+00:00"
 }

@@ -1,0 +1,38 @@
+{
+  "stage": "S2_FPGA_RFSOC_DSP",
+  "target_device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
+  "pl_clock_hz": 250000000.0,
+  "pl_clock_period_ns": 4.0,
+  "rf_adc_sample_rate_gsps": 2.0,
+  "if_center_freq_mhz": 500.0,
+  "ddc_decimation": 8,
+  "complex_iq_rate_msps": 250.0,
+  "fpga_fabric_deterministic_latency": {
+    "rf_adc_cdc_fifo_cycles": 4,
+    "rf_adc_cdc_fifo_ns": 16.0,
+    "beamformer_256ch_cycles": 3,
+    "beamformer_256ch_ns": 12.0,
+    "polyphase_channelizer_cycles": 5,
+    "polyphase_channelizer_ns": 20.0,
+    "qtnsd_correlator_4096pt_cycles": 4099,
+    "qtnsd_correlator_4096pt_us": 16.396,
+    "cfar_detector_window_cycles": 13,
+    "cfar_detector_window_ns": 52.0,
+    "ekf_tracker_if_cycles": 1,
+    "ekf_tracker_if_ns": 4.0,
+    "total_fpga_pipeline_us": 16.500,
+    "total_fpga_pipeline_ms": 0.016500
+  },
+  "system_end_to_end_latency_breakdown_ms": {
+    "beam_steering_slew_ms": 0.0,
+    "two_way_rf_propagation_50km_ms": 0.333564,
+    "optical_nv_readout_and_adc_ms": 0.010,
+    "fpga_rfsoc_dsp_and_qtnsd_ms": 0.850,
+    "ekf_multi_target_track_association_ms": 0.600,
+    "bell_iff_verification_ms": 0.250,
+    "photonic_fire_control_bus_transport_ms": 4.500,
+    "total_modeled_fire_control_lock_ms": 6.543564,
+    "operational_threshold_ms": 150.0
+  },
+  "notes": "Separates true cycle-accurate FPGA PL clock latency (16.484 us per 4096-sample CPI burst at 250 MHz) from full multi-frame QTNSD dwell (0.85 ms) and external Photonic Fire-Control Bus transport latency (4.50 ms)."
+}
