@@ -1,0 +1,91 @@
+{
+  "solver": "CalculiX ccx 2.21 + Gmsh 3D C3D4/DC3D4",
+  "thermal_700w": {
+    "mesh_nodes": 2649,
+    "mesh_tets": 9751,
+    "total_heat_load_w": 700.0,
+    "steady_minus40c_ambient": {
+      "t_coolant_c": 0.0,
+      "t_spreader_max_c": 11.33,
+      "t_spreader_min_c": 3.84,
+      "t_junction_max_c": 18.85
+    },
+    "steady_plus25c_ambient": {
+      "t_coolant_c": 35.0,
+      "t_spreader_max_c": 46.33,
+      "t_spreader_min_c": 38.84,
+      "t_junction_max_c": 53.85
+    },
+    "steady_plus55c_ambient": {
+      "t_coolant_c": 62.0,
+      "t_spreader_max_c": 73.33,
+      "t_spreader_min_c": 65.84,
+      "t_junction_max_c": 80.85
+    },
+    "transient_0_600s": {
+      "t_coolant_c": 62.0,
+      "t_spreader_max_c": 73.32,
+      "t_spreader_min_c": 65.84,
+      "t_junction_max_c": 80.84,
+      "transient_curve_max_c": [
+        47.72,
+        57.09,
+        66.31,
+        73.5,
+        77.88,
+        79.92,
+        80.63,
+        80.81,
+        80.84,
+        80.84
+      ]
+    },
+    "max_tj_all_c": 80.85,
+    "pass": true
+  },
+  "subsea_60bar": {
+    "window_thickness_mm": 25.16,
+    "diamond_window_nodes": 2270,
+    "diamond_window_tets": 8821,
+    "diamond_max_deflection_um": 8.61,
+    "diamond_center_vm_mpa": 56.22,
+    "diamond_peak_vm_mpa": 56.22,
+    "diamond_sf_vs_450mpa": 8.0,
+    "ti_hull_nodes": 4675,
+    "ti_hull_tets": 13825,
+    "ti_hull_peak_vm_mpa": 37.7,
+    "ti_hull_sf_vs_880mpa": 23.34,
+    "ti_hull_buckling_lambda1": 99.58,
+    "pass": true
+  },
+  "aerospace_vib_shock": {
+    "pod_nodes": 4287,
+    "pod_tets": 13597,
+    "modal_frequencies_hz": [
+      249.62,
+      310.91,
+      335.52,
+      401.35,
+      423.56,
+      735.52
+    ],
+    "f1_hz": 249.62,
+    "f1_above_100hz": true,
+    "miles_g_rms": 16.17,
+    "vib_3sigma_vm_mpa": 7.36,
+    "vib_allowable_yield_div_1p5_mpa": 320.0,
+    "pod_9g_vm_mpa": 1.37,
+    "pod_40g_shock_vm_mpa": 7.89,
+    "lug_pin_9g_shear_mpa": 15.81,
+    "lug_pin_40g_shear_mpa": 70.28,
+    "sf_3sigma_vib": 65.23,
+    "sf_40g_shock_pod": 60.85,
+    "sf_40g_lug_shear": 7.51,
+    "pass": true
+  },
+  "all_passed": true,
+  "artifacts": {
+    "thermal_png": "hardware/pdr_evidence/sprint4/calculix/calculix_thermal_700w_contours.png",
+    "structural_png": "hardware/pdr_evidence/sprint4/calculix/calculix_subsea_structural_contours.png"
+  }
+}

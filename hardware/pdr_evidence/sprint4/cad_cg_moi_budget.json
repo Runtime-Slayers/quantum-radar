@@ -1,0 +1,118 @@
+{
+  "gdt_standard": "ISO 2768-mK / ASME Y14.5M (general +/-0.1 mm linear, +/-0.2 deg angular; bore H7/g6)",
+  "submarine_window_thickness_mm": 25.16,
+  "assemblies": {
+    "QEMWS_Diamond_Hull_Pod": {
+      "parts_count": 79,
+      "cad_mass_kg": 173.83,
+      "cg_mm": [
+        523.7,
+        1.15,
+        -6.96
+      ],
+      "principal_moi_kg_m2": [
+        24.721,
+        24.603,
+        2.18
+      ],
+      "brep_volume_mm3": 35300900.37,
+      "watertight_parts": 79
+    },
+    "QEMWS_Diamond_Hull_Pod_Cutaway": {
+      "parts_count": 69,
+      "cad_mass_kg": 153.9,
+      "cg_mm": [
+        496.02,
+        12.37,
+        -18.27
+      ],
+      "principal_moi_kg_m2": [
+        20.2026,
+        19.9581,
+        1.6062
+      ],
+      "brep_volume_mm3": 30064325.54,
+      "watertight_parts": 69
+    },
+    "QEMWS_Metamaterial_UnitCell": {
+      "parts_count": 12,
+      "cad_mass_kg": 0.06,
+      "cg_mm": [
+        0.0,
+        -0.0,
+        3.42
+      ],
+      "principal_moi_kg_m2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "brep_volume_mm3": 12318.09,
+      "watertight_parts": 12
+    },
+    "QEMWS_Mobile_8x8_TEL": {
+      "parts_count": 43,
+      "cad_mass_kg": 228550.21,
+      "cg_mm": [
+        8634.72,
+        -2.34,
+        1984.81
+      ],
+      "principal_moi_kg_m2": [
+        2555187.1433,
+        2531869.3189,
+        292214.7162
+      ],
+      "brep_volume_mm3": 34133542036.65,
+      "watertight_parts": 43
+    },
+    "QEMWS_Naval_Mast_Module": {
+      "parts_count": 25,
+      "cad_mass_kg": 20633.98,
+      "cg_mm": [
+        -3.24,
+        2.19,
+        1831.68
+      ],
+      "principal_moi_kg_m2": [
+        52314.2519,
+        52250.8739,
+        12690.3463
+      ],
+      "brep_volume_mm3": 2834233105.31,
+      "watertight_parts": 25
+    },
+    "QEMWS_Submarine_Periscope_Mast": {
+      "parts_count": 10,
+      "cad_mass_kg": 352.88,
+      "cg_mm": [
+        0.29,
+        0.0,
+        723.4
+      ],
+      "principal_moi_kg_m2": [
+        70.0203,
+        69.7494,
+        6.9543
+      ],
+      "brep_volume_mm3": 79138096.29,
+      "watertight_parts": 10
+    },
+    "QEMWS_AEWC_Conformal_Array": {
+      "parts_count": 7,
+      "cad_mass_kg": 153.73,
+      "cg_mm": [
+        0.0,
+        -0.76,
+        40.5
+      ],
+      "principal_moi_kg_m2": [
+        25.519,
+        21.7041,
+        4.0605
+      ],
+      "brep_volume_mm3": 38715728.01,
+      "watertight_parts": 7
+    }
+  }
+}

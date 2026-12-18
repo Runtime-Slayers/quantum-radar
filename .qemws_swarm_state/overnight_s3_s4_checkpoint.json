@@ -1,8 +1,8 @@
 {
   "branch": "feat/qemws-pdr-final-s3-s4",
   "base_commit": "b32ac94",
-  "completed_stages": ["3A", "3B"],
-  "current_stage": "4A",
+  "completed_stages": ["3A", "3B", "4A"],
+  "current_stage": "4B",
   "stage_metrics": {
     "3A": {
       "kicad_rf_frontend_drc_errors": 0,
@@ -25,6 +25,18 @@
       "fdtd_revb_composite_gap_deg": 9.69,
       "bom_itar_free_rows": 25,
       "phase0_hil_inr": 611000
+    },
+    "4A": {
+      "cad_zero_collisions_7_of_7": true,
+      "submarine_window_mm": 25.16,
+      "calculix_max_tj_55c": 80.85,
+      "calculix_diamond_60bar_vm_mpa": 56.22,
+      "calculix_diamond_60bar_sf": 8.0,
+      "calculix_ti_hull_buckling_lambda1": 99.58,
+      "calculix_pod_f1_hz": 249.62,
+      "calculix_vib_3sigma_vm_mpa": 7.36,
+      "calculix_40g_shock_pod_vm_mpa": 7.89,
+      "calculix_40g_lug_sf": 7.51
     }
   }
 }

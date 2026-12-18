@@ -9,24 +9,24 @@
   "assemblies": [
     {
       "step_file": "QEMWS_Diamond_Hull_Pod.step",
-      "leaf_solids": 383,
-      "total_shells": 383,
+      "leaf_solids": 391,
+      "total_shells": 391,
       "open_shells": 0,
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 27.07,
+      "elapsed_sec": 9.35,
       "pass": true
     },
     {
       "step_file": "QEMWS_Diamond_Hull_Pod_Cutaway.step",
-      "leaf_solids": 363,
-      "total_shells": 363,
+      "leaf_solids": 371,
+      "total_shells": 371,
       "open_shells": 0,
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 26.64,
+      "elapsed_sec": 11.34,
       "pass": true
     },
     {
@@ -37,7 +37,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 16.78,
+      "elapsed_sec": 5.89,
       "pass": true
     },
     {
@@ -48,7 +48,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 72.72,
+      "elapsed_sec": 33.07,
       "pass": true
     },
     {
@@ -59,18 +59,18 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 71.38,
+      "elapsed_sec": 28.31,
       "pass": true
     },
     {
       "step_file": "QEMWS_Submarine_Periscope_Mast.step",
-      "leaf_solids": 35,
-      "total_shells": 35,
+      "leaf_solids": 36,
+      "total_shells": 36,
       "open_shells": 0,
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 3.51,
+      "elapsed_sec": 1.12,
       "pass": true
     },
     {
@@ -81,7 +81,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 2.3,
+      "elapsed_sec": 0.72,
       "pass": true
     }
   ]
