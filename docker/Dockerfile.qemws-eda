@@ -1,6 +1,6 @@
 # QEMWS Defense-Grade Real-Solver EDA / EM / FEA / CAD Container
 # Enforces NO-MOCK POLICY for Sprints 2-4 (openEMS, CalculiX ccx, KiCad, Verilator, Yosys, ngspice, Gmsh, build123d).
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     VIRTUAL_ENV=/opt/qemws-venv \
