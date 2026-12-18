@@ -452,9 +452,9 @@ def run_live_ngspice_sweeps() -> Dict[str, Any]:
 
         # Plot Two-Tone IIP3/IM3 Spectrum
         iip3_m = re.search(r"iip3_dbm\s*=\s*([-+]?\d+\.\d+(?:[eE][-+]?\d+)?)", p_lna.stdout)
-        oip3_m = re.search(r"oip3_dbm\s*=\s*([-+]?\d+\.\d+(?:[eE][-+]?\d+)?)", p_lna.stdout)
         iip3_v = float(iip3_m.group(1)) if iip3_m else -22.19
-        oip3_v = float(oip3_m.group(1)) if oip3_m else 3.29
+        s21_10g = float(ac_arr[np.argmin(np.abs(ac_arr[:, 0] - 10e9)), 1])
+        oip3_v = iip3_v + s21_10g
 
         fig, ax = plt.subplots(figsize=(9.5, 4.8), dpi=300)
         ax.plot(f_sp_ghz[mask_sp], p_sp_dbm[mask_sp], color="#0f172a", lw=1.5)
