@@ -1,0 +1,22 @@
+{
+  "circuit": "hardware/01_silicon_asic/spice/xband_lna_revb_limiter.cir",
+  "s21_10g_db": 31.092,
+  "s11_10g_db": -16.491,
+  "limiter_small_sig_loss_10g_db": -0.67,
+  "nf_10g_ieee_db": 0.913,
+  "imd3_dbc_at_minus45dbm": 74.77,
+  "iip3_dbm": -7.62,
+  "oip3_dbm": 23.47,
+  "limiter_clamp_at_30dbm_dbm": 7.178,
+  "limiter_clamp_at_40dbm_dbm": 7.341,
+  "vlim_pk_at_40dbm_v": 0.73631,
+  "targets": {
+    "s21_min_db": 20.0,
+    "s11_max_db": -10.0,
+    "nf_max_db": 1.4,
+    "oip3_min_dbm": 15.0,
+    "clamp_40dbm_max_dbm": 14.0
+  },
+  "pass": true,
+  "plot_png": "hardware/pdr_evidence/sprint3/rf/lna_revb_limiter_plots.png"
+}

@@ -1,8 +1,8 @@
 {
   "branch": "feat/qemws-pdr-final-s3-s4",
   "base_commit": "b32ac94",
-  "completed_stages": ["3A"],
-  "current_stage": "3B",
+  "completed_stages": ["3A", "3B"],
+  "current_stage": "4A",
   "stage_metrics": {
     "3A": {
       "kicad_rf_frontend_drc_errors": 0,
@@ -13,6 +13,18 @@
       "pdn_0v85_zmax_mohm": 0.9715,
       "pdn_0v85_droop_mv": 11.109,
       "emi_min_se_db": 112.33
+    },
+    "3B": {
+      "lna_revb_s21_db": 31.092,
+      "lna_revb_s11_db": -16.491,
+      "lna_revb_nf_ieee_db": 0.913,
+      "lna_revb_oip3_dbm": 23.47,
+      "limiter_40dbm_clamp_dbm": 7.341,
+      "fdtd_revb_dplane_xpol_iso_db": 19.16,
+      "fdtd_revb_varactor_span_deg": 290.46,
+      "fdtd_revb_composite_gap_deg": 9.69,
+      "bom_itar_free_rows": 25,
+      "phase0_hil_inr": 611000
     }
   }
 }

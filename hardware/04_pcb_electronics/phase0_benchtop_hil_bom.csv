@@ -1,0 +1,10 @@
+item_id,subsystem,part_description,manufacturer,mpn,qty,unit_cost_inr,extended_cost_inr,unit_cost_usd,extended_cost_usd,export_control,vendor_india
+P0-01,Baseband_SDR,Dual-Channel Coherent Transceiver SDR (70 MHz - 6 GHz + clock sync + FPGA),Ettus Research / NI,USRP-B210-Academic-Kit,1,118000,118000,1415.00,1415.00,EAR99,NI India / Digilogic Systems Hyderabad
+P0-02,IF_to_XBand_UpDown,10 GHz X-Band LO + I/Q Up/Downconverter Dual Evaluation Modules,Analog Devices,EVAL-ADF5355 + EVAL-HMC521ALC4,2,34000,68000,408.00,816.00,EAR99,Mouser India / Arrow Electronics India
+P0-03,LNA_Limiter_FE,10 GHz Low-Noise Amplifier + Anti-Parallel Limiter COTS SMA Module,Mini-Circuits,ZX60-14012L-S+ + VLM-83-2W-S+,2,22500,45000,270.00,540.00,EAR99,Mini-Circuits India (Bangalore)
+P0-04,DRFM_Jammer_Loop,Secondary SDR + Programmable 100 ns RF Delay Line (DRFM Spoofer Emulator),Nuand / ADI,BladeRF-2.0-Micro-xA4,1,52000,52000,624.00,624.00,EAR99,Robu.in / Evelta Electronics India
+P0-05,Correlated_Noise_Src,Matched X-Band Calibrated Noise Diode + 3dB 90-deg Hybrid Coupler Splitter,Mini-Circuits / NoiseCom,ZN2PD2-14W-S+ + NC346B-Xband,1,48000,48000,576.00,576.00,EAR99,Mini-Circuits / Icon Design Automation Delhi
+P0-06,Antennas_Horn,Pair of 15 dBi X-Band Standard Gain Waveguide/Horn Antennas (8.2-12.4 GHz),RF-Spin / Local CNC,WR90-15dBi-Horn-Pair,2,18500,37000,222.00,444.00,NonITAR_Indigenous,Astra Microwave / Vensat Tech Hyderabad
+P0-07,RF_Passive_Cables,Low-Loss SMA Phase-Matched Coax Cables + 30 dB Attenuators + Bias-T,Huber+Suhner / Mini-Circuits,Multiflex-141 + BW-S30W2+,1,32000,32000,384.00,384.00,EAR99,RS Components India / Element14 India
+P0-08,Diamond_NV_Bench_Kit,3x3x0.5 mm CVD NV Diamond + 532 nm 200 mW DPSS + Si Photodiode + Helmholtz Coil,Element Six / Thorlabs,DNV-B1 + DJ532-40 + DET36A2,1,165000,165000,1980.00,1980.00,NonITAR_UK_DE,Thorlabs India / DRDO SSPL Demo Collaboration
+P0-09,Power_Test_Fixture,Triple-Output Low-Noise Bench PSU + Al Extruded Breadboard Shielding Box,Rigol / Local Fab,DP832A + Custom-Al-Baseplate,1,46000,46000,552.00,552.00,EAR99,Scientech / Rigol India Authorized Distributor
