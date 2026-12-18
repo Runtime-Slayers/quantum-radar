@@ -79,4 +79,10 @@ COPY scripts/check_real_solvers.py /usr/local/bin/qemws-check-real-solvers
 # Verify NO-MOCK solver readiness at build time
 RUN python3 /usr/local/bin/qemws-check-real-solvers --strict
 
+RUN useradd --system --uid 10001 --user-group --create-home --home-dir /home/qemws qemws \
+    && chown qemws:qemws /workspace
+
+ENV HOME=/home/qemws
+USER qemws
+
 CMD ["python3", "/usr/local/bin/qemws-check-real-solvers", "--strict"]
