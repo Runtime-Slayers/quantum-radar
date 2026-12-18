@@ -1,0 +1,117 @@
+{
+  "sprint": "1C_Part2",
+  "threats": [
+    {
+      "name": "Stealth_Fighter_Mach1p8",
+      "swerling": 0,
+      "rcs_m2": 0.001,
+      "speed_mps": 612.0,
+      "range_m": 28000.0,
+      "multipath": false
+    },
+    {
+      "name": "SeaSkimmer_Missile_Mach2p5",
+      "swerling": 1,
+      "rcs_m2": 0.05,
+      "speed_mps": 850.0,
+      "range_m": 18000.0,
+      "multipath": true
+    },
+    {
+      "name": "Submarine_Periscope_10kt",
+      "swerling": 2,
+      "rcs_m2": 0.1,
+      "speed_mps": 5.144,
+      "range_m": 8000.0,
+      "multipath": false
+    },
+    {
+      "name": "Micro_UAV_Swarm_25mps",
+      "swerling": 3,
+      "rcs_m2": 0.01,
+      "speed_mps": 25.0,
+      "range_m": 6000.0,
+      "multipath": false
+    },
+    {
+      "name": "Fluctuating_Stealth_S4",
+      "swerling": 4,
+      "rcs_m2": 0.002,
+      "speed_mps": 450.0,
+      "range_m": 22000.0,
+      "multipath": false
+    }
+  ],
+  "stap_metrics": {
+    "n_spatial": 8,
+    "n_pulses": 16,
+    "stap_dim": 128,
+    "cond_number_dl": 13278.96,
+    "median_passband_sinr_loss_db": -0.345,
+    "notch_depth_db": -40.964
+  },
+  "cfar_metrics": {
+    "n_ref_cells": 196,
+    "target_detected_os_cfar": true,
+    "target_detected_ca_cfar": false,
+    "os_cfar_clutter_edge_false_alarms": 0,
+    "ca_cfar_clutter_edge_false_alarms": 0
+  },
+  "drfm_anti_spoofing": [
+    {
+      "jammer_to_signal_db": 10.0,
+      "trials": 500,
+      "classical_lfm_spoof_accept_rate": 1.0,
+      "quantum_noise_drfm_reject_rate": 1.0,
+      "quantum_true_target_preserve_rate": 1.0
+    },
+    {
+      "jammer_to_signal_db": 20.0,
+      "trials": 500,
+      "classical_lfm_spoof_accept_rate": 1.0,
+      "quantum_noise_drfm_reject_rate": 1.0,
+      "quantum_true_target_preserve_rate": 1.0
+    },
+    {
+      "jammer_to_signal_db": 30.0,
+      "trials": 500,
+      "classical_lfm_spoof_accept_rate": 1.0,
+      "quantum_noise_drfm_reject_rate": 0.844,
+      "quantum_true_target_preserve_rate": 1.0
+    }
+  ],
+  "imm_ekf_tracking": {
+    "steps": 80,
+    "dt_s": 0.05,
+    "kinematic_gate_sigma_mahalanobis": 4.5,
+    "kinematic_gate_false_reject_prob": 6.8e-06,
+    "waveform_corr_auth_threshold_np": 0.55,
+    "waveform_corr_h0_8192chip_std": 0.00781,
+    "imm_ekf_range_rmse_m": 4.194,
+    "classical_rgpo_pulloff_rmse_m": 616.535
+  },
+  "roc_summary_at_pfa_1e_6": {
+    "Clean_Stealth_S0_SNR10dB_Classical": 0.145,
+    "Clean_Stealth_S0_SNR10dB_QuantumRydberg": 0.8717,
+    "SeaState3_S1_Clear_Nu2p5_Classical": 0.425,
+    "SeaState3_S1_Clear_Nu2p5_QuantumRydberg": 0.7133,
+    "SeaState5_S1_Barrage_JS10dB_Classical": 0.0317,
+    "SeaState5_S1_Barrage_JS10dB_QuantumRydberg": 0.7042,
+    "SeaState5_S1_Barrage_JS20dB_Classical": 0.0,
+    "SeaState5_S1_Barrage_JS20dB_QuantumRydberg": 0.7017,
+    "SeaState5_S1_Barrage_JS30dB_Classical": 0.0,
+    "SeaState5_S1_Barrage_JS30dB_QuantumRydberg": 0.6875
+  },
+  "roc_summary_at_pfa_1e_5": {
+    "Clean_Stealth_S0_SNR10dB_Classical": 0.2633,
+    "Clean_Stealth_S0_SNR10dB_QuantumRydberg": 0.9392,
+    "SeaState3_S1_Clear_Nu2p5_Classical": 0.4917,
+    "SeaState3_S1_Clear_Nu2p5_QuantumRydberg": 0.7508,
+    "SeaState5_S1_Barrage_JS10dB_Classical": 0.0483,
+    "SeaState5_S1_Barrage_JS10dB_QuantumRydberg": 0.7442,
+    "SeaState5_S1_Barrage_JS20dB_Classical": 0.0017,
+    "SeaState5_S1_Barrage_JS20dB_QuantumRydberg": 0.7333,
+    "SeaState5_S1_Barrage_JS30dB_Classical": 0.0,
+    "SeaState5_S1_Barrage_JS30dB_QuantumRydberg": 0.7317
+  }
+}

@@ -1,0 +1,3 @@
+*
+!docker/
+!scripts/check_real_solvers.py

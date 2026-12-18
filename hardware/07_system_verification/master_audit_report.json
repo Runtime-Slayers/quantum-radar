@@ -24,8 +24,9 @@
     "pdr_and_cad_inventory": {
       "cad_models_verified": 7,
       "cad_solids_watertight": "245/245",
-      "pdr_artifacts_verified": 31,
-      "nim_audit_records": 6,
+      "cad_step_collisions": 0,
+      "pdr_artifacts_verified": 44,
+      "nim_audit_records": 12,
       "yosys_total_cells": 235104
     }
   },

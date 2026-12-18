@@ -190,10 +190,20 @@ If using for educational purposes:
 4. Respect the proprietary nature
 5. Contact for clarification if uncertain
 
+## 🔐 Governance, Commit Signing & Export Controls
+
+### Cryptographic Commit & Tag Signing (Mandatory for Protected Branches)
+- All commits targeting `main` MUST be cryptographically signed (`git commit -S` via SSH, GPG, or hardware YubiKey/FIDO2 key) and verified by GitHub branch rulesets.
+- Unsigned commits, force-pushes, and branch deletions on `main` are blocked by policy (see `scripts/configure_github_protection.sh` and `docs/GITHUB_SECURITY_SETUP.md`).
+- Automated supply-chain gates (`.github/workflows/security.yml`) enforce **CodeQL** (`python`, `actions`), **Gitleaks** secret scanning across git history, **Bandit** Python SAST, **pip-audit** CVE checks, and **CycloneDX SBOM** generation (`hardware/pdr_evidence/security/sbom.cdx.json`).
+
+### Dual-Use & Export-Control Notice
+- Dual-use X-band phased-array hardware designs, radar ECM/EW DSP pipelines, and parametric solid CAD specifications contained in this repository may fall under national export-control regimes (including Indian SCOMET Category 6/8, Wassenaar Arrangement Dual-Use List Category 6 Sensors & Lasers, EAR, or ITAR where applicable). Contributors must verify compliance prior to external redistribution or manufacture.
+
 ## 📝 Version History
 
 - **v1.0** (March 7, 2026): Initial security policy
-- Effective immediately upon repository creation
+- **v2.0** (Sprint 1 Governance Hardening): Added mandatory cryptographic commit signing, automated CodeQL/Gitleaks/Bandit/pip-audit/CycloneDX SBOM gates, and dual-use/SCOMET/Wassenaar export-control notice.
 
 ---
 

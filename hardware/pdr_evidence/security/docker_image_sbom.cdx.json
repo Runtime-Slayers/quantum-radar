@@ -1,0 +1,5709 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-18T05:17:50.322881+00:00",
+    "component": {
+      "type": "container",
+      "name": "qemws-eda",
+      "version": "sprint1"
+    }
+  },
+  "components": [
+    {
+      "type": "operating-system",
+      "name": "adduser",
+      "version": "3.137ubuntu1",
+      "purl": "pkg:deb/ubuntu/adduser@3.137ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "adwaita-icon-theme",
+      "version": "46.0-1",
+      "purl": "pkg:deb/ubuntu/adwaita-icon-theme@46.0-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "apt",
+      "version": "2.8.4ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/apt@2.8.4ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "at-spi2-common",
+      "version": "2.52.0-1build1",
+      "purl": "pkg:deb/ubuntu/at-spi2-common@2.52.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "autoconf",
+      "version": "2.71-3",
+      "purl": "pkg:deb/ubuntu/autoconf@2.71-3"
+    },
+    {
+      "type": "operating-system",
+      "name": "automake",
+      "version": "1:1.16.5-1.3ubuntu1",
+      "purl": "pkg:deb/ubuntu/automake@1:1.16.5-1.3ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "autotools-dev",
+      "version": "20220109.1",
+      "purl": "pkg:deb/ubuntu/autotools-dev@20220109.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "base-files",
+      "version": "13ubuntu10.5",
+      "purl": "pkg:deb/ubuntu/base-files@13ubuntu10.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "base-passwd",
+      "version": "3.6.3build1",
+      "purl": "pkg:deb/ubuntu/base-passwd@3.6.3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "bash",
+      "version": "5.2.21-2ubuntu4",
+      "purl": "pkg:deb/ubuntu/bash@5.2.21-2ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "binutils",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/binutils@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "binutils-common",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/binutils-common@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "binutils-x86-64-linux-gnu",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/binutils-x86-64-linux-gnu@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "bison",
+      "version": "2:3.8.2+dfsg-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/bison@2:3.8.2+dfsg-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "bsdutils",
+      "version": "1:2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/bsdutils@1:2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "build-essential",
+      "version": "12.10ubuntu1",
+      "purl": "pkg:deb/ubuntu/build-essential@12.10ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "bzip2",
+      "version": "1.0.8-5.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/bzip2@1.0.8-5.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "ca-certificates",
+      "version": "20261130ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "ca-certificates-java",
+      "version": "20240118ubuntu0.24.04.2",
+      "purl": "pkg:deb/ubuntu/ca-certificates-java@20240118ubuntu0.24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "calculix-ccx",
+      "version": "2.21-1",
+      "purl": "pkg:deb/ubuntu/calculix-ccx@2.21-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "cmake",
+      "version": "3.28.3-1build7",
+      "purl": "pkg:deb/ubuntu/cmake@3.28.3-1build7"
+    },
+    {
+      "type": "operating-system",
+      "name": "cmake-data",
+      "version": "3.28.3-1build7",
+      "purl": "pkg:deb/ubuntu/cmake-data@3.28.3-1build7"
+    },
+    {
+      "type": "operating-system",
+      "name": "coreutils",
+      "version": "9.4-3ubuntu6.3",
+      "purl": "pkg:deb/ubuntu/coreutils@9.4-3ubuntu6.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "cpp",
+      "version": "4:13.2.0-7ubuntu1",
+      "purl": "pkg:deb/ubuntu/cpp@4:13.2.0-7ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "cpp-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/cpp-13@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "cpp-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/cpp-13-x86-64-linux-gnu@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "cpp-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "purl": "pkg:deb/ubuntu/cpp-x86-64-linux-gnu@4:13.2.0-7ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "curl",
+      "version": "8.5.0-2ubuntu10.16",
+      "purl": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.16"
+    },
+    {
+      "type": "operating-system",
+      "name": "cython3",
+      "version": "3.0.8-1ubuntu3",
+      "purl": "pkg:deb/ubuntu/cython3@3.0.8-1ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "dash",
+      "version": "0.5.12-6ubuntu5",
+      "purl": "pkg:deb/ubuntu/dash@0.5.12-6ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "dbus",
+      "version": "1.14.10-4ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/dbus@1.14.10-4ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "dbus-bin",
+      "version": "1.14.10-4ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/dbus-bin@1.14.10-4ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "dbus-daemon",
+      "version": "1.14.10-4ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/dbus-daemon@1.14.10-4ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "dbus-session-bus-common",
+      "version": "1.14.10-4ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/dbus-session-bus-common@1.14.10-4ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "dbus-system-bus-common",
+      "version": "1.14.10-4ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/dbus-system-bus-common@1.14.10-4ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "dbus-user-session",
+      "version": "1.14.10-4ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/dbus-user-session@1.14.10-4ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "dconf-gsettings-backend",
+      "version": "0.40.0-4ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/dconf-gsettings-backend@0.40.0-4ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "dconf-service",
+      "version": "0.40.0-4ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/dconf-service@0.40.0-4ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "debconf",
+      "version": "1.5.86ubuntu1",
+      "purl": "pkg:deb/ubuntu/debconf@1.5.86ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "debianutils",
+      "version": "5.17build1",
+      "purl": "pkg:deb/ubuntu/debianutils@5.17build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "default-jdk",
+      "version": "2:1.21-75+exp1",
+      "purl": "pkg:deb/ubuntu/default-jdk@2:1.21-75+exp1"
+    },
+    {
+      "type": "operating-system",
+      "name": "default-jdk-headless",
+      "version": "2:1.21-75+exp1",
+      "purl": "pkg:deb/ubuntu/default-jdk-headless@2:1.21-75+exp1"
+    },
+    {
+      "type": "operating-system",
+      "name": "default-jre",
+      "version": "2:1.21-75+exp1",
+      "purl": "pkg:deb/ubuntu/default-jre@2:1.21-75+exp1"
+    },
+    {
+      "type": "operating-system",
+      "name": "default-jre-headless",
+      "version": "2:1.21-75+exp1",
+      "purl": "pkg:deb/ubuntu/default-jre-headless@2:1.21-75+exp1"
+    },
+    {
+      "type": "operating-system",
+      "name": "default-libmysqlclient-dev",
+      "version": "1.1.0build1",
+      "purl": "pkg:deb/ubuntu/default-libmysqlclient-dev@1.1.0build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "diffutils",
+      "version": "1:3.10-1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/diffutils@1:3.10-1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "dpkg",
+      "version": "1.22.6ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/dpkg@1.22.6ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "dpkg-dev",
+      "version": "1.22.6ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/dpkg-dev@1.22.6ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "e2fsprogs",
+      "version": "1.47.0-2.4~exp1ubuntu4.1",
+      "purl": "pkg:deb/ubuntu/e2fsprogs@1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "file",
+      "version": "1:5.45-3build1",
+      "purl": "pkg:deb/ubuntu/file@1:5.45-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "findutils",
+      "version": "4.9.0-5build1",
+      "purl": "pkg:deb/ubuntu/findutils@4.9.0-5build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "flex",
+      "version": "2.6.4-8.2build1",
+      "purl": "pkg:deb/ubuntu/flex@2.6.4-8.2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "fontconfig",
+      "version": "2.15.0-1.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/fontconfig@2.15.0-1.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "fontconfig-config",
+      "version": "2.15.0-1.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/fontconfig-config@2.15.0-1.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "fonts-dejavu-core",
+      "version": "2.37-8",
+      "purl": "pkg:deb/ubuntu/fonts-dejavu-core@2.37-8"
+    },
+    {
+      "type": "operating-system",
+      "name": "fonts-dejavu-mono",
+      "version": "2.37-8",
+      "purl": "pkg:deb/ubuntu/fonts-dejavu-mono@2.37-8"
+    },
+    {
+      "type": "operating-system",
+      "name": "fonts-font-awesome",
+      "version": "5.0.10+really4.7.0~dfsg-4.1",
+      "purl": "pkg:deb/ubuntu/fonts-font-awesome@5.0.10+really4.7.0~dfsg-4.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "fonts-lato",
+      "version": "2.015-1",
+      "purl": "pkg:deb/ubuntu/fonts-lato@2.015-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "g++",
+      "version": "4:13.2.0-7ubuntu1",
+      "purl": "pkg:deb/ubuntu/g++@4:13.2.0-7ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "g++-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/g++-13@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "g++-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/g++-13-x86-64-linux-gnu@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "g++-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "purl": "pkg:deb/ubuntu/g++-x86-64-linux-gnu@4:13.2.0-7ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "gcc",
+      "version": "4:13.2.0-7ubuntu1",
+      "purl": "pkg:deb/ubuntu/gcc@4:13.2.0-7ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "gcc-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/gcc-13@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "gcc-13-base",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/gcc-13-base@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "gcc-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/gcc-13-x86-64-linux-gnu@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "gcc-14-base",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "gcc-x86-64-linux-gnu",
+      "version": "4:13.2.0-7ubuntu1",
+      "purl": "pkg:deb/ubuntu/gcc-x86-64-linux-gnu@4:13.2.0-7ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "gdal-data",
+      "version": "3.8.4+dfsg-3ubuntu3",
+      "purl": "pkg:deb/ubuntu/gdal-data@3.8.4+dfsg-3ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "gdal-plugins",
+      "version": "3.8.4+dfsg-3ubuntu3",
+      "purl": "pkg:deb/ubuntu/gdal-plugins@3.8.4+dfsg-3ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "gengetopt",
+      "version": "2.23+dfsg1-1",
+      "purl": "pkg:deb/ubuntu/gengetopt@2.23+dfsg1-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "gfortran-13",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/gfortran-13@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "gfortran-13-x86-64-linux-gnu",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/gfortran-13-x86-64-linux-gnu@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "git",
+      "version": "1:2.43.0-1ubuntu7.5",
+      "purl": "pkg:deb/ubuntu/git@1:2.43.0-1ubuntu7.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "git-man",
+      "version": "1:2.43.0-1ubuntu7.5",
+      "purl": "pkg:deb/ubuntu/git-man@1:2.43.0-1ubuntu7.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "gmsh",
+      "version": "4.12.1+ds1-1.1build2",
+      "purl": "pkg:deb/ubuntu/gmsh@4.12.1+ds1-1.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "gpgv",
+      "version": "2.4.4-2ubuntu17.7",
+      "purl": "pkg:deb/ubuntu/gpgv@2.4.4-2ubuntu17.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "grep",
+      "version": "3.11-4build1",
+      "purl": "pkg:deb/ubuntu/grep@3.11-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "gtk-update-icon-cache",
+      "version": "3.24.41-4ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/gtk-update-icon-cache@3.24.41-4ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "gzip",
+      "version": "1.12-1ubuntu3.2",
+      "purl": "pkg:deb/ubuntu/gzip@1.12-1ubuntu3.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "hdf5-helpers",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/hdf5-helpers@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "help2man",
+      "version": "1.49.3",
+      "purl": "pkg:deb/ubuntu/help2man@1.49.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "hicolor-icon-theme",
+      "version": "0.17-2",
+      "purl": "pkg:deb/ubuntu/hicolor-icon-theme@0.17-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "hostname",
+      "version": "3.23+nmu2ubuntu2",
+      "purl": "pkg:deb/ubuntu/hostname@3.23+nmu2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "humanity-icon-theme",
+      "version": "0.6.16",
+      "purl": "pkg:deb/ubuntu/humanity-icon-theme@0.6.16"
+    },
+    {
+      "type": "operating-system",
+      "name": "ibverbs-providers",
+      "version": "50.0-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/ibverbs-providers@50.0-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "icu-devtools",
+      "version": "74.2-1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/icu-devtools@74.2-1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "init-system-helpers",
+      "version": "1.66ubuntu1",
+      "purl": "pkg:deb/ubuntu/init-system-helpers@1.66ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "iverilog",
+      "version": "12.0-2build2",
+      "purl": "pkg:deb/ubuntu/iverilog@12.0-2build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "java-common",
+      "version": "0.75+exp1",
+      "purl": "pkg:deb/ubuntu/java-common@0.75+exp1"
+    },
+    {
+      "type": "operating-system",
+      "name": "kicad",
+      "version": "7.0.11+dfsg-1build4",
+      "purl": "pkg:deb/ubuntu/kicad@7.0.11+dfsg-1build4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libacl1",
+      "version": "2.3.2-1build1.1",
+      "purl": "pkg:deb/ubuntu/libacl1@2.3.2-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libaec-dev",
+      "version": "1.1.2-1build1",
+      "purl": "pkg:deb/ubuntu/libaec-dev@1.1.2-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libaec0",
+      "version": "1.1.2-1build1",
+      "purl": "pkg:deb/ubuntu/libaec0@1.1.2-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libalglib4.0",
+      "version": "4.0.0-1build1",
+      "purl": "pkg:deb/ubuntu/libalglib4.0@4.0.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libamd-comgr2",
+      "version": "6.0+git20231212.4510c28+dfsg-3build2",
+      "purl": "pkg:deb/ubuntu/libamd-comgr2@6.0+git20231212.4510c28+dfsg-3build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libamdhip64-5",
+      "version": "5.7.1-3",
+      "purl": "pkg:deb/ubuntu/libamdhip64-5@5.7.1-3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libaom-dev",
+      "version": "3.8.2-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libaom-dev@3.8.2-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libaom3",
+      "version": "3.8.2-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libaom3@3.8.2-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libapparmor1",
+      "version": "4.0.1really4.0.1-0ubuntu0.24.04.9",
+      "purl": "pkg:deb/ubuntu/libapparmor1@4.0.1really4.0.1-0ubuntu0.24.04.9"
+    },
+    {
+      "type": "operating-system",
+      "name": "libapt-pkg6.0t64",
+      "version": "2.8.4ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libapt-pkg6.0t64@2.8.4ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libarchive13t64",
+      "version": "3.7.2-2ubuntu0.10",
+      "purl": "pkg:deb/ubuntu/libarchive13t64@3.7.2-2ubuntu0.10"
+    },
+    {
+      "type": "operating-system",
+      "name": "libargon2-1",
+      "version": "0~20190702+dfsg-4build1",
+      "purl": "pkg:deb/ubuntu/libargon2-1@0~20190702+dfsg-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libarmadillo-dev",
+      "version": "1:12.6.7+dfsg-1build2",
+      "purl": "pkg:deb/ubuntu/libarmadillo-dev@1:12.6.7+dfsg-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libarmadillo12",
+      "version": "1:12.6.7+dfsg-1build2",
+      "purl": "pkg:deb/ubuntu/libarmadillo12@1:12.6.7+dfsg-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libarpack2-dev",
+      "version": "3.9.1-1.1build2",
+      "purl": "pkg:deb/ubuntu/libarpack2-dev@3.9.1-1.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libarpack2t64",
+      "version": "3.9.1-1.1build2",
+      "purl": "pkg:deb/ubuntu/libarpack2t64@3.9.1-1.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libasan8",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libasan8@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libasound2-data",
+      "version": "1.2.11-1ubuntu0.6",
+      "purl": "pkg:deb/ubuntu/libasound2-data@1.2.11-1ubuntu0.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libasound2t64",
+      "version": "1.2.11-1ubuntu0.6",
+      "purl": "pkg:deb/ubuntu/libasound2t64@1.2.11-1ubuntu0.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libassuan0",
+      "version": "2.5.6-1build1",
+      "purl": "pkg:deb/ubuntu/libassuan0@2.5.6-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libatk-bridge2.0-0t64",
+      "version": "2.52.0-1build1",
+      "purl": "pkg:deb/ubuntu/libatk-bridge2.0-0t64@2.52.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libatk1.0-0t64",
+      "version": "2.52.0-1build1",
+      "purl": "pkg:deb/ubuntu/libatk1.0-0t64@2.52.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libatomic1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libatomic1@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libatspi2.0-0t64",
+      "version": "2.52.0-1build1",
+      "purl": "pkg:deb/ubuntu/libatspi2.0-0t64@2.52.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libattr1",
+      "version": "1:2.5.2-1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libattr1@1:2.5.2-1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libaudit-common",
+      "version": "1:3.1.2-2.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libaudit-common@1:3.1.2-2.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libaudit1",
+      "version": "1:3.1.2-2.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libaudit1@1:3.1.2-2.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavahi-client3",
+      "version": "0.8-13ubuntu6.3",
+      "purl": "pkg:deb/ubuntu/libavahi-client3@0.8-13ubuntu6.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavahi-common-data",
+      "version": "0.8-13ubuntu6.3",
+      "purl": "pkg:deb/ubuntu/libavahi-common-data@0.8-13ubuntu6.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavahi-common3",
+      "version": "0.8-13ubuntu6.3",
+      "purl": "pkg:deb/ubuntu/libavahi-common3@0.8-13ubuntu6.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavcodec-dev",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libavcodec-dev@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavcodec60",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libavcodec60@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavformat-dev",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libavformat-dev@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavformat60",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libavformat60@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavutil-dev",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libavutil-dev@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libavutil58",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libavutil58@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libbinutils",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libbinutils@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libblas-dev",
+      "version": "3.12.0-3build1.1",
+      "purl": "pkg:deb/ubuntu/libblas-dev@3.12.0-3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libblas3",
+      "version": "3.12.0-3build1.1",
+      "purl": "pkg:deb/ubuntu/libblas3@3.12.0-3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libblkid1",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/libblkid1@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libblosc-dev",
+      "version": "1.21.5+ds-1build1",
+      "purl": "pkg:deb/ubuntu/libblosc-dev@1.21.5+ds-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libblosc1",
+      "version": "1.21.5+ds-1build1",
+      "purl": "pkg:deb/ubuntu/libblosc1@1.21.5+ds-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libbluray2",
+      "version": "1:1.3.4-1build1",
+      "purl": "pkg:deb/ubuntu/libbluray2@1:1.3.4-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-all-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-all-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-atomic-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-atomic-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-atomic1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-atomic1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-atomic1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-atomic1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-chrono-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-chrono-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-chrono1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-chrono1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-chrono1.83.0t64",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-chrono1.83.0t64@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-container-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-container-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-container1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-container1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-container1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-container1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-context-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-context-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-context1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-context1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-context1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-context1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-coroutine-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-coroutine-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-coroutine1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-coroutine1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-coroutine1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-coroutine1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-date-time-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-date-time-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-date-time1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-date-time1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-date-time1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-date-time1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-exception-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-exception-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-exception1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-exception1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-fiber-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-fiber-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-fiber1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-fiber1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-fiber1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-fiber1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-filesystem-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-filesystem-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-filesystem1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-filesystem1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-filesystem1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-filesystem1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-graph-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-graph-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-graph-parallel-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-graph-parallel-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-graph-parallel1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-graph-parallel1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-graph-parallel1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-graph-parallel1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-graph1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-graph1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-graph1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-graph1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-iostreams-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-iostreams-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-iostreams1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-iostreams1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-iostreams1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-iostreams1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-json-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-json-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-json1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-json1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-json1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-json1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-locale-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-locale-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-locale1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-locale1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-locale1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-locale1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-log-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-log-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-log1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-log1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-log1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-log1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-math-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-math-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-math1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-math1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-math1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-math1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-mpi-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-mpi-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-mpi-python-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-mpi-python-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-mpi-python1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-mpi-python1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-mpi-python1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-mpi-python1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-mpi1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-mpi1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-mpi1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-mpi1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-nowide-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-nowide-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-nowide1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-nowide1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-nowide1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-nowide1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-numpy-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-numpy-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-numpy1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-numpy1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-numpy1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-numpy1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-program-options-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-program-options-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-program-options1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-program-options1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-program-options1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-program-options1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-python-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-python-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-python1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-python1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-python1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-python1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-random-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-random-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-random1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-random1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-random1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-random1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-regex-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-regex-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-regex1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-regex1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-regex1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-regex1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-serialization-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-serialization-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-serialization1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-serialization1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-serialization1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-serialization1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-stacktrace-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-stacktrace-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-stacktrace1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-stacktrace1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-stacktrace1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-stacktrace1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-system-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-system-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-system1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-system1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-system1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-system1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-test-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-test-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-test1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-test1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-test1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-test1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-thread-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-thread-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-thread1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-thread1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-thread1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-thread1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-timer-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-timer-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-timer1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-timer1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-timer1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-timer1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-tools-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-tools-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-type-erasure-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-type-erasure-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-type-erasure1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-type-erasure1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-type-erasure1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-type-erasure1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-url-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-url-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-url1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-url1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-url1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-url1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-wave-dev",
+      "version": "1.83.0.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libboost-wave-dev@1.83.0.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-wave1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-wave1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost-wave1.83.0",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost-wave1.83.0@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost1.83-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost1.83-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libboost1.83-tools-dev",
+      "version": "1.83.0-2.1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libboost1.83-tools-dev@1.83.0-2.1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libbrotli-dev",
+      "version": "1.1.0-2ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libbrotli-dev@1.1.0-2ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libbrotli1",
+      "version": "1.1.0-2ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libbrotli1@1.1.0-2ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libbsd0",
+      "version": "0.12.1-1build1.1",
+      "purl": "pkg:deb/ubuntu/libbsd0@0.12.1-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libbz2-1.0",
+      "version": "1.0.8-5.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libbz2-1.0@1.0.8-5.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libbz2-dev",
+      "version": "1.0.8-5.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libbz2-dev@1.0.8-5.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libc-bin",
+      "version": "2.39-0ubuntu8.13",
+      "purl": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.13"
+    },
+    {
+      "type": "operating-system",
+      "name": "libc-dev-bin",
+      "version": "2.39-0ubuntu8.13",
+      "purl": "pkg:deb/ubuntu/libc-dev-bin@2.39-0ubuntu8.13"
+    },
+    {
+      "type": "operating-system",
+      "name": "libc6",
+      "version": "2.39-0ubuntu8.13",
+      "purl": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.13"
+    },
+    {
+      "type": "operating-system",
+      "name": "libc6-dev",
+      "version": "2.39-0ubuntu8.13",
+      "purl": "pkg:deb/ubuntu/libc6-dev@2.39-0ubuntu8.13"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcairo-gobject2",
+      "version": "1.18.0-3build1",
+      "purl": "pkg:deb/ubuntu/libcairo-gobject2@1.18.0-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcairo2",
+      "version": "1.18.0-3build1",
+      "purl": "pkg:deb/ubuntu/libcairo2@1.18.0-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcap-ng0",
+      "version": "0.8.4-2build2",
+      "purl": "pkg:deb/ubuntu/libcap-ng0@0.8.4-2build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcap2",
+      "version": "1:2.66-5ubuntu2.4",
+      "purl": "pkg:deb/ubuntu/libcap2@1:2.66-5ubuntu2.4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcbor0.10",
+      "version": "0.10.2-1.2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libcbor0.10@0.10.2-1.2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcc1-0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libcc1-0@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcfitsio-dev",
+      "version": "4.3.1-1.1build2",
+      "purl": "pkg:deb/ubuntu/libcfitsio-dev@4.3.1-1.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcfitsio10t64",
+      "version": "4.3.1-1.1build2",
+      "purl": "pkg:deb/ubuntu/libcfitsio10t64@4.3.1-1.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcgal-dev",
+      "version": "5.6-1build3",
+      "purl": "pkg:deb/ubuntu/libcgal-dev@5.6-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libchromaprint1",
+      "version": "1.5.1-5",
+      "purl": "pkg:deb/ubuntu/libchromaprint1@1.5.1-5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcjson1",
+      "version": "1.7.17-1",
+      "purl": "pkg:deb/ubuntu/libcjson1@1.7.17-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcodec2-1.2",
+      "version": "1.2.0-2build1",
+      "purl": "pkg:deb/ubuntu/libcodec2-1.2@1.2.0-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcolord2",
+      "version": "1.4.7-1build2",
+      "purl": "pkg:deb/ubuntu/libcolord2@1.4.7-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcom-err2",
+      "version": "1.47.0-2.4~exp1ubuntu4.1",
+      "purl": "pkg:deb/ubuntu/libcom-err2@1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcrypt-dev",
+      "version": "1:4.4.36-4build1",
+      "purl": "pkg:deb/ubuntu/libcrypt-dev@1:4.4.36-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcrypt1",
+      "version": "1:4.4.36-4build1",
+      "purl": "pkg:deb/ubuntu/libcrypt1@1:4.4.36-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcryptsetup12",
+      "version": "2:2.7.0-1ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/libcryptsetup12@2:2.7.0-1ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libctf-nobfd0",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libctf-nobfd0@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libctf0",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libctf0@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcups2t64",
+      "version": "2.4.7-1.2ubuntu7.17",
+      "purl": "pkg:deb/ubuntu/libcups2t64@2.4.7-1.2ubuntu7.17"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcurl3t64-gnutls",
+      "version": "8.5.0-2ubuntu10.16",
+      "purl": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.16"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcurl4-openssl-dev",
+      "version": "8.5.0-2ubuntu10.16",
+      "purl": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.16"
+    },
+    {
+      "type": "operating-system",
+      "name": "libcurl4t64",
+      "version": "8.5.0-2ubuntu10.16",
+      "purl": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.16"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdatrie1",
+      "version": "0.2.13-3build1",
+      "purl": "pkg:deb/ubuntu/libdatrie1@0.2.13-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdav1d-dev",
+      "version": "1.4.1-1build1",
+      "purl": "pkg:deb/ubuntu/libdav1d-dev@1.4.1-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdav1d7",
+      "version": "1.4.1-1build1",
+      "purl": "pkg:deb/ubuntu/libdav1d7@1.4.1-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdb5.3t64",
+      "version": "5.3.28+dfsg2-7",
+      "purl": "pkg:deb/ubuntu/libdb5.3t64@5.3.28+dfsg2-7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdbus-1-3",
+      "version": "1.14.10-4ubuntu4.2",
+      "purl": "pkg:deb/ubuntu/libdbus-1-3@1.14.10-4ubuntu4.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdconf1",
+      "version": "0.40.0-4ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libdconf1@0.40.0-4ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libde265-0",
+      "version": "1.0.15-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libde265-0@1.0.15-1ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libde265-dev",
+      "version": "1.0.15-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libde265-dev@1.0.15-1ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdebconfclient0",
+      "version": "0.271ubuntu3",
+      "purl": "pkg:deb/ubuntu/libdebconfclient0@0.271ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdeflate-dev",
+      "version": "1.19-1build1.1",
+      "purl": "pkg:deb/ubuntu/libdeflate-dev@1.19-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdeflate0",
+      "version": "1.19-1build1.1",
+      "purl": "pkg:deb/ubuntu/libdeflate0@1.19-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdevmapper1.02.1",
+      "version": "2:1.02.185-3ubuntu3.2",
+      "purl": "pkg:deb/ubuntu/libdevmapper1.02.1@2:1.02.185-3ubuntu3.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdouble-conversion-dev",
+      "version": "3.3.0-1build1",
+      "purl": "pkg:deb/ubuntu/libdouble-conversion-dev@3.3.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdouble-conversion3",
+      "version": "3.3.0-1build1",
+      "purl": "pkg:deb/ubuntu/libdouble-conversion3@3.3.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdpkg-perl",
+      "version": "1.22.6ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/libdpkg-perl@1.22.6ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdrm-amdgpu1",
+      "version": "2.4.125-1ubuntu0.1~24.04.2",
+      "purl": "pkg:deb/ubuntu/libdrm-amdgpu1@2.4.125-1ubuntu0.1~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdrm-common",
+      "version": "2.4.125-1ubuntu0.1~24.04.2",
+      "purl": "pkg:deb/ubuntu/libdrm-common@2.4.125-1ubuntu0.1~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdrm-intel1",
+      "version": "2.4.125-1ubuntu0.1~24.04.2",
+      "purl": "pkg:deb/ubuntu/libdrm-intel1@2.4.125-1ubuntu0.1~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libdrm2",
+      "version": "2.4.125-1ubuntu0.1~24.04.2",
+      "purl": "pkg:deb/ubuntu/libdrm2@2.4.125-1ubuntu0.1~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libedit2",
+      "version": "3.1-20230828-1build1",
+      "purl": "pkg:deb/ubuntu/libedit2@3.1-20230828-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libegl-dev",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libegl-dev@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libegl-mesa0",
+      "version": "25.2.8-0ubuntu0.24.04.5",
+      "purl": "pkg:deb/ubuntu/libegl-mesa0@25.2.8-0ubuntu0.24.04.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libegl1",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libegl1@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libeigen3-dev",
+      "version": "3.4.0-4build0.1",
+      "purl": "pkg:deb/ubuntu/libeigen3-dev@3.4.0-4build0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libelf1t64",
+      "version": "0.190-1.1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libelf1t64@0.190-1.1ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libepoxy0",
+      "version": "1.5.10-1build1",
+      "purl": "pkg:deb/ubuntu/libepoxy0@1.5.10-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liberror-perl",
+      "version": "0.17029-2",
+      "purl": "pkg:deb/ubuntu/liberror-perl@0.17029-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libevdev2",
+      "version": "1.13.1+dfsg-1build1",
+      "purl": "pkg:deb/ubuntu/libevdev2@1.13.1+dfsg-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libevent-2.1-7t64",
+      "version": "2.1.12-stable-9ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libevent-2.1-7t64@2.1.12-stable-9ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libevent-core-2.1-7t64",
+      "version": "2.1.12-stable-9ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libevent-core-2.1-7t64@2.1.12-stable-9ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libevent-dev",
+      "version": "2.1.12-stable-9ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libevent-dev@2.1.12-stable-9ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libevent-extra-2.1-7t64",
+      "version": "2.1.12-stable-9ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libevent-extra-2.1-7t64@2.1.12-stable-9ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libevent-openssl-2.1-7t64",
+      "version": "2.1.12-stable-9ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libevent-openssl-2.1-7t64@2.1.12-stable-9ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libevent-pthreads-2.1-7t64",
+      "version": "2.1.12-stable-9ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libevent-pthreads-2.1-7t64@2.1.12-stable-9ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libexpat1",
+      "version": "2.6.1-2ubuntu0.9",
+      "purl": "pkg:deb/ubuntu/libexpat1@2.6.1-2ubuntu0.9"
+    },
+    {
+      "type": "operating-system",
+      "name": "libexpat1-dev",
+      "version": "2.6.1-2ubuntu0.9",
+      "purl": "pkg:deb/ubuntu/libexpat1-dev@2.6.1-2ubuntu0.9"
+    },
+    {
+      "type": "operating-system",
+      "name": "libext2fs2t64",
+      "version": "1.47.0-2.4~exp1ubuntu4.1",
+      "purl": "pkg:deb/ubuntu/libext2fs2t64@1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfabric1",
+      "version": "1.17.0-3build2",
+      "purl": "pkg:deb/ubuntu/libfabric1@1.17.0-3build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfdisk1",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/libfdisk1@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libffi8",
+      "version": "3.4.6-1build1",
+      "purl": "pkg:deb/ubuntu/libffi8@3.4.6-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfido2-1",
+      "version": "1.14.0-1build3",
+      "purl": "pkg:deb/ubuntu/libfido2-1@1.14.0-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfltk-gl1.3t64",
+      "version": "1.3.8-6.1build2",
+      "purl": "pkg:deb/ubuntu/libfltk-gl1.3t64@1.3.8-6.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfltk-images1.3t64",
+      "version": "1.3.8-6.1build2",
+      "purl": "pkg:deb/ubuntu/libfltk-images1.3t64@1.3.8-6.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfltk1.3t64",
+      "version": "1.3.8-6.1build2",
+      "purl": "pkg:deb/ubuntu/libfltk1.3t64@1.3.8-6.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfontconfig-dev",
+      "version": "2.15.0-1.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libfontconfig-dev@2.15.0-1.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfontconfig1",
+      "version": "2.15.0-1.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libfontconfig1@2.15.0-1.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfontconfig1-dev",
+      "version": "2.15.0-1.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libfontconfig1-dev@2.15.0-1.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfreeimage3",
+      "version": "3.18.0+ds2-10build4",
+      "purl": "pkg:deb/ubuntu/libfreeimage3@3.18.0+ds2-10build4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfreetype-dev",
+      "version": "2.13.2+dfsg-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libfreetype-dev@2.13.2+dfsg-1ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfreetype6",
+      "version": "2.13.2+dfsg-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libfreetype6@2.13.2+dfsg-1ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfreexl-dev",
+      "version": "2.0.0-1build2",
+      "purl": "pkg:deb/ubuntu/libfreexl-dev@2.0.0-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfreexl1",
+      "version": "2.0.0-1build2",
+      "purl": "pkg:deb/ubuntu/libfreexl1@2.0.0-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfribidi0",
+      "version": "1.0.13-3build1",
+      "purl": "pkg:deb/ubuntu/libfribidi0@1.0.13-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfyba-dev",
+      "version": "4.1.1-11build1",
+      "purl": "pkg:deb/ubuntu/libfyba-dev@4.1.1-11build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libfyba0t64",
+      "version": "4.1.1-11build1",
+      "purl": "pkg:deb/ubuntu/libfyba0t64@4.1.1-11build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgbm1",
+      "version": "25.2.8-0ubuntu0.24.04.5",
+      "purl": "pkg:deb/ubuntu/libgbm1@25.2.8-0ubuntu0.24.04.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgcc-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libgcc-13-dev@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgcc-s1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgcrypt20",
+      "version": "1.10.3-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libgcrypt20@1.10.3-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgdal-dev",
+      "version": "3.8.4+dfsg-3ubuntu3",
+      "purl": "pkg:deb/ubuntu/libgdal-dev@3.8.4+dfsg-3ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgdal34t64",
+      "version": "3.8.4+dfsg-3ubuntu3",
+      "purl": "pkg:deb/ubuntu/libgdal34t64@3.8.4+dfsg-3ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgdbm-compat4t64",
+      "version": "1.23-5.1build1",
+      "purl": "pkg:deb/ubuntu/libgdbm-compat4t64@1.23-5.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgdbm6t64",
+      "version": "1.23-5.1build1",
+      "purl": "pkg:deb/ubuntu/libgdbm6t64@1.23-5.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgdk-pixbuf-2.0-0",
+      "version": "2.42.10+dfsg-3ubuntu3.4",
+      "purl": "pkg:deb/ubuntu/libgdk-pixbuf-2.0-0@2.42.10+dfsg-3ubuntu3.4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgdk-pixbuf2.0-common",
+      "version": "2.42.10+dfsg-3ubuntu3.4",
+      "purl": "pkg:deb/ubuntu/libgdk-pixbuf2.0-common@2.42.10+dfsg-3ubuntu3.4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgeos-c1t64",
+      "version": "3.12.1-3build1",
+      "purl": "pkg:deb/ubuntu/libgeos-c1t64@3.12.1-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgeos-dev",
+      "version": "3.12.1-3build1",
+      "purl": "pkg:deb/ubuntu/libgeos-dev@3.12.1-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgeos3.12.1t64",
+      "version": "3.12.1-3build1",
+      "purl": "pkg:deb/ubuntu/libgeos3.12.1t64@3.12.1-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgeotiff-dev",
+      "version": "1.7.1-5build1",
+      "purl": "pkg:deb/ubuntu/libgeotiff-dev@1.7.1-5build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgeotiff5",
+      "version": "1.7.1-5build1",
+      "purl": "pkg:deb/ubuntu/libgeotiff5@1.7.1-5build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgfortran-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libgfortran-13-dev@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgfortran5",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libgfortran5@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgif-dev",
+      "version": "5.2.2-1ubuntu1.2",
+      "purl": "pkg:deb/ubuntu/libgif-dev@5.2.2-1ubuntu1.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgif7",
+      "version": "5.2.2-1ubuntu1.2",
+      "purl": "pkg:deb/ubuntu/libgif7@5.2.2-1ubuntu1.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgl-dev",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libgl-dev@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgl1",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libgl1@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgl1-mesa-dev",
+      "version": "25.2.8-0ubuntu0.24.04.5",
+      "purl": "pkg:deb/ubuntu/libgl1-mesa-dev@25.2.8-0ubuntu0.24.04.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgl1-mesa-dri",
+      "version": "25.2.8-0ubuntu0.24.04.5",
+      "purl": "pkg:deb/ubuntu/libgl1-mesa-dri@25.2.8-0ubuntu0.24.04.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgl2ps-dev",
+      "version": "1.4.2+dfsg1-2build1",
+      "purl": "pkg:deb/ubuntu/libgl2ps-dev@1.4.2+dfsg1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgl2ps1.4",
+      "version": "1.4.2+dfsg1-2build1",
+      "purl": "pkg:deb/ubuntu/libgl2ps1.4@1.4.2+dfsg1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgles-dev",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libgles-dev@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgles1",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libgles1@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgles2",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libgles2@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglew-dev",
+      "version": "2.2.0-4build1",
+      "purl": "pkg:deb/ubuntu/libglew-dev@2.2.0-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglew2.2",
+      "version": "2.2.0-4build1",
+      "purl": "pkg:deb/ubuntu/libglew2.2@2.2.0-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglib2.0-0t64",
+      "version": "2.80.0-6ubuntu3.10",
+      "purl": "pkg:deb/ubuntu/libglib2.0-0t64@2.80.0-6ubuntu3.10"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglu1-mesa",
+      "version": "9.0.2-1.1build1",
+      "purl": "pkg:deb/ubuntu/libglu1-mesa@9.0.2-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglu1-mesa-dev",
+      "version": "9.0.2-1.1build1",
+      "purl": "pkg:deb/ubuntu/libglu1-mesa-dev@9.0.2-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglut3.12",
+      "version": "3.4.0-1build1",
+      "purl": "pkg:deb/ubuntu/libglut3.12@3.4.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglvnd-core-dev",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libglvnd-core-dev@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglvnd-dev",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libglvnd-dev@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglvnd0",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libglvnd0@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglx-dev",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libglx-dev@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglx-mesa0",
+      "version": "25.2.8-0ubuntu0.24.04.5",
+      "purl": "pkg:deb/ubuntu/libglx-mesa0@25.2.8-0ubuntu0.24.04.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libglx0",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libglx0@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgme0",
+      "version": "0.6.3-7build1",
+      "purl": "pkg:deb/ubuntu/libgme0@0.6.3-7build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgmp-dev",
+      "version": "2:6.3.0+dfsg-2ubuntu6.1",
+      "purl": "pkg:deb/ubuntu/libgmp-dev@2:6.3.0+dfsg-2ubuntu6.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgmp10",
+      "version": "2:6.3.0+dfsg-2ubuntu6.1",
+      "purl": "pkg:deb/ubuntu/libgmp10@2:6.3.0+dfsg-2ubuntu6.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgmpxx4ldbl",
+      "version": "2:6.3.0+dfsg-2ubuntu6.1",
+      "purl": "pkg:deb/ubuntu/libgmpxx4ldbl@2:6.3.0+dfsg-2ubuntu6.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgmsh4.12t64",
+      "version": "4.12.1+ds1-1.1build2",
+      "purl": "pkg:deb/ubuntu/libgmsh4.12t64@4.12.1+ds1-1.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgnutls30t64",
+      "version": "3.8.3-1.1ubuntu3.6",
+      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.3-1.1ubuntu3.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgomp1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libgomp1@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgpg-error0",
+      "version": "1.47-3build2.1",
+      "purl": "pkg:deb/ubuntu/libgpg-error0@1.47-3build2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgprofng0",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libgprofng0@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgraphite2-3",
+      "version": "1.3.14-2ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libgraphite2-3@1.3.14-2ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgsm1",
+      "version": "1.0.22-1build1",
+      "purl": "pkg:deb/ubuntu/libgsm1@1.0.22-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgssapi-krb5-2",
+      "version": "1.20.1-6ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgtk-3-0t64",
+      "version": "3.24.41-4ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/libgtk-3-0t64@3.24.41-4ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgtk-3-common",
+      "version": "3.24.41-4ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/libgtk-3-common@3.24.41-4ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libgudev-1.0-0",
+      "version": "1:238-5ubuntu1",
+      "purl": "pkg:deb/ubuntu/libgudev-1.0-0@1:238-5ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libharfbuzz0b",
+      "version": "8.3.0-2ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libharfbuzz0b@8.3.0-2ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf4-0-alt",
+      "version": "4.2.16-4build1",
+      "purl": "pkg:deb/ubuntu/libhdf4-0-alt@4.2.16-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf4-alt-dev",
+      "version": "4.2.16-4build1",
+      "purl": "pkg:deb/ubuntu/libhdf4-alt-dev@4.2.16-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-103-1t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-103-1t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-cpp-103-1t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-cpp-103-1t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-dev",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-dev@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-fortran-102t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-fortran-102t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-hl-100t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-hl-100t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-hl-cpp-100t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-hl-cpp-100t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-hl-fortran-100t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-hl-fortran-100t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-mpi-dev",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-mpi-dev@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-openmpi-103-1t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-openmpi-103-1t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-openmpi-cpp-103-1t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-openmpi-cpp-103-1t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-openmpi-dev",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-openmpi-dev@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-openmpi-fortran-102t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-openmpi-fortran-102t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-openmpi-hl-100t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-openmpi-hl-100t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-openmpi-hl-cpp-100t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-openmpi-hl-cpp-100t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhdf5-openmpi-hl-fortran-100t64",
+      "version": "1.10.10+repack-3.1ubuntu4",
+      "purl": "pkg:deb/ubuntu/libhdf5-openmpi-hl-fortran-100t64@1.10.10+repack-3.1ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libheif-dev",
+      "version": "1.17.6-1ubuntu4.11",
+      "purl": "pkg:deb/ubuntu/libheif-dev@1.17.6-1ubuntu4.11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libheif-plugin-aomdec",
+      "version": "1.17.6-1ubuntu4.11",
+      "purl": "pkg:deb/ubuntu/libheif-plugin-aomdec@1.17.6-1ubuntu4.11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libheif1",
+      "version": "1.17.6-1ubuntu4.11",
+      "purl": "pkg:deb/ubuntu/libheif1@1.17.6-1ubuntu4.11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhogweed6t64",
+      "version": "3.9.1-2.2build1.1",
+      "purl": "pkg:deb/ubuntu/libhogweed6t64@3.9.1-2.2build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhsa-runtime64-1",
+      "version": "5.7.1-2build1",
+      "purl": "pkg:deb/ubuntu/libhsa-runtime64-1@5.7.1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhsakmt1",
+      "version": "5.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libhsakmt1@5.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhwasan0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libhwasan0@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhwloc-dev",
+      "version": "2.10.0-1build1",
+      "purl": "pkg:deb/ubuntu/libhwloc-dev@2.10.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhwloc-plugins",
+      "version": "2.10.0-1build1",
+      "purl": "pkg:deb/ubuntu/libhwloc-plugins@2.10.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhwloc15",
+      "version": "2.10.0-1build1",
+      "purl": "pkg:deb/ubuntu/libhwloc15@2.10.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libhwy1t64",
+      "version": "1.0.7-8.1build1",
+      "purl": "pkg:deb/ubuntu/libhwy1t64@1.0.7-8.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libibverbs-dev",
+      "version": "50.0-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libibverbs-dev@50.0-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libibverbs1",
+      "version": "50.0-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libibverbs1@50.0-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libice-dev",
+      "version": "2:1.0.10-1build3",
+      "purl": "pkg:deb/ubuntu/libice-dev@2:1.0.10-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libice6",
+      "version": "2:1.0.10-1build3",
+      "purl": "pkg:deb/ubuntu/libice6@2:1.0.10-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libicu-dev",
+      "version": "74.2-1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libicu-dev@74.2-1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libicu74",
+      "version": "74.2-1ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libicu74@74.2-1ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libidn2-0",
+      "version": "2.3.7-2build1.1",
+      "purl": "pkg:deb/ubuntu/libidn2-0@2.3.7-2build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libimagequant0",
+      "version": "2.18.0-1build1",
+      "purl": "pkg:deb/ubuntu/libimagequant0@2.18.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libimath-3-1-29t64",
+      "version": "3.1.9-3.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libimath-3-1-29t64@3.1.9-3.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libinput-bin",
+      "version": "1.25.0-1ubuntu3.7",
+      "purl": "pkg:deb/ubuntu/libinput-bin@1.25.0-1ubuntu3.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libinput10",
+      "version": "1.25.0-1ubuntu3.7",
+      "purl": "pkg:deb/ubuntu/libinput10@1.25.0-1ubuntu3.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libisl23",
+      "version": "0.26-3build1.1",
+      "purl": "pkg:deb/ubuntu/libisl23@0.26-3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libitm1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libitm1@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjansson4",
+      "version": "2.14-2build2",
+      "purl": "pkg:deb/ubuntu/libjansson4@2.14-2build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjbig-dev",
+      "version": "2.1-6.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libjbig-dev@2.1-6.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjbig0",
+      "version": "2.1-6.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libjbig0@2.1-6.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjpeg-dev",
+      "version": "8c-2ubuntu11",
+      "purl": "pkg:deb/ubuntu/libjpeg-dev@8c-2ubuntu11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjpeg-turbo8",
+      "version": "2.1.5-2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libjpeg-turbo8@2.1.5-2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjpeg-turbo8-dev",
+      "version": "2.1.5-2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libjpeg-turbo8-dev@2.1.5-2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjpeg8",
+      "version": "8c-2ubuntu11",
+      "purl": "pkg:deb/ubuntu/libjpeg8@8c-2ubuntu11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjpeg8-dev",
+      "version": "8c-2ubuntu11",
+      "purl": "pkg:deb/ubuntu/libjpeg8-dev@8c-2ubuntu11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjs-jquery",
+      "version": "3.6.1+dfsg+~3.5.14-1",
+      "purl": "pkg:deb/ubuntu/libjs-jquery@3.6.1+dfsg+~3.5.14-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjs-jquery-ui",
+      "version": "1.13.2+dfsg-1",
+      "purl": "pkg:deb/ubuntu/libjs-jquery-ui@1.13.2+dfsg-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjs-sphinxdoc",
+      "version": "7.2.6-6",
+      "purl": "pkg:deb/ubuntu/libjs-sphinxdoc@7.2.6-6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjs-underscore",
+      "version": "1.13.4~dfsg+~1.11.4-3",
+      "purl": "pkg:deb/ubuntu/libjs-underscore@1.13.4~dfsg+~1.11.4-3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjson-c-dev",
+      "version": "0.17-1build1",
+      "purl": "pkg:deb/ubuntu/libjson-c-dev@0.17-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjson-c5",
+      "version": "0.17-1build1",
+      "purl": "pkg:deb/ubuntu/libjson-c5@0.17-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjsoncpp-dev",
+      "version": "1.9.5-6build1",
+      "purl": "pkg:deb/ubuntu/libjsoncpp-dev@1.9.5-6build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjsoncpp25",
+      "version": "1.9.5-6build1",
+      "purl": "pkg:deb/ubuntu/libjsoncpp25@1.9.5-6build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjxl0.7",
+      "version": "0.7.0-10.2ubuntu6.1",
+      "purl": "pkg:deb/ubuntu/libjxl0.7@0.7.0-10.2ubuntu6.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libjxr0t64",
+      "version": "1.2~git20170615.f752187-5.1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libjxr0t64@1.2~git20170615.f752187-5.1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libk5crypto3",
+      "version": "1.20.1-6ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkeyutils1",
+      "version": "1.6.3-3build1",
+      "purl": "pkg:deb/ubuntu/libkeyutils1@1.6.3-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkml-dev",
+      "version": "1.3.0-12build1",
+      "purl": "pkg:deb/ubuntu/libkml-dev@1.3.0-12build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkmlbase1t64",
+      "version": "1.3.0-12build1",
+      "purl": "pkg:deb/ubuntu/libkmlbase1t64@1.3.0-12build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkmlconvenience1t64",
+      "version": "1.3.0-12build1",
+      "purl": "pkg:deb/ubuntu/libkmlconvenience1t64@1.3.0-12build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkmldom1t64",
+      "version": "1.3.0-12build1",
+      "purl": "pkg:deb/ubuntu/libkmldom1t64@1.3.0-12build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkmlengine1t64",
+      "version": "1.3.0-12build1",
+      "purl": "pkg:deb/ubuntu/libkmlengine1t64@1.3.0-12build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkmlregionator1t64",
+      "version": "1.3.0-12build1",
+      "purl": "pkg:deb/ubuntu/libkmlregionator1t64@1.3.0-12build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkmlxsd1t64",
+      "version": "1.3.0-12build1",
+      "purl": "pkg:deb/ubuntu/libkmlxsd1t64@1.3.0-12build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkmod2",
+      "version": "31+20240202-2ubuntu7.2",
+      "purl": "pkg:deb/ubuntu/libkmod2@31+20240202-2ubuntu7.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkrb5-3",
+      "version": "1.20.1-6ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libkrb5support0",
+      "version": "1.20.1-6ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblapack-dev",
+      "version": "3.12.0-3build1.1",
+      "purl": "pkg:deb/ubuntu/liblapack-dev@3.12.0-3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblapack3",
+      "version": "3.12.0-3build1.1",
+      "purl": "pkg:deb/ubuntu/liblapack3@3.12.0-3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblcms2-2",
+      "version": "2.14-2ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/liblcms2-2@2.14-2ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libldap2",
+      "version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libldap2@2.6.10+dfsg-0ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblerc-dev",
+      "version": "4.0.0+ds-4ubuntu2",
+      "purl": "pkg:deb/ubuntu/liblerc-dev@4.0.0+ds-4ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblerc4",
+      "version": "4.0.0+ds-4ubuntu2",
+      "purl": "pkg:deb/ubuntu/liblerc4@4.0.0+ds-4ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libllvm17t64",
+      "version": "1:17.0.6-9ubuntu1",
+      "purl": "pkg:deb/ubuntu/libllvm17t64@1:17.0.6-9ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libllvm20",
+      "version": "1:20.1.2-0ubuntu1~24.04.3",
+      "purl": "pkg:deb/ubuntu/libllvm20@1:20.1.2-0ubuntu1~24.04.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblocale-gettext-perl",
+      "version": "1.07-6ubuntu5",
+      "purl": "pkg:deb/ubuntu/liblocale-gettext-perl@1.07-6ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblsan0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/liblsan0@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libltdl-dev",
+      "version": "2.4.7-7build1",
+      "purl": "pkg:deb/ubuntu/libltdl-dev@2.4.7-7build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libltdl7",
+      "version": "2.4.7-7build1",
+      "purl": "pkg:deb/ubuntu/libltdl7@2.4.7-7build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblz4-1",
+      "version": "1.9.4-1build1.1",
+      "purl": "pkg:deb/ubuntu/liblz4-1@1.9.4-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblz4-dev",
+      "version": "1.9.4-1build1.1",
+      "purl": "pkg:deb/ubuntu/liblz4-dev@1.9.4-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblzma-dev",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/liblzma-dev@5.6.1+really5.4.5-1ubuntu0.4"
+    },
+    {
+      "type": "operating-system",
+      "name": "liblzma5",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/liblzma5@5.6.1+really5.4.5-1ubuntu0.4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmagic-mgc",
+      "version": "1:5.45-3build1",
+      "purl": "pkg:deb/ubuntu/libmagic-mgc@1:5.45-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmagic1t64",
+      "version": "1:5.45-3build1",
+      "purl": "pkg:deb/ubuntu/libmagic1t64@1:5.45-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmbedcrypto7t64",
+      "version": "2.28.8-1",
+      "purl": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmd0",
+      "version": "1.1.0-2build1.1",
+      "purl": "pkg:deb/ubuntu/libmd0@1.1.0-2build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmd4c0",
+      "version": "0.4.8-1build1",
+      "purl": "pkg:deb/ubuntu/libmd4c0@0.4.8-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmetis5",
+      "version": "5.1.0.dfsg-7build3",
+      "purl": "pkg:deb/ubuntu/libmetis5@5.1.0.dfsg-7build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libminizip-dev",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libminizip-dev@1:1.3.dfsg-3.1ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libminizip1t64",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libminizip1t64@1:1.3.dfsg-3.1ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmount1",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/libmount1@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmp3lame0",
+      "version": "3.100-6build1",
+      "purl": "pkg:deb/ubuntu/libmp3lame0@3.100-6build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmpc3",
+      "version": "1.3.1-1build1.1",
+      "purl": "pkg:deb/ubuntu/libmpc3@1.3.1-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmpfr-dev",
+      "version": "4.2.1-1build1.1",
+      "purl": "pkg:deb/ubuntu/libmpfr-dev@4.2.1-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmpfr6",
+      "version": "4.2.1-1build1.1",
+      "purl": "pkg:deb/ubuntu/libmpfr6@4.2.1-1build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmpg123-0t64",
+      "version": "1.32.5-1ubuntu1.1",
+      "purl": "pkg:deb/ubuntu/libmpg123-0t64@1.32.5-1ubuntu1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmtdev1t64",
+      "version": "1.1.6-1.1build1",
+      "purl": "pkg:deb/ubuntu/libmtdev1t64@1.1.6-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmunge2",
+      "version": "0.5.15-4ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libmunge2@0.5.15-4ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmysqlclient-dev",
+      "version": "8.0.46-0ubuntu0.24.04.6",
+      "purl": "pkg:deb/ubuntu/libmysqlclient-dev@8.0.46-0ubuntu0.24.04.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libmysqlclient21",
+      "version": "8.0.46-0ubuntu0.24.04.6",
+      "purl": "pkg:deb/ubuntu/libmysqlclient21@8.0.46-0ubuntu0.24.04.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libncursesw6",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libncursesw6@6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnetcdf-dev",
+      "version": "1:4.9.2-5ubuntu4",
+      "purl": "pkg:deb/ubuntu/libnetcdf-dev@1:4.9.2-5ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnetcdf19t64",
+      "version": "1:4.9.2-5ubuntu4",
+      "purl": "pkg:deb/ubuntu/libnetcdf19t64@1:4.9.2-5ubuntu4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnettle8t64",
+      "version": "3.9.1-2.2build1.1",
+      "purl": "pkg:deb/ubuntu/libnettle8t64@3.9.1-2.2build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnghttp2-14",
+      "version": "1.59.0-1ubuntu0.5",
+      "purl": "pkg:deb/ubuntu/libnghttp2-14@1.59.0-1ubuntu0.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libngspice0",
+      "version": "42+ds-3build1",
+      "purl": "pkg:deb/ubuntu/libngspice0@42+ds-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnl-3-200",
+      "version": "3.7.0-0.3build1.1",
+      "purl": "pkg:deb/ubuntu/libnl-3-200@3.7.0-0.3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnl-3-dev",
+      "version": "3.7.0-0.3build1.1",
+      "purl": "pkg:deb/ubuntu/libnl-3-dev@3.7.0-0.3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnl-route-3-200",
+      "version": "3.7.0-0.3build1.1",
+      "purl": "pkg:deb/ubuntu/libnl-route-3-200@3.7.0-0.3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnl-route-3-dev",
+      "version": "3.7.0-0.3build1.1",
+      "purl": "pkg:deb/ubuntu/libnl-route-3-dev@3.7.0-0.3build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnorm1t64",
+      "version": "1.5.9+dfsg-3.1build1",
+      "purl": "pkg:deb/ubuntu/libnorm1t64@1.5.9+dfsg-3.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnotify4",
+      "version": "0.8.3-1build2",
+      "purl": "pkg:deb/ubuntu/libnotify4@0.8.3-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnpth0t64",
+      "version": "1.6-3.1build1",
+      "purl": "pkg:deb/ubuntu/libnpth0t64@1.6-3.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnspr4",
+      "version": "2:4.35-1.1build1",
+      "purl": "pkg:deb/ubuntu/libnspr4@2:4.35-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnss3",
+      "version": "2:3.98-1ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libnss3@2:3.98-1ubuntu0.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnuma-dev",
+      "version": "2.0.18-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libnuma-dev@2.0.18-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libnuma1",
+      "version": "2.0.18-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libnuma1@2.0.18-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libocct-data-exchange-7.6t64",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/libocct-data-exchange-7.6t64@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libocct-draw-7.6t64",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/libocct-draw-7.6t64@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libocct-foundation-7.6t64",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/libocct-foundation-7.6t64@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libocct-modeling-algorithms-7.6t64",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/libocct-modeling-algorithms-7.6t64@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libocct-modeling-data-7.6t64",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/libocct-modeling-data-7.6t64@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libocct-ocaf-7.6t64",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/libocct-ocaf-7.6t64@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libocct-visualization-7.6t64",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/libocct-visualization-7.6t64@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libodbc2",
+      "version": "2.3.12-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libodbc2@2.3.12-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libodbccr2",
+      "version": "2.3.12-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libodbccr2@2.3.12-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libodbcinst2",
+      "version": "2.3.12-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libodbcinst2@2.3.12-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libogdi-dev",
+      "version": "4.1.1+ds-3build1",
+      "purl": "pkg:deb/ubuntu/libogdi-dev@4.1.1+ds-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libogdi4.1",
+      "version": "4.1.1+ds-3build1",
+      "purl": "pkg:deb/ubuntu/libogdi4.1@4.1.1+ds-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libogg-dev",
+      "version": "1.3.5-3build1",
+      "purl": "pkg:deb/ubuntu/libogg-dev@1.3.5-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libogg0",
+      "version": "1.3.5-3build1",
+      "purl": "pkg:deb/ubuntu/libogg0@1.3.5-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopenexr-3-1-30",
+      "version": "3.1.5-5.1build3",
+      "purl": "pkg:deb/ubuntu/libopenexr-3-1-30@3.1.5-5.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopengl-dev",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libopengl-dev@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopengl0",
+      "version": "1.7.0-1build1",
+      "purl": "pkg:deb/ubuntu/libopengl0@1.7.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopenjp2-7",
+      "version": "2.5.0-2ubuntu0.6",
+      "purl": "pkg:deb/ubuntu/libopenjp2-7@2.5.0-2ubuntu0.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopenjp2-7-dev",
+      "version": "2.5.0-2ubuntu0.6",
+      "purl": "pkg:deb/ubuntu/libopenjp2-7-dev@2.5.0-2ubuntu0.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopenmpi-dev",
+      "version": "4.1.6-7ubuntu2",
+      "purl": "pkg:deb/ubuntu/libopenmpi-dev@4.1.6-7ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopenmpi3t64",
+      "version": "4.1.6-7ubuntu2",
+      "purl": "pkg:deb/ubuntu/libopenmpi3t64@4.1.6-7ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopenmpt0t64",
+      "version": "0.7.3-1.1build3",
+      "purl": "pkg:deb/ubuntu/libopenmpt0t64@0.7.3-1.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libopus0",
+      "version": "1.4-1build1",
+      "purl": "pkg:deb/ubuntu/libopus0@1.4-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libp11-kit0",
+      "version": "0.25.3-4ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libp11-kit0@0.25.3-4ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpam-modules",
+      "version": "1.5.3-5ubuntu5.7",
+      "purl": "pkg:deb/ubuntu/libpam-modules@1.5.3-5ubuntu5.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpam-modules-bin",
+      "version": "1.5.3-5ubuntu5.7",
+      "purl": "pkg:deb/ubuntu/libpam-modules-bin@1.5.3-5ubuntu5.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpam-runtime",
+      "version": "1.5.3-5ubuntu5.7",
+      "purl": "pkg:deb/ubuntu/libpam-runtime@1.5.3-5ubuntu5.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpam-systemd",
+      "version": "255.4-1ubuntu8.19",
+      "purl": "pkg:deb/ubuntu/libpam-systemd@255.4-1ubuntu8.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpam0g",
+      "version": "1.5.3-5ubuntu5.7",
+      "purl": "pkg:deb/ubuntu/libpam0g@1.5.3-5ubuntu5.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpango-1.0-0",
+      "version": "1.52.1+ds-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libpango-1.0-0@1.52.1+ds-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpangocairo-1.0-0",
+      "version": "1.52.1+ds-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libpangocairo-1.0-0@1.52.1+ds-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpangoft2-1.0-0",
+      "version": "1.52.1+ds-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libpangoft2-1.0-0@1.52.1+ds-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpciaccess0",
+      "version": "0.17-3ubuntu0.24.04.3",
+      "purl": "pkg:deb/ubuntu/libpciaccess0@0.17-3ubuntu0.24.04.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpcre2-16-0",
+      "version": "10.42-4ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libpcre2-16-0@10.42-4ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpcre2-32-0",
+      "version": "10.42-4ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libpcre2-32-0@10.42-4ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpcre2-8-0",
+      "version": "10.42-4ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libpcre2-8-0@10.42-4ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpcre2-dev",
+      "version": "10.42-4ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libpcre2-dev@10.42-4ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpcre2-posix3",
+      "version": "10.42-4ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libpcre2-posix3@10.42-4ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpcsclite1",
+      "version": "2.0.3-1build1",
+      "purl": "pkg:deb/ubuntu/libpcsclite1@2.0.3-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libperl5.38t64",
+      "version": "5.38.2-3.2ubuntu0.9",
+      "purl": "pkg:deb/ubuntu/libperl5.38t64@5.38.2-3.2ubuntu0.9"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpgm-5.3-0t64",
+      "version": "5.3.128~dfsg-2.1build1",
+      "purl": "pkg:deb/ubuntu/libpgm-5.3-0t64@5.3.128~dfsg-2.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpixman-1-0",
+      "version": "0.42.2-1build1",
+      "purl": "pkg:deb/ubuntu/libpixman-1-0@0.42.2-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpkgconf3",
+      "version": "1.8.1-2build1",
+      "purl": "pkg:deb/ubuntu/libpkgconf3@1.8.1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpmix-dev",
+      "version": "5.0.1-4.1build1",
+      "purl": "pkg:deb/ubuntu/libpmix-dev@5.0.1-4.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpmix2t64",
+      "version": "5.0.1-4.1build1",
+      "purl": "pkg:deb/ubuntu/libpmix2t64@5.0.1-4.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpng-dev",
+      "version": "1.6.43-5ubuntu0.7",
+      "purl": "pkg:deb/ubuntu/libpng-dev@1.6.43-5ubuntu0.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpng16-16t64",
+      "version": "1.6.43-5ubuntu0.7",
+      "purl": "pkg:deb/ubuntu/libpng16-16t64@1.6.43-5ubuntu0.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpoppler-dev",
+      "version": "24.02.0-1ubuntu9.11",
+      "purl": "pkg:deb/ubuntu/libpoppler-dev@24.02.0-1ubuntu9.11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpoppler-private-dev",
+      "version": "24.02.0-1ubuntu9.11",
+      "purl": "pkg:deb/ubuntu/libpoppler-private-dev@24.02.0-1ubuntu9.11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpoppler134",
+      "version": "24.02.0-1ubuntu9.11",
+      "purl": "pkg:deb/ubuntu/libpoppler134@24.02.0-1ubuntu9.11"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpq-dev",
+      "version": "16.16-0ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpq5",
+      "version": "16.16-0ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libproc2-0",
+      "version": "2:4.0.4-4ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/libproc2-0@2:4.0.4-4ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libproj-dev",
+      "version": "9.4.0-1build2",
+      "purl": "pkg:deb/ubuntu/libproj-dev@9.4.0-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libproj25",
+      "version": "9.4.0-1build2",
+      "purl": "pkg:deb/ubuntu/libproj25@9.4.0-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpsl5t64",
+      "version": "0.21.2-1.1build1",
+      "purl": "pkg:deb/ubuntu/libpsl5t64@0.21.2-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpsm-infinipath1",
+      "version": "3.3+20.604758e7-6.3build1",
+      "purl": "pkg:deb/ubuntu/libpsm-infinipath1@3.3+20.604758e7-6.3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpsm2-2",
+      "version": "11.2.185-2build1",
+      "purl": "pkg:deb/ubuntu/libpsm2-2@11.2.185-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpthread-stubs0-dev",
+      "version": "0.4-1build3",
+      "purl": "pkg:deb/ubuntu/libpthread-stubs0-dev@0.4-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpython3-dev",
+      "version": "3.12.3-0ubuntu2.1",
+      "purl": "pkg:deb/ubuntu/libpython3-dev@3.12.3-0ubuntu2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpython3-stdlib",
+      "version": "3.12.3-0ubuntu2.1",
+      "purl": "pkg:deb/ubuntu/libpython3-stdlib@3.12.3-0ubuntu2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpython3.12-dev",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/libpython3.12-dev@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpython3.12-minimal",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpython3.12-stdlib",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libpython3.12t64",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/libpython3.12t64@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqhull-dev",
+      "version": "2020.2-6build1",
+      "purl": "pkg:deb/ubuntu/libqhull-dev@2020.2-6build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqhull-r8.0",
+      "version": "2020.2-6build1",
+      "purl": "pkg:deb/ubuntu/libqhull-r8.0@2020.2-6build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqhull8.0",
+      "version": "2020.2-6build1",
+      "purl": "pkg:deb/ubuntu/libqhull8.0@2020.2-6build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqhullcpp8.0",
+      "version": "2020.2-6build1",
+      "purl": "pkg:deb/ubuntu/libqhullcpp8.0@2020.2-6build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqt5core5t64",
+      "version": "5.15.13+dfsg-1ubuntu1",
+      "purl": "pkg:deb/ubuntu/libqt5core5t64@5.15.13+dfsg-1ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqt5dbus5t64",
+      "version": "5.15.13+dfsg-1ubuntu1",
+      "purl": "pkg:deb/ubuntu/libqt5dbus5t64@5.15.13+dfsg-1ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqt5gui5t64",
+      "version": "5.15.13+dfsg-1ubuntu1",
+      "purl": "pkg:deb/ubuntu/libqt5gui5t64@5.15.13+dfsg-1ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqt5network5t64",
+      "version": "5.15.13+dfsg-1ubuntu1",
+      "purl": "pkg:deb/ubuntu/libqt5network5t64@5.15.13+dfsg-1ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libqt5widgets5t64",
+      "version": "5.15.13+dfsg-1ubuntu1",
+      "purl": "pkg:deb/ubuntu/libqt5widgets5t64@5.15.13+dfsg-1ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libquadmath0",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libquadmath0@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "librabbitmq4",
+      "version": "0.11.0-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/librabbitmq4@0.11.0-1ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libraqm0",
+      "version": "0.10.1-1build1",
+      "purl": "pkg:deb/ubuntu/libraqm0@0.10.1-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "librav1e0",
+      "version": "0.7.1-2",
+      "purl": "pkg:deb/ubuntu/librav1e0@0.7.1-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libraw23t64",
+      "version": "0.21.2-2.1ubuntu0.24.04.2",
+      "purl": "pkg:deb/ubuntu/libraw23t64@0.21.2-2.1ubuntu0.24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "librdmacm1t64",
+      "version": "50.0-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/librdmacm1t64@50.0-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libreadline8t64",
+      "version": "8.2-4build1",
+      "purl": "pkg:deb/ubuntu/libreadline8t64@8.2-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "librhash0",
+      "version": "1.4.3-3build1",
+      "purl": "pkg:deb/ubuntu/librhash0@1.4.3-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "librist4",
+      "version": "0.2.10+dfsg-2",
+      "purl": "pkg:deb/ubuntu/librist4@0.2.10+dfsg-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "librsvg2-2",
+      "version": "2.58.0+dfsg-1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/librsvg2-2@2.58.0+dfsg-1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "librtmp1",
+      "version": "2.4+20151223.gitfa8646d.1-2build7",
+      "purl": "pkg:deb/ubuntu/librtmp1@2.4+20151223.gitfa8646d.1-2build7"
+    },
+    {
+      "type": "operating-system",
+      "name": "librttopo-dev",
+      "version": "1.1.0-3build2",
+      "purl": "pkg:deb/ubuntu/librttopo-dev@1.1.0-3build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "librttopo1",
+      "version": "1.1.0-3build2",
+      "purl": "pkg:deb/ubuntu/librttopo1@1.1.0-3build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsasl2-2",
+      "version": "2.1.28+dfsg1-5ubuntu3.2",
+      "purl": "pkg:deb/ubuntu/libsasl2-2@2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsasl2-modules-db",
+      "version": "2.1.28+dfsg1-5ubuntu3.2",
+      "purl": "pkg:deb/ubuntu/libsasl2-modules-db@2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libseccomp2",
+      "version": "2.5.5-1ubuntu3.1",
+      "purl": "pkg:deb/ubuntu/libseccomp2@2.5.5-1ubuntu3.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libselinux1",
+      "version": "3.5-2ubuntu2.1",
+      "purl": "pkg:deb/ubuntu/libselinux1@3.5-2ubuntu2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsemanage-common",
+      "version": "3.5-1build5",
+      "purl": "pkg:deb/ubuntu/libsemanage-common@3.5-1build5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsemanage2",
+      "version": "3.5-1build5",
+      "purl": "pkg:deb/ubuntu/libsemanage2@3.5-1build5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsensors-config",
+      "version": "1:3.6.0-9build1",
+      "purl": "pkg:deb/ubuntu/libsensors-config@1:3.6.0-9build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsensors5",
+      "version": "1:3.6.0-9build1",
+      "purl": "pkg:deb/ubuntu/libsensors5@1:3.6.0-9build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsepol2",
+      "version": "3.5-2build1",
+      "purl": "pkg:deb/ubuntu/libsepol2@3.5-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsframe1",
+      "version": "2.42-4ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libsframe1@2.42-4ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsharpyuv-dev",
+      "version": "1.3.2-0.4build3",
+      "purl": "pkg:deb/ubuntu/libsharpyuv-dev@1.3.2-0.4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsharpyuv0",
+      "version": "1.3.2-0.4build3",
+      "purl": "pkg:deb/ubuntu/libsharpyuv0@1.3.2-0.4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libshine3",
+      "version": "3.1.1-2build1",
+      "purl": "pkg:deb/ubuntu/libshine3@3.1.1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsm-dev",
+      "version": "2:1.2.3-1build3",
+      "purl": "pkg:deb/ubuntu/libsm-dev@2:1.2.3-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsm6",
+      "version": "2:1.2.3-1build3",
+      "purl": "pkg:deb/ubuntu/libsm6@2:1.2.3-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsmartcols1",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/libsmartcols1@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsnappy1v5",
+      "version": "1.1.10-1build1",
+      "purl": "pkg:deb/ubuntu/libsnappy1v5@1.1.10-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsodium23",
+      "version": "1.0.18-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/libsodium23@1.0.18-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsoxr0",
+      "version": "0.1.3-4build3",
+      "purl": "pkg:deb/ubuntu/libsoxr0@0.1.3-4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libspatialite-dev",
+      "version": "5.1.0-3build1",
+      "purl": "pkg:deb/ubuntu/libspatialite-dev@5.1.0-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libspatialite8t64",
+      "version": "5.1.0-3build1",
+      "purl": "pkg:deb/ubuntu/libspatialite8t64@5.1.0-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libspeex1",
+      "version": "1.2.1-2ubuntu2.24.04.2",
+      "purl": "pkg:deb/ubuntu/libspeex1@1.2.1-2ubuntu2.24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libspooles2.2t64",
+      "version": "2.2-14.1build2",
+      "purl": "pkg:deb/ubuntu/libspooles2.2t64@2.2-14.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsqlite3-0",
+      "version": "3.45.1-1ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsqlite3-dev",
+      "version": "3.45.1-1ubuntu2.12",
+      "purl": "pkg:deb/ubuntu/libsqlite3-dev@3.45.1-1ubuntu2.12"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsrt1.5-gnutls",
+      "version": "1.5.3-1build2",
+      "purl": "pkg:deb/ubuntu/libsrt1.5-gnutls@1.5.3-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libss2",
+      "version": "1.47.0-2.4~exp1ubuntu4.1",
+      "purl": "pkg:deb/ubuntu/libss2@1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libssh-4",
+      "version": "0.10.6-2ubuntu0.6",
+      "purl": "pkg:deb/ubuntu/libssh-4@0.10.6-2ubuntu0.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libssh-gcrypt-4",
+      "version": "0.10.6-2ubuntu0.6",
+      "purl": "pkg:deb/ubuntu/libssh-gcrypt-4@0.10.6-2ubuntu0.6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libssl-dev",
+      "version": "3.0.13-0ubuntu3.18",
+      "purl": "pkg:deb/ubuntu/libssl-dev@3.0.13-0ubuntu3.18"
+    },
+    {
+      "type": "operating-system",
+      "name": "libssl3t64",
+      "version": "3.0.13-0ubuntu3.18",
+      "purl": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.18"
+    },
+    {
+      "type": "operating-system",
+      "name": "libstdc++-13-dev",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libstdc++-13-dev@13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libstdc++6",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libstdc++6@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsuperlu-dev",
+      "version": "6.0.1+dfsg1-1build1",
+      "purl": "pkg:deb/ubuntu/libsuperlu-dev@6.0.1+dfsg1-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsuperlu6",
+      "version": "6.0.1+dfsg1-1build1",
+      "purl": "pkg:deb/ubuntu/libsuperlu6@6.0.1+dfsg1-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsvtav1enc1d1",
+      "version": "1.7.0+dfsg-2build1",
+      "purl": "pkg:deb/ubuntu/libsvtav1enc1d1@1.7.0+dfsg-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libswresample-dev",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libswresample-dev@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libswresample4",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libswresample4@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libswscale-dev",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libswscale-dev@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libswscale7",
+      "version": "7:6.1.1-3ubuntu5",
+      "purl": "pkg:deb/ubuntu/libswscale7@7:6.1.1-3ubuntu5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsystemd-shared",
+      "version": "255.4-1ubuntu8.19",
+      "purl": "pkg:deb/ubuntu/libsystemd-shared@255.4-1ubuntu8.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsystemd0",
+      "version": "255.4-1ubuntu8.19",
+      "purl": "pkg:deb/ubuntu/libsystemd0@255.4-1ubuntu8.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libsz2",
+      "version": "1.1.2-1build1",
+      "purl": "pkg:deb/ubuntu/libsz2@1.1.2-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtasn1-6",
+      "version": "4.19.0-3ubuntu0.24.04.2",
+      "purl": "pkg:deb/ubuntu/libtasn1-6@4.19.0-3ubuntu0.24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtbb-dev",
+      "version": "2021.11.0-2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libtbb-dev@2021.11.0-2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtbb12",
+      "version": "2021.11.0-2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libtbb12@2021.11.0-2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtbbbind-2-5",
+      "version": "2021.11.0-2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libtbbbind-2-5@2021.11.0-2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtbbmalloc2",
+      "version": "2021.11.0-2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libtbbmalloc2@2021.11.0-2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtcl8.6",
+      "version": "8.6.14+dfsg-1build1",
+      "purl": "pkg:deb/ubuntu/libtcl8.6@8.6.14+dfsg-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libthai-data",
+      "version": "0.1.29-2build1",
+      "purl": "pkg:deb/ubuntu/libthai-data@0.1.29-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libthai0",
+      "version": "0.1.29-2build1",
+      "purl": "pkg:deb/ubuntu/libthai0@0.1.29-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtheora-dev",
+      "version": "1.1.1+dfsg.1-16.1build3",
+      "purl": "pkg:deb/ubuntu/libtheora-dev@1.1.1+dfsg.1-16.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtheora0",
+      "version": "1.1.1+dfsg.1-16.1build3",
+      "purl": "pkg:deb/ubuntu/libtheora0@1.1.1+dfsg.1-16.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtiff-dev",
+      "version": "4.5.1+git230720-4ubuntu2.7",
+      "purl": "pkg:deb/ubuntu/libtiff-dev@4.5.1+git230720-4ubuntu2.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtiff6",
+      "version": "4.5.1+git230720-4ubuntu2.7",
+      "purl": "pkg:deb/ubuntu/libtiff6@4.5.1+git230720-4ubuntu2.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtiffxx6",
+      "version": "4.5.1+git230720-4ubuntu2.7",
+      "purl": "pkg:deb/ubuntu/libtiffxx6@4.5.1+git230720-4ubuntu2.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtinfo6",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libtinfo6@6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtinyxml-dev",
+      "version": "2.6.2-6.1",
+      "purl": "pkg:deb/ubuntu/libtinyxml-dev@2.6.2-6.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtinyxml2.6.2v5",
+      "version": "2.6.2-6.1",
+      "purl": "pkg:deb/ubuntu/libtinyxml2.6.2v5@2.6.2-6.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtirpc-common",
+      "version": "1.3.4+ds-1.1build1",
+      "purl": "pkg:deb/ubuntu/libtirpc-common@1.3.4+ds-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtirpc-dev",
+      "version": "1.3.4+ds-1.1build1",
+      "purl": "pkg:deb/ubuntu/libtirpc-dev@1.3.4+ds-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtirpc3t64",
+      "version": "1.3.4+ds-1.1build1",
+      "purl": "pkg:deb/ubuntu/libtirpc3t64@1.3.4+ds-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtk8.6",
+      "version": "8.6.14-1build1",
+      "purl": "pkg:deb/ubuntu/libtk8.6@8.6.14-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtool",
+      "version": "2.4.7-7build1",
+      "purl": "pkg:deb/ubuntu/libtool@2.4.7-7build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtsan2",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libtsan2@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libtwolame0",
+      "version": "0.4.0-2build3",
+      "purl": "pkg:deb/ubuntu/libtwolame0@0.4.0-2build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libubsan1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "purl": "pkg:deb/ubuntu/libubsan1@14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libucx0",
+      "version": "1.16.0+ds-5ubuntu1",
+      "purl": "pkg:deb/ubuntu/libucx0@1.16.0+ds-5ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libudev1",
+      "version": "255.4-1ubuntu8.19",
+      "purl": "pkg:deb/ubuntu/libudev1@255.4-1ubuntu8.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "libudfread0",
+      "version": "1.1.2-1build1",
+      "purl": "pkg:deb/ubuntu/libudfread0@1.1.2-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libunistring5",
+      "version": "1.1-2build1.1",
+      "purl": "pkg:deb/ubuntu/libunistring5@1.1-2build1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liburiparser-dev",
+      "version": "0.9.7+dfsg-2build1",
+      "purl": "pkg:deb/ubuntu/liburiparser-dev@0.9.7+dfsg-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "liburiparser1",
+      "version": "0.9.7+dfsg-2build1",
+      "purl": "pkg:deb/ubuntu/liburiparser1@0.9.7+dfsg-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libutfcpp-dev",
+      "version": "3.2.5+really3.2.4-1",
+      "purl": "pkg:deb/ubuntu/libutfcpp-dev@3.2.5+really3.2.4-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libuuid1",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/libuuid1@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "libuv1t64",
+      "version": "1.48.0-1.1build1",
+      "purl": "pkg:deb/ubuntu/libuv1t64@1.48.0-1.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libva-drm2",
+      "version": "2.20.0-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libva-drm2@2.20.0-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libva-x11-2",
+      "version": "2.20.0-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libva-x11-2@2.20.0-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libva2",
+      "version": "2.20.0-2ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libva2@2.20.0-2ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvdpau1",
+      "version": "1.5-2build1",
+      "purl": "pkg:deb/ubuntu/libvdpau1@1.5-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvorbis0a",
+      "version": "1.3.7-1build3",
+      "purl": "pkg:deb/ubuntu/libvorbis0a@1.3.7-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvorbisenc2",
+      "version": "1.3.7-1build3",
+      "purl": "pkg:deb/ubuntu/libvorbisenc2@1.3.7-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvorbisfile3",
+      "version": "1.3.7-1build3",
+      "purl": "pkg:deb/ubuntu/libvorbisfile3@1.3.7-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvoro++1",
+      "version": "0.5+revert-to-0.4.6+dfsg1-1",
+      "purl": "pkg:deb/ubuntu/libvoro++1@0.5+revert-to-0.4.6+dfsg1-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvpl2",
+      "version": "2023.3.0-1build1",
+      "purl": "pkg:deb/ubuntu/libvpl2@2023.3.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvpx9",
+      "version": "1.14.0-1ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/libvpx9@1.14.0-1ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvtk9-dev",
+      "version": "9.1.0+really9.1.0+dfsg2-7.1build3",
+      "purl": "pkg:deb/ubuntu/libvtk9-dev@9.1.0+really9.1.0+dfsg2-7.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvtk9-java",
+      "version": "9.1.0+really9.1.0+dfsg2-7.1build3",
+      "purl": "pkg:deb/ubuntu/libvtk9-java@9.1.0+really9.1.0+dfsg2-7.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvtk9.1t64",
+      "version": "9.1.0+really9.1.0+dfsg2-7.1build3",
+      "purl": "pkg:deb/ubuntu/libvtk9.1t64@9.1.0+really9.1.0+dfsg2-7.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvtk9.1t64-qt",
+      "version": "9.1.0+really9.1.0+dfsg2-7.1build3",
+      "purl": "pkg:deb/ubuntu/libvtk9.1t64-qt@9.1.0+really9.1.0+dfsg2-7.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libvulkan1",
+      "version": "1.3.275.0-1build1",
+      "purl": "pkg:deb/ubuntu/libvulkan1@1.3.275.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwacom-common",
+      "version": "2.10.0-2",
+      "purl": "pkg:deb/ubuntu/libwacom-common@2.10.0-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwacom9",
+      "version": "2.10.0-2",
+      "purl": "pkg:deb/ubuntu/libwacom9@2.10.0-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwayland-client0",
+      "version": "1.22.0-2.1build1",
+      "purl": "pkg:deb/ubuntu/libwayland-client0@1.22.0-2.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwayland-cursor0",
+      "version": "1.22.0-2.1build1",
+      "purl": "pkg:deb/ubuntu/libwayland-cursor0@1.22.0-2.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwayland-egl1",
+      "version": "1.22.0-2.1build1",
+      "purl": "pkg:deb/ubuntu/libwayland-egl1@1.22.0-2.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwebp-dev",
+      "version": "1.3.2-0.4build3",
+      "purl": "pkg:deb/ubuntu/libwebp-dev@1.3.2-0.4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwebp7",
+      "version": "1.3.2-0.4build3",
+      "purl": "pkg:deb/ubuntu/libwebp7@1.3.2-0.4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwebpdecoder3",
+      "version": "1.3.2-0.4build3",
+      "purl": "pkg:deb/ubuntu/libwebpdecoder3@1.3.2-0.4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwebpdemux2",
+      "version": "1.3.2-0.4build3",
+      "purl": "pkg:deb/ubuntu/libwebpdemux2@1.3.2-0.4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwebpmux3",
+      "version": "1.3.2-0.4build3",
+      "purl": "pkg:deb/ubuntu/libwebpmux3@1.3.2-0.4build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwxbase3.2-1t64",
+      "version": "3.2.4+dfsg-4build1",
+      "purl": "pkg:deb/ubuntu/libwxbase3.2-1t64@3.2.4+dfsg-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwxgtk-gl3.2-1t64",
+      "version": "3.2.4+dfsg-4build1",
+      "purl": "pkg:deb/ubuntu/libwxgtk-gl3.2-1t64@3.2.4+dfsg-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libwxgtk3.2-1t64",
+      "version": "3.2.4+dfsg-4build1",
+      "purl": "pkg:deb/ubuntu/libwxgtk3.2-1t64@3.2.4+dfsg-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libx11-6",
+      "version": "2:1.8.7-1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libx11-6@2:1.8.7-1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libx11-data",
+      "version": "2:1.8.7-1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libx11-data@2:1.8.7-1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libx11-dev",
+      "version": "2:1.8.7-1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libx11-dev@2:1.8.7-1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libx11-xcb1",
+      "version": "2:1.8.7-1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libx11-xcb1@2:1.8.7-1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libx264-164",
+      "version": "2:0.164.3108+git31e19f9-1",
+      "purl": "pkg:deb/ubuntu/libx264-164@2:0.164.3108+git31e19f9-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libx265-199",
+      "version": "3.5-2build1",
+      "purl": "pkg:deb/ubuntu/libx265-199@3.5-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libx265-dev",
+      "version": "3.5-2build1",
+      "purl": "pkg:deb/ubuntu/libx265-dev@3.5-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxau-dev",
+      "version": "1:1.0.9-1build6",
+      "purl": "pkg:deb/ubuntu/libxau-dev@1:1.0.9-1build6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxau6",
+      "version": "1:1.0.9-1build6",
+      "purl": "pkg:deb/ubuntu/libxau6@1:1.0.9-1build6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxaw7",
+      "version": "2:1.0.14-1build2",
+      "purl": "pkg:deb/ubuntu/libxaw7@2:1.0.14-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-dri3-0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-dri3-0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-glx0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-glx0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-icccm4",
+      "version": "0.4.1-1.1build3",
+      "purl": "pkg:deb/ubuntu/libxcb-icccm4@0.4.1-1.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-image0",
+      "version": "0.4.0-2build1",
+      "purl": "pkg:deb/ubuntu/libxcb-image0@0.4.0-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-keysyms1",
+      "version": "0.4.0-1build4",
+      "purl": "pkg:deb/ubuntu/libxcb-keysyms1@0.4.0-1build4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-present0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-present0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-randr0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-randr0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-render-util0",
+      "version": "0.3.9-1build4",
+      "purl": "pkg:deb/ubuntu/libxcb-render-util0@0.3.9-1build4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-render0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-render0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-shape0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-shape0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-shm0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-shm0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-sync1",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-sync1@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-util1",
+      "version": "0.4.0-1build3",
+      "purl": "pkg:deb/ubuntu/libxcb-util1@0.4.0-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-xfixes0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-xfixes0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-xinerama0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-xinerama0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-xinput0",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-xinput0@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb-xkb1",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb-xkb1@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb1",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb1@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcb1-dev",
+      "version": "1.15-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxcb1-dev@1.15-1ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcomposite1",
+      "version": "1:0.4.5-1build3",
+      "purl": "pkg:deb/ubuntu/libxcomposite1@1:0.4.5-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxcursor1",
+      "version": "1:1.2.1-1build1",
+      "purl": "pkg:deb/ubuntu/libxcursor1@1:1.2.1-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxdamage1",
+      "version": "1:1.1.6-1build1",
+      "purl": "pkg:deb/ubuntu/libxdamage1@1:1.1.6-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxdmcp-dev",
+      "version": "1:1.1.3-0ubuntu6",
+      "purl": "pkg:deb/ubuntu/libxdmcp-dev@1:1.1.3-0ubuntu6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxdmcp6",
+      "version": "1:1.1.3-0ubuntu6",
+      "purl": "pkg:deb/ubuntu/libxdmcp6@1:1.1.3-0ubuntu6"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxerces-c-dev",
+      "version": "3.2.4+debian-1.2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxerces-c-dev@3.2.4+debian-1.2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxerces-c3.2t64",
+      "version": "3.2.4+debian-1.2ubuntu2",
+      "purl": "pkg:deb/ubuntu/libxerces-c3.2t64@3.2.4+debian-1.2ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxext-dev",
+      "version": "2:1.3.4-1build2",
+      "purl": "pkg:deb/ubuntu/libxext-dev@2:1.3.4-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxext6",
+      "version": "2:1.3.4-1build2",
+      "purl": "pkg:deb/ubuntu/libxext6@2:1.3.4-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxfixes3",
+      "version": "1:6.0.0-2build1",
+      "purl": "pkg:deb/ubuntu/libxfixes3@1:6.0.0-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxft-dev",
+      "version": "2.3.6-1build1",
+      "purl": "pkg:deb/ubuntu/libxft-dev@2.3.6-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxft2",
+      "version": "2.3.6-1build1",
+      "purl": "pkg:deb/ubuntu/libxft2@2.3.6-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxi6",
+      "version": "2:1.8.1-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libxi6@2:1.8.1-1ubuntu0.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxinerama1",
+      "version": "2:1.1.4-3build1",
+      "purl": "pkg:deb/ubuntu/libxinerama1@2:1.1.4-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxkbcommon-x11-0",
+      "version": "1.6.0-1build1",
+      "purl": "pkg:deb/ubuntu/libxkbcommon-x11-0@1.6.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxkbcommon0",
+      "version": "1.6.0-1build1",
+      "purl": "pkg:deb/ubuntu/libxkbcommon0@1.6.0-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxml2",
+      "version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "purl": "pkg:deb/ubuntu/libxml2@2.9.14+dfsg-1.3ubuntu3.10"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxml2-dev",
+      "version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "purl": "pkg:deb/ubuntu/libxml2-dev@2.9.14+dfsg-1.3ubuntu3.10"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxmu6",
+      "version": "2:1.1.3-3build2",
+      "purl": "pkg:deb/ubuntu/libxmu6@2:1.1.3-3build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxnvctrl0",
+      "version": "510.47.03-0ubuntu4.24.04.1",
+      "purl": "pkg:deb/ubuntu/libxnvctrl0@510.47.03-0ubuntu4.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxpm4",
+      "version": "1:3.5.17-1ubuntu0.24.04.2",
+      "purl": "pkg:deb/ubuntu/libxpm4@1:3.5.17-1ubuntu0.24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxrandr2",
+      "version": "2:1.5.2-2build1",
+      "purl": "pkg:deb/ubuntu/libxrandr2@2:1.5.2-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxrender-dev",
+      "version": "1:0.9.10-1.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libxrender-dev@1:0.9.10-1.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxrender1",
+      "version": "1:0.9.10-1.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libxrender1@1:0.9.10-1.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxshmfence1",
+      "version": "1.3-1build5",
+      "purl": "pkg:deb/ubuntu/libxshmfence1@1.3-1build5"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxss-dev",
+      "version": "1:1.2.3-1build3",
+      "purl": "pkg:deb/ubuntu/libxss-dev@1:1.2.3-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxss1",
+      "version": "1:1.2.3-1build3",
+      "purl": "pkg:deb/ubuntu/libxss1@1:1.2.3-1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxt-dev",
+      "version": "1:1.2.1-1.2build1",
+      "purl": "pkg:deb/ubuntu/libxt-dev@1:1.2.1-1.2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxt6t64",
+      "version": "1:1.2.1-1.2build1",
+      "purl": "pkg:deb/ubuntu/libxt6t64@1:1.2.1-1.2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxtst6",
+      "version": "2:1.2.3-1.1ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libxtst6@2:1.2.3-1.1ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxvidcore4",
+      "version": "2:1.3.7-1build1",
+      "purl": "pkg:deb/ubuntu/libxvidcore4@2:1.3.7-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxxf86vm1",
+      "version": "1:1.1.4-1build4",
+      "purl": "pkg:deb/ubuntu/libxxf86vm1@1:1.1.4-1build4"
+    },
+    {
+      "type": "operating-system",
+      "name": "libxxhash0",
+      "version": "0.8.2-2build1",
+      "purl": "pkg:deb/ubuntu/libxxhash0@0.8.2-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libzmq5",
+      "version": "4.3.5-1build2",
+      "purl": "pkg:deb/ubuntu/libzmq5@4.3.5-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libzstd-dev",
+      "version": "1.5.5+dfsg2-2ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libzstd-dev@1.5.5+dfsg2-2ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libzstd1",
+      "version": "1.5.5+dfsg2-2ubuntu0.1",
+      "purl": "pkg:deb/ubuntu/libzstd1@1.5.5+dfsg2-2ubuntu0.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "libzvbi-common",
+      "version": "0.2.42-2",
+      "purl": "pkg:deb/ubuntu/libzvbi-common@0.2.42-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "libzvbi0t64",
+      "version": "0.2.42-2",
+      "purl": "pkg:deb/ubuntu/libzvbi0t64@0.2.42-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "linux-libc-dev",
+      "version": "6.8.0-155.155",
+      "purl": "pkg:deb/ubuntu/linux-libc-dev@6.8.0-155.155"
+    },
+    {
+      "type": "operating-system",
+      "name": "login",
+      "version": "1:4.13+dfsg1-4ubuntu3.2",
+      "purl": "pkg:deb/ubuntu/login@1:4.13+dfsg1-4ubuntu3.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "logsave",
+      "version": "1.47.0-2.4~exp1ubuntu4.1",
+      "purl": "pkg:deb/ubuntu/logsave@1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "lto-disabled-list",
+      "version": "47",
+      "purl": "pkg:deb/ubuntu/lto-disabled-list@47"
+    },
+    {
+      "type": "operating-system",
+      "name": "m4",
+      "version": "1.4.19-4build1",
+      "purl": "pkg:deb/ubuntu/m4@1.4.19-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "make",
+      "version": "4.3-4.1build2",
+      "purl": "pkg:deb/ubuntu/make@4.3-4.1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "mawk",
+      "version": "1.3.4.20240123-1build1",
+      "purl": "pkg:deb/ubuntu/mawk@1.3.4.20240123-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "media-types",
+      "version": "10.1.0",
+      "purl": "pkg:deb/ubuntu/media-types@10.1.0"
+    },
+    {
+      "type": "operating-system",
+      "name": "mesa-libgallium",
+      "version": "25.2.8-0ubuntu0.24.04.5",
+      "purl": "pkg:deb/ubuntu/mesa-libgallium@25.2.8-0ubuntu0.24.04.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "mount",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/mount@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "mpi-default-bin",
+      "version": "1.15build1",
+      "purl": "pkg:deb/ubuntu/mpi-default-bin@1.15build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "mpi-default-dev",
+      "version": "1.15build1",
+      "purl": "pkg:deb/ubuntu/mpi-default-dev@1.15build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "mysql-common",
+      "version": "5.8+1.1.0build1",
+      "purl": "pkg:deb/ubuntu/mysql-common@5.8+1.1.0build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "ncurses-base",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/ncurses-base@6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "ncurses-bin",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/ncurses-bin@6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "netbase",
+      "version": "6.4",
+      "purl": "pkg:deb/ubuntu/netbase@6.4"
+    },
+    {
+      "type": "operating-system",
+      "name": "ngspice",
+      "version": "42+ds-3build1",
+      "purl": "pkg:deb/ubuntu/ngspice@42+ds-3build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "occt-misc",
+      "version": "7.6.3+dfsg1-7.1build1",
+      "purl": "pkg:deb/ubuntu/occt-misc@7.6.3+dfsg1-7.1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "ocl-icd-libopencl1",
+      "version": "2.3.2-1build1",
+      "purl": "pkg:deb/ubuntu/ocl-icd-libopencl1@2.3.2-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "openjdk-21-jdk",
+      "version": "21.0.13.1+2-1~24.04.1",
+      "purl": "pkg:deb/ubuntu/openjdk-21-jdk@21.0.13.1+2-1~24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "openjdk-21-jdk-headless",
+      "version": "21.0.13.1+2-1~24.04.1",
+      "purl": "pkg:deb/ubuntu/openjdk-21-jdk-headless@21.0.13.1+2-1~24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "openjdk-21-jre",
+      "version": "21.0.13.1+2-1~24.04.1",
+      "purl": "pkg:deb/ubuntu/openjdk-21-jre@21.0.13.1+2-1~24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "openjdk-21-jre-headless",
+      "version": "21.0.13.1+2-1~24.04.1",
+      "purl": "pkg:deb/ubuntu/openjdk-21-jre-headless@21.0.13.1+2-1~24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "openmpi-bin",
+      "version": "4.1.6-7ubuntu2",
+      "purl": "pkg:deb/ubuntu/openmpi-bin@4.1.6-7ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "openmpi-common",
+      "version": "4.1.6-7ubuntu2",
+      "purl": "pkg:deb/ubuntu/openmpi-common@4.1.6-7ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "openssh-client",
+      "version": "1:9.6p1-3ubuntu13.20",
+      "purl": "pkg:deb/ubuntu/openssh-client@1:9.6p1-3ubuntu13.20"
+    },
+    {
+      "type": "operating-system",
+      "name": "openssl",
+      "version": "3.0.13-0ubuntu3.18",
+      "purl": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.18"
+    },
+    {
+      "type": "operating-system",
+      "name": "passwd",
+      "version": "1:4.13+dfsg1-4ubuntu3.2",
+      "purl": "pkg:deb/ubuntu/passwd@1:4.13+dfsg1-4ubuntu3.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "patch",
+      "version": "2.7.6-7ubuntu0.24.04.2",
+      "purl": "pkg:deb/ubuntu/patch@2.7.6-7ubuntu0.24.04.2"
+    },
+    {
+      "type": "operating-system",
+      "name": "perl",
+      "version": "5.38.2-3.2ubuntu0.9",
+      "purl": "pkg:deb/ubuntu/perl@5.38.2-3.2ubuntu0.9"
+    },
+    {
+      "type": "operating-system",
+      "name": "perl-base",
+      "version": "5.38.2-3.2ubuntu0.9",
+      "purl": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.9"
+    },
+    {
+      "type": "operating-system",
+      "name": "perl-modules-5.38",
+      "version": "5.38.2-3.2ubuntu0.9",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.38@5.38.2-3.2ubuntu0.9"
+    },
+    {
+      "type": "operating-system",
+      "name": "pkg-config",
+      "version": "1.8.1-2build1",
+      "purl": "pkg:deb/ubuntu/pkg-config@1.8.1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "pkgconf",
+      "version": "1.8.1-2build1",
+      "purl": "pkg:deb/ubuntu/pkgconf@1.8.1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "pkgconf-bin",
+      "version": "1.8.1-2build1",
+      "purl": "pkg:deb/ubuntu/pkgconf-bin@1.8.1-2build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "procps",
+      "version": "2:4.0.4-4ubuntu3.3",
+      "purl": "pkg:deb/ubuntu/procps@2:4.0.4-4ubuntu3.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "proj-data",
+      "version": "9.4.0-1build2",
+      "purl": "pkg:deb/ubuntu/proj-data@9.4.0-1build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3",
+      "version": "3.12.3-0ubuntu2.1",
+      "purl": "pkg:deb/ubuntu/python3@3.12.3-0ubuntu2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-click",
+      "version": "8.1.6-2",
+      "purl": "pkg:deb/ubuntu/python3-click@8.1.6-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-colorama",
+      "version": "0.4.6-4",
+      "purl": "pkg:deb/ubuntu/python3-colorama@0.4.6-4"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-dev",
+      "version": "3.12.3-0ubuntu2.1",
+      "purl": "pkg:deb/ubuntu/python3-dev@3.12.3-0ubuntu2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-minimal",
+      "version": "3.12.3-0ubuntu2.1",
+      "purl": "pkg:deb/ubuntu/python3-minimal@3.12.3-0ubuntu2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-mpi4py",
+      "version": "3.1.5-5ubuntu2",
+      "purl": "pkg:deb/ubuntu/python3-mpi4py@3.1.5-5ubuntu2"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-pil",
+      "version": "10.2.0-1ubuntu1.5",
+      "purl": "pkg:deb/ubuntu/python3-pil@10.2.0-1ubuntu1.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-pip",
+      "version": "24.0+dfsg-1ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/python3-pip@24.0+dfsg-1ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-pip-whl",
+      "version": "24.0+dfsg-1ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/python3-pip-whl@24.0+dfsg-1ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-pkg-resources",
+      "version": "68.1.2-2ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/python3-pkg-resources@68.1.2-2ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-setuptools",
+      "version": "68.1.2-2ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/python3-setuptools@68.1.2-2ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-setuptools-whl",
+      "version": "68.1.2-2ubuntu1.3",
+      "purl": "pkg:deb/ubuntu/python3-setuptools-whl@68.1.2-2ubuntu1.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-six",
+      "version": "1.16.0-4",
+      "purl": "pkg:deb/ubuntu/python3-six@1.16.0-4"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-venv",
+      "version": "3.12.3-0ubuntu2.1",
+      "purl": "pkg:deb/ubuntu/python3-venv@3.12.3-0ubuntu2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-vtk9",
+      "version": "9.1.0+really9.1.0+dfsg2-7.1build3",
+      "purl": "pkg:deb/ubuntu/python3-vtk9@9.1.0+really9.1.0+dfsg2-7.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-wheel",
+      "version": "0.42.0-2",
+      "purl": "pkg:deb/ubuntu/python3-wheel@0.42.0-2"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3-wxgtk4.0",
+      "version": "4.2.1+dfsg-3build2",
+      "purl": "pkg:deb/ubuntu/python3-wxgtk4.0@4.2.1+dfsg-3build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3.12",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/python3.12@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3.12-dev",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/python3.12-dev@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3.12-minimal",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "python3.12-venv",
+      "version": "3.12.3-1ubuntu0.19",
+      "purl": "pkg:deb/ubuntu/python3.12-venv@3.12.3-1ubuntu0.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "readline-common",
+      "version": "8.2-4build1",
+      "purl": "pkg:deb/ubuntu/readline-common@8.2-4build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "rpcsvc-proto",
+      "version": "1.4.2-0ubuntu7",
+      "purl": "pkg:deb/ubuntu/rpcsvc-proto@1.4.2-0ubuntu7"
+    },
+    {
+      "type": "operating-system",
+      "name": "sed",
+      "version": "4.9-2ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/sed@4.9-2ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "sensible-utils",
+      "version": "0.0.22",
+      "purl": "pkg:deb/ubuntu/sensible-utils@0.0.22"
+    },
+    {
+      "type": "operating-system",
+      "name": "shared-mime-info",
+      "version": "2.4-4",
+      "purl": "pkg:deb/ubuntu/shared-mime-info@2.4-4"
+    },
+    {
+      "type": "operating-system",
+      "name": "sphinx-rtd-theme-common",
+      "version": "2.0.0+dfsg-1",
+      "purl": "pkg:deb/ubuntu/sphinx-rtd-theme-common@2.0.0+dfsg-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "systemd",
+      "version": "255.4-1ubuntu8.19",
+      "purl": "pkg:deb/ubuntu/systemd@255.4-1ubuntu8.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "systemd-dev",
+      "version": "255.4-1ubuntu8.19",
+      "purl": "pkg:deb/ubuntu/systemd-dev@255.4-1ubuntu8.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "systemd-sysv",
+      "version": "255.4-1ubuntu8.19",
+      "purl": "pkg:deb/ubuntu/systemd-sysv@255.4-1ubuntu8.19"
+    },
+    {
+      "type": "operating-system",
+      "name": "sysvinit-utils",
+      "version": "3.08-6ubuntu3",
+      "purl": "pkg:deb/ubuntu/sysvinit-utils@3.08-6ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "tar",
+      "version": "1.35+dfsg-3ubuntu0.5",
+      "purl": "pkg:deb/ubuntu/tar@1.35+dfsg-3ubuntu0.5"
+    },
+    {
+      "type": "operating-system",
+      "name": "tcl",
+      "version": "8.6.14build1",
+      "purl": "pkg:deb/ubuntu/tcl@8.6.14build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tcl-dev",
+      "version": "8.6.14build1",
+      "purl": "pkg:deb/ubuntu/tcl-dev@8.6.14build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tcl8.6",
+      "version": "8.6.14+dfsg-1build1",
+      "purl": "pkg:deb/ubuntu/tcl8.6@8.6.14+dfsg-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tcl8.6-dev",
+      "version": "8.6.14+dfsg-1build1",
+      "purl": "pkg:deb/ubuntu/tcl8.6-dev@8.6.14+dfsg-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tk",
+      "version": "8.6.14build1",
+      "purl": "pkg:deb/ubuntu/tk@8.6.14build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tk-dev",
+      "version": "8.6.14build1",
+      "purl": "pkg:deb/ubuntu/tk-dev@8.6.14build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tk8.6",
+      "version": "8.6.14-1build1",
+      "purl": "pkg:deb/ubuntu/tk8.6@8.6.14-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tk8.6-dev",
+      "version": "8.6.14-1build1",
+      "purl": "pkg:deb/ubuntu/tk8.6-dev@8.6.14-1build1"
+    },
+    {
+      "type": "operating-system",
+      "name": "tzdata",
+      "version": "2026f-0ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/tzdata@2026f-0ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "ubuntu-keyring",
+      "version": "2023.11.28.1",
+      "purl": "pkg:deb/ubuntu/ubuntu-keyring@2023.11.28.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "ubuntu-mono",
+      "version": "24.04-0ubuntu1",
+      "purl": "pkg:deb/ubuntu/ubuntu-mono@24.04-0ubuntu1"
+    },
+    {
+      "type": "operating-system",
+      "name": "unixodbc-common",
+      "version": "2.3.12-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/unixodbc-common@2.3.12-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "unixodbc-dev",
+      "version": "2.3.12-1ubuntu0.24.04.1",
+      "purl": "pkg:deb/ubuntu/unixodbc-dev@2.3.12-1ubuntu0.24.04.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "unminimize",
+      "version": "0.2.1",
+      "purl": "pkg:deb/ubuntu/unminimize@0.2.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "util-linux",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/util-linux@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "uuid-dev",
+      "version": "2.39.3-9ubuntu6.7",
+      "purl": "pkg:deb/ubuntu/uuid-dev@2.39.3-9ubuntu6.7"
+    },
+    {
+      "type": "operating-system",
+      "name": "verilator",
+      "version": "5.020-1",
+      "purl": "pkg:deb/ubuntu/verilator@5.020-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "vtk9",
+      "version": "9.1.0+really9.1.0+dfsg2-7.1build3",
+      "purl": "pkg:deb/ubuntu/vtk9@9.1.0+really9.1.0+dfsg2-7.1build3"
+    },
+    {
+      "type": "operating-system",
+      "name": "x11-common",
+      "version": "1:7.7+23ubuntu3",
+      "purl": "pkg:deb/ubuntu/x11-common@1:7.7+23ubuntu3"
+    },
+    {
+      "type": "operating-system",
+      "name": "x11proto-dev",
+      "version": "2023.2-1",
+      "purl": "pkg:deb/ubuntu/x11proto-dev@2023.2-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "xkb-data",
+      "version": "2.41-2ubuntu1.1",
+      "purl": "pkg:deb/ubuntu/xkb-data@2.41-2ubuntu1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "xorg-sgml-doctools",
+      "version": "1:1.11-1.1",
+      "purl": "pkg:deb/ubuntu/xorg-sgml-doctools@1:1.11-1.1"
+    },
+    {
+      "type": "operating-system",
+      "name": "xtrans-dev",
+      "version": "1.4.0-1",
+      "purl": "pkg:deb/ubuntu/xtrans-dev@1.4.0-1"
+    },
+    {
+      "type": "operating-system",
+      "name": "xz-utils",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/xz-utils@5.6.1+really5.4.5-1ubuntu0.4"
+    },
+    {
+      "type": "operating-system",
+      "name": "yosys",
+      "version": "0.33-5build2",
+      "purl": "pkg:deb/ubuntu/yosys@0.33-5build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "yosys-abc",
+      "version": "0.33-5build2",
+      "purl": "pkg:deb/ubuntu/yosys-abc@0.33-5build2"
+    },
+    {
+      "type": "operating-system",
+      "name": "zlib1g",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/zlib1g@1:1.3.dfsg-3.1ubuntu2.3"
+    },
+    {
+      "type": "operating-system",
+      "name": "zlib1g-dev",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "purl": "pkg:deb/ubuntu/zlib1g-dev@1:1.3.dfsg-3.1ubuntu2.3"
+    },
+    {
+      "type": "library",
+      "name": "anytree",
+      "version": "2.13.0",
+      "purl": "pkg:pypi/anytree@2.13.0"
+    },
+    {
+      "type": "library",
+      "name": "asttokens",
+      "version": "3.0.2",
+      "purl": "pkg:pypi/asttokens@3.0.2"
+    },
+    {
+      "type": "library",
+      "name": "bandit",
+      "version": "1.9.4",
+      "purl": "pkg:pypi/bandit@1.9.4"
+    },
+    {
+      "type": "library",
+      "name": "bd_materials",
+      "version": "0.2.6",
+      "purl": "pkg:pypi/bd_materials@0.2.6"
+    },
+    {
+      "type": "library",
+      "name": "build123d",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/build123d@0.14.0"
+    },
+    {
+      "type": "library",
+      "name": "cadquery-ocp-novtk",
+      "version": "8.0.1.1.0",
+      "purl": "pkg:pypi/cadquery-ocp-novtk@8.0.1.1.0"
+    },
+    {
+      "type": "library",
+      "name": "cadquery-ocp-proxy",
+      "version": "8.0.1.1.0",
+      "purl": "pkg:pypi/cadquery-ocp-proxy@8.0.1.1.0"
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20"
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1"
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3"
+    },
+    {
+      "type": "library",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/contourpy@1.4.0"
+    },
+    {
+      "type": "library",
+      "name": "CSXCAD",
+      "version": "0.8.0a1.post1.dev12+g8fb6dd467",
+      "purl": "pkg:pypi/csxcad@0.8.0a1.post1.dev12+g8fb6dd467"
+    },
+    {
+      "type": "library",
+      "name": "cycler",
+      "version": "0.12.1",
+      "purl": "pkg:pypi/cycler@0.12.1"
+    },
+    {
+      "type": "library",
+      "name": "Cython",
+      "version": "3.3.2",
+      "purl": "pkg:pypi/cython@3.3.2"
+    },
+    {
+      "type": "library",
+      "name": "dataclasses-json",
+      "version": "0.6.7",
+      "purl": "pkg:pypi/dataclasses-json@0.6.7"
+    },
+    {
+      "type": "library",
+      "name": "Deprecated",
+      "version": "3.0.1",
+      "purl": "pkg:pypi/deprecated@3.0.1"
+    },
+    {
+      "type": "library",
+      "name": "deprecation",
+      "version": "2.1.0",
+      "purl": "pkg:pypi/deprecation@2.1.0"
+    },
+    {
+      "type": "library",
+      "name": "diskcache",
+      "version": "5.6.4",
+      "purl": "pkg:pypi/diskcache@5.6.4"
+    },
+    {
+      "type": "library",
+      "name": "executing",
+      "version": "2.3.0",
+      "purl": "pkg:pypi/executing@2.3.0"
+    },
+    {
+      "type": "library",
+      "name": "ezdxf",
+      "version": "1.4.5",
+      "purl": "pkg:pypi/ezdxf@1.4.5"
+    },
+    {
+      "type": "library",
+      "name": "fonttools",
+      "version": "4.69.1",
+      "purl": "pkg:pypi/fonttools@4.69.1"
+    },
+    {
+      "type": "library",
+      "name": "gmsh",
+      "version": "4.15.2",
+      "purl": "pkg:pypi/gmsh@4.15.2"
+    },
+    {
+      "type": "library",
+      "name": "graphviz",
+      "version": "0.21",
+      "purl": "pkg:pypi/graphviz@0.21"
+    },
+    {
+      "type": "library",
+      "name": "h5py",
+      "version": "3.16.0",
+      "purl": "pkg:pypi/h5py@3.16.0"
+    },
+    {
+      "type": "library",
+      "name": "hierplace",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/hierplace@1.1.0"
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "purl": "pkg:pypi/idna@3.22"
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1"
+    },
+    {
+      "type": "library",
+      "name": "InSpice",
+      "version": "1.7.0.7",
+      "purl": "pkg:pypi/inspice@1.7.0.7"
+    },
+    {
+      "type": "library",
+      "name": "ipython",
+      "version": "9.19.1",
+      "purl": "pkg:pypi/ipython@9.19.1"
+    },
+    {
+      "type": "library",
+      "name": "ipython_pygments_lexers",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/ipython_pygments_lexers@1.2.0"
+    },
+    {
+      "type": "library",
+      "name": "jedi",
+      "version": "0.20.2",
+      "purl": "pkg:pypi/jedi@0.20.2"
+    },
+    {
+      "type": "library",
+      "name": "kinet2pcb",
+      "version": "1.1.4",
+      "purl": "pkg:pypi/kinet2pcb@1.1.4"
+    },
+    {
+      "type": "library",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "purl": "pkg:pypi/kiwisolver@1.5.1"
+    },
+    {
+      "type": "library",
+      "name": "lib3mf",
+      "version": "2.5.0",
+      "purl": "pkg:pypi/lib3mf@2.5.0"
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "purl": "pkg:pypi/markdown-it-py@4.4.0"
+    },
+    {
+      "type": "library",
+      "name": "marshmallow",
+      "version": "3.26.2",
+      "purl": "pkg:pypi/marshmallow@3.26.2"
+    },
+    {
+      "type": "library",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "purl": "pkg:pypi/matplotlib@3.11.2"
+    },
+    {
+      "type": "library",
+      "name": "matplotlib-inline",
+      "version": "0.2.2",
+      "purl": "pkg:pypi/matplotlib-inline@0.2.2"
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2"
+    },
+    {
+      "type": "library",
+      "name": "mypy_extensions",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/mypy_extensions@1.2.0"
+    },
+    {
+      "type": "library",
+      "name": "networkx",
+      "version": "3.7",
+      "purl": "pkg:pypi/networkx@3.7"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/numpy@2.5.5"
+    },
+    {
+      "type": "library",
+      "name": "ocp_gordon",
+      "version": "0.3.1",
+      "purl": "pkg:pypi/ocp_gordon@0.3.1"
+    },
+    {
+      "type": "library",
+      "name": "ocpsvg",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/ocpsvg@0.7.0"
+    },
+    {
+      "type": "library",
+      "name": "openEMS",
+      "version": "0.37.0.post1.dev100+g6890c3a36",
+      "purl": "pkg:pypi/openems@0.37.0.post1.dev100+g6890c3a36"
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4"
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.1.2",
+      "purl": "pkg:pypi/pandas@3.1.2"
+    },
+    {
+      "type": "library",
+      "name": "parso",
+      "version": "0.8.8",
+      "purl": "pkg:pypi/parso@0.8.8"
+    },
+    {
+      "type": "library",
+      "name": "pexpect",
+      "version": "4.9.0",
+      "purl": "pkg:pypi/pexpect@4.9.0"
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0"
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.3.1",
+      "purl": "pkg:pypi/pip@26.3.1"
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/platformdirs@4.16.0"
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "purl": "pkg:pypi/pluggy@1.7.0"
+    },
+    {
+      "type": "library",
+      "name": "ply",
+      "version": "3.11",
+      "purl": "pkg:pypi/ply@3.11"
+    },
+    {
+      "type": "library",
+      "name": "prompt_toolkit",
+      "version": "3.0.53",
+      "purl": "pkg:pypi/prompt_toolkit@3.0.53"
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "purl": "pkg:pypi/psutil@7.2.2"
+    },
+    {
+      "type": "library",
+      "name": "ptyprocess",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/ptyprocess@0.7.0"
+    },
+    {
+      "type": "library",
+      "name": "pure_eval",
+      "version": "0.2.4",
+      "purl": "pkg:pypi/pure_eval@0.2.4"
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12"
+    },
+    {
+      "type": "library",
+      "name": "pygltflib",
+      "version": "1.16.5",
+      "purl": "pkg:pypi/pygltflib@1.16.5"
+    },
+    {
+      "type": "library",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0"
+    },
+    {
+      "type": "library",
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "purl": "pkg:pypi/pyparsing@3.3.4"
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.2.0",
+      "purl": "pkg:pypi/pytest@9.2.0"
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/python-dateutil@4.0.0"
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "purl": "pkg:pypi/pyyaml@6.0.5"
+    },
+    {
+      "type": "library",
+      "name": "qutip",
+      "version": "5.4.0",
+      "purl": "pkg:pypi/qutip@5.4.0"
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2"
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0"
+    },
+    {
+      "type": "library",
+      "name": "ruff",
+      "version": "0.17.8",
+      "purl": "pkg:pypi/ruff@0.17.8"
+    },
+    {
+      "type": "library",
+      "name": "schematizer",
+      "version": "0.3.0",
+      "purl": "pkg:pypi/schematizer@0.3.0"
+    },
+    {
+      "type": "library",
+      "name": "scikit-rf",
+      "version": "2.3.0",
+      "purl": "pkg:pypi/scikit-rf@2.3.0"
+    },
+    {
+      "type": "library",
+      "name": "scipy",
+      "version": "1.18.1",
+      "purl": "pkg:pypi/scipy@1.18.1"
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "purl": "pkg:pypi/setuptools@84.2.1"
+    },
+    {
+      "type": "library",
+      "name": "simp_sexp",
+      "version": "0.3.2",
+      "purl": "pkg:pypi/simp_sexp@0.3.2"
+    },
+    {
+      "type": "library",
+      "name": "skidl",
+      "version": "3.0.0",
+      "purl": "pkg:pypi/skidl@3.0.0"
+    },
+    {
+      "type": "library",
+      "name": "stack-data",
+      "version": "0.6.3",
+      "purl": "pkg:pypi/stack-data@0.6.3"
+    },
+    {
+      "type": "library",
+      "name": "stevedore",
+      "version": "5.10.0",
+      "purl": "pkg:pypi/stevedore@5.10.0"
+    },
+    {
+      "type": "library",
+      "name": "svgelements",
+      "version": "1.9.6",
+      "purl": "pkg:pypi/svgelements@1.9.6"
+    },
+    {
+      "type": "library",
+      "name": "svgpathtools",
+      "version": "1.8.0",
+      "purl": "pkg:pypi/svgpathtools@1.8.0"
+    },
+    {
+      "type": "library",
+      "name": "svgwrite",
+      "version": "1.4.3",
+      "purl": "pkg:pypi/svgwrite@1.4.3"
+    },
+    {
+      "type": "library",
+      "name": "threejs-materials",
+      "version": "1.2.5",
+      "purl": "pkg:pypi/threejs-materials@1.2.5"
+    },
+    {
+      "type": "library",
+      "name": "traitlets",
+      "version": "5.16.1",
+      "purl": "pkg:pypi/traitlets@5.16.1"
+    },
+    {
+      "type": "library",
+      "name": "trianglesolver",
+      "version": "1.2",
+      "purl": "pkg:pypi/trianglesolver@1.2"
+    },
+    {
+      "type": "library",
+      "name": "trimesh",
+      "version": "5.2.5",
+      "purl": "pkg:pypi/trimesh@5.2.5"
+    },
+    {
+      "type": "library",
+      "name": "typing-inspect",
+      "version": "0.9.0",
+      "purl": "pkg:pypi/typing-inspect@0.9.0"
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing_extensions@4.16.0"
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6"
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.1",
+      "purl": "pkg:pypi/urllib3@2.8.1"
+    },
+    {
+      "type": "library",
+      "name": "wcwidth",
+      "version": "0.9.6",
+      "purl": "pkg:pypi/wcwidth@0.9.6"
+    },
+    {
+      "type": "library",
+      "name": "webcolors",
+      "version": "24.8.0",
+      "purl": "pkg:pypi/webcolors@24.8.0"
+    },
+    {
+      "type": "library",
+      "name": "wheel",
+      "version": "0.48.0",
+      "purl": "pkg:pypi/wheel@0.48.0"
+    },
+    {
+      "type": "library",
+      "name": "wrapt",
+      "version": "2.5.2",
+      "purl": "pkg:pypi/wrapt@2.5.2"
+    }
+  ]
+}

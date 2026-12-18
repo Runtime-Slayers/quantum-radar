@@ -1,0 +1,12 @@
+title = "QEMWS Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allow the public DigiKey catalog number in the hardware BOM."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^hardware/04_pcb_electronics/bom_complete\.csv$''']
+regexTarget = "match"
+regexes = ['''DigiKey:122-XCZU49DR-2FFVF1760I''']

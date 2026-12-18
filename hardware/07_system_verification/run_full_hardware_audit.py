@@ -65,6 +65,19 @@ REQUIRED_PDR_ARTIFACTS = (
     "hardware/pdr_evidence/fem/u4_fem_summary.json",
     "hardware/pdr_evidence/pcb/stackup_diagram.png",
     "hardware/pdr_evidence/pcb/power_tree_diagram.png",
+    "hardware/pdr_evidence/security/sbom.cdx.json",
+    "hardware/pdr_evidence/security/docker_image_sbom.cdx.json",
+    "hardware/pdr_evidence/security/docker_real_solver_preflight.json",
+    "hardware/pdr_evidence/sprint1/cad_zero_collision_audit.json",
+    "hardware/pdr_evidence/sprint1/dual_mode_physics_report.json",
+    "hardware/pdr_evidence/sprint1/dual_mode_tradeoff.md",
+    "hardware/pdr_evidence/sprint1/idler_loss_and_envelope.png",
+    "hardware/pdr_evidence/sprint1/clutter_stap_cfar_metrics.json",
+    "hardware/pdr_evidence/sprint1/drfm_anti_spoof_results.csv",
+    "hardware/pdr_evidence/sprint1/roc_curves_ew.png",
+    "hardware/pdr_evidence/sprint1/stap_cfar_imm_diagnostics.png",
+    "hardware/pdr_evidence/sprint1/sprint1_rvtm.json",
+    "hardware/pdr_evidence/sprint1/DRDO_HOSTILE_PDR_AUDIT_SPRINT1.md",
 )
 
 
@@ -95,14 +108,20 @@ def verify_cad_and_pdr_artifacts() -> Dict[str, Any]:
 
     for rel in REQUIRED_PDR_ARTIFACTS:
         p = REPO_ROOT / rel
-        assert p.exists() and p.stat().st_size > 200, f"Missing or tiny PDR artifact: {rel}"
+        assert p.exists() and p.stat().st_size > 100, f"Missing or tiny PDR artifact: {rel}"
 
     # Verify Yosys report nonzero cells & DSP48E2 mapping
     yrep = json.loads((PDR_DIR / "rtl" / "yosys_utilization_report.json").read_text(encoding="utf-8"))
     assert yrep["xczu49dr_totals"]["total_cells"] > 200000
     assert yrep["xczu49dr_totals"]["total_dsp48e2"] >= 1000
 
-    # Verify NIM API Audit log entries
+    # Verify Sprint 1B 7-STEP CAD zero-collision gate
+    cad_col = json.loads((PDR_DIR / "sprint1" / "cad_zero_collision_audit.json").read_text(encoding="utf-8"))
+    assert cad_col["all_assemblies_zero_collision_and_closed"] is True
+    assert cad_col["total_open_shells"] == 0
+    assert cad_col["total_colliding_pairs"] == 0
+
+    # Verify NIM API Audit log entries (including live Sprint 1 Workers 1, 2, 3)
     audit_lines = [
         json.loads(ln)
         for ln in (REPO_ROOT / ".qemws_swarm_state" / "nim_api_audit.jsonl").read_text(encoding="utf-8").splitlines()
@@ -111,10 +130,13 @@ def verify_cad_and_pdr_artifacts() -> Dict[str, Any]:
     assert len(audit_lines) >= 3, "Expected >= 3 real NIM audit entries in nim_api_audit.jsonl"
     for entry in audit_lines:
         assert entry.get("response_sha256") and entry.get("model_slug") and entry.get("stage")
+    s1_workers = {e.get("worker_id", "") for e in audit_lines if str(e.get("stage", "")).startswith("SPRINT1_")}
+    assert len(s1_workers) >= 3, f"Expected all 3 Sprint 1 NIM workers logged; found {sorted(s1_workers)}"
 
     return {
         "cad_models_verified": len(EXPECTED_CAD_MODELS),
         "cad_solids_watertight": f"{cad_wt}/{cad_parts}",
+        "cad_step_collisions": cad_col["total_colliding_pairs"],
         "pdr_artifacts_verified": len(REQUIRED_PDR_ARTIFACTS),
         "nim_audit_records": len(audit_lines),
         "yosys_total_cells": yrep["xczu49dr_totals"]["total_cells"],

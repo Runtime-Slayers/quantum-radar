@@ -351,6 +351,7 @@ def build_diamond_hull_pod(p: PodParams = PodParams(), cutaway: bool = False) ->
     # Machined Ti-6Al-4V precision nose-tip cap flush with Diamond-NV ogive split (X=1768..1806 mm)
     x_split = p.total_length - 32.0
     ro_split, ri_split = _radome_profile(p, x_split)
+    radome = _ogive_radome(p, arc_deg=arc, start_deg=start_a)
     with bd.BuildPart() as bp_nt:
         with bd.BuildSketch(bd.Plane.XZ):
             with bd.BuildLine():
@@ -370,10 +371,17 @@ def build_diamond_hull_pod(p: PodParams = PodParams(), cutaway: bool = False) ->
                 )
             bd.make_face()
         bd.revolve(axis=bd.Axis.X, revolution_arc=arc)
-    nose_asm = bd.Rot(start_a, 0, 0) * bp_nt.part if cutaway else bp_nt.part
+    nose_asm = (bd.Rot(start_a, 0, 0) * bp_nt.part if cutaway else bp_nt.part).cut(radome)
     parts.append(PartSpec("Radome_Nosetip_Ti_Cap", nose_asm, "titanium", mesh_tol=0.25))
 
-    # 2. Internal Aluminum 7075 ring bulkheads (4 rings supporting bench rails, 0.1 mm slip fit inside hull ID)
+    # 2. Internal Aluminum 7075 ring bulkheads (4 rings supporting bench rails, notched for rails & coldplate pipes)
+    rail_notches = bd.Compound(children=[
+        _place(_box(1062.0, 22.8, 18.8), pos=(625.0, sy * 94.0, -114.0))
+        for sy in (-1.0, 1.0)
+    ] + [
+        _place(_cyl_x(7.6, 80.0), pos=(110.0, sy * 48.0, -112.0))
+        for sy in (-1.0, 1.0)
+    ])
     bulkhead_xs = (110.0, 335.0, 640.0, 955.0)
     for bx in bulkhead_xs:
         ring = _tube_x(
@@ -383,32 +391,36 @@ def build_diamond_hull_pod(p: PodParams = PodParams(), cutaway: bool = False) ->
             arc_deg=360.0 if bx in (335.0, 955.0) else arc,
             start_deg=0.0 if bx in (335.0, 955.0) else start_a,
             x_start=bx - 9.0,
-        )
+        ).cut(rail_notches)
         parts.append(PartSpec(f"Internal_Ring_Frame_{int(bx)}", ring, "al_frame", mesh_tol=0.4))
 
     # 3. Twin lower optical-bench mounting rails spanning X=100..1150 (strictly inside ID=174 mm)
+    rail_shapes: List[bd.Shape] = []
     for side_sign, label in ((-1.0, "Port"), (1.0, "Starboard")):
         rail = _box(1060.0, 22.0, 18.0)
         rail = _place(rail, pos=(625.0, side_sign * 94.0, -114.0))
+        rail_shapes.append(rail)
         parts.append(PartSpec(f"Optical_Bench_Rail_{label}", rail, "al_frame", mesh_tol=0.4))
-        # Structural gussets connecting rails down to inner hull wall (r <= 171 mm < 174 mm ID)
+        # Structural gussets connecting rails down to inner hull wall (flush at Z=-123.2, zero rail overlap)
         for gx in (220.0, 500.0, 820.0, 1080.0):
-            gusset = _box(30.0, 18.0, 24.0)
-            gusset = _place(gusset, pos=(gx, side_sign * 90.0, -130.0))
+            gusset = _box(30.0, 18.0, 17.6)
+            gusset = _place(gusset, pos=(gx, side_sign * 90.0, -132.0))
             parts.append(PartSpec(f"Bench_Gusset_{label}_{int(gx)}", gusset, "titanium", mesh_tol=0.4))
 
-    # 4. Ti-6Al-4V Bolted Interface Flange + 12x M8 bolts with drilled clearance bores
+    # 4. Ti-6Al-4V Bolted Interface Flange (X=1160.2..1179.8) + 12x M8 bolts in counterbored clearance holes
     flange_x0 = p.flange_x + 0.2
+    flange_len = 19.6
     flange = _tube_x(
         p.flange_outer_r, p.outer_radius - 26.0,
-        p.flange_width - 2.2, arc_deg=arc, start_deg=start_a,
+        flange_len, arc_deg=arc, start_deg=start_a,
         x_start=flange_x0,
     )
     bolt_bores = []
     for bi in range(p.flange_bolts):
         ang_deg = bi * (360.0 / p.flange_bolts)
-        bore = _place(_cyl_x(5.6, p.flange_width + 4.0), pos=(flange_x0 + 14.0, 0, p.outer_radius - 6.0))
-        bolt_bores.append(bd.Rot(ang_deg, 0, 0) * bore)
+        shank_bore = _place(_cyl_x(5.6, flange_len + 2.0), pos=(flange_x0 + flange_len * 0.5, 0, p.outer_radius - 6.0))
+        cap_bore = _place(_cyl_x(8.3, 7.0), pos=(flange_x0 + flange_len - 3.3, 0, p.outer_radius - 6.0))
+        bolt_bores.append(bd.Rot(ang_deg, 0, 0) * shank_bore.fuse(cap_bore))
     flange = flange.cut(bd.Compound(children=bolt_bores))
     parts.append(PartSpec("Ti_Interface_Flange", flange, "titanium", mesh_tol=0.4))
 
@@ -416,18 +428,13 @@ def build_diamond_hull_pod(p: PodParams = PodParams(), cutaway: bool = False) ->
         ang_deg = bi * (360.0 / p.flange_bolts)
         if cutaway and not (start_a + 4.0 <= ang_deg <= start_a + arc - 6.0):
             continue
-        bolt = _cyl_x(5.4, 24.0)
-        bolt_cap = _cyl_x(8.0, 7.0)
-        bolt_asm = bd.Compound(children=[
-            _place(bolt, pos=(flange_x0 + 12.2, 0, 0)),
-            _place(bolt_cap, pos=(flange_x0 + p.flange_width - 2.2 + 3.7, 0, 0)),
-        ])
-        bolt_pos = _place(bolt_asm, pos=(0, 0, p.outer_radius - 6.0))
-        bolt_pos = bd.Rot(ang_deg, 0, 0) * bolt_pos
+        bolt = _cyl_x(5.4, 12.6)
+        bolt_cap = _cyl_x(8.0, 6.4)
+        bolt_asm = _place(bolt, pos=(flange_x0 + 6.4, 0, 0)).fuse(_place(bolt_cap, pos=(flange_x0 + 16.0, 0, 0)))
+        bolt_pos = bd.Rot(ang_deg, 0, 0) * _place(bolt_asm, pos=(0, 0, p.outer_radius - 6.0))
         parts.append(PartSpec(f"Flange_M8_Bolt_{bi:02d}", bolt_pos, "brass", mesh_tol=0.3))
 
     # 5. Thick-walled CVD Diamond-Hull Tangent-Ogive Radome (X=1180..1800)
-    radome = _ogive_radome(p, arc_deg=arc, start_deg=start_a)
     parts.append(PartSpec("Diamond_Hull_Ogive_Radome", radome, "diamond_nv", mesh_tol=0.45))
 
     # Diamond-Hull NV Micro-Pocket Ring Collar inside radome throat (X=1186..1206)
@@ -474,129 +481,140 @@ def build_diamond_hull_pod(p: PodParams = PodParams(), cutaway: bool = False) ->
 
     # Pitch array so normal (+Z) aims forward (+X) at 32 deg above +X axis -> Rot(0, 58, 0)
     array_rot = (0.0, 58.0, 0.0)
-    array_pos = (p.array_center_x + 22.0, 0.0, 4.0)
-    parts.append(PartSpec("Metasurface_Array_Heatsink", _place(arr_backing, array_pos, array_rot), "al_frame", mesh_tol=0.4))
-    parts.append(PartSpec("Metasurface_PTFE_Substrate", _place(ptfe_slab, array_pos, array_rot), "ptfe", mesh_tol=0.4))
+    array_pos = (p.array_center_x + 22.0, 0.0, 5.5)
+    arr_backing_placed = _place(arr_backing, array_pos, array_rot)
+    for rsh in rail_shapes:
+        arr_backing_placed = arr_backing_placed.cut(rsh)
+    ptfe_placed = _place(ptfe_slab, array_pos, array_rot)
+    sup_placed = _place(nv_superstrate, array_pos, array_rot)
+    parts.append(PartSpec("Metasurface_Array_Heatsink", arr_backing_placed, "al_frame", mesh_tol=0.4))
+    parts.append(PartSpec("Metasurface_PTFE_Substrate", ptfe_placed, "ptfe", mesh_tol=0.4))
     parts.append(PartSpec("Metasurface_256x_Copper_Cells", _place(patch_compound, array_pos, array_rot), "copper", mesh_tol=0.35))
-    parts.append(PartSpec("Metasurface_Diamond_Superstrate", _place(nv_superstrate, array_pos, array_rot), "diamond_nv", mesh_tol=0.4))
+    parts.append(PartSpec("Metasurface_Diamond_Superstrate", sup_placed, "diamond_nv", mesh_tol=0.4))
 
-    # Gimbal cradle brackets anchoring the array down to the two optical rails (Z=-114)
+    # Gimbal cradle brackets anchoring the array down to top of optical rails (Z=-104.8, zero overlap)
     for side_sign, label in ((-1.0, "Port"), (1.0, "Starboard")):
-        strut = _box(58.0, 20.0, 114.0)
-        strut = _place(strut, pos=(p.array_center_x - 16.0, side_sign * 94.0, -56.0))
+        strut = _box(58.0, 20.0, 102.0)
+        strut = _place(strut, pos=(p.array_center_x - 16.0, side_sign * 94.0, -53.8))
+        strut = strut.cut(arr_backing_placed).cut(ptfe_placed).cut(sup_placed)
         parts.append(PartSpec(f"Array_Gimbal_Mount_{label}", strut, "titanium", mesh_tol=0.4))
 
     # 7. 532 nm Pump Diode + Dichroic Optics + WR-90 Copper Cavity + Diamond-NV Wafer
-    # Base optical pedestal spanning between bench rails (X=665..925)
-    opt_plate = _place(_box(260.0, 232.0, 16.0), pos=(p.cavity_x, 0.0, -102.0))
+    # Base optical pedestal spanning above bench rails (X=662..902, Z=-104.4..-88.4)
+    opt_plate = _place(_box(240.0, 232.0, 16.0), pos=(782.0, 0.0, -96.4))
     parts.append(PartSpec("Quantum_Optical_Bench_Plate", opt_plate, "al_frame", mesh_tol=0.4))
 
-    # 532 nm Pump Laser block with 7 fins + emerald beam tube
-    pump_body = _place(_box(95.0, 82.0, 78.0), pos=(p.cavity_x - 75.0, -52.0, -55.0))
-    pump_fins = bd.Compound(children=[
-        _place(_box(90.0, 4.0, 18.0), pos=(p.cavity_x - 75.0, -52.0 + k * 11.0, -8.0))
-        for k in range(-3, 4)
-    ])
-    pump_nozzle = _place(_cyl_x(14.0, 42.0, center_start=True), pos=(p.cavity_x - 30.0, -52.0, -45.0))
-    # 532 nm optical pump beam path from collimator -> dichroic splitter -> Diamond-NV wafer
-    beam_seg1 = _place(_cyl_x(5.0, 28.0, center_start=True), pos=(p.cavity_x - 36.0, -52.0, -45.0))
-    beam_seg2 = _place(bd.Rot(90, 0, 0) * bd.Cylinder(4.5, 84.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.cavity_x + 48.0, -52.0, -42.0))
-    beam_seg3 = _place(bd.Cylinder(4.5, 42.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.cavity_x + 48.0, 28.0, -44.0))
-    parts.append(PartSpec("Pump_532nm_Laser_Block", bd.Compound(children=[pump_body, pump_fins]), "qtnsd_chassis", mesh_tol=0.35))
-    parts.append(PartSpec("Pump_532nm_Collimator_Beam", bd.Compound(children=[pump_nozzle, beam_seg1, beam_seg2, beam_seg3]), "pump_green", mesh_tol=0.25))
+    # 532 nm Pump Laser block fused with 7 fins (strictly above Z=-88.2 bench plate)
+    pump_body = _place(_box(80.0, 68.0, 70.0), pos=(704.0, -52.0, -53.0))
+    for k in range(-3, 4):
+        pump_body = pump_body.fuse(_place(_box(76.0, 4.0, 16.0), pos=(704.0, -52.0 + k * 10.0, -10.5)))
+    pump_nozzle = _place(_cyl_x(12.0, 22.0, center_start=True), pos=(744.2, -52.0, -44.0))
+    prism_ped = _place(_box(42.0, 42.0, 30.0), pos=(794.0, -52.0, -73.0))
+    prism = _place(_box(32.0, 32.0, 32.0), pos=(794.0, -52.0, -41.5), rot=(0, 0, 45))
+    cav_diamond = _place(_box(46.0, 46.0, 16.0), pos=(848.0, 28.0, 4.5))
+    cav_outer = _place(_box(100.0, 84.0, 84.0), pos=(848.0, 28.0, -46.0))
+    wg_fwd = _place(_box(86.0, 30.0, 22.0), pos=(930.0, 28.0, -34.0), rot=(0, -18, 0)).cut(arr_backing_placed)
+    wg_coupler = _place(_cyl_x(16.0, 60.0), pos=(768.0, 28.0, -56.0))
+    cav_asm = cav_outer.fuse(wg_fwd).fuse(wg_coupler).cut(cav_diamond)
 
-    # Dichroic prism block on pedestal
-    prism_ped = _place(_box(56.0, 56.0, 32.0), pos=(p.cavity_x - 10.0, -52.0, -78.0))
-    prism = _place(_box(44.0, 44.0, 44.0), pos=(p.cavity_x - 10.0, -52.0, -42.0), rot=(0, 0, 45))
+    # 532 nm optical pump beam segments trimmed cleanly against nozzle, prism, and WR-90 cavity
+    beam_seg1 = _place(_cyl_x(4.5, 16.0, center_start=True), pos=(766.4, -52.0, -44.0)).cut(prism)
+    beam_seg2 = _place(bd.Rot(90, 0, 0) * bd.Cylinder(4.0, 66.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(794.0, -30.0, -44.0)).cut(prism).cut(cav_asm)
+    beam_seg3 = _place(_cyl_x(4.0, 18.0, center_start=True), pos=(794.0, 28.0, -44.0)).cut(cav_asm)
+    beam_asm = beam_seg1.fuse(beam_seg2).fuse(beam_seg3)
+    parts.append(PartSpec("Pump_532nm_Laser_Block", pump_body, "qtnsd_chassis", mesh_tol=0.35))
+    parts.append(PartSpec("Pump_532nm_Collimator_Beam", bd.Compound(children=[pump_nozzle, beam_asm]), "pump_green", mesh_tol=0.25))
     parts.append(PartSpec("Dichroic_Mount", prism_ped, "titanium", mesh_tol=0.3))
     parts.append(PartSpec("Dichroic_Beam_Splitter", prism, "diamond_bulk", mesh_tol=0.3))
-
-    # WR-90 OFHC Copper Microwave Cavity + Diamond-NV Wafer inside
-    cav_outer = _place(_box(122.0, 96.0, 86.0), pos=(p.cavity_x + 48.0, 28.0, -51.0))
-    cav_diamond = _place(_box(46.0, 46.0, 16.0), pos=(p.cavity_x + 48.0, 28.0, -5.0))
-    # Twin waveguides connecting WR-90 cavity forward to metasurface manifold & downward to idler coupler
-    wg_fwd = _place(_box(118.0, 34.0, 22.0), pos=(p.cavity_x + 148.0, 28.0, -42.0), rot=(0, -18, 0))
-    wg_coupler = _place(_cyl_x(18.0, 100.0), pos=(p.cavity_x - 85.0, 28.0, -58.0))
-    parts.append(PartSpec("WR90_Copper_Cavity", bd.Compound(children=[cav_outer, wg_fwd, wg_coupler]), "copper", mesh_tol=0.35))
+    parts.append(PartSpec("WR90_Copper_Cavity", cav_asm, "copper", mesh_tol=0.35))
     parts.append(PartSpec("Diamond_NV_Crystal_Wafer", cav_diamond, "diamond_nv", mesh_tol=0.25))
 
-    # 8. Shielded Mu-Metal Idler Reference Delay Spool (X=480)
+    # 8. Shielded Mu-Metal Idler Reference Delay Spool (X=480) + Twin Photonic FireControl Buses (Y=+-104, Z=-80)
+    bus_cutters = bd.Compound(children=[
+        _place(_cyl_x(7.4, 560.0), pos=(490.0, sy * 104.0, -80.0))
+        for sy in (-1.0, 1.0)
+    ])
+    mu_bore_cut = _place(_cyl_x(102.3, 210.0), pos=(p.spool_x, 0.0, 0.0))
     for sx in (-65.0, 65.0):
-        saddle = _place(_box(24.0, 224.0, 66.0), pos=(p.spool_x + sx, 0.0, -78.0))
+        saddle = _place(_box(22.0, 220.0, 56.0), pos=(p.spool_x + sx, 0.0, -76.0)).cut(mu_bore_cut).cut(bus_cutters)
         parts.append(PartSpec(f"Idler_Spool_Cradle_{int(sx)}", saddle, "titanium", mesh_tol=0.35))
 
-    # Sectioned top of mu-metal shield if cutaway so gold toroidal fiber spool shines through!
     shield_arc = 215.0 if cutaway else 360.0
     shield_start = 135.0 if cutaway else 0.0
-    mu_shield = _tube_x(102.0, 90.0, 196.0, arc_deg=shield_arc, start_deg=shield_start, x_start=p.spool_x - 98.0)
-    mu_end_a = _tube_x(102.0, 32.0, 10.0, arc_deg=360.0, start_deg=0.0, x_start=p.spool_x - 102.0)
-    mu_end_b = _tube_x(102.0, 32.0, 10.0, arc_deg=360.0, start_deg=0.0, x_start=p.spool_x + 92.0)
+    mu_shield = _tube_x(102.0, 90.0, 195.0, arc_deg=shield_arc, start_deg=shield_start, x_start=p.spool_x - 97.5)
+    mu_end_a = _tube_x(102.0, 32.0, 10.0, arc_deg=360.0, start_deg=0.0, x_start=p.spool_x - 107.7)
+    mu_end_b = _tube_x(102.0, 32.0, 10.0, arc_deg=360.0, start_deg=0.0, x_start=p.spool_x + 97.7)
     parts.append(PartSpec("MuMetal_Idler_Shield", bd.Compound(children=[mu_shield, mu_end_a, mu_end_b]), "mu_metal", mesh_tol=0.4))
 
-    # Gold/amber wound idler fiber delay coil inside shield
     idler_core = _tube_x(82.0, 42.0, 150.0, arc_deg=360.0, x_start=p.spool_x - 75.0)
     parts.append(PartSpec("Idler_Delay_Fiber_Spool", idler_core, "gold", mesh_tol=0.4))
 
-    # 9. QTNSD RFSoC ZU49DR Chassis + Timepix3 Quantum Camera + Photonic Bus (X=110..335)
-    qt_plate = _place(_box(200.0, 228.0, 14.0), pos=(p.qtnsd_x, 0.0, -102.0))
-    qt_body = _place(_box(184.0, 194.0, 122.0), pos=(p.qtnsd_x, 0.0, -34.0))
-    qt_fins = bd.Compound(children=[
-        _place(_box(174.0, 5.0, 26.0), pos=(p.qtnsd_x, k * 16.0, 40.0))
-        for k in range(-5, 6)
-    ])
+    # 9. QTNSD RFSoC ZU49DR Chassis + Timepix3 Quantum Camera + Photonic Bus (X=120..344)
+    qt_plate = _place(_box(170.0, 206.0, 14.0), pos=(205.0, 0.0, -97.4))
+    qt_body = _place(_box(156.0, 174.0, 114.0), pos=(205.0, 0.0, -33.2))
+    for k in range(-5, 6):
+        qt_body = qt_body.fuse(_place(_box(148.0, 5.0, 24.0), pos=(205.0, k * 15.0, 35.8)))
     parts.append(PartSpec("QTNSD_RFSoC_Tray", qt_plate, "al_frame", mesh_tol=0.4))
-    parts.append(PartSpec("QTNSD_RFSoC_ZU49DR_Chassis", bd.Compound(children=[qt_body, qt_fins]), "qtnsd_chassis", mesh_tol=0.35))
+    parts.append(PartSpec("QTNSD_RFSoC_ZU49DR_Chassis", qt_body, "qtnsd_chassis", mesh_tol=0.35))
 
-    # Timepix3 Quantum Camera Focal-Plane Housing looking forward from bulkhead X=335
-    cam_body = _place(_box(68.0, 96.0, 96.0), pos=(320.0, 0.0, 12.0))
-    cam_lens = _place(_cyl_x(34.0, 28.0), pos=(362.0, 0.0, 12.0))
+    cam_body = _place(_box(36.0, 92.0, 92.0), pos=(306.0, 0.0, 12.0))
+    cam_lens = _place(_cyl_x(34.0, 22.0), pos=(335.2, 0.0, 12.0))
     parts.append(PartSpec("Timepix3_Camera_Housing", cam_body, "titanium", mesh_tol=0.35))
     parts.append(PartSpec("Timepix3_Sensor_Optics", cam_lens, "sensor_lens", mesh_tol=0.25))
 
-    # Twin Photonic Fire-Control Bus conduits connecting QTNSD -> Idler -> WR-90 cavity
-    for py, plabel in ((-56.0, "Port"), (56.0, "Stbd")):
-        bus = _place(_cyl_x(7.5, 580.0), pos=(510.0, py, -84.0))
+    for py, plabel in ((-104.0, "Port"), (104.0, "Stbd")):
+        bus = _place(_cyl_x(6.8, 540.0), pos=(490.0, py, -80.0))
         parts.append(PartSpec(f"Photonic_FireControl_Bus_{plabel}", bus, "photonic_bus", mesh_tol=0.3))
 
-    # 10. Dorsal MIL-STD-1760 Suspension Lugs & Sway-Brace Pads (X=480, X=910)
+    # 10. Dorsal MIL-STD-1760 Suspension Lugs & Sway-Brace Pads (flush outside R=180.05 mm)
     for lx, lname in ((480.0, "Aft"), (910.0, "Fwd")):
         if cutaway and lx > 450.0:
             continue
-        lug_base = _place(_box(74.0, 46.0, 26.0), pos=(lx, 0.0, p.outer_radius + 4.0))
-        lug_ear_a = _place(_box(48.0, 14.0, 38.0), pos=(lx, -13.0, p.outer_radius + 32.0))
-        lug_ear_b = _place(_box(48.0, 14.0, 38.0), pos=(lx, 13.0, p.outer_radius + 32.0))
-        lug_pin = _place(bd.Rot(90, 0, 0) * bd.Cylinder(8.0, 44.0), pos=(lx, 0.0, p.outer_radius + 36.0))
-        parts.append(PartSpec(f"MIL1760_Suspension_Lug_{lname}", bd.Compound(children=[lug_base, lug_ear_a, lug_ear_b, lug_pin]), "titanium", mesh_tol=0.3))
+        lug_base = _place(_box(74.0, 46.0, 24.0), pos=(lx, 0.0, p.outer_radius + 12.2))
+        lug_ear_a = _place(_box(48.0, 14.0, 36.0), pos=(lx, -13.0, p.outer_radius + 36.0))
+        lug_ear_b = _place(_box(48.0, 14.0, 36.0), pos=(lx, 13.0, p.outer_radius + 36.0))
+        lug_pin = _place(bd.Rot(90, 0, 0) * bd.Cylinder(8.0, 44.0), pos=(lx, 0.0, p.outer_radius + 38.0))
+        lug_asm = lug_base.fuse(lug_ear_a).fuse(lug_ear_b).fuse(lug_pin)
+        parts.append(PartSpec(f"MIL1760_Suspension_Lug_{lname}", lug_asm, "titanium", mesh_tol=0.3))
         sway_pads = [
-            bd.Rot(s_ang, 0, 0) * _place(_box(56.0, 48.0, 14.0), pos=(lx, 0.0, p.outer_radius + 2.0))
+            bd.Rot(s_ang, 0, 0) * _place(_box(56.0, 48.0, 12.0), pos=(lx, 0.0, p.outer_radius + 6.2))
             for s_ang in (-26.0, 26.0)
         ]
         parts.append(PartSpec(f"Hull_SwayBrace_Pads_{lname}", bd.Compound(children=sway_pads), "steel_dark", mesh_tol=0.35))
 
-    # 11. Aft Boat-Tail & Photonic/Telemetry/Thermal Bulkhead Connectors (X=0..65)
+    # 11. Aft Boat-Tail (fused cone + bulkhead cap) & Drilled Bulkhead Connector Sockets (X=-24..65)
     boattail = _cone_x(132.0, p.outer_radius, p.aft_length, center_start=True)
-    bulkhead_cap = _place(_cyl_x(132.0, 14.0, center_start=True), pos=(0.0, 0.0, 0.0))
-    parts.append(PartSpec("Aft_Boattail_Shroud", bd.Compound(children=[boattail, bulkhead_cap]), "titanium", mesh_tol=0.45))
-
+    bulkhead_cap = _place(_cyl_x(132.0, 14.0, center_start=True), pos=(-14.0, 0.0, 0.0))
+    shroud_asm = boattail.fuse(bulkhead_cap)
     conn_specs = [
         ("MIL1760_Power_Telemetry", (0.0, 0.0, 48.0), 22.0, "brass"),
         ("Photonic_Bus_Fiber_Plug", (0.0, -48.0, -28.0), 16.0, "photonic_bus"),
         ("Ambient_Thermal_Purge_Port", (0.0, 48.0, -28.0), 14.0, "copper"),
     ]
+    conn_bores = []
+    for cname, cpos, cr, _cmat in conn_specs:
+        b = _place(_cyl_x(cr + 0.3, 30.0), pos=(-10.0, cpos[1], cpos[2]))
+        if cname == "Ambient_Thermal_Purge_Port":
+            b = b.fuse(_place(_cyl_x(cr + 4.8, 11.0), pos=(-2.0, cpos[1], cpos[2])))
+        conn_bores.append(b)
+    for b in conn_bores:
+        shroud_asm = shroud_asm.cut(b)
+    parts.append(PartSpec("Aft_Boattail_Shroud", shroud_asm, "titanium", mesh_tol=0.45))
+
     for cname, cpos, cr, cmat in conn_specs:
         plug = _place(_cyl_x(cr, 28.0), pos=(-10.0, cpos[1], cpos[2]))
         if cname == "Ambient_Thermal_Purge_Port":
             collar = _place(_cyl_x(cr + 4.5, 10.0), pos=(-2.0, cpos[1], cpos[2]))
-            parts.append(PartSpec(cname, bd.Compound(children=[plug, collar]), cmat, mesh_tol=0.25))
+            parts.append(PartSpec(cname, plug.fuse(collar), cmat, mesh_tol=0.25))
         else:
             parts.append(PartSpec(cname, plug, cmat, mesh_tol=0.25))
 
     # 12. Embedded Internal Subsystems (Stage U1 Hardware Integration: R <= 173.5 mm, Zero Collision)
-    # 12a. Skived-Fin Micro-Channel Copper Liquid Cold Plate + Coolant Manifold beneath QTNSD Tray
-    cp_base = _place(_box(186.0, 160.0, 14.0), pos=(214.0, 0.0, -116.5))
-    cp_inlet = _place(_cyl_x(7.0, 48.0), pos=(96.0, -48.0, -116.5))
-    cp_outlet = _place(_cyl_x(7.0, 48.0), pos=(96.0, 48.0, -116.5))
-    parts.append(PartSpec("Pod_Liquid_ColdPlate", bd.Compound(children=[cp_base, cp_inlet, cp_outlet]), "copper", mesh_tol=0.35))
+    # 12a. Skived-Fin Micro-Channel Copper Liquid Cold Plate beneath QTNSD Tray (Z=-118..-106)
+    cp_base = _place(_box(164.0, 158.0, 12.0), pos=(205.0, 0.0, -112.0))
+    cp_inlet = _place(_cyl_x(6.8, 32.0), pos=(106.8, -48.0, -112.0))
+    cp_outlet = _place(_cyl_x(6.8, 32.0), pos=(106.8, 48.0, -112.0))
+    parts.append(PartSpec("Pod_Liquid_ColdPlate", cp_base.fuse(cp_inlet).fuse(cp_outlet), "copper", mesh_tol=0.35))
 
     # 12b. 12-Layer RO4350B OpenVPX Backplane + 4x Carrier Blades + Blind-Mate VITA 67 SMP/Optical
     backplane = _place(_box(10.0, 144.0, 62.0), pos=(128.0, 0.0, 88.0))
@@ -605,41 +623,45 @@ def build_diamond_hull_pod(p: PodParams = PodParams(), cutaway: bool = False) ->
     parts.append(PartSpec("Pod_OpenVPX_Backplane_Cage", bd.Compound(children=[backplane] + vpx_blades), "ro4350b", mesh_tol=0.35))
     parts.append(PartSpec("Pod_BlindMate_VITA67_SMP", bd.Compound(children=smp_blind), "gold", mesh_tol=0.25))
 
-    # 12c. 700 W Vicor DCM DC-DC Power Conditioning Brick Module (free bay X=586..626)
-    vicor_mod = _place(_box(40.0, 148.0, 120.0), pos=(606.0, 0.0, 0.0))
+    # 12c. 700 W Vicor DCM DC-DC Power Conditioning Brick Module (free bay X=590..626)
+    vicor_mod = _place(_box(36.0, 148.0, 120.0), pos=(608.0, 0.0, 0.0))
     parts.append(PartSpec("Pod_Vicor_Power_Module", vicor_mod, "qtnsd_chassis", mesh_tol=0.35))
 
-    # 12d. Auxiliary WR-90 Waveguide Manifold + Optical Kinematic Sub-Bench (X=656..940)
-    wg_main = _place(_box(260.0, 26.86, 14.16), pos=(788.0, -46.0, 20.0))
-    wg_elbow = _place(_box(42.0, 26.86, 14.16), pos=(930.0, -46.0, 14.0), rot=(0, -18, 0))
-    wg_flange = _place(_box(10.0, 40.0, 28.0), pos=(904.0, -46.0, 20.0))
-    parts.append(PartSpec("Pod_WR90_Waveguide_Manifold", bd.Compound(children=[wg_main, wg_elbow, wg_flange]), "copper", mesh_tol=0.30))
+    # 12d. Auxiliary WR-90 Waveguide Manifold + Optical Kinematic Sub-Bench (X=664..936, fused clean)
+    wg_main = _place(_box(240.0, 26.86, 14.16), pos=(788.0, -46.0, 22.0))
+    wg_elbow = _place(_box(42.0, 26.86, 14.16), pos=(920.0, -46.0, 15.0), rot=(0, -18, 0))
+    wg_flange = _place(_box(10.0, 40.0, 28.0), pos=(898.0, -46.0, 22.0))
+    parts.append(PartSpec("Pod_WR90_Waveguide_Manifold", wg_main.fuse(wg_elbow).fuse(wg_flange), "copper", mesh_tol=0.30))
 
-    opt_sub_plate = _place(_box(92.0, 92.0, 10.0), pos=(710.0, 36.0, 21.0))
+    opt_sub_plate = _place(_box(88.0, 88.0, 10.0), pos=(710.0, 36.0, 21.0))
     kin_mirrors = [
-        _place(bd.Cylinder(14.0, 24.0), pos=(686.0, 12.0, 39.0)),
-        _place(bd.Cylinder(14.0, 24.0), pos=(734.0, 56.0, 39.0)),
+        _place(bd.Cylinder(14.0, 24.0), pos=(686.0, 12.0, 38.2)),
+        _place(bd.Cylinder(14.0, 24.0), pos=(734.0, 56.0, 38.2)),
     ]
     parts.append(PartSpec("Pod_Optical_Bench_Base", opt_sub_plate, "al_frame", mesh_tol=0.35))
     parts.append(PartSpec("Pod_Optical_Kinematic_Mounts", bd.Compound(children=kin_mirrors), "titanium", mesh_tol=0.25))
 
-    # 12e. SmCo 0.2544 T Halbach Pole Yoke + Helmholtz Trim Coils + Mu-Metal Bias Containment Shield
-    pole_a = _place(_box(18.0, 46.0, 44.0), pos=(801.0, 28.0, 17.0))
-    pole_b = _place(_box(18.0, 46.0, 44.0), pos=(875.0, 28.0, 17.0))
-    yoke_top = _place(_box(92.0, 46.0, 14.0), pos=(838.0, 28.0, 46.5))
-    helmholtz_a = _place(_box(10.0, 46.0, 44.0), pos=(785.0, 28.0, 17.0))
-    helmholtz_b = _place(_box(10.0, 46.0, 44.0), pos=(891.0, 28.0, 17.0))
-    mu_top = _place(_box(134.0, 74.0, 8.0), pos=(838.0, 28.0, 60.0))
-    mu_side_p = _place(_box(134.0, 8.0, 60.0), pos=(838.0, -5.0, 26.0))
-    mu_side_s = _place(_box(134.0, 8.0, 60.0), pos=(838.0, 61.0, 26.0))
-    mu_end_a = _place(_box(8.0, 58.0, 60.0), pos=(774.0, 28.0, 26.0))
-    mu_end_b = _place(_box(8.0, 58.0, 60.0), pos=(902.0, 28.0, 26.0))
-    parts.append(PartSpec("Pod_SmCo_Bias_Ring_0p254T", bd.Compound(children=[pole_a, pole_b, yoke_top]), "brass", mesh_tol=0.30))
-    parts.append(PartSpec("Pod_Helmholtz_Trim_Coils", bd.Compound(children=[helmholtz_a, helmholtz_b]), "copper", mesh_tol=0.30))
-    parts.append(PartSpec("Pod_MuMetal_Bias_Shield", bd.Compound(children=[mu_top, mu_side_p, mu_side_s, mu_end_a, mu_end_b]), "mu_metal", mesh_tol=0.30))
+    # 12e. SmCo 0.2544 T Halbach Pole Yoke + Helmholtz Trim Coils + Mu-Metal Bias Containment Shield (clear of WR-90 & Wafer)
+    pole_a = _place(_box(18.0, 46.0, 40.0), pos=(812.0, 28.0, 17.0))
+    pole_b = _place(_box(18.0, 46.0, 40.0), pos=(884.0, 28.0, 17.0))
+    yoke_top = _place(_box(90.0, 46.0, 14.0), pos=(848.0, 28.0, 44.5))
+    helmholtz_a = _place(_box(10.0, 46.0, 40.0), pos=(796.0, 28.0, 17.0))
+    helmholtz_b = _place(_box(10.0, 46.0, 40.0), pos=(900.0, 28.0, 17.0))
+    mu_top = _place(_box(134.0, 74.0, 8.0), pos=(848.0, 28.0, 58.0))
+    mu_side_p = _place(_box(134.0, 8.0, 58.0), pos=(848.0, -5.0, 26.0))
+    mu_side_s = _place(_box(134.0, 8.0, 58.0), pos=(848.0, 61.0, 26.0))
+    mu_end_a = _place(_box(8.0, 58.0, 58.0), pos=(784.0, 28.0, 26.0))
+    mu_end_b = _place(_box(8.0, 58.0, 58.0), pos=(912.0, 28.0, 26.0))
+    bias_poles = [pole_a, pole_b, yoke_top]
+    helmholtz_coils = [helmholtz_a, helmholtz_b]
+    mu_parts = [mu_top, mu_side_p, mu_side_s, mu_end_a, mu_end_b]
+    mu_fused = mu_parts[0].fuse(*mu_parts[1:]).cut(cav_asm).cut(cav_diamond)
+    parts.append(PartSpec("Pod_SmCo_Bias_Ring_0p254T", bd.Compound(children=[sh.cut(cav_asm).cut(cav_diamond) for sh in bias_poles]), "brass", mesh_tol=0.30))
+    parts.append(PartSpec("Pod_Helmholtz_Trim_Coils", bd.Compound(children=[sh.cut(cav_asm).cut(cav_diamond) for sh in helmholtz_coils]), "copper", mesh_tol=0.30))
+    parts.append(PartSpec("Pod_MuMetal_Bias_Shield", mu_fused, "mu_metal", mesh_tol=0.30))
 
-    # 12f. Auxiliary Cold-Plate Support Rails (X=122..304, Y=+-72, Z=-130)
-    aux_rails = [_place(_box(182.0, 14.0, 12.0), pos=(213.0, sy * 72.0, -130.0)) for sy in (-1.0, 1.0)]
+    # 12f. Auxiliary Cold-Plate Support Rails (X=122..294, Y=+-72, Z=-130)
+    aux_rails = [_place(_box(172.0, 14.0, 12.0), pos=(208.0, sy * 72.0, -130.0)) for sy in (-1.0, 1.0)]
     parts.append(PartSpec("Pod_Internal_Mounting_Rails", bd.Compound(children=aux_rails), "titanium", mesh_tol=0.35))
 
     return parts
@@ -870,7 +892,8 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
         pos=(cx_mid, 0.0, p.rail_z_bottom + p.rail_height - 10.0),
     )
     chassis_shapes.append(deck)
-    parts.append(PartSpec("Chassis_8x8_Frame_Deck", bd.Compound(children=chassis_shapes), "steel_dark", mesh_tol=4.0))
+    chassis_fused = chassis_shapes[0].fuse(*chassis_shapes[1:])
+    parts.append(PartSpec("Chassis_8x8_Frame_Deck", chassis_fused, "steel_dark", mesh_tol=4.0))
 
     # 2. 4 Axles + 8 Heavy Offroad Wheels grounded strictly at Z = 0.0 mm + Wheel-Well Fenders
     tires: List[bd.Shape] = []
@@ -878,20 +901,22 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
     axles: List[bd.Shape] = []
     fenders: List[bd.Shape] = []
     wheel_z = p.wheel_radius  # 610 mm -> bottom touches Z = 0.0
+    axle_span_y = 2.0 * (p.track_half_y - (p.wheel_width + 72.0) * 0.5) - 2.0
     for ax_x in p.axle_xs:
-        axle_tube = _place(bd.Rot(90, 0, 0) * bd.Cylinder(95.0, p.track_half_y * 2.0), pos=(ax_x, 0.0, wheel_z))
+        axle_tube = _place(bd.Rot(90, 0, 0) * bd.Cylinder(95.0, axle_span_y), pos=(ax_x, 0.0, wheel_z))
         diff_box = _place(_box(340.0, 380.0, 320.0), pos=(ax_x, 0.0, wheel_z))
-        axles.extend([axle_tube, diff_box])
+        ax_fused = axle_tube.fuse(diff_box)
+        susp_h = max(120.0, p.rail_z_bottom - (wheel_z + 90.0))
         for sy_s in (-1.0, 1.0):
             susp = _place(
-                _box(180.0, 140.0, max(120.0, p.rail_z_bottom - wheel_z + 30.0), align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)),
-                pos=(ax_x, sy_s * p.rail_y, wheel_z - 10.0),
+                _box(180.0, 140.0, susp_h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)),
+                pos=(ax_x, sy_s * p.rail_y, wheel_z + 90.0),
             )
-            axles.append(susp)
+            ax_fused = ax_fused.fuse(susp)
         for sy in (-1.0, 1.0):
             wy = sy * p.track_half_y
             tire_main = _place(bd.Rot(90, 0, 0) * bd.Cylinder(p.wheel_radius - 18.0, p.wheel_width), pos=(ax_x, wy, wheel_z))
-            tires.append(tire_main)
+            wheel_lugs: List[bd.Shape] = []
             for li in range(16):
                 ang = li * (360.0 / 16.0)
                 lug = _place(
@@ -899,17 +924,22 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
                     pos=(0.0, 0.0, p.wheel_radius - 18.0),
                 )
                 lug = _place(bd.Rot(0, ang, 0) * lug, pos=(ax_x, wy, wheel_z))
-                tires.append(lug)
+                wheel_lugs.append(lug)
+            rim_bore = _place(bd.Rot(90, 0, 0) * bd.Cylinder(330.0, p.wheel_width + 4.0), pos=(ax_x, wy, wheel_z))
+            tires.append(tire_main.fuse(*wheel_lugs).cut(rim_bore))
             rim = _place(bd.Rot(90, 0, 0) * bd.Cylinder(330.0, p.wheel_width + 26.0), pos=(ax_x, wy, wheel_z))
             cap = _place(bd.Rot(90, 0, 0) * bd.Cylinder(135.0, p.wheel_width + 72.0), pos=(ax_x, wy, wheel_z))
-            hubs.extend([rim, cap])
+            hub_asm = rim.fuse(cap)
+            hubs.append(hub_asm)
+            ax_fused = ax_fused.cut(hub_asm)
 
-            # Faceted armored wheel-well fender arch & mudguards (Z = 980..1315, >1220 tire top)
-            f_top = _place(_box(820.0, 440.0, 42.0), pos=(ax_x, wy, 1285.0))
-            f_fwd = _place(_box(310.0, 440.0, 42.0), pos=(ax_x + 515.0, wy, 1185.0), rot=(0, 35, 0))
-            f_aft = _place(_box(310.0, 440.0, 42.0), pos=(ax_x - 515.0, wy, 1185.0), rot=(0, -35, 0))
-            f_strut = _place(_box(240.0, 460.0, 48.0), pos=(ax_x, sy * (p.track_half_y - 290.0), 1265.0))
-            fenders.extend([f_top, f_fwd, f_aft, f_strut])
+            # Faceted armored wheel-well fender arch & mudguards (Z <= 1288 < deck Z_min=1290)
+            f_top = _place(_box(820.0, 440.0, 42.0), pos=(ax_x, wy, 1267.0))
+            f_fwd = _place(_box(310.0, 440.0, 42.0), pos=(ax_x + 515.0, wy, 1167.0), rot=(0, 35, 0))
+            f_aft = _place(_box(310.0, 440.0, 42.0), pos=(ax_x - 515.0, wy, 1167.0), rot=(0, -35, 0))
+            f_strut = _place(_box(240.0, 460.0, 48.0), pos=(ax_x, sy * (p.track_half_y - 290.0), 1247.0))
+            fenders.append(f_top.fuse(f_fwd, f_aft, f_strut))
+        axles.append(ax_fused)
 
     parts.append(PartSpec("Drivetrain_4x_Axles", bd.Compound(children=axles), "steel_dark", mesh_tol=4.0))
     parts.append(PartSpec("Offroad_Tires_8x_Treaded", bd.Compound(children=tires), "rubber_tire", mesh_tol=4.0))
@@ -922,29 +952,36 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
     for tx, tlen in ((5420.0, 1020.0), (6640.0, 1020.0)):
         ftank = _place(_box(tlen, 460.0, 480.0), pos=(tx, -1100.0, 920.0))
         fcap = _place(bd.Cylinder(55.0, 65.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(tx - 240.0, -1180.0, 1160.0))
-        side_tanks.extend([ftank, fcap])
+        ftank_fused = ftank.fuse(fcap)
+        side_tanks.append(ftank_fused)
         for sx in (tx - 320.0, tx + 320.0):
-            tank_straps.append(_place(_box(48.0, 500.0, 510.0), pos=(sx, -1080.0, 920.0)))
-            tank_straps.append(_place(_box(90.0, 460.0, 140.0), pos=(sx, -780.0, 1060.0)))
+            loop_s = _place(_box(48.0, 500.0, 510.0), pos=(sx, -1100.0, 920.0)).cut(ftank_fused)
+            arm_s = _place(_box(90.0, 310.0, 140.0), pos=(sx, -715.0, 1060.0)).cut(loop_s).cut(ftank_fused)
+            tank_straps.append(loop_s.fuse(arm_s))
     # Starboard hydraulic tank + APU cooling box
     hyd_cyl = _place(_cyl_x(210.0, 1180.0), pos=(5480.0, 1100.0, 920.0))
     apu_box = _place(_box(940.0, 460.0, 460.0), pos=(6680.0, 1100.0, 920.0))
     side_tanks.extend([hyd_cyl, apu_box])
-    for sx in (5120.0, 5840.0, 6360.0, 7000.0):
-        tank_straps.append(_place(_box(60.0, 480.0, 490.0), pos=(sx, 1080.0, 920.0)))
-        tank_straps.append(_place(_box(90.0, 460.0, 140.0), pos=(sx, 780.0, 1060.0)))
+    for sx in (5120.0, 5840.0):
+        loop_s = _place(_box(60.0, 480.0, 490.0), pos=(sx, 1100.0, 920.0)).cut(hyd_cyl)
+        arm_s = _place(_box(90.0, 310.0, 140.0), pos=(sx, 715.0, 1060.0)).cut(loop_s).cut(hyd_cyl)
+        tank_straps.append(loop_s.fuse(arm_s))
+    for sx in (6360.0, 7000.0):
+        loop_s = _place(_box(60.0, 480.0, 490.0), pos=(sx, 1100.0, 920.0)).cut(apu_box)
+        arm_s = _place(_box(90.0, 310.0, 140.0), pos=(sx, 715.0, 1060.0)).cut(loop_s).cut(apu_box)
+        tank_straps.append(loop_s.fuse(arm_s))
     parts.append(PartSpec("Chassis_Fuel_Hydraulic_Tanks", bd.Compound(children=side_tanks), "steel_dark", mesh_tol=4.0))
     parts.append(PartSpec("Chassis_Tank_Mount_Straps", bd.Compound(children=tank_straps), "titanium", mesh_tol=3.5))
 
-    # 3. 4 Deployed Hydraulic Outriggers (pads flush at Z = 0.0)
+    # 3. 4 Deployed Hydraulic Outriggers (flush under rails at Z=740..960, pads flush at Z = 0.0)
     outrigger_beams: List[bd.Shape] = []
     outrigger_cyls: List[bd.Shape] = []
     for ox in p.outrigger_xs:
         cross_beam = _place(
             _box(260.0, p.outrigger_reach_y * 2.0, 220.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)),
-            pos=(ox, 0.0, p.rail_z_bottom + 40.0),
+            pos=(ox, 0.0, p.rail_z_bottom - 220.0),
         )
-        outrigger_beams.append(cross_beam)
+        beam_asm = cross_beam
         for sy in (-1.0, 1.0):
             jy = sy * (p.outrigger_reach_y - 110.0)
             jack_housing = _place(
@@ -952,15 +989,17 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
                 pos=(ox, jy, 440.0),
             )
             jack_rod = _place(
-                bd.Cylinder(68.0, 420.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)),
-                pos=(ox, jy, 60.0),
+                bd.Cylinder(68.0, 375.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)),
+                pos=(ox, jy, 65.0),
             )
             foot_pad = _place(
                 _box(420.0, 420.0, 65.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)),
                 pos=(ox, jy, 0.0),
             )
-            outrigger_beams.extend([jack_housing, foot_pad])
+            beam_asm = beam_asm.fuse(jack_housing)
+            outrigger_beams.append(foot_pad)
             outrigger_cyls.append(jack_rod)
+        outrigger_beams.append(beam_asm)
     parts.append(PartSpec("Hydraulic_Outriggers_4x", bd.Compound(children=outrigger_beams), "steel_dark", mesh_tol=3.5))
     parts.append(PartSpec("Outrigger_Chrome_Pistons", bd.Compound(children=outrigger_cyls), "titanium", mesh_tol=3.0))
 
@@ -981,9 +1020,10 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
             bd.make_face()
         bd.extrude(amount=1420.0, both=True)
     cab_body = bp_cab.part
-    bumper = _place(_box(340.0, 2860.0, 320.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.cab_end_x + 120.0, 0.0, p.rail_z_bottom + 40.0))
+    bumper = _place(_box(340.0, 2860.0, 320.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.cab_end_x + 120.0, 0.0, p.rail_z_bottom + 40.0)).cut(chassis_fused)
     cab_roof_hvac = _place(_box(740.0, 1280.0, 210.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.cab_start_x + 560.0, 0.0, z_deck + 1840.0))
-    parts.append(PartSpec("Armored_Crew_Cab", bd.Compound(children=[cab_body, bumper, cab_roof_hvac]), "armor_olive", mesh_tol=5.0))
+    cab_upper = cab_body.fuse(cab_roof_hvac)
+    parts.append(PartSpec("Armored_Crew_Cab", bd.Compound(children=[cab_upper, bumper]), "armor_olive", mesh_tol=5.0))
 
     # Cab armored doors, side ballistic windows, mirrors, entry steps, bumper winch & exhaust stacks
     cab_doors: List[bd.Shape] = []
@@ -992,32 +1032,33 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
     cab_mirrors: List[bd.Shape] = []
     cab_steps: List[bd.Shape] = []
     for sy in (-1.0, 1.0):
-        # Armored door panel centered forward of front wheel (X = 10720..11820)
-        door = _place(_box(1100.0, 36.0, 1260.0), pos=(11270.0, sy * 1424.0, z_deck + 760.0))
-        hinge_u = _place(_box(90.0, 56.0, 110.0), pos=(11760.0, sy * 1432.0, z_deck + 1140.0))
-        hinge_l = _place(_box(90.0, 56.0, 110.0), pos=(11760.0, sy * 1432.0, z_deck + 420.0))
-        handle = _place(_box(140.0, 62.0, 64.0), pos=(10850.0, sy * 1442.0, z_deck + 660.0))
-        cab_doors.extend([door, hinge_u, hinge_l])
+        # Armored door panel centered forward of front wheel (flush at |Y| >= 1420)
+        door = _place(_box(1100.0, 36.0, 1260.0), pos=(11270.0, sy * 1438.0, z_deck + 760.0))
+        hinge_u = _place(_box(90.0, 30.0, 110.0), pos=(11760.0, sy * 1471.0, z_deck + 1140.0))
+        hinge_l = _place(_box(90.0, 30.0, 110.0), pos=(11760.0, sy * 1471.0, z_deck + 420.0))
+        handle = _place(_box(140.0, 32.0, 64.0), pos=(10850.0, sy * 1472.0, z_deck + 660.0))
+        cab_doors.append(door.fuse(hinge_u, hinge_l))
         cab_win_frames.append(handle)
 
-        # Side ballistic window + titanium bezel
-        s_bez = _place(_box(840.0, 30.0, 490.0), pos=(11290.0, sy * 1438.0, z_deck + 1110.0))
-        s_glass = _place(_box(760.0, 26.0, 410.0), pos=(11290.0, sy * 1445.0, z_deck + 1110.0))
+        # Side ballistic window + titanium bezel mounted flush on door outer face (|Y| = 1456)
+        s_bez_outer = _place(_box(840.0, 26.0, 490.0), pos=(11290.0, sy * 1469.0, z_deck + 1110.0))
+        s_glass = _place(_box(760.0, 26.0, 410.0), pos=(11290.0, sy * 1469.0, z_deck + 1110.0))
+        s_bez = s_bez_outer.cut(s_glass)
         cab_win_frames.append(s_bez)
         cab_side_wins.append(s_glass)
 
-        # Wing mirror + upper/lower outrigger arms
-        m_pod = _place(_box(110.0, 145.0, 420.0), pos=(11740.0, sy * 1650.0, z_deck + 1090.0))
-        m_arm_u = _place(_box(60.0, 250.0, 42.0), pos=(11740.0, sy * 1525.0, z_deck + 1270.0))
-        m_arm_l = _place(_box(60.0, 250.0, 42.0), pos=(11740.0, sy * 1525.0, z_deck + 910.0))
-        cab_mirrors.extend([m_pod, m_arm_u, m_arm_l])
+        # Wing mirror + upper/lower outrigger arms fused into 1 mirror pod (clear of door)
+        m_pod = _place(_box(110.0, 145.0, 420.0), pos=(11740.0, sy * 1680.0, z_deck + 1090.0))
+        m_arm_u = _place(_box(60.0, 240.0, 42.0), pos=(11740.0, sy * 1540.0, z_deck + 1270.0))
+        m_arm_l = _place(_box(60.0, 240.0, 42.0), pos=(11740.0, sy * 1540.0, z_deck + 910.0))
+        cab_mirrors.append(m_pod.fuse(m_arm_u, m_arm_l).cut(cab_upper).cut(door))
 
-        # Entry stirrup step ladder clear forward of front tire (X = 11100..11640, tire ends at 10860)
-        rail_f = _place(_box(48.0, 52.0, 640.0), pos=(11580.0, sy * 1410.0, 1080.0))
-        rail_r = _place(_box(48.0, 52.0, 640.0), pos=(11120.0, sy * 1410.0, 1080.0))
-        step1 = _place(_box(500.0, 180.0, 42.0), pos=(11350.0, sy * 1455.0, 780.0))
-        step2 = _place(_box(500.0, 180.0, 42.0), pos=(11350.0, sy * 1455.0, 1080.0))
-        cab_steps.extend([rail_f, rail_r, step1, step2])
+        # Entry stirrup step ladder shifted forward of outrigger cross-beam (X = 11340..11860)
+        rail_f = _place(_box(48.0, 42.0, 560.0), pos=(11830.0, sy * 1445.0, 1060.0))
+        rail_r = _place(_box(48.0, 42.0, 560.0), pos=(11370.0, sy * 1445.0, 1060.0))
+        step1 = _place(_box(500.0, 180.0, 42.0), pos=(11600.0, sy * 1495.0, 800.0))
+        step2 = _place(_box(500.0, 180.0, 42.0), pos=(11600.0, sy * 1495.0, 1080.0))
+        cab_steps.append(rail_f.fuse(rail_r, step1, step2).cut(cab_upper).cut(door))
 
     parts.append(PartSpec("Cab_Armored_Doors", bd.Compound(children=cab_doors), "armor_olive", mesh_tol=3.5))
     parts.append(PartSpec("Cab_Side_Ballistic_Windows", bd.Compound(children=cab_side_wins), "glass_cab", mesh_tol=3.0))
@@ -1026,28 +1067,29 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
     parts.append(PartSpec("Cab_Entry_Steps", bd.Compound(children=cab_steps), "steel_dark", mesh_tol=3.0))
 
     lights = [
-        _place(_box(60.0, 310.0, 150.0), pos=(p.cab_end_x + 15.0, sy * 980.0, z_deck + 320.0))
+        _place(_box(60.0, 310.0, 150.0), pos=(p.cab_end_x + 30.0, sy * 980.0, z_deck + 320.0)).cut(cab_upper)
         for sy in (-1.0, 1.0)
     ]
     parts.append(PartSpec("Cab_Armored_Headlights", bd.Compound(children=lights), "photonic_bus", mesh_tol=3.0))
 
     # Front armored radiator grille + bumper recovery winch drum + twin tow shackles
     grille_slats = [
-        _place(_box(48.0, 1320.0, 42.0), pos=(p.cab_end_x + 18.0, 0.0, z_deck + 240.0 + gi * 92.0))
+        _place(_box(48.0, 1320.0, 42.0), pos=(p.cab_end_x + 24.0, 0.0, z_deck + 240.0 + gi * 92.0)).cut(cab_upper)
         for gi in range(5)
     ]
     parts.append(PartSpec("Cab_Armored_Radiator_Grille", bd.Compound(children=grille_slats), "steel_dark", mesh_tol=3.0))
 
-    winch_drum = _place(bd.Rot(90, 0, 0) * bd.Cylinder(115.0, 480.0), pos=(p.cab_end_x + 210.0, 0.0, p.rail_z_bottom + 200.0))
+    winch_drum = _place(bd.Rot(90, 0, 0) * bd.Cylinder(115.0, 480.0), pos=(p.cab_end_x + 410.0, 0.0, p.rail_z_bottom + 200.0))
     winch_flanges = [
-        _place(bd.Rot(90, 0, 0) * bd.Cylinder(155.0, 34.0), pos=(p.cab_end_x + 210.0, sy * 245.0, p.rail_z_bottom + 200.0))
+        _place(bd.Rot(90, 0, 0) * bd.Cylinder(155.0, 34.0), pos=(p.cab_end_x + 410.0, sy * 245.0, p.rail_z_bottom + 200.0))
         for sy in (-1.0, 1.0)
     ]
+    winch_asm = winch_drum.fuse(*winch_flanges).cut(bumper)
     shackles = [
-        _place(_box(180.0, 110.0, 140.0), pos=(p.cab_end_x + 260.0, sy * 940.0, p.rail_z_bottom + 180.0))
+        _place(_box(180.0, 110.0, 140.0), pos=(p.cab_end_x + 380.0, sy * 940.0, p.rail_z_bottom + 180.0)).cut(bumper)
         for sy in (-1.0, 1.0)
     ]
-    parts.append(PartSpec("Bumper_Winch_And_Shackles", bd.Compound(children=[winch_drum] + winch_flanges + shackles), "titanium", mesh_tol=3.0))
+    parts.append(PartSpec("Bumper_Winch_And_Shackles", bd.Compound(children=[winch_asm] + shackles), "titanium", mesh_tol=3.0))
 
     # Twin vertical exhaust stacks with perforated heat shields + air snorkel intake between cab & shelter
     exhaust_parts: List[bd.Shape] = []
@@ -1055,68 +1097,69 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
         pipe = _place(bd.Cylinder(68.0, 2120.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(9550.0, sy * 1160.0, z_deck))
         shield = _place(bd.Cylinder(94.0, 1250.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(9550.0, sy * 1160.0, z_deck + 420.0))
         tip = _place(bd.Rot(0, 0, 180) * _cone_x(68.0, 48.0, 160.0, center_start=True), pos=(9590.0, sy * 1160.0, z_deck + 2100.0))
-        exhaust_parts.extend([pipe, shield, tip])
+        exhaust_parts.append(pipe.fuse(shield, tip))
     snorkel = _place(_box(240.0, 360.0, 1780.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(9560.0, -540.0, z_deck + 120.0))
     snorkel_cap = _place(_box(320.0, 440.0, 140.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(9560.0, -540.0, z_deck + 1890.0))
-    parts.append(PartSpec("Cab_Exhaust_Stacks_Intake", bd.Compound(children=exhaust_parts + [snorkel, snorkel_cap]), "steel_dark", mesh_tol=3.5))
+    parts.append(PartSpec("Cab_Exhaust_Stacks_Intake", bd.Compound(children=exhaust_parts + [snorkel.fuse(snorkel_cap)]), "steel_dark", mesh_tol=3.5))
 
-    # Twin recessed angled armored windshields + center mullion + wiper arms
+    # Twin recessed angled armored windshields + center mullion + wiper arms (flush on cab outer slope)
     windshields = []
-    wipers = [_place(_box(85.0, 90.0, 600.0), pos=(p.cab_end_x - 532.0, 0.0, z_deck + 1480.0), rot=(0, -32, 0))]
+    mullion = _place(_box(85.0, 90.0, 600.0), pos=(p.cab_end_x - 492.0, 0.0, z_deck + 1505.0), rot=(0, -32, 0)).cut(cab_upper)
+    wipers = [mullion]
     for sy in (-1.0, 1.0):
-        ws = _place(_box(75.0, 1080.0, 560.0), pos=(p.cab_end_x - 535.0, sy * 660.0, z_deck + 1480.0), rot=(0, -32, 0))
+        ws = _place(_box(48.0, 1080.0, 560.0), pos=(p.cab_end_x - 505.0, sy * 660.0, z_deck + 1498.0), rot=(0, -32, 0)).cut(cab_upper)
         windshields.append(ws)
-        wiper = _place(_box(92.0, 32.0, 380.0), pos=(p.cab_end_x - 515.0, sy * 660.0, z_deck + 1430.0), rot=(25 * sy, -32, 0))
+        wiper = _place(_box(36.0, 32.0, 380.0), pos=(p.cab_end_x - 455.0, sy * 660.0, z_deck + 1455.0), rot=(25 * sy, -32, 0)).cut(cab_upper).cut(ws)
         wipers.append(wiper)
     parts.append(PartSpec("Cab_Ballistic_Windshields", bd.Compound(children=windshields), "glass_cab", mesh_tol=3.0))
     parts.append(PartSpec("Cab_Windshield_Mullion_Wipers", bd.Compound(children=wipers), "titanium", mesh_tol=3.0))
 
-    # 5. Aft C4ISR & Quantum Control Shelter (X = 4250..9350, Z = z_deck..3315)
+    # 5. Aft C4ISR & Quantum Control Shelter (Hollowed 40 mm armor wall shell, X = 4250..9350)
     sh_len = p.shelter_end_x - p.shelter_start_x
     sh_cx = 0.5 * (p.shelter_start_x + p.shelter_end_x)
-    shelter_main = _place(_box(sh_len, 2760.0, 1960.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sh_cx, 0.0, z_deck))
+    shelter_outer = _place(_box(sh_len, 2760.0, 1960.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sh_cx, 0.0, z_deck))
+    shelter_cavity = _place(_box(sh_len - 80.0, 2760.0 - 80.0, 1960.0 - 80.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sh_cx, 0.0, z_deck + 40.0))
+    shelter_main = shelter_outer.cut(shelter_cavity)
     roof_chiller = _place(_box(1650.0, 1980.0, 340.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sh_cx - 650.0, 0.0, z_deck + 1960.0))
-    # Corner ISO tie-down rails along shelter roof edges
     roof_rails = [
         _place(_box(sh_len - 180.0, 140.0, 120.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sh_cx, sy * 1280.0, z_deck + 1960.0))
         for sy in (-1.0, 1.0)
     ]
+    shelter_fused = shelter_main.fuse(roof_chiller, *roof_rails)
     louvers = []
     for sy in (-1.0, 1.0):
         for lx in (5880.0, 7180.0, 8480.0):
-            frame = _place(_box(780.0, 48.0, 480.0), pos=(lx, sy * 1390.0, z_deck + 1180.0))
-            louvers.append(frame)
+            frame = _place(_box(780.0, 48.0, 480.0), pos=(lx, sy * 1404.0, z_deck + 1180.0))
+            louver_asm = frame
             for si in range(-2, 3):
-                slat = _place(_box(700.0, 76.0, 36.0), pos=(lx, sy * 1406.0, z_deck + 1180.0 + si * 78.0))
-                louvers.append(slat)
-    parts.append(PartSpec("C4ISR_Quantum_Shelter", bd.Compound(children=[shelter_main, roof_chiller] + roof_rails), "armor_olive", mesh_tol=5.0))
+                slat = _place(_box(700.0, 48.0, 36.0), pos=(lx, sy * 1420.0, z_deck + 1180.0 + si * 78.0))
+                louver_asm = louver_asm.fuse(slat)
+            louvers.append(louver_asm.cut(shelter_fused))
+    parts.append(PartSpec("C4ISR_Quantum_Shelter", shelter_fused, "armor_olive", mesh_tol=5.0))
     parts.append(PartSpec("Shelter_Cooling_Louvers", bd.Compound(children=louvers), "steel_dark", mesh_tol=3.5))
 
-    # Armored shelter access hatch + boarding ladder (X = 4580..5240, Y = -1392, clear of wheel 2 max X=4460)
-    sh_door = _place(_box(680.0, 46.0, 1460.0), pos=(4910.0, -1392.0, z_deck + 840.0))
-    sh_frame = _place(_box(760.0, 28.0, 1540.0), pos=(4910.0, -1385.0, z_deck + 840.0))
-    sh_dog = _place(_box(120.0, 72.0, 56.0), pos=(4680.0, -1410.0, z_deck + 840.0))
-    sh_ladder = [
-        _place(_box(44.0, 44.0, 540.0), pos=(4720.0, -1415.0, 1140.0)),
-        _place(_box(44.0, 44.0, 540.0), pos=(5100.0, -1415.0, 1140.0)),
-        _place(_box(420.0, 140.0, 38.0), pos=(4910.0, -1445.0, 920.0)),
-        _place(_box(420.0, 140.0, 38.0), pos=(4910.0, -1445.0, 1200.0)),
-    ]
-    parts.append(PartSpec("Shelter_Access_Hatch_Ladder", bd.Compound(children=[sh_door, sh_frame, sh_dog] + sh_ladder), "titanium", mesh_tol=3.5))
+    # Armored shelter access hatch + boarding ladder (flush outside shelter wall Y <= -1380)
+    sh_frame = _place(_box(760.0, 28.0, 1540.0), pos=(4910.0, -1394.0, z_deck + 840.0))
+    sh_door = _place(_box(680.0, 46.0, 1460.0), pos=(4910.0, -1403.0, z_deck + 840.0))
+    sh_dog = _place(_box(120.0, 48.0, 56.0), pos=(4680.0, -1432.0, z_deck + 840.0))
+    hatch_fused = sh_frame.fuse(sh_door, sh_dog)
+    sh_ladder = _place(_box(44.0, 44.0, 540.0), pos=(4720.0, -1445.0, 1140.0)).fuse(
+        _place(_box(44.0, 44.0, 540.0), pos=(5100.0, -1445.0, 1140.0)),
+        _place(_box(420.0, 140.0, 38.0), pos=(4910.0, -1465.0, 920.0)),
+        _place(_box(420.0, 140.0, 38.0), pos=(4910.0, -1465.0, 1200.0)),
+    ).cut(shelter_fused).cut(hatch_fused)
+    parts.append(PartSpec("Shelter_Access_Hatch_Ladder", bd.Compound(children=[hatch_fused, sh_ladder]), "titanium", mesh_tol=3.5))
 
     # Armored waveguide & photonic conduit bridge linking C4ISR shelter aft bulkhead into turret pedestal
-    wg_bridge = [
-        _place(_box(1420.0, 220.0, 160.0), pos=(3580.0, sy * 340.0, z_deck + 80.0))
-        for sy in (-1.0, 1.0)
-    ] + [
+    wg_bridge_raw = _place(_box(1420.0, 220.0, 160.0), pos=(3580.0, -340.0, z_deck + 80.0)).fuse(
+        _place(_box(1420.0, 220.0, 160.0), pos=(3580.0, 340.0, z_deck + 80.0)),
         _place(_box(220.0, 980.0, 220.0), pos=(3220.0, 0.0, z_deck + 180.0)),
         _place(_cyl_x(55.0, 1480.0), pos=(3540.0, 0.0, z_deck + 220.0)),
-    ]
-    parts.append(PartSpec("Waveguide_Conduit_Bridge", bd.Compound(children=wg_bridge), "copper", mesh_tol=3.5))
+    )
 
-    satcom = _place(bd.Sphere(360.0), pos=(sh_cx + 1250.0, 0.0, z_deck + 1960.0))
-    satcom_base = _place(bd.Cylinder(380.0, 140.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sh_cx + 1250.0, 0.0, z_deck + 1950.0))
-    parts.append(PartSpec("C4ISR_SATCOM_Radome", bd.Compound(children=[satcom, satcom_base]), "radome_white", mesh_tol=4.0))
+    satcom = _place(bd.Sphere(360.0), pos=(sh_cx + 1250.0, 0.0, z_deck + 2320.0))
+    satcom_base = _place(bd.Cylinder(380.0, 140.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sh_cx + 1250.0, 0.0, z_deck + 1960.0))
+    parts.append(PartSpec("C4ISR_SATCOM_Radome", satcom.fuse(satcom_base).cut(shelter_fused), "radome_white", mesh_tol=4.0))
 
     # 6. Azimuth Turret Pedestal + Slewing Ring Gear + Twin Elevation Actuators + Ø2.8 m Dish
     ped_ring = _place(bd.Cylinder(880.0, 620.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.turret_x, 0.0, z_deck))
@@ -1124,22 +1167,25 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
     trunnion_l = _place(_box(680.0, 240.0, 960.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.turret_x, -560.0, z_deck + 870.0))
     trunnion_r = _place(_box(680.0, 240.0, 960.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.turret_x, 560.0, z_deck + 870.0))
     trunnion_axle = _place(bd.Rot(90, 0, 0) * bd.Cylinder(125.0, 1480.0), pos=(p.turret_x, 0.0, z_deck + 1650.0))
-    parts.append(PartSpec("Azimuth_Slewing_Yoke", bd.Compound(children=[ped_ring, yoke_base, trunnion_l, trunnion_r, trunnion_axle]), "titanium", mesh_tol=4.0))
+    rotary_bore = _place(bd.Cylinder(135.0, 625.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.turret_x, 0.0, z_deck - 2.0))
+    yoke_fused = ped_ring.fuse(yoke_base, trunnion_l, trunnion_r, trunnion_axle).cut(rotary_bore)
+    parts.append(PartSpec("Azimuth_Slewing_Yoke", yoke_fused, "titanium", mesh_tol=4.0))
 
-    # Machined azimuth slewing ring gear (24 external gear teeth around turret base)
+    # Machined azimuth slewing ring gear (external gear collar around ped_ring r=880..930)
     slew_ring = _place(bd.Cylinder(930.0, 130.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.turret_x, 0.0, z_deck))
-    slew_teeth = []
-    for gi in range(24):
-        ang = gi * (360.0 / 24.0)
-        tooth = _place(_box(90.0, 90.0, 105.0), pos=(p.turret_x, 0.0, z_deck + 65.0))
-        tooth = _place(bd.Rot(0, 0, ang) * _place(_box(90.0, 90.0, 105.0), pos=(935.0, 0.0, 0.0)), pos=(p.turret_x, 0.0, z_deck + 65.0))
-        slew_teeth.append(tooth)
-    parts.append(PartSpec("Turret_Slewing_Ring_Gear", bd.Compound(children=[slew_ring] + slew_teeth), "steel_dark", mesh_tol=3.5))
+    slew_teeth = [
+        _place(bd.Rot(0, 0, gi * (360.0 / 24.0)) * _place(_box(90.0, 90.0, 105.0), pos=(935.0, 0.0, 0.0)), pos=(p.turret_x, 0.0, z_deck + 65.0))
+        for gi in range(24)
+    ]
+    slew_fused = slew_ring.fuse(*slew_teeth).cut(ped_ring)
+    parts.append(PartSpec("Turret_Slewing_Ring_Gear", slew_fused, "steel_dark", mesh_tol=3.5))
+    parts.append(PartSpec("Waveguide_Conduit_Bridge", wg_bridge_raw.cut(shelter_fused).cut(yoke_fused).cut(slew_fused), "copper", mesh_tol=3.5))
 
     # Elevate dish aiming backward-and-upward (-X / +Z) cleanly clear of trunnion arms
-    dish_pivot = (p.turret_x - 240.0, 0.0, z_deck + 1940.0)
+    dish_pivot = (p.turret_x - 240.0, 0.0, z_deck + 2060.0)
     dish_rot = (0.0, -(90.0 - p.dish_elevation_deg), 0.0)
     dish_shell, dish_ribs = _parabolic_dish(p.dish_diameter, p.dish_depth, p.dish_wall)
+    dish_placed = _place(dish_shell, dish_pivot, dish_rot).cut(yoke_fused)
 
     # Twin hydraulic elevation actuator pistons connecting forward yoke base to rear dish ribs (Y = +-300 mm)
     act_barrels: List[bd.Shape] = []
@@ -1147,7 +1193,6 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
     ang_rad = math.radians(dish_rot[1])
     for sy in (-1.0, 1.0):
         p_base = bd.Vector(p.turret_x + 420.0, sy * 300.0, z_deck + 780.0)
-        # Local point on rear dish rib at x_loc=720, z_loc=-75 rotated by (0, -60, 0)
         xl, zl = 720.0, -75.0
         xw = dish_pivot[0] + xl * math.cos(ang_rad) + zl * math.sin(ang_rad)
         zw = dish_pivot[2] - xl * math.sin(ang_rad) + zl * math.cos(ang_rad)
@@ -1156,18 +1201,42 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
         slen = vec.length
         pln = bd.Plane(origin=p_base, z_dir=vec.normalized())
         with bd.BuildPart(pln) as bp_cyl:
-            bd.Cylinder(68.0, slen * 0.58, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+            bd.Cylinder(68.0, slen * 0.56, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
             bd.Box(180.0, 160.0, 120.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.CENTER))
-        act_barrels.append(bp_cyl.part)
-        pln_rod = bd.Plane(origin=p_base + vec.normalized() * (slen * 0.45), z_dir=vec.normalized())
+        barrel_sh = bp_cyl.part
+        pln_rod = bd.Plane(origin=p_base + vec.normalized() * (slen * 0.56), z_dir=vec.normalized())
         with bd.BuildPart(pln_rod) as bp_rod:
-            bd.Cylinder(42.0, slen * 0.55, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-        act_pistons.append(bp_rod.part)
-        act_barrels.append(_place(_box(150.0, 140.0, 120.0), pos=(xw, sy * 300.0, zw)))
-    parts.append(PartSpec("Dish_Elevation_Actuators_2x", bd.Compound(children=act_barrels), "steel_dark", mesh_tol=3.5))
-    parts.append(PartSpec("Dish_Actuator_Chrome_Rods", bd.Compound(children=act_pistons), "titanium", mesh_tol=3.0))
+            bd.Cylinder(42.0, max(60.0, slen * 0.44 - 55.0), align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+        clevis_sh = _place(_box(150.0, 140.0, 120.0), pos=(xw, sy * 300.0, zw))
+        act_barrels.append(barrel_sh.fuse(clevis_sh).cut(yoke_fused).cut(dish_placed))
+        act_pistons.append(bp_rod.part.cut(clevis_sh))
 
-    # Conformal Diamond-NV metamaterial tile facets lining the concave parabolic dish surface
+    # Central waveguide hub (strictly behind parabola) + 3 tripod struts converging onto feed dome
+    focal_z = 1220.0
+    R_strut = p.dish_diameter * 0.44
+    z_strut_base = p.dish_depth * (0.44 * 2.0) ** 2 + 2.0
+    struts: List[bd.Shape] = []
+    for k in range(3):
+        ang = math.radians(k * 120.0)
+        p_base = bd.Vector(R_strut * math.cos(ang), R_strut * math.sin(ang), z_strut_base)
+        p_tip = bd.Vector(140.0 * math.cos(ang), 140.0 * math.sin(ang), focal_z - 40.0)
+        vec = p_tip - p_base
+        slen = vec.length
+        pln = bd.Plane(origin=p_base, z_dir=vec.normalized())
+        with bd.BuildPart(pln) as bp_st:
+            bd.Cylinder(38.0, slen, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+        struts.append(bp_st.part)
+    rf_hub = _place(bd.Cylinder(250.0, 260.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, -286.0))
+    ribs_hub_fused = dish_ribs.fuse(rf_hub).cut(dish_shell)
+    ribs_hub_placed = _place(ribs_hub_fused, dish_pivot, dish_rot).cut(yoke_fused)
+    act_barrels = [ab.cut(ribs_hub_placed) for ab in act_barrels]
+
+    feed_em_collar = _place(bd.Cylinder(135.0, 115.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, 6.0)).cut(dish_shell).cut(ribs_hub_fused)
+    feed_housing = _place(bd.Cylinder(185.0, 260.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, focal_z - 160.0))
+    struts_feed_fused = feed_housing.fuse(*struts).cut(dish_shell).cut(ribs_hub_fused)
+    feed_dome = _place(bd.Sphere(185.0), pos=(0, 0, focal_z + 100.0)).cut(struts_feed_fused)
+
+    # Conformal Diamond-NV metamaterial tile facets lining the concave parabolic dish surface (cut around struts)
     R_dish = p.dish_diameter * 0.5
     tile_copper: List[bd.Shape] = []
     tile_diamond: List[bd.Shape] = []
@@ -1180,46 +1249,28 @@ def build_mobile_tel(p: TELParams = TELParams()) -> List[PartSpec]:
             tx = r_ring * math.cos(phi)
             ty = r_ring * math.sin(phi)
             cu_tile = bd.Rot(0, 0, phi_deg) * (bd.Rot(0, -slope_a, 0) * _box(tw, th, 14.0))
-            dm_tile = bd.Rot(0, 0, phi_deg) * (bd.Rot(0, -slope_a, 0) * _place(_box(tw - 18.0, th - 18.0, 10.0), pos=(0, 0, 10.0)))
-            tile_copper.append(_place(cu_tile, pos=(tx, ty, z_surf + 12.0)))
-            tile_diamond.append(_place(dm_tile, pos=(tx, ty, z_surf + 12.0)))
+            dm_tile = bd.Rot(0, 0, phi_deg) * (bd.Rot(0, -slope_a, 0) * _place(_box(tw - 18.0, th - 18.0, 10.0), pos=(0, 0, 12.1)))
+            tile_copper.append(_place(cu_tile, pos=(tx, ty, z_surf + 22.0)).cut(dish_shell).cut(struts_feed_fused).cut(feed_em_collar))
+            tile_diamond.append(_place(dm_tile, pos=(tx, ty, z_surf + 22.0)).cut(dish_shell).cut(struts_feed_fused).cut(feed_em_collar))
 
-    # Central waveguide hub (strictly behind parabola) + 3 tripod struts converging onto feed dome
-    focal_z = 1220.0
-    R_strut = p.dish_diameter * 0.44
-    z_strut_base = p.dish_depth * (0.44 * 2.0) ** 2 - 12.0
-    struts: List[bd.Shape] = []
-    for k in range(3):
-        ang = math.radians(k * 120.0)
-        p_base = bd.Vector(R_strut * math.cos(ang), R_strut * math.sin(ang), z_strut_base)
-        p_tip = bd.Vector(140.0 * math.cos(ang), 140.0 * math.sin(ang), focal_z - 40.0)
-        vec = p_tip - p_base
-        slen = vec.length
-        pln = bd.Plane(origin=p_base, z_dir=vec.normalized())
-        with bd.BuildPart(pln) as bp_st:
-            bd.Cylinder(38.0, slen, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-        struts.append(bp_st.part)
-    rf_hub = _place(bd.Cylinder(250.0, 260.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, -280.0))
-    feed_em_collar = _place(bd.Cylinder(135.0, 120.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, -2.0))
-    feed_housing = _place(bd.Cylinder(185.0, 260.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, focal_z - 160.0))
-    feed_dome = _place(bd.Sphere(185.0), pos=(0, 0, focal_z + 90.0))
-
-    parts.append(PartSpec("Metamaterial_Parabolic_Dish", _place(dish_shell, dish_pivot, dish_rot), "al_frame", mesh_tol=6.0))
+    parts.append(PartSpec("Dish_Elevation_Actuators_2x", bd.Compound(children=act_barrels), "steel_dark", mesh_tol=3.5))
+    parts.append(PartSpec("Dish_Actuator_Chrome_Rods", bd.Compound(children=act_pistons), "titanium", mesh_tol=3.0))
+    parts.append(PartSpec("Metamaterial_Parabolic_Dish", dish_placed, "al_frame", mesh_tol=6.0))
     parts.append(PartSpec("Dish_Metamaterial_Copper_Tiles", _place(bd.Compound(children=tile_copper), dish_pivot, dish_rot), "copper", mesh_tol=4.5))
     parts.append(PartSpec("Dish_Metamaterial_Diamond_Facets", _place(bd.Compound(children=tile_diamond), dish_pivot, dish_rot), "diamond_nv", mesh_tol=4.5))
-    parts.append(PartSpec("Dish_Rear_Stiffeners_Hub", _place(bd.Compound(children=[dish_ribs, rf_hub]), dish_pivot, dish_rot), "qtnsd_chassis", mesh_tol=5.0))
-    parts.append(PartSpec("Feed_Tripod_Struts_3x", _place(bd.Compound(children=struts + [feed_housing, feed_em_collar]), dish_pivot, dish_rot), "titanium", mesh_tol=4.0))
+    parts.append(PartSpec("Dish_Rear_Stiffeners_Hub", ribs_hub_placed, "qtnsd_chassis", mesh_tol=5.0))
+    parts.append(PartSpec("Feed_Tripod_Struts_3x", _place(bd.Compound(children=[struts_feed_fused, feed_em_collar]), dish_pivot, dish_rot), "titanium", mesh_tol=4.0))
     parts.append(PartSpec("Diamond_NV_Feed_Dome", _place(feed_dome, dish_pivot, dish_rot), "diamond_nv", mesh_tol=4.0))
 
-    # 7. Embedded TEL Internal C4ISR Shelter Hardware (Racks, Liquid Cooler, Generator/UPS, Rotary Mast Feed)
+    # 7. Embedded TEL Internal C4ISR Shelter Hardware (strictly inside hollowed shelter + pedestal bore)
     z_floor = z_deck + 45.0
     rack_a = _place(_box(800.0, 680.0, 1520.0), pos=(5800.0, -680.0, z_floor + 760.0))
     rack_b = _place(_box(800.0, 680.0, 1520.0), pos=(7100.0, -680.0, z_floor + 760.0))
     console = _place(_box(1400.0, 620.0, 960.0), pos=(6450.0, 680.0, z_floor + 480.0))
-    wg_trunk = _place(_box(1560.0, 120.0, 90.0), pos=(5050.0, 0.0, z_floor + 1480.0))
+    wg_trunk = _place(_box(1460.0, 120.0, 90.0), pos=(5050.0, 0.0, z_floor + 1480.0))
     hx_unit = _place(_box(740.0, 580.0, 820.0), pos=(8350.0, -620.0, z_floor + 410.0))
     ups_bay = _place(_box(780.0, 580.0, 860.0), pos=(8350.0, 620.0, z_floor + 430.0))
-    rotary_feed = _place(bd.Cylinder(130.0, 580.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.turret_x, 0.0, z_deck + 30.0))
+    rotary_feed = _place(bd.Cylinder(130.0, 608.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(p.turret_x, 0.0, z_deck))
     parts.append(PartSpec("TEL_ShockIsolated_RFSoC_Rack", rack_a, "qtnsd_chassis", mesh_tol=4.0))
     parts.append(PartSpec("TEL_24V_Power_Conditioning_Rack", rack_b, "al_frame", mesh_tol=4.0))
     parts.append(PartSpec("TEL_C4ISR_Operator_Console", console, "steel_dark", mesh_tol=4.0))
@@ -1247,7 +1298,7 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
     bolts: List[bd.Shape] = []
     for k in range(p.n_deck_bolts):
         ang = math.radians(k * (360.0 / p.n_deck_bolts) + 11.25)
-        r_b = (p.base_flat_radius + p.flange_overhang * 0.45) * math.cos(math.pi / 8.0)
+        r_b = (p.base_flat_radius + p.flange_overhang * 0.56) * math.cos(math.pi / 8.0)
         bolt = _place(bd.Cylinder(24.0, 56.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(r_b * math.cos(ang), r_b * math.sin(ang), p.flange_height))
         bolts.append(bolt)
 
@@ -1272,9 +1323,8 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
 
     parts.append(PartSpec("Naval_Deck_Flange", flange, "steel_dark", mesh_tol=3.0))
     parts.append(PartSpec("Deck_M30_Anchor_Bolts_16x", bd.Compound(children=bolts), "titanium", mesh_tol=2.0))
-    parts.append(PartSpec("Deck_Flange_Gussets_16x", bd.Compound(children=gussets), "steel_dark", mesh_tol=2.5))
 
-    # 2. Hollow Tapered Octagonal Tumblehome Stealth Mast Tower (55 mm wall thickness; exposes internals in X-Ray / STEP)
+    # 2. Hollow Tapered Octagonal Tumblehome Stealth Mast Tower (55 mm wall thickness; pocketed for arrays, louvers & hatch)
     with bd.BuildPart() as bp_tower_out:
         with bd.BuildSketch(bd.Plane.XY.offset(p.flange_height)):
             bd.RegularPolygon(p.base_flat_radius, 8, rotation=22.5)
@@ -1288,9 +1338,8 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
             bd.RegularPolygon(p.top_flat_radius - p.wall_thickness, 8, rotation=22.5)
         bd.loft()
     tower = bp_tower_out.part.cut(bp_tower_in.part)
-    parts.append(PartSpec("Stealth_Tumblehome_Mast_Tower", tower, "naval_gray", mesh_tol=5.0))
 
-    # 3. 4x Conformal Diamond-Hull Quantum Array Faces + Seals + 64x M16 Perimeter Fasteners
+    # 3. 4x Conformal Diamond-Hull Quantum Array Faces + Hollow Bezels + Seals + 64x M16 Perimeter Fasteners
     z_c = p.flange_height + p.panel_center_z
     u = p.panel_center_z / p.mast_height
     r_circ = (1.0 - u) * p.base_flat_radius + u * p.top_flat_radius
@@ -1302,99 +1351,122 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
     radomes: List[bd.Shape] = []
     sub_cells: List[bd.Shape] = []
     bezel_bolts: List[bd.Shape] = []
+    tower_cutouts: List[bd.Shape] = []
     bolt_offsets: List[Tuple[float, float]] = []
-    for bz in (-495.0, -247.5, 0.0, 247.5, 495.0):
-        bolt_offsets.append((-315.0, bz))
-        bolt_offsets.append((315.0, bz))
-    for by in (-157.5, 0.0, 157.5):
-        bolt_offsets.append((by, -495.0))
-        bolt_offsets.append((by, 495.0))
+    for bz in (-522.0, -261.0, 0.0, 261.0, 522.0):
+        bolt_offsets.append((-342.0, bz))
+        bolt_offsets.append((342.0, bz))
+    for by in (-171.0, 0.0, 171.0):
+        bolt_offsets.append((by, -522.0))
+        bolt_offsets.append((by, 522.0))
 
     for face_k in range(4):
         az = face_k * 90.0
-        bezel = _place(_box(68.0, p.panel_width, p.panel_height), pos=(r_in + 10.0, 0.0, 0.0))
-        seal = _place(_box(44.0, p.panel_width - 74.0, p.panel_height - 74.0), pos=(r_in + 32.0, 0.0, 0.0))
-        rad = _place(_box(32.0, p.panel_width - 110.0, p.panel_height - 110.0), pos=(r_in + 46.0, 0.0, 0.0))
+        # Hollow frame bezel with M16 fastener clearance bores (outer 720x1080, inner cutout 648x1008)
+        bez_outer = _place(_box(48.0, p.panel_width, p.panel_height), pos=(r_in + 26.0, 0.0, 0.0))
+        bez_inner = _place(_box(52.0, p.panel_width - 72.0, p.panel_height - 72.0), pos=(r_in + 26.0, 0.0, 0.0))
+        bez_part = bez_outer.cut(bez_inner)
+        # Hollow elastomeric perimeter seal frame (644x1004 outer, 610x970 inner, flush inside bezel aperture)
+        seal_outer = _place(_box(44.0, p.panel_width - 76.0, p.panel_height - 76.0), pos=(r_in + 28.0, 0.0, 0.0))
+        seal_inner = _place(_box(48.0, p.panel_width - 110.0, p.panel_height - 110.0), pos=(r_in + 28.0, 0.0, 0.0))
+        seal = seal_outer.cut(seal_inner)
+        # Diamond-NV conformal radome strictly forward of subtiles (X=r_in+24..r_in+50)
+        rad = _place(_box(26.0, p.panel_width - 112.0, p.panel_height - 112.0), pos=(r_in + 37.0, 0.0, 0.0))
+        # Tower opening pocket
+        t_cut = _place(_box(120.0, p.panel_width - 20.0, p.panel_height - 20.0), pos=(r_in - 18.0, 0.0, 0.0))
+        tower_cutouts.append(_place(bd.Rot(0, 0, az) * (bd.Rot(0, -slope_deg, 0) * t_cut), pos=(0, 0, z_c)))
+
         for ir in range(5):
             for ic in range(4):
                 ty = -205.0 + ic * 136.0
                 tz = -360.0 + ir * 180.0
-                sub = _place(_box(16.0, 112.0, 145.0), pos=(r_in + 26.0, ty, tz))
+                sub = _place(_box(16.0, 112.0, 145.0), pos=(r_in + 15.0, ty, tz))
                 sub = bd.Rot(0, -slope_deg, 0) * sub
                 sub = _place(bd.Rot(0, 0, az) * sub, pos=(0, 0, z_c))
                 sub_cells.append(sub)
+        m16_bores = []
         for by, bz in bolt_offsets:
-            m16 = _place(_cyl_x(13.0, 18.0, center_start=True), pos=(r_in + 40.0, by, bz))
+            m16_bores.append(_place(_cyl_x(13.4, 24.0, center_start=True), pos=(r_in + 36.0, by, bz)))
+            m16 = _place(_cyl_x(13.0, 16.0, center_start=True), pos=(r_in + 38.0, by, bz))
             m16 = bd.Rot(0, -slope_deg, 0) * m16
             bezel_bolts.append(_place(bd.Rot(0, 0, az) * m16, pos=(0, 0, z_c)))
-        bezel = _place(bd.Rot(0, 0, az) * (bd.Rot(0, -slope_deg, 0) * bezel), pos=(0, 0, z_c))
+        bez_part = bez_part.cut(bd.Compound(children=m16_bores))
+        bez_part = _place(bd.Rot(0, 0, az) * (bd.Rot(0, -slope_deg, 0) * bez_part), pos=(0, 0, z_c))
         seal = _place(bd.Rot(0, 0, az) * (bd.Rot(0, -slope_deg, 0) * seal), pos=(0, 0, z_c))
         rad = _place(bd.Rot(0, 0, az) * (bd.Rot(0, -slope_deg, 0) * rad), pos=(0, 0, z_c))
-        bezels.append(bezel)
+        bezels.append(bez_part)
         seals.append(seal)
         radomes.append(rad)
-
-    parts.append(PartSpec("Array_Titanium_Bezels_4x", bd.Compound(children=bezels), "titanium", mesh_tol=3.0))
-    parts.append(PartSpec("Array_Radome_Seals_4x", bd.Compound(children=seals), "steel_dark", mesh_tol=3.0))
-    parts.append(PartSpec("Array_Bezel_M16_Fasteners_64x", bd.Compound(children=bezel_bolts), "brass", mesh_tol=2.0))
-    parts.append(PartSpec("Array_Metasurface_Subtiles_80x", bd.Compound(children=sub_cells), "copper", mesh_tol=2.5))
-    parts.append(PartSpec("Conformal_Diamond_Hull_Faces_4x", bd.Compound(children=radomes), "diamond_nv", mesh_tol=3.0))
 
     # 3b. Cooling Intake/Exhaust Louvers on 4 Diagonal Mast Faces + Watertight Access Hatch & Ladder
     mast_louvers: List[bd.Shape] = []
     z_louver_rel = 2250.0
     r_in_luv = ((1.0 - z_louver_rel / p.mast_height) * p.base_flat_radius + (z_louver_rel / p.mast_height) * p.top_flat_radius) * math.cos(math.pi / 8.0)
     for diag_az in (45.0, 135.0, 225.0, 315.0):
-        l_frame = _place(_box(56.0, 440.0, 520.0), pos=(r_in_luv + 4.0, 0.0, 0.0))
+        l_cut = _place(_box(120.0, 444.0, 524.0), pos=(r_in_luv - 12.0, 0.0, 0.0))
+        tower_cutouts.append(_place(bd.Rot(0, 0, diag_az) * (bd.Rot(0, -slope_deg, 0) * l_cut), pos=(0, 0, p.flange_height + z_louver_rel)))
+        l_outer = _place(_box(56.0, 440.0, 520.0), pos=(r_in_luv + 4.0, 0.0, 0.0))
+        l_inner = _place(_box(62.0, 376.0, 446.0), pos=(r_in_luv + 4.0, 0.0, 0.0))
+        l_frame = l_outer.cut(l_inner)
         l_frame = _place(bd.Rot(0, 0, diag_az) * (bd.Rot(0, -slope_deg, 0) * l_frame), pos=(0, 0, p.flange_height + z_louver_rel))
         mast_louvers.append(l_frame)
         for si in range(-2, 3):
-            slat = _place(_box(68.0, 380.0, 34.0), pos=(r_in_luv + 16.0, 0.0, si * 82.0), rot=(0, 18, 0))
+            slat = _place(_box(52.0, 368.0, 30.0), pos=(r_in_luv + 10.0, 0.0, si * 82.0), rot=(0, 18, 0))
             slat = _place(bd.Rot(0, 0, diag_az) * (bd.Rot(0, -slope_deg, 0) * slat), pos=(0, 0, p.flange_height + z_louver_rel))
             mast_louvers.append(slat)
-    parts.append(PartSpec("Mast_Cooling_Louver_Bays", bd.Compound(children=mast_louvers), "steel_dark", mesh_tol=3.0))
 
     # Watertight armored access hatch + boarding ladder on 315 deg lower face
     z_hatch_rel = 820.0
     r_in_hat = ((1.0 - z_hatch_rel / p.mast_height) * p.base_flat_radius + (z_hatch_rel / p.mast_height) * p.top_flat_radius) * math.cos(math.pi / 8.0)
-    h_coam = _place(_box(52.0, 440.0, 820.0), pos=(r_in_hat + 6.0, -110.0, 0.0))
-    h_door = _place(_box(48.0, 370.0, 740.0), pos=(r_in_hat + 24.0, -110.0, 0.0))
+    hat_cut = _place(_box(120.0, 444.0, 824.0), pos=(r_in_hat - 12.0, -110.0, 0.0))
+    tower_cutouts.append(_place(bd.Rot(0, 0, 315.0) * (bd.Rot(0, -slope_deg, 0) * hat_cut), pos=(0, 0, p.flange_height + z_hatch_rel)))
+    h_coam = _place(_box(52.0, 440.0, 820.0), pos=(r_in_hat + 6.0, -110.0, 0.0)).cut(_place(_box(60.0, 376.0, 746.0), pos=(r_in_hat + 6.0, -110.0, 0.0)))
+    h_door = _place(_box(32.0, 370.0, 740.0), pos=(r_in_hat + 16.0, -110.0, 0.0))
     h_dogs = [
-        _place(_box(54.0, 62.0, 34.0), pos=(r_in_hat + 42.0, dy, dz))
+        _place(_box(28.0, 62.0, 34.0), pos=(r_in_hat + 47.0, dy, dz))
         for dy, dz in ((-270.0, -200.0), (-270.0, 200.0), (50.0, -200.0), (50.0, 200.0))
     ]
-    ladder_parts = [
-        _place(_box(42.0, 34.0, 1180.0), pos=(r_in_hat + 42.0, 210.0, 0.0)),
-        _place(_box(42.0, 34.0, 1180.0), pos=(r_in_hat + 42.0, 350.0, 0.0)),
-    ] + [
-        _place(_box(34.0, 160.0, 28.0), pos=(r_in_hat + 46.0, 280.0, -480.0 + ri * 190.0))
-        for ri in range(6)
-    ]
+    ladder_asm = _place(_box(40.0, 34.0, 1180.0), pos=(r_in_hat + 48.0, 210.0, 0.0)).fuse(
+        _place(_box(40.0, 34.0, 1180.0), pos=(r_in_hat + 48.0, 350.0, 0.0))
+    )
+    for ri in range(6):
+        ladder_asm = ladder_asm.fuse(_place(_box(34.0, 160.0, 28.0), pos=(r_in_hat + 48.0, 280.0, -480.0 + ri * 190.0)))
     hatch_asm = [
         _place(bd.Rot(0, 0, 315.0) * (bd.Rot(0, -slope_deg, 0) * sh), pos=(0, 0, p.flange_height + z_hatch_rel))
-        for sh in [h_coam, h_door] + h_dogs + ladder_parts
+        for sh in [h_coam, h_door] + h_dogs + [ladder_asm]
     ]
+
+    tower = tower.cut(bd.Compound(children=tower_cutouts))
+    gus_asm = bd.Compound(children=gussets).cut(tower)
+    parts.append(PartSpec("Deck_Flange_Gussets_16x", gus_asm, "steel_dark", mesh_tol=2.5))
+    parts.append(PartSpec("Stealth_Tumblehome_Mast_Tower", tower, "naval_gray", mesh_tol=5.0))
+    parts.append(PartSpec("Array_Titanium_Bezels_4x", bd.Compound(children=bezels), "titanium", mesh_tol=3.0))
+    parts.append(PartSpec("Array_Radome_Seals_4x", bd.Compound(children=seals), "steel_dark", mesh_tol=3.0))
+    parts.append(PartSpec("Array_Bezel_M16_Fasteners_64x", bd.Compound(children=bezel_bolts), "brass", mesh_tol=2.0))
+    parts.append(PartSpec("Array_Metasurface_Subtiles_80x", bd.Compound(children=sub_cells), "copper", mesh_tol=2.5))
+    parts.append(PartSpec("Conformal_Diamond_Hull_Faces_4x", bd.Compound(children=radomes), "diamond_nv", mesh_tol=3.0))
+    parts.append(PartSpec("Mast_Cooling_Louver_Bays", bd.Compound(children=mast_louvers), "steel_dark", mesh_tol=3.0))
     parts.append(PartSpec("Watertight_Access_Hatch_Ladder", bd.Compound(children=hatch_asm), "titanium", mesh_tol=2.5))
 
-    # 4 armored waveguide riser trunks running up the octagonal corner ridges (22.5/112.5/202.5/292.5 deg)
+    # 4 armored waveguide riser trunks running cleanly outside corner bevels (zero tower/bezel/sponson intersection)
     slope_v_deg = math.degrees(math.atan2(p.base_flat_radius - p.top_flat_radius, p.mast_height))
     r_mid_corner = 0.5 * (p.base_flat_radius + p.top_flat_radius)
+    bez_seal_cmp = bd.Compound(children=bezels + seals + bezel_bolts)
     risers = []
     for c_az in (22.5, 112.5, 202.5, 292.5):
-        trunk = _place(_box(92.0, 118.0, p.mast_height - 120.0), pos=(r_mid_corner - 10.0, 0.0, 0.0))
+        trunk = _place(_box(64.0, 64.0, p.mast_height - 260.0), pos=(r_mid_corner + 36.0, 0.0, 0.0))
         trunk = _place(bd.Rot(0, 0, c_az) * (bd.Rot(0, -slope_v_deg, 0) * trunk), pos=(0, 0, p.flange_height + p.mast_height * 0.5))
-        risers.append(trunk)
+        risers.append(trunk.cut(tower).cut(bez_seal_cmp).cut(gus_asm))
     parts.append(PartSpec("Mast_Waveguide_Riser_Trunks", bd.Compound(children=risers), "copper", mesh_tol=3.0))
 
     # 4. Upper Sensor Sponson Deck + ESM/ELINT Blades + SATCOM/Strobe Pods + IFF Collar + Stepped EO/IR Spire
     z_top = p.flange_height + p.mast_height
     with bd.BuildPart() as bp_sponson:
-        with bd.BuildSketch(bd.Plane.XY.offset(z_top)):
+        with bd.BuildSketch(bd.Plane.XY.offset(z_top + 0.1)):
             bd.RegularPolygon(960.0, 8, rotation=22.5)
-        bd.extrude(amount=95.0)
+        bd.extrude(amount=94.9)
     sponson_deck = bp_sponson.part
 
-    # Swept stealth ESM/ELINT blade antennas on 45/135/225/315 sponson corners
     esm_blades: List[bd.Shape] = []
     with bd.BuildPart() as bp_blade:
         with bd.BuildSketch(bd.Plane.XZ):
@@ -1404,33 +1476,32 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
         bd.extrude(amount=24.0, both=True)
     single_blade = bp_blade.part
     for b_az in (45.0, 135.0, 225.0, 315.0):
-        bl = bd.Rot(0, 0, b_az) * _place(single_blade, pos=(640.0, 0.0, z_top + 95.0))
+        bl = bd.Rot(0, 0, b_az) * _place(single_blade, pos=(640.0, 0.0, z_top + 95.2))
         esm_blades.append(bl)
     parts.append(PartSpec("ESM_ELINT_Blade_Antennas_4x", bd.Compound(children=esm_blades), "titanium", mesh_tol=2.5))
 
-    # Twin compact SATCOM domes (0/180) + Twin navigation/aviation strobe pods (90/270)
     sat_pods: List[bd.Shape] = []
     strobe_pods: List[bd.Shape] = []
     for s_az in (0.0, 180.0):
-        base_c = _place(bd.Cylinder(115.0, 65.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(720.0, 0.0, z_top + 95.0))
-        dome_s = _place(bd.Sphere(115.0), pos=(720.0, 0.0, z_top + 160.0))
-        sat_pods.extend([bd.Rot(0, 0, s_az) * base_c, bd.Rot(0, 0, s_az) * dome_s])
+        base_c = _place(bd.Cylinder(115.0, 65.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(720.0, 0.0, z_top + 95.2))
+        dome_s = _place(bd.Sphere(115.0), pos=(720.0, 0.0, z_top + 160.2)).cut(sponson_deck)
+        sat_pods.append(bd.Rot(0, 0, s_az) * base_c.fuse(dome_s))
     for st_az in (90.0, 270.0):
-        st_b = _place(bd.Cylinder(58.0, 150.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(740.0, 0.0, z_top + 95.0))
-        st_l = _place(bd.Sphere(54.0), pos=(740.0, 0.0, z_top + 250.0))
-        strobe_pods.append(bd.Rot(0, 0, st_az) * st_b)
-        strobe_pods.append(bd.Rot(0, 0, st_az) * st_l)
+        st_b = _place(bd.Cylinder(58.0, 150.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(740.0, 0.0, z_top + 95.2))
+        st_l = _place(bd.Sphere(54.0), pos=(740.0, 0.0, z_top + 250.2))
+        strobe_pods.append(bd.Rot(0, 0, st_az) * st_b.fuse(st_l))
     parts.append(PartSpec("SATCOM_Antenna_Domes_2x", bd.Compound(children=sat_pods), "radome_white", mesh_tol=2.5))
     parts.append(PartSpec("Aviation_Strobe_Pods_2x", bd.Compound(children=strobe_pods), "photonic_bus", mesh_tol=2.0))
 
-    iff_collar = _place(bd.Cylinder(480.0, p.iff_height, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, z_top + 95.0))
+    iff_collar = _place(bd.Cylinder(480.0, p.iff_height, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, z_top + 94.8))
     iff_windows = []
     for wk in range(8):
         ang = wk * 45.0
-        win = _place(_box(36.0, 220.0, p.iff_height * 0.62), pos=(480.0, 0.0, z_top + 95.0 + p.iff_height * 0.5))
+        win = _place(_box(36.0, 220.0, p.iff_height * 0.62), pos=(480.0, 0.0, z_top + 95.2 + p.iff_height * 0.5))
         iff_windows.append(bd.Rot(0, 0, ang) * win)
+    iff_win_cmp = bd.Compound(children=iff_windows)
+    iff_asm = sponson_deck.fuse(iff_collar.cut(iff_win_cmp))
 
-    # Multi-tier stepped EO/IR sensor turret + lightning arrestor spire
     z_iff_top = z_top + 95.0 + p.iff_height
     tier1_ped = _place(bd.Cone(340.0, 260.0, 170.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, z_iff_top))
     eoir_yoke = _place(_box(240.0, 320.0, 180.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, z_iff_top + 165.0))
@@ -1440,23 +1511,23 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
     spire_mid = _place(bd.Cone(56.0, 16.0, 420.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(0, 0, z_iff_top + 680.0))
     anem_arm = _place(_box(36.0, 520.0, 28.0), pos=(0, 0, z_iff_top + 690.0))
     strobe = _place(bd.Sphere(42.0), pos=(0, 0, z_iff_top + 1110.0))
+    spire_asm = tier1_ped.fuse(eoir_yoke).fuse(eoir_ball).fuse(spire_low).fuse(spire_mid).fuse(anem_arm).fuse(strobe).cut(eoir_lens)
 
-    parts.append(PartSpec("Upper_IFF_Collar_Cap", bd.Compound(children=[sponson_deck, iff_collar]), "steel_dark", mesh_tol=3.0))
-    parts.append(PartSpec("Quantum_IFF_Window_Array", bd.Compound(children=iff_windows), "photonic_bus", mesh_tol=2.0))
-    parts.append(PartSpec("Stepped_EOIR_Lightning_Spire", bd.Compound(children=[tier1_ped, eoir_yoke, eoir_ball, spire_low, spire_mid, anem_arm, strobe]), "titanium", mesh_tol=2.0))
+    parts.append(PartSpec("Upper_IFF_Collar_Cap", iff_asm, "steel_dark", mesh_tol=3.0))
+    parts.append(PartSpec("Quantum_IFF_Window_Array", iff_win_cmp, "photonic_bus", mesh_tol=2.0))
+    parts.append(PartSpec("Stepped_EOIR_Lightning_Spire", spire_asm, "titanium", mesh_tol=2.0))
     parts.append(PartSpec("EOIR_Aperture_Optics", eoir_lens, "sensor_lens", mesh_tol=2.0))
 
-    # 5. Embedded Naval Internal Subsystems (Rack, 4x Cold Plates, Chilled-Water Manifold, 440V PSU, MIL-901E VPX, Fiber Trunk)
-    rack_posts = [
-        _place(_box(60.0, 60.0, 2600.0), pos=(sx * 320.0, sy * 320.0, 1500.0))
-        for sx in (-1.0, 1.0)
-        for sy in (-1.0, 1.0)
-    ]
-    rack_shelves = [_place(_box(700.0, 700.0, 28.0), pos=(0.0, 0.0, z)) for z in (650.0, 1350.0, 2050.0, 2750.0)]
-    parts.append(PartSpec("Naval_Internal_Equipment_Rack", bd.Compound(children=rack_posts + rack_shelves), "al_frame", mesh_tol=4.0))
+    # 5. Embedded Naval Internal Subsystems (fused rack + clear shelf offsets + zero-overlap manifolds)
+    rack_asm = _place(_box(60.0, 60.0, 2600.0), pos=(-320.0, -320.0, 1500.0))
+    for sx, sy in ((-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)):
+        rack_asm = rack_asm.fuse(_place(_box(60.0, 60.0, 2600.0), pos=(sx * 320.0, sy * 320.0, 1500.0)))
+    for z in (650.0, 1350.0, 2050.0, 2750.0):
+        rack_asm = rack_asm.fuse(_place(_box(700.0, 700.0, 28.0), pos=(0.0, 0.0, z)))
+    parts.append(PartSpec("Naval_Internal_Equipment_Rack", rack_asm, "al_frame", mesh_tol=4.0))
 
     naval_cold_plates = [
-        _place(bd.Rot(0, 0, az) * _place(_box(42.0, 560.0, 860.0), pos=(680.0, 0.0, 0.0)), pos=(0.0, 0.0, 1995.0))
+        _place(bd.Rot(0, 0, az) * _place(_box(42.0, 560.0, 860.0), pos=(620.0, 0.0, 0.0)), pos=(0.0, 0.0, 1995.0))
         for az in (0.0, 90.0, 180.0, 270.0)
     ]
     parts.append(PartSpec("Naval_4Face_Liquid_ColdPlates", bd.Compound(children=naval_cold_plates), "copper", mesh_tol=3.5))
@@ -1465,7 +1536,7 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
         _place(bd.Cylinder(28.0, 2450.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(-240.0, y_off, 280.0))
         for y_off in (-420.0, 420.0)
     ] + [
-        _place(bd.Rot(0, 0, az) * _place(_box(220.0, 24.0, 24.0), pos=(520.0, 0.0, 1995.0)), pos=(0.0, 0.0, 0.0))
+        _place(bd.Rot(0, 0, az) * _place(_box(180.0, 24.0, 24.0), pos=(490.0, 0.0, 1995.0)), pos=(0.0, 0.0, 0.0))
         for az in (0.0, 90.0, 180.0, 270.0)
     ]
     parts.append(PartSpec("Naval_Chilled_Water_Manifold", bd.Compound(children=manifold_hdr), "copper", mesh_tol=3.0))
@@ -1473,13 +1544,12 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
     naval_psu = _place(_box(560.0, 520.0, 260.0), pos=(0.0, 0.0, 794.5))
     parts.append(PartSpec("Naval_440V_Power_Conversion_Rack", naval_psu, "steel_dark", mesh_tol=3.5))
 
-    vpx_box = _place(_box(540.0, 500.0, 280.0), pos=(0.0, 0.0, 1528.0))
-    vpx_isolators = [
-        _place(bd.Cylinder(26.0, 24.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sx * 220.0, sy * 200.0, 1364.0))
-        for sx in (-1.0, 1.0)
-        for sy in (-1.0, 1.0)
-    ]
-    parts.append(PartSpec("Naval_MIL901E_ShockIsolated_VPX_Chassis", bd.Compound(children=[vpx_box] + vpx_isolators), "qtnsd_chassis", mesh_tol=3.5))
+    vpx_box = _place(_box(540.0, 500.0, 280.0), pos=(0.0, 0.0, 1528.2))
+    vpx_asm = vpx_box
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            vpx_asm = vpx_asm.fuse(_place(bd.Cylinder(26.0, 24.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(sx * 220.0, sy * 200.0, 1364.2)))
+    parts.append(PartSpec("Naval_MIL901E_ShockIsolated_VPX_Chassis", vpx_asm, "qtnsd_chassis", mesh_tol=3.5))
 
     fiber_trunk = _place(bd.Cylinder(32.0, 3250.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)), pos=(-415.0, -220.0, 180.0))
     parts.append(PartSpec("Naval_Fiber_Optic_Mast_Trunk", fiber_trunk, "photonic_bus", mesh_tol=3.0))
@@ -1722,14 +1792,49 @@ def export_glb_and_stl(parts: Sequence[PartSpec], name: str, out_dir: Path) -> T
     glb_bytes = trimesh.exchange.gltf.export_glb(scene)
     glb_path.write_bytes(glb_bytes)
 
-    # Export manifold boolean-fused binary STL (eliminates coplanar face T-junctions)
+    # Export manifold binary STL via connected-cluster OCCT Boolean fuse (tol=0.2 mm):
+    # fuses touching solids per connected component to remove T-junctions while avoiding multi-component OCCT crashes.
     all_solids: List[bd.Shape] = []
     for ps in parts:
         all_solids.extend(ps.shape.solids() or [ps.shape])
+    stl_tol = max(0.12, float(np.median([ps.mesh_tol for ps in parts])))
     try:
-        fused_shape = all_solids[0].fuse(*all_solids[1:]) if len(all_solids) > 1 else all_solids[0]
-        stl_tol = max(0.12, float(np.median([ps.mesh_tol for ps in parts])))
-        stl_mesh = _tessellate_part(PartSpec(f"{name}_STL", fused_shape, parts[0].material, mesh_tol=stl_tol))
+        bbs = [
+            (
+                s.bounding_box().min.X, s.bounding_box().min.Y, s.bounding_box().min.Z,
+                s.bounding_box().max.X, s.bounding_box().max.Y, s.bounding_box().max.Z,
+            )
+            for s in all_solids
+        ]
+        n_sol = len(all_solids)
+        vis = [False] * n_sol
+        cluster_meshes: List[trimesh.Trimesh] = []
+        for idx in range(n_sol):
+            if vis[idx]:
+                continue
+            stack = [idx]
+            vis[idx] = True
+            cl: List[int] = []
+            while stack:
+                u = stack.pop()
+                cl.append(u)
+                b1 = bbs[u]
+                for v in range(n_sol):
+                    if vis[v]:
+                        continue
+                    b2 = bbs[v]
+                    if not (
+                        b1[3] < b2[0] - 0.2 or b2[3] < b1[0] - 0.2
+                        or b1[4] < b2[1] - 0.2 or b2[4] < b1[1] - 0.2
+                        or b1[5] < b2[2] - 0.2 or b2[5] < b1[2] - 0.2
+                    ):
+                        vis[v] = True
+                        stack.append(v)
+            sh_cl = all_solids[cl[0]] if len(cl) == 1 else all_solids[cl[0]].fuse(*[all_solids[k] for k in cl[1:]])
+            cluster_meshes.append(
+                _tessellate_part(PartSpec(f"{name}_STL_c{idx}", sh_cl, parts[0].material, mesh_tol=stl_tol))
+            )
+        stl_mesh = trimesh.util.concatenate(cluster_meshes)
     except Exception:
         stl_mesh = trimesh.util.concatenate(sub_meshes)
     stl_mesh.export(str(stl_path), file_type="stl")

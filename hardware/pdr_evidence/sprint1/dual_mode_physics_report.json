@@ -1,0 +1,195 @@
+{
+  "sprint": "1C_Part1",
+  "no_signaling_max_frob_delta": 2.5849394142282115e-26,
+  "no_signaling_verified": true,
+  "feed_reconciliation": {
+    "topology": "16_subarrays_x_16_elements_RO4350B_Wilkinson",
+    "bom_tx_pas": "16x Qorvo QPA1111 (25 W derated peak/subarray = 400 W total peak, 100 W avg @ 25% duty)",
+    "bom_rx_lnas": "16x Qorvo QPA2609 (NF=1.4 dB, G=28 dB)",
+    "ro4350b_loss_db_per_cm": 0.18,
+    "single_path_len_cm": 14.0,
+    "trace_loss_db": 2.52,
+    "wilkinson_excess_db": 0.6,
+    "transition_loss_db": 0.3,
+    "l_feed_16way_db": 3.42,
+    "g_array_dbi": 27.5049,
+    "tx_eirp_ideal_dbw": 52.3255,
+    "tx_eirp_reconciled_dbw": 48.9055,
+    "tx_eirp_reconciled_mw": 0.0777,
+    "rx_nf_ideal_db": 2.6652,
+    "rx_tsys_ideal_k": 395.7,
+    "rx_nf_reconciled_db": 6.1292,
+    "rx_tsys_reconciled_k": 1049.37,
+    "two_way_corporate_feed_penalty_db": 6.884
+  },
+  "idler_delay_loss_budget": {
+    "mode3_trl": "TRL 3-4 (Experimental cryo microwave cavity / spin-ensemble memory bench)",
+    "mode3_trl_evidence": "Falsifies coax >7.87 m and EOM fiber >0 m; bounds tactical Mode 3 strictly to cryo spin/cavity memory.",
+    "nb_300k": 624.5987,
+    "nb_300k_units": "photons/mode",
+    "nb_300k_formula": "1 / (exp(h*f / (k_B*T)) - 1) @ f=10 GHz, T=300 K",
+    "qcb_crossover_eta_i": 0.25,
+    "qcb_crossover_loss_db": 6.0206,
+    "r_crossover_coax_lmr400_m": 7.87,
+    "r_crossover_smf28_eom_fiber_m": 0.0,
+    "r_crossover_cryo_qmem_km": 1560.28,
+    "qmem_dephasing_factor_100km": 0.935464,
+    "qmem_min_correlation_fidelity_for_qcb": 0.5943,
+    "qmem_max_dwell_assumption": "Cryo Er:YSO / 3D Nb cavity holds T2=10 ms >> 0.667 ms RTT at 100 km (assumes dark shielding).",
+    "range_table": [
+      {
+        "range_m": 10.0,
+        "tau_us": 0.066713,
+        "coax_loss_db": 7.65,
+        "eta_i_coax": 0.17179083871575881,
+        "qcb_adv_coax_db": -1.629,
+        "fiber_loss_db": 9.003,
+        "eta_i_fiber": 0.12581358004269608,
+        "qcb_adv_fiber_db": -2.982,
+        "qmem_loss_db": 1.5,
+        "eta_i_qmem": 0.7079410614939914,
+        "qcb_adv_qmem_db": 4.521
+      },
+      {
+        "range_m": 100.0,
+        "tau_us": 0.667128,
+        "coax_loss_db": 76.5,
+        "eta_i_coax": 2.2387211385683378e-08,
+        "qcb_adv_coax_db": -70.479,
+        "fiber_loss_db": 9.027,
+        "eta_i_fiber": 0.12510515472556585,
+        "qcb_adv_fiber_db": -3.007,
+        "qmem_loss_db": 1.5,
+        "eta_i_qmem": 0.7078985569004912,
+        "qcb_adv_qmem_db": 4.52
+      },
+      {
+        "range_m": 1000.0,
+        "tau_us": 6.671282,
+        "coax_loss_db": 765.0,
+        "eta_i_coax": 1e-12,
+        "qcb_adv_coax_db": -113.979,
+        "fiber_loss_db": 9.272,
+        "eta_i_fiber": 0.11823663019133468,
+        "qcb_adv_fiber_db": -3.252,
+        "qmem_loss_db": 1.503,
+        "eta_i_qmem": 0.7074736512982592,
+        "qcb_adv_qmem_db": 4.518
+      },
+      {
+        "range_m": 10000.0,
+        "tau_us": 66.712819,
+        "coax_loss_db": 7650.0,
+        "eta_i_coax": 1e-12,
+        "qcb_adv_coax_db": -113.979,
+        "fiber_loss_db": 11.725,
+        "eta_i_fiber": 0.06722339407076167,
+        "qcb_adv_fiber_db": -5.704,
+        "qmem_loss_db": 1.529,
+        "eta_i_qmem": 0.70323859742753,
+        "qcb_adv_qmem_db": 4.492
+      },
+      {
+        "range_m": 100000.0,
+        "tau_us": 667.12819,
+        "coax_loss_db": 76500.0,
+        "eta_i_coax": 1e-12,
+        "qcb_adv_coax_db": -113.979,
+        "fiber_loss_db": 36.248,
+        "eta_i_fiber": 0.0002372489831267424,
+        "qcb_adv_fiber_db": -30.227,
+        "qmem_loss_db": 1.79,
+        "eta_i_qmem": 0.6622576608471581,
+        "qcb_adv_qmem_db": 4.231
+      }
+    ],
+    "time_bandwidth_requirements": [
+      {
+        "n_s": 0.001,
+        "pd": 0.9,
+        "pfa": 1e-06,
+        "d_sep": 6.035,
+        "m_classical": 4549693632.446491,
+        "m_qi_qmem_1km": 1607725469.3858612,
+        "t_cl_100mhz_s": 45.49693632446491,
+        "t_qi_100mhz_s": 16.077254693858613,
+        "t_qi_500mhz_s": 3.2154509387717223
+      },
+      {
+        "n_s": 0.0001,
+        "pd": 0.9,
+        "pfa": 1e-06,
+        "d_sep": 6.035,
+        "m_classical": 45496936324.46491,
+        "m_qi_qmem_1km": 16077254693.858608,
+        "t_cl_100mhz_s": 454.9693632446491,
+        "t_qi_100mhz_s": 160.7725469385861,
+        "t_qi_500mhz_s": 32.15450938771722
+      },
+      {
+        "n_s": 1e-05,
+        "pd": 0.9,
+        "pfa": 1e-06,
+        "d_sep": 6.035,
+        "m_classical": 454969363244.6491,
+        "m_qi_qmem_1km": 160772546938.58612,
+        "t_cl_100mhz_s": 4549.693632446491,
+        "t_qi_100mhz_s": 1607.7254693858613,
+        "t_qi_500mhz_s": 321.54509387717223
+      }
+    ]
+  },
+  "rydberg_passive_ew": {
+    "trl": "TRL 5-6 (Lab/brassboard atomic superheterodyne; NOT yet TRL 7+ operational qualified)",
+    "frequency_coverage_ghz": [
+      1.0,
+      40.0
+    ],
+    "rydberg_species": "Cesium-133 (6S_1/2 -> 6P_3/2 -> nD_5/2, n=35..80)",
+    "instantaneous_eit_bw_mhz": 8.0,
+    "step_tuning_time_us": 50.0,
+    "adjacent_channel_rejection_db": 72.0,
+    "isolated_from_1to16_rf_feed": true,
+    "e_min_rms_nv_per_cm_rthz": 1.477,
+    "p_min_dbm_per_hz_aperture": -144.77,
+    "equivalent_rx_nf_db": 29.2,
+    "esm_100km_60dbw_e_inc_rms_mv_per_m": 54.753,
+    "esm_100km_60dbw_snr_1mhz_db": 51.38,
+    "hpm_burnout_threshold_v_m": 1000000.0,
+    "gaas_lna_burnout_v_m": 1200.0,
+    "hpm_burnout_margin_db": 58.42,
+    "capability_limitation_risk": {
+      "risk_id": "RISK-S1-RYDBERG-NF",
+      "severity": "S3-Tracked-Risk",
+      "statement": "Uncooled 29.2 dB equivalent NF prevents detection of ultra-quiet LPI emitters (EIRP < 10 dBW beyond 50 km).",
+      "mitigation": "Reserve Mode 2 for broadband EW/jammer DoA cueing & HPM survival; route stealth search to 1.4 dB QPA2609 cooled LNA chain + optical-cavity Purcell readout roadmap."
+    },
+    "burnout_immunity": "All-dielectric quartz vapor cell with zero semiconductor rectifier junction; self-recovers < 10 us after Stark shift."
+  },
+  "operating_envelope": [
+    {
+      "mode": "Mode 1: Classical 16x16 GaN AESA + LPI/Noise Waveform",
+      "trl": "TRL 7-8",
+      "range_envelope": "0.5 km - 150 km",
+      "rcs_regime": "sigma >= 1e-4 m^2 (with 10 ms CPI)",
+      "primary_role": "Tactical search, STAP clutter cancellation, fire-control track",
+      "limitations": "1:16 RO4350B feed incurs 3.42 dB TX loss and 6.1292 dB RX NF; vulnerable to HPM without limiter."
+    },
+    {
+      "mode": "Mode 2: Broadband Passive Rydberg-Atom EW / ESM Cueing",
+      "trl": "TRL 5-6",
+      "range_envelope": "1 km - 400+ km (R^2 one-way ESM)",
+      "rcs_regime": "Emitter-dependent (passive 1-40 GHz)",
+      "primary_role": "Brassboard/relevant-environment ESM cueing & HPM-immune front-end (requires TRL 7 qualification before deployment)",
+      "limitations": "Sensitivity 1.477 nV_rms/cm/sqrt(Hz) (NF eq 29.2 dB) limits passive range vs cooled LNA on ultra-quiet LPI emitters."
+    },
+    {
+      "mode": "Mode 3: Microwave Quantum Illumination Coincidence (Path A / Path B)",
+      "trl": "TRL 3-4",
+      "range_envelope": "Coax bench <= 7.9 m; Cryo memory <= 1.5-100 km (N_S << 1)",
+      "rcs_regime": "Low-reflectivity eta << 1 in N_B = 625 thermal photons",
+      "primary_role": "+4.5 to +6.0 dB QCB error-exponent gain & entanglement/noise-code DRFM spoofing rejection",
+      "limitations": "Strictly obeys No-Signaling; EO/OE fiber (9 dB loss) cannot sustain QCB crossover; requires cryo spin/cavity memory above 10 m."
+    }
+  ]
+}
