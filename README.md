@@ -36,7 +36,8 @@
 - **Cryo-Free Room-Temperature Diamond-NV Architecture**: Operates at $10.0\text{ GHz}$ (X-band) via 532 nm optically pumped Nitrogen-Vacancy ensembles inside a resonant copper WR-90 cavity and conformal **Diamond-Hull** tangent-ogive radome.
 - **Sub-10 ms Simulated Fire-Control Lock Architecture**: Pairs modeled Quantum Tensor Network State Discrimination (`0.85 ms` FPGA target) with a Photonic Fire-Control Bus (`4.50 ms`), reaching **$6.54 \pm 0.4\text{ ms}$** Monte Carlo system latency (**$464\times$** speedup over $3{,}036\text{ ms}$ classical AESA in Manuscript Table II) and **~6.8 ms** measured in the live Python tracking-loop benchmark ([`tests/benchmark_latency.py`](tests/benchmark_latency.py): `6.54 ms` modeled HW/bus budget + ~`0.2–0.3 ms` Python EKF/MTT step; software simulation timing distinct from physical RF/FPGA hardware latency).
 - **Verified Quantum Circuit Benchmarking**: Achieves Bell–CHSH inequality violation **$S = 2.8510$** (finite-shot `Cirq` 2000-shot sampling around $2\sqrt{2} \approx 2.8284$) and **$F = 1.0000$** 2–10 qubit GHZ multi-node coherence in `Cirq` + `Qiskit` verification runs.
-- **Production Solid B-Rep CAD Suite (7 Assemblies, Embedded Internals)**: 7 parametric `build123d` / OpenCASCADE assemblies (**245 / 245 watertight solids**, `< 0.085%` volume delta) with embedded RFSoC/VPX, skived Cu cold plates, SmCo `0.2544 T` bias yoke, 12-layer RO4350B/FR408HR stackup, `60-bar` Submarine Mast & AEW&C Conformal Array exported to **ISO STEP**, **`.glb`**, **watertight `.stl`**, **`.obj`/`.mtl`**, **HLR `.svg`**, plus an updated zero-CDN interactive 3D viewer ([`cad_output/qemws_cad_viewer.html`](cad_output/qemws_cad_viewer.html) &bull; [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md)).
+- **Production Solid B-Rep CAD Suite (7 Assemblies, `0/0` Collisions)**: 7 parametric `build123d` / OpenCASCADE assemblies (**245 / 245 watertight solids**, `< 0.088%` volume delta, **`0` open shells & `0` interfering pairs** audited across all 7 `.step` files) with embedded VITA 48.2 OpenVPX/RFSoC, skived Cu cold plates, SmCo `0.2544 T` bias yoke, 12-layer RO4350B/FR408HR stackup, `60-bar` **`25.16 mm` half-wave CVD Diamond** Submarine Mast & AEW&C Conformal Array exported to **ISO STEP**, **`.glb`**, **watertight `.stl`**, **`.obj`/`.mtl`**, **HLR `.svg`**, plus an updated zero-CDN interactive 3D viewer ([`cad_output/qemws_cad_viewer.html`](cad_output/qemws_cad_viewer.html) &bull; [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md)).
+- **Real Open-Source EDA, EM & FEA Closure (`kicad-cli`, `openEMS`, `CalculiX`, `ngspice`, `Yosys`)**: DRC-clean 12-layer SOSA/OpenVPX KiCad PCBs (`0` errors, `42` Gerbers/drill per board), `openEMS` 3D FDTD differential feed (`19.16 dB` X-pol, `360°` 2-bit + varactor steering), `ngspice` Rev-B LNA+limiter (`OIP3 +23.47 dBm`, `NF 0.913 dB`, `+40 dBm` clamp `+7.34 dBm`), `CalculiX ccx 2.21` 3D thermal/60-bar/buckling/shock/vib (`Max Tj = 80.85 °C`, `SF = 8.0x`, `lambda_1 = 99.58x`, `f1 = 249.6 Hz`), ITAR-free BEL/GAETEC/UMS alternate BOM, and sub-₹6.2L Phase-0 benchtop HIL plan ([`docs/PHASE0_BENCHTOP_HIL_PLAN.md`](docs/PHASE0_BENCHTOP_HIL_PLAN.md)).
 
 ---
 
@@ -89,7 +90,7 @@ Every assembly is parametrically modeled in millimeters with non-zero wall thick
     <td align="center" width="50%">
       <img src="cad_output/renders/QEMWS_Submarine_Periscope_Mast_iso.png" alt="Submarine 60-Bar Periscope Mast" width="100%" /><br />
       <strong>Submarine 60-Bar Periscope Stealth Mast</strong><br />
-      <sub>Ø360 × 1637 mm Ti-6Al-4V Hull &bull; 10/10 Watertight &bull; 22 mm Diamond Window (SF=5.00)</sub><br />
+      <sub>Ø360 × 1637 mm Ti-6Al-4V Hull &bull; 10/10 Watertight &bull; 25.16 mm Half-Wave Diamond Window (SF=8.00x)</sub><br />
       <a href="cad_output/glb/QEMWS_Submarine_Periscope_Mast.glb">3D .GLB</a> &bull;
       <a href="cad_output/step/QEMWS_Submarine_Periscope_Mast.step">.STEP</a> &bull;
       <a href="cad_output/stl/QEMWS_Submarine_Periscope_Mast.stl">.STL</a> &bull;
@@ -270,7 +271,7 @@ python tests/benchmark_latency.py
 python hardware/07_system_verification/run_full_hardware_audit.py
 ```
 
-See [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md) for the full DRDO/LRDE Preliminary Design Review (PDR) dossier (RTM, FMECA, MIL-HDBK-217F MTBF, live Yosys/VCD/ngspice/scikit-rf/FEM evidence) and [`hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md`](hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md) for full traceability.
+See [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md) for the full DRDO/LRDE PDR-to-CDR Technical Data Package (KiCad 0-DRC OpenVPX, `openEMS` 3D FDTD, `CalculiX` multi-physics FEA, Rev-B OIP3 LNA, ITAR-free alternate BOM, RVTM), [`docs/PHASE0_BENCHTOP_HIL_PLAN.md`](docs/PHASE0_BENCHTOP_HIL_PLAN.md) for the sub-₹8 Lakh benchtop HIL plan, and [`hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md`](hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md) for full traceability.
 
 ---
 
