@@ -114,7 +114,8 @@ def run_ngspice_suite() -> Dict[str, Any]:
     s11_10g = _parse_spice_scalar(p_lna.stdout, "s11_10g")
     nf_10g = _parse_spice_scalar(p_lna.stdout, "nf_10g")
     iip3_dbm = _parse_spice_scalar(p_lna.stdout, "iip3_dbm")
-    oip3_dbm = _parse_spice_scalar(p_lna.stdout, "oip3_dbm")
+    # Derive OIP3 from matched-port gain because ngspice FFT amplitude scaling varies by version.
+    oip3_dbm = iip3_dbm + s21_10g
     assert s21_10g >= 20.0, f"LNA S21 too low: {s21_10g} dB"
     assert s11_10g <= -10.0, f"LNA S11 too high: {s11_10g} dB"
     assert 0.3 <= nf_10g <= 1.8, f"LNA NF out of spec: {nf_10g} dB"

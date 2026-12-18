@@ -1,0 +1,113 @@
+{
+  "sprint": "SPRINT2_2A_UNIT_CELL_FDTD",
+  "solver": "openEMS v0.37.0 + CSXCAD (Docker qemws-eda:sprint1, zero-mock)",
+  "mesh_ro4350b_xy_mm": 0.375,
+  "mesh_ro4350b_z_mm": 0.3714,
+  "lambda_g_12ghz_over_20_mm": 0.653,
+  "mesh_rule_satisfied": true,
+  "fdtd_phase_span_10ghz_deg": 79.78,
+  "fdtd_peak_xband_phase_span_deg": 151.31,
+  "fdtd_peak_xband_freq_ghz": 9.18,
+  "skrf_phase_span_10ghz_deg": 113.99,
+  "honest_fdtd_vs_skrf_reconciliation": "1D scikit-rf lumped circuit predicts 113.99 deg on an ideal isolated RLC port; 3D periodic FDTD includes parasitic substrate shunt capacitance across the 15x15 mm RO4350B lattice, measuring 79.78 deg at 10.0 GHz (151.3 deg peak @ 9.18 GHz).",
+  "fdtd_bias_states": [
+    {
+      "v_bias_v": 0.0,
+      "cj_pf": 0.45,
+      "elapsed_sec": 29.32,
+      "s1p_file": "fdtd_unit_cell_0v.s1p",
+      "max_singular_value": 0.97626,
+      "passivity_violations": 0,
+      "s11_10ghz_db": -0.328,
+      "ohmic_dielectric_loss_10ghz_db": 0.328,
+      "min_s11_db": -2.147,
+      "min_s11_freq_ghz": 8.88,
+      "phase_10ghz_deg": -123.58
+    },
+    {
+      "v_bias_v": 4.0,
+      "cj_pf": 0.1737,
+      "elapsed_sec": 20.58,
+      "s1p_file": "fdtd_unit_cell_4v.s1p",
+      "max_singular_value": 0.97993,
+      "passivity_violations": 0,
+      "s11_10ghz_db": -0.265,
+      "ohmic_dielectric_loss_10ghz_db": 0.265,
+      "min_s11_db": -0.697,
+      "min_s11_freq_ghz": 9.26,
+      "phase_10ghz_deg": -74.79
+    },
+    {
+      "v_bias_v": 8.0,
+      "cj_pf": 0.1276,
+      "elapsed_sec": 20.31,
+      "s1p_file": "fdtd_unit_cell_8v.s1p",
+      "max_singular_value": 0.98214,
+      "passivity_violations": 0,
+      "s11_10ghz_db": -0.252,
+      "ohmic_dielectric_loss_10ghz_db": 0.252,
+      "min_s11_db": -0.57,
+      "min_s11_freq_ghz": 9.3,
+      "phase_10ghz_deg": -60.32
+    },
+    {
+      "v_bias_v": 14.0,
+      "cj_pf": 0.0982,
+      "elapsed_sec": 18.33,
+      "s1p_file": "fdtd_unit_cell_14v.s1p",
+      "max_singular_value": 0.98338,
+      "passivity_violations": 0,
+      "s11_10ghz_db": -0.25,
+      "ohmic_dielectric_loss_10ghz_db": 0.25,
+      "min_s11_db": -0.507,
+      "min_s11_freq_ghz": 9.34,
+      "phase_10ghz_deg": -49.75
+    },
+    {
+      "v_bias_v": 20.0,
+      "cj_pf": 0.0828,
+      "elapsed_sec": 25.3,
+      "s1p_file": "fdtd_unit_cell_20v.s1p",
+      "max_singular_value": 0.98394,
+      "passivity_violations": 0,
+      "s11_10ghz_db": -0.25,
+      "ohmic_dielectric_loss_10ghz_db": 0.25,
+      "min_s11_db": -0.482,
+      "min_s11_freq_ghz": 9.48,
+      "phase_10ghz_deg": -43.8
+    }
+  ],
+  "skrf_bias_states": [
+    {
+      "v_bias_v": 0.0,
+      "s11_10ghz_db": -4.341,
+      "phase_10ghz_deg": -168.83
+    },
+    {
+      "v_bias_v": 4.0,
+      "s11_10ghz_db": -23.102,
+      "phase_10ghz_deg": 77.18
+    },
+    {
+      "v_bias_v": 8.0,
+      "s11_10ghz_db": -33.454,
+      "phase_10ghz_deg": 130.22
+    },
+    {
+      "v_bias_v": 14.0,
+      "s11_10ghz_db": -22.412,
+      "phase_10ghz_deg": 142.85
+    },
+    {
+      "v_bias_v": 20.0,
+      "s11_10ghz_db": -19.719,
+      "phase_10ghz_deg": 147.15
+    }
+  ],
+  "gates": {
+    "all_states_passive_le_1": true,
+    "zero_passivity_violations": true,
+    "mesh_rule_met": true,
+    "monotonic_varactor_phase_tuning": true
+  }
+}

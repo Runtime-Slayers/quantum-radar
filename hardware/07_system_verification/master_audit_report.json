@@ -18,7 +18,7 @@
     ],
     "pod_mass_kg": 72.0,
     "max_junction_temp_p55c": 81.165,
-    "fpga_pipeline_ms": 0.0165,
+    "fpga_pipeline_ms": 0.016524,
     "total_modeled_lock_ms": 6.543564,
     "submarine_60bar_window_clamped_sf": 5.362880886426591,
     "pdr_and_cad_inventory": {
@@ -26,9 +26,24 @@
       "cad_solids_watertight": "245/245",
       "cad_step_collisions": 0,
       "pdr_artifacts_verified": 44,
-      "nim_audit_records": 12,
+      "nim_audit_records": 18,
       "yosys_total_cells": 235104
     }
+  },
+  "sprint2_fdtd_rfsoc_closure": {
+    "sprint2_artifacts_verified": 18,
+    "fdtd_unit_cell_phase_span_10ghz_deg": 79.78,
+    "fdtd_subarray_sv_max": 0.93876,
+    "xczu49dr_lut_pct": 25.24,
+    "xczu49dr_dsp_pct": 24.2,
+    "sprint2_workers_logged": [
+      "worker_1_rf_em_physicist",
+      "worker_1_silicon_physics_logician",
+      "worker_2_eda_rtl_cad_methodist",
+      "worker_2_fpga_asic_architect",
+      "worker_3_integration_redteam"
+    ],
+    "pdr_sprint2_verdict": "PASS"
   },
   "status": "ALL_STAGES_VERIFIED"
 }

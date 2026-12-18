@@ -222,21 +222,83 @@ def verify_cross_stage_consistency() -> Dict[str, Any]:
     }
 
 
+def verify_sprint2_evidence() -> Dict[str, Any]:
+    """Verify all Sprint 2 openEMS 3D FDTD, XCZU49DR RFSoC closure, RVTM, and Hostile PDR PASS artifacts."""
+    s2_em = PDR_DIR / "sprint2" / "em"
+    s2_rtl = PDR_DIR / "sprint2" / "rtl"
+    s2_root = PDR_DIR / "sprint2"
+
+    required_s2 = [
+        s2_em / "fdtd_unit_cell_0v.s1p",
+        s2_em / "fdtd_unit_cell_4v.s1p",
+        s2_em / "fdtd_unit_cell_8v.s1p",
+        s2_em / "fdtd_unit_cell_14v.s1p",
+        s2_em / "fdtd_unit_cell_20v.s1p",
+        s2_em / "fdtd_vs_skrf_comparison.json",
+        s2_em / "fdtd_unit_cell_s11_phase.png",
+        s2_em / "fdtd_subarray_3x3.s9p",
+        s2_em / "fdtd_subarray_coupling_report.json",
+        s2_em / "fdtd_subarray_coupling_arc.png",
+        s2_em / "fdtd_radome_window_report.json",
+        s2_em / "fdtd_radome_window_loss.png",
+        s2_rtl / "rfsoc_xczu49dr_closure.json",
+        s2_rtl / "rfsoc_top_stress.vcd",
+        s2_rtl / "rfsoc_top_waveforms.png",
+        s2_rtl / "rfsoc_top_wrapper_n16.json.gz",
+        s2_root / "sprint2_rvtm.json",
+        s2_root / "DRDO_HOSTILE_PDR_AUDIT_SPRINT2.md",
+    ]
+    for fp in required_s2:
+        assert fp.exists() and fp.stat().st_size > 100, f"Missing or empty Sprint 2 artifact: {fp}"
+
+    uc = json.loads((s2_em / "fdtd_vs_skrf_comparison.json").read_text(encoding="utf-8"))
+    sub = json.loads((s2_em / "fdtd_subarray_coupling_report.json").read_text(encoding="utf-8"))
+    rad = json.loads((s2_em / "fdtd_radome_window_report.json").read_text(encoding="utf-8"))
+    rfsoc = json.loads((s2_rtl / "rfsoc_xczu49dr_closure.json").read_text(encoding="utf-8"))
+    pdr_s2 = (s2_root / "DRDO_HOSTILE_PDR_AUDIT_SPRINT2.md").read_text(encoding="utf-8")
+
+    assert uc["mesh_rule_satisfied"] is True
+    assert all(sub["gates"].values())
+    assert all(rad["gates"].values())
+    assert all(rfsoc["gates"].values())
+    assert "VERDICT: PASS" in pdr_s2
+
+    audit_lines = [
+        json.loads(ln)
+        for ln in (REPO_ROOT / ".qemws_swarm_state" / "nim_api_audit.jsonl").read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+    s2_workers = {e.get("worker_id", "") for e in audit_lines if str(e.get("stage", "")).startswith("SPRINT2_")}
+    assert len(s2_workers) >= 3, f"Expected >= 3 Sprint 2 NIM/HF workers logged; found {sorted(s2_workers)}"
+
+    return {
+        "sprint2_artifacts_verified": len(required_s2),
+        "fdtd_unit_cell_phase_span_10ghz_deg": uc["fdtd_phase_span_10ghz_deg"],
+        "fdtd_subarray_sv_max": sub["passivity_max_singular_value"],
+        "xczu49dr_lut_pct": rfsoc["xczu49dr_256ch_utilization"]["lut_pct"],
+        "xczu49dr_dsp_pct": rfsoc["xczu49dr_256ch_utilization"]["dsp48e2_pct"],
+        "sprint2_workers_logged": sorted(s2_workers),
+        "pdr_sprint2_verdict": "PASS",
+    }
+
+
 def main() -> int:
     py = sys.executable
     _run([py, "-m", "pytest", "-q", "hardware/00_physics_budget/test_link_budget.py"], "S0_PHYSICS_BUDGET")
     _run([py, "hardware/01_silicon_asic/verify_silicon.py"], "S1_SILICON_ASIC_MMIC")
-    _run([py, "-m", "pytest", "-q", "hardware/02_fpga_rfsoc/sim/test_dsp_pipeline.py"], "S2_FPGA_RFSOC_DSP")
-    _run([py, "-m", "pytest", "-q", "hardware/03_metamaterial_em/test_em_specs.py"], "S3_METAMATERIAL_EM")
+    _run([py, "-m", "pytest", "-q", "hardware/02_fpga_rfsoc/sim/test_dsp_pipeline.py", "hardware/02_fpga_rfsoc/test_sprint2_rfsoc_closure.py"], "S2_FPGA_RFSOC_DSP")
+    _run([py, "-m", "pytest", "-q", "hardware/03_metamaterial_em/test_em_specs.py", "hardware/03_metamaterial_em/test_sprint2_openems.py"], "S3_METAMATERIAL_EM")
     _run([py, "-m", "pytest", "-q", "hardware/04_pcb_electronics/test_power_bom.py"], "S4_PCB_POWER_BOM")
     _run([py, "-m", "pytest", "-q", "hardware/05_internal_cad_thermal/test_cad_thermal.py"], "S5_INTERNAL_CAD_THERMAL")
     _run([py, "hardware/06_platform_integration/validate_platform_icds.py"], "S6_MULTI_DOMAIN_PLATFORMS")
 
     consistency = verify_cross_stage_consistency()
+    sprint2_meta = verify_sprint2_evidence()
     audit_report = {
         "stage": "S7_SYSTEM_HIL_VERIFICATION",
         "stages_passed": ["S0", "S1", "S2", "S3", "S4", "S5", "S6"],
         "cross_stage_consistency": consistency,
+        "sprint2_fdtd_rfsoc_closure": sprint2_meta,
         "status": "ALL_STAGES_VERIFIED",
     }
     out_path = STAGE_DIR / "master_audit_report.json"
