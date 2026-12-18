@@ -91,7 +91,7 @@ def test_sprint1_pdr_artifacts_present_and_consistent() -> None:
 
     ew_metrics = json.loads((ev_dir / "clutter_stap_cfar_metrics.json").read_text(encoding="utf-8"))
     assert ew_metrics["cfar_metrics"]["target_detected_os_cfar"] is True
-    p_s0_cl = ew_metrics["roc_summary_at_pfa_1e_5"]["Clean_Stealth_S0_SNR10dB_Classical"]
-    p_s0_qm = ew_metrics["roc_summary_at_pfa_1e_5"]["Clean_Stealth_S0_SNR10dB_QuantumRydberg"]
-    assert 0.20 <= p_s0_cl < p_s0_qm < 1.0
+    p_s0_cl = ew_metrics["roc_summary_at_pfa_1e_6"]["Clean_Stealth_S0_SNR10dB_Classical"]
+    p_s0_qm = ew_metrics["roc_summary_at_pfa_1e_6"]["Clean_Stealth_S0_SNR10dB_QuantumRydberg"]
+    assert 0.05 <= p_s0_cl < p_s0_qm < 1.0
     assert ew_metrics["drfm_anti_spoofing"][0]["quantum_noise_drfm_reject_rate"] >= 0.80

@@ -52,7 +52,7 @@
       "requirement": "Execute raw complex baseband IQ Monte Carlo for Swerling 0-4 targets, K sea clutter, >= 30 dB STAP notch, 2D OS-CFAR, DRFM anti-spoofing, and IMM-EKF tracking.",
       "verification_method": "Monte Carlo Simulation (200k H0 + 1200 ROC + 500 DRFM) + pytest",
       "artifact": "hardware/00_physics_budget/ew_clutter_simulator.py, hardware/00_physics_budget/test_sprint1_physics_ew.py, hardware/pdr_evidence/sprint1/clutter_stap_cfar_metrics.json, hardware/pdr_evidence/sprint1/drfm_anti_spoof_results.csv",
-      "measured_result": "S0 Clear SNR=10 dB Pd=0.2258 (Classical) vs 0.9125 (QEMWS) @ Pfa=1e-5; STAP notch=-40.964 dB (passband -0.345 dB); OS-CFAR True/0FA; DRFM reject 1.0/1.0/0.85 @ 10/20/30 dB; IMM-EKF RMSE=4.194 m vs 616.535 m classical RGPO",
+      "measured_result": "S0 Clear SNR=10 dB Pd=0.145 (Classical) vs 0.8717 (QEMWS) @ Pfa=1e-6; STAP notch=-40.964 dB (passband -0.345 dB); OS-CFAR True/0FA; DRFM RGPO/VGPO reject 1.0/1.0/0.844 @ 10/20/30 dB; IMM-EKF RMSE=4.194 m vs 616.535 m classical RGPO",
       "status": "PASS"
     }
   ]

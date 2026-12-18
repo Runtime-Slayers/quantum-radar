@@ -76,7 +76,7 @@
       "jammer_to_signal_db": 30.0,
       "trials": 500,
       "classical_lfm_spoof_accept_rate": 1.0,
-      "quantum_noise_drfm_reject_rate": 0.85,
+      "quantum_noise_drfm_reject_rate": 0.844,
       "quantum_true_target_preserve_rate": 1.0
     }
   ],
@@ -90,14 +90,28 @@
     "imm_ekf_range_rmse_m": 4.194,
     "classical_rgpo_pulloff_rmse_m": 616.535
   },
-  "roc_summary_at_pfa_1e_5": {
-    "Clean_Stealth_S0_SNR10dB_Classical": 0.2258,
-    "Clean_Stealth_S0_SNR10dB_QuantumRydberg": 0.9125,
-    "SeaState5_S1_Barrage_JS10dB_Classical": 0.0442,
-    "SeaState5_S1_Barrage_JS10dB_QuantumRydberg": 0.75,
+  "roc_summary_at_pfa_1e_6": {
+    "Clean_Stealth_S0_SNR10dB_Classical": 0.145,
+    "Clean_Stealth_S0_SNR10dB_QuantumRydberg": 0.8717,
+    "SeaState3_S1_Clear_Nu2p5_Classical": 0.425,
+    "SeaState3_S1_Clear_Nu2p5_QuantumRydberg": 0.7133,
+    "SeaState5_S1_Barrage_JS10dB_Classical": 0.0317,
+    "SeaState5_S1_Barrage_JS10dB_QuantumRydberg": 0.7042,
     "SeaState5_S1_Barrage_JS20dB_Classical": 0.0,
-    "SeaState5_S1_Barrage_JS20dB_QuantumRydberg": 0.7442,
+    "SeaState5_S1_Barrage_JS20dB_QuantumRydberg": 0.7017,
     "SeaState5_S1_Barrage_JS30dB_Classical": 0.0,
-    "SeaState5_S1_Barrage_JS30dB_QuantumRydberg": 0.6833
+    "SeaState5_S1_Barrage_JS30dB_QuantumRydberg": 0.6875
+  },
+  "roc_summary_at_pfa_1e_5": {
+    "Clean_Stealth_S0_SNR10dB_Classical": 0.2633,
+    "Clean_Stealth_S0_SNR10dB_QuantumRydberg": 0.9392,
+    "SeaState3_S1_Clear_Nu2p5_Classical": 0.4917,
+    "SeaState3_S1_Clear_Nu2p5_QuantumRydberg": 0.7508,
+    "SeaState5_S1_Barrage_JS10dB_Classical": 0.0483,
+    "SeaState5_S1_Barrage_JS10dB_QuantumRydberg": 0.7442,
+    "SeaState5_S1_Barrage_JS20dB_Classical": 0.0017,
+    "SeaState5_S1_Barrage_JS20dB_QuantumRydberg": 0.7333,
+    "SeaState5_S1_Barrage_JS30dB_Classical": 0.0,
+    "SeaState5_S1_Barrage_JS30dB_QuantumRydberg": 0.7317
   }
 }

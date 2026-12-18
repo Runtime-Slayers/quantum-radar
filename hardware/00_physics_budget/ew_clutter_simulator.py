@@ -214,11 +214,11 @@ def simulate_drfm_anti_spoofing_and_roc(seed: int = 2026) -> Tuple[Dict[str, Any
     k_chirp = bw_hz / t_p
     lfm_tx = np.exp(1j * math.pi * k_chirp * (t_fast - 0.5 * t_p) ** 2) / math.sqrt(n_samples)
 
-    # 1. Empirical Null Distribution per regime (CFAR-normalized so Pfa is truly fixed at 1e-5..1e-1)
-    n_null = 200_000
+    # 1. Empirical Null Distribution down to P_fa = 10^-6 (2,000,000 complex IQ null draws)
+    n_null = 2_000_000
     null_rx = (rng.standard_normal((n_null // 1000, 1000)) + 1j * rng.standard_normal((n_null // 1000, 1000))) / math.sqrt(2.0)
     null_power = np.abs(null_rx.ravel()) ** 2
-    pfa_targets = np.logspace(-5, -1, 17)
+    pfa_targets = np.logspace(-6, -1, 21)
     thresholds = np.quantile(null_power, 1.0 - pfa_targets)
 
     # 2. Signal + Barrage Noise + Sea Clutter Monte Carlo (1,200 IQ trials per regime)
@@ -242,6 +242,7 @@ def simulate_drfm_anti_spoofing_and_roc(seed: int = 2026) -> Tuple[Dict[str, Any
 
     regimes = [
         ("Clean_Stealth_S0_SNR10dB", 10.0, 0.0, 0.35, 0),
+        ("SeaState3_S1_Clear_Nu2p5", 13.0, 0.0, 2.50, 1),
         ("SeaState5_S1_Barrage_JS10dB", 13.0, 10.0, 0.35, 1),
         ("SeaState5_S1_Barrage_JS20dB", 13.0, 20.0, 0.35, 1),
         ("SeaState5_S1_Barrage_JS30dB", 13.0, 30.0, 0.35, 1),
@@ -299,6 +300,7 @@ def simulate_drfm_anti_spoofing_and_roc(seed: int = 2026) -> Tuple[Dict[str, Any
         for it in range(n_spoof_trials):
             true_bin = 80
             rgpo_bin = min(200, true_bin + 8 + int(0.08 * (it % 35) ** 2))
+            vgpo_doppler = np.exp(1j * 2.0 * math.pi * 0.14 * ((it % 25) / 25.0) * np.arange(n_pulses))[:, None]
             q_wave = (rng.standard_normal((n_pulses, n_samples)) + 1j * rng.standard_normal((n_pulses, n_samples))) / math.sqrt(2.0 * n_samples)
             prior_q_wave = np.roll(q_wave, shift=1, axis=0)  # DRFM can only replay pulse m-1!
             noise_buf = (rng.standard_normal((n_pulses, n_samples)) + 1j * rng.standard_normal((n_pulses, n_samples))) / math.sqrt(2.0 * n_samples)
@@ -306,25 +308,25 @@ def simulate_drfm_anti_spoofing_and_roc(seed: int = 2026) -> Tuple[Dict[str, Any
             sig_amp = 4.0  # True target amplitude after CPI compression -> SNR >> 12 dB
             drfm_amp = sig_amp * (10.0 ** (js_db / 20.0))
 
-            # Classical LFM matched-filter range profile at rgpo_bin vs noise floor
+            # Classical LFM matched-filter range profile at RGPO/VGPO decoy vs noise floor
             lfm_spoof_rx = noise_buf.copy()
-            lfm_spoof_rx += drfm_amp * np.broadcast_to(np.roll(lfm_tx, rgpo_bin - true_bin), (n_pulses, n_samples))
-            mf_lfm_spoof = abs(np.sum(np.conj(np.roll(lfm_tx, rgpo_bin - true_bin)) * np.mean(lfm_spoof_rx, axis=0))) ** 2
+            lfm_decoy = np.broadcast_to(np.roll(lfm_tx, rgpo_bin - true_bin), (n_pulses, n_samples)) * vgpo_doppler
+            lfm_spoof_rx += drfm_amp * lfm_decoy
+            mf_lfm_spoof = abs(np.sum(np.conj(lfm_decoy) * lfm_spoof_rx) / n_pulses) ** 2
             if mf_lfm_spoof > 0.25:
                 cl_false_accept += 1
 
             # QEMWS pulse-by-pulse quantum/random-noise 2D CPI matched filter across 32x256 = 8,192 chips (-39 dB cross-isolation)
             rx_qm = noise_buf.copy()
             rx_qm += sig_amp * q_wave
-            rx_qm += drfm_amp * np.roll(prior_q_wave, shift=(rgpo_bin - true_bin), axis=1)
+            drfm_sig = drfm_amp * np.roll(prior_q_wave, shift=(rgpo_bin - true_bin), axis=1) * vgpo_doppler
+            rx_qm += drfm_sig
 
-            # Correlate rx_qm with current pulse reference at true_bin and at shifted spoof hypothesis
+            # Correlate rx_qm with current pulse reference at true_bin and at shifted RGPO/VGPO spoof hypothesis
             corr_true = abs(np.sum(np.conj(q_wave) * rx_qm) / math.sqrt(n_pulses)) ** 2
-            spoof_ref = np.roll(q_wave, shift=(rgpo_bin - true_bin), axis=1)
+            spoof_ref = np.roll(q_wave, shift=(rgpo_bin - true_bin), axis=1) * vgpo_doppler
             corr_spoof = abs(np.sum(np.conj(spoof_ref) * rx_qm) / math.sqrt(n_pulses)) ** 2
-            # Expected noise power of sum(conj(ref)*rx)/sqrt(N_p) = 1.0 + jam^2/N_samples_eff -> calibrate by empirical reference floor
-            # Normalized chip correlation fraction (energy-independent shape auth + chip SNR):
-            rx_spoof_only = drfm_amp * np.roll(prior_q_wave, shift=(rgpo_bin - true_bin), axis=1) + noise_buf
+            rx_spoof_only = drfm_sig + noise_buf
             auth_spoof = abs(np.sum(np.conj(spoof_ref) * rx_spoof_only)) ** 2 / (
                 float(np.sum(np.abs(spoof_ref) ** 2) * np.sum(np.abs(rx_spoof_only) ** 2))
             )
@@ -507,8 +509,13 @@ def generate_ew_simulation_outputs(out_dir: Path | None = None) -> Dict[str, Any
             "imm_ekf_range_rmse_m": imm_metrics["imm_ekf_range_rmse_m"],
             "classical_rgpo_pulloff_rmse_m": imm_metrics["classical_rgpo_pulloff_rmse_m"],
         },
-        "roc_summary_at_pfa_1e_5": {
+        "roc_summary_at_pfa_1e_6": {
             k: round(float(v[0]), 4)
+            for k, v in roc_data.items()
+            if k != "pfa"
+        },
+        "roc_summary_at_pfa_1e_5": {
+            k: round(float(v[4]), 4)
             for k, v in roc_data.items()
             if k != "pfa"
         },
@@ -520,13 +527,14 @@ def generate_ew_simulation_outputs(out_dir: Path | None = None) -> Dict[str, Any
     pfa = np.array(roc_data["pfa"])
     for key, lbl, col, ls in (
         ("Clean_Stealth_S0_SNR10dB_Classical", "Classical LFM (Clear Swerling-0 SNR=10dB)", "#64748b", "--"),
+        ("SeaState3_S1_Clear_Nu2p5_Classical", "Classical LFM (SS3 K-Clutter nu=2.5)", "#f59e0b", ":"),
         ("SeaState5_S1_Barrage_JS20dB_Classical", "Classical LFM (SS5 S1 + J/S=20 dB)", "#ef4444", ":"),
         ("SeaState5_S1_Barrage_JS30dB_Classical", "Classical LFM (SS5 S1 + J/S=30 dB)", "#991b1b", "-."),
         ("SeaState5_S1_Barrage_JS20dB_QuantumRydberg", "QEMWS Noise/QI + Rydberg (S1 J/S=20 dB)", "#0284c7", "-"),
         ("SeaState5_S1_Barrage_JS30dB_QuantumRydberg", "QEMWS Noise/QI + Rydberg (S1 J/S=30 dB)", "#0f172a", "-"),
     ):
         ax1.semilogx(pfa, roc_data[key], lw=2.1, ls=ls, color=col, label=lbl)
-    ax1.set_xlabel("Empirical False-Alarm Probability $P_{fa}$ (200k IQ null draws)")
+    ax1.set_xlabel("Empirical False-Alarm Probability $P_{fa}$ (2,000,000 IQ null draws)")
     ax1.set_ylabel("Detection Probability $P_d$")
     ax1.set_title("Raw Baseband IQ ROC under Sea State 5 + Barrage Jamming")
     ax1.set_ylim(-0.02, 1.04)
