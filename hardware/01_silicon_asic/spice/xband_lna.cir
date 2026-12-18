@@ -89,7 +89,8 @@ let p_in_dbm = -50.0
 let v_fund = 0.5 * (v_fund1 + v_fund2)
 let v_im3 = max(v_im3_lo, v_im3_hi)
 let imd3_dbc = 20*log10(v_fund / (v_im3 + 1e-18))
-let p_fund_dbm = 10*log10((v_fund * v_fund) / (2 * 50) * 1000)
+* ngspice FFT bins contain half the sinusoid peak amplitude.
+let p_fund_dbm = 10*log10((4 * v_fund * v_fund) / (2 * 50) * 1000)
 let iip3_dbm = p_in_dbm + 0.5 * imd3_dbc
 let oip3_dbm = p_fund_dbm + 0.5 * imd3_dbc
 print v_fund v_im3 imd3_dbc p_fund_dbm iip3_dbm oip3_dbm
