@@ -68,7 +68,7 @@ jobs:
       - name: Install open-source EDA, HDL, SPICE & Python hardware toolchains
         run: |
           sudo apt-get update
-          sudo apt-get install -y verilator yosys iverilog ngspice libgl1
+          sudo apt-get install -y verilator yosys iverilog ngspice libgl1 libglu1-mesa
           python -m pip install --upgrade pip
           pip install -e ".[cad,dev]"
           pip install scikit-rf skidl qutip gmsh networkx cocotb pyvista numba openai
