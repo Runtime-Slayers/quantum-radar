@@ -1,0 +1,35 @@
+* QEMWS 28V MIL-STD-704F -> Vicor Input Pi-Filter (MIL-STD-461G CE102)
+.title QEMWS 28V Input Filter Attenuation (10 kHz - 100 MHz)
+
+* 50 uH LISN per MIL-STD-461G
+Vsrc   n_src  0    AC 1.0
+Rlisn  n_src  n_in 50m
+Llisn  n_in   n_f1 50u
+Clisn  n_f1   0    0.25u
+
+* Dual-Stage Pi Input EMI Filter with realistic ESR, ESL & choke bypass capacitance
+C1     n_f1   n_c1a 4.7u
+R_c1   n_c1a  n_c1b 35m
+L_c1   n_c1b  0     1.2n
+R_l1p  n_f1   n_f2  20m
+L_dm1  n_f2   n_f2r 12u
+Cp_l1  n_f1   n_f2r 45p
+C2     n_f2r  n_c2a 22u
+R_c2   n_c2a  n_c2b 45m
+L_c2   n_c2b  0     1.2n
+R_l2p  n_f2r  n_f3a 15m
+L_dm2  n_f3a  n_f3  4.7u
+Cp_l2  n_f2r  n_f3  45p
+C3     n_f3   n_c3a 100u
+R_c3   n_c3a  n_c3b 25m
+L_c3   n_c3b  0     1.5n
+Rload  n_f3   0     1.12
+
+.control
+set wr_vecnames
+set wr_singlescale
+ac dec 60 10k 100Meg
+wrdata pdn_ce102_ac.txt vdb(n_in) vdb(n_f3)
+quit
+.endc
+.end

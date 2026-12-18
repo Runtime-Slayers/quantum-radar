@@ -1,0 +1,49 @@
+* QEMWS XCZU49DR 0.85V VCCINT Power Delivery Network (10 kHz - 500 MHz)
+.title QEMWS 0.85V Core PDN Target Impedance & 15A Load Step
+
+* VRM Equivalent Small-Signal Output Model (16-phase interleaved LTM4644, f_sw=1 MHz, f_bw=120 kHz)
+Lvrm  v_vrm 0    3.2n
+Rvrm  v_vrm v_plane 0.45m
+
+* 8x 470uF Conductive Polymer Bulk (Al-Poly, ESR=5m, ESL=1.2n per part -> /8)
+R_blk v_plane n_blk 0.625m
+L_blk n_blk n_blk2 0.15n
+C_blk n_blk2 0     3760u
+
+* 16x 47uF X7R 0805 MLCC (ESR=2m, ESL=0.45n -> /16)
+R_mlc1 v_plane n_m1 0.125m
+L_mlc1 n_m1 n_m1b   0.028n
+C_mlc1 n_m1b 0      752u
+
+* 32x 4.7uF X7R 0603 MLCC (ESR=3m, ESL=0.35n -> /32)
+R_mlc2 v_plane n_m2 0.094m
+L_mlc2 n_m2 n_m2b   0.011n
+C_mlc2 n_m2b 0      150.4u
+
+* 48x 0.47uF Low-ESL 0306 Reverse-Geometry (ESR=5m, ESL=0.14n -> /48)
+R_mlc3 v_plane n_m3 0.104m
+L_mlc3 n_m3 n_m3b   0.0029n
+C_mlc3 n_m3b 0      22.56u
+
+* 12-Layer Buried Capacitance Power-Ground Plane Pair (2.0 mil FR408HR, C=65 nF, L_spread=1.5 pH)
+C_pln  v_plane 0    65n
+
+* XCZU49DR BGA Package + On-Die Decoupling (C_die=140 uF effective w/ 45 uOhm on-die R, L_pkg=0.45 pH)
+L_pkg  v_plane v_die 0.00045n
+R_pkg  v_die   n_die 0.18m
+C_die  n_die   0     140u
+R_leak v_die   0     0.017
+
+* 1 A AC / 15 A load current sink step at BGA die node (v_die -> 0 for negative droop)
+Iac    v_die 0 DC 0 AC 1.0 PULSE(0 15.0 2u 50n 50n 20u 100u)
+
+.control
+set wr_vecnames
+set wr_singlescale
+ac dec 80 10k 500Meg
+wrdata pdn_core_ac.txt vdb(v_die) vm(v_die) vp(v_die)
+tran 5n 40u
+wrdata pdn_core_tran.txt v(v_die)
+quit
+.endc
+.end
