@@ -20,7 +20,14 @@
     "max_junction_temp_p55c": 81.165,
     "fpga_pipeline_ms": 0.0165,
     "total_modeled_lock_ms": 6.543564,
-    "submarine_60bar_window_clamped_sf": 5.362880886426591
+    "submarine_60bar_window_clamped_sf": 5.362880886426591,
+    "pdr_and_cad_inventory": {
+      "cad_models_verified": 7,
+      "cad_solids_watertight": "245/245",
+      "pdr_artifacts_verified": 31,
+      "nim_audit_records": 6,
+      "yosys_total_cells": 235104
+    }
   },
   "status": "ALL_STAGES_VERIFIED"
 }

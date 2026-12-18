@@ -1,0 +1,359 @@
+$date
+	Thu Dec 17 22:50:38 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_qtnsd_correlator $end
+$var wire 1 ! s_axis_tready $end
+$var wire 1 " m_axis_tvalid $end
+$var wire 1 # m_axis_tlast $end
+$var wire 1 $ m_axis_target_det $end
+$var wire 48 % m_axis_sig_power [47:0] $end
+$var wire 48 & m_axis_corr_real [47:0] $end
+$var wire 48 ' m_axis_corr_imag [47:0] $end
+$var parameter 32 ( ACC_W $end
+$var parameter 32 ) DATA_W $end
+$var reg 48 * cfg_corr_thresh_l1 [47:0] $end
+$var reg 16 + cfg_frame_len [15:0] $end
+$var reg 1 , clk $end
+$var reg 1 - m_axis_tready $end
+$var reg 1 . rst_n $end
+$var reg 64 / s_axis_tdata [63:0] $end
+$var reg 1 0 s_axis_tlast $end
+$var reg 1 1 s_axis_tvalid $end
+$scope module dut $end
+$var wire 48 2 cfg_corr_thresh_l1 [47:0] $end
+$var wire 16 3 cfg_frame_len [15:0] $end
+$var wire 1 , clk $end
+$var wire 1 4 frame_done $end
+$var wire 1 - m_axis_tready $end
+$var wire 1 5 pipe_en $end
+$var wire 1 . rst_n $end
+$var wire 64 6 s_axis_tdata [63:0] $end
+$var wire 1 0 s_axis_tlast $end
+$var wire 1 ! s_axis_tready $end
+$var wire 1 1 s_axis_tvalid $end
+$var wire 16 7 sig_q_in [15:0] $end
+$var wire 16 8 sig_i_in [15:0] $end
+$var wire 48 9 next_acc_re [47:0] $end
+$var wire 48 : next_acc_pwr [47:0] $end
+$var wire 48 ; next_acc_im [47:0] $end
+$var wire 16 < idl_q_in [15:0] $end
+$var wire 16 = idl_i_in [15:0] $end
+$var wire 48 > corr_l1_mag [47:0] $end
+$var wire 48 ? abs_re [47:0] $end
+$var wire 48 @ abs_im [47:0] $end
+$var parameter 32 A ACC_W $end
+$var parameter 32 B DATA_W $end
+$var reg 48 C acc_im [47:0] $end
+$var reg 48 D acc_pwr [47:0] $end
+$var reg 48 E acc_re [47:0] $end
+$var reg 48 F m_axis_corr_imag [47:0] $end
+$var reg 48 G m_axis_corr_real [47:0] $end
+$var reg 48 H m_axis_sig_power [47:0] $end
+$var reg 1 $ m_axis_target_det $end
+$var reg 1 # m_axis_tlast $end
+$var reg 1 " m_axis_tvalid $end
+$var reg 32 I p_si_ii [31:0] $end
+$var reg 32 J p_si_iq [31:0] $end
+$var reg 32 K p_si_sq [31:0] $end
+$var reg 32 L p_sq_ii [31:0] $end
+$var reg 32 M p_sq_iq [31:0] $end
+$var reg 32 N p_sq_sq [31:0] $end
+$var reg 16 O sample_cnt [15:0] $end
+$var reg 1 P st1_last $end
+$var reg 1 Q st1_valid $end
+$var reg 33 R st2_im [32:0] $end
+$var reg 1 S st2_last $end
+$var reg 33 T st2_pwr [32:0] $end
+$var reg 33 U st2_re [32:0] $end
+$var reg 1 V st2_valid $end
+$upscope $end
+$scope task send_sample $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b10000 B
+b110000 A
+b10000 )
+b110000 (
+$end
+#0
+$dumpvars
+0V
+b0 U
+b0 T
+0S
+b0 R
+0Q
+0P
+b0 O
+b0 N
+b0 M
+b0 L
+b0 K
+b0 J
+b0 I
+b0 H
+b0 G
+b0 F
+b0 E
+b0 D
+b0 C
+b0 @
+b0 ?
+b0 >
+b0 =
+b0 <
+b0 ;
+b0 :
+b0 9
+b0 8
+b0 7
+b0 6
+15
+04
+b100 3
+b11110100001001000000 2
+01
+00
+b0 /
+0.
+1-
+0,
+b100 +
+b11110100001001000000 *
+b0 '
+b0 &
+b0 %
+0$
+0#
+0"
+1!
+$end
+#5000
+1,
+#10000
+0,
+#15000
+1,
+#20000
+0,
+#25000
+1.
+1,
+#30000
+b1111101000 8
+b111110100 7
+b1111101000 =
+b111110100 <
+11
+b111110100000000111110100000000001111101000000001111101000 /
+b111110100000000111110100000000001111101000000001111101000 6
+0,
+#35000
+b111101000010010000 N
+b11110100001001000000 K
+b1111010000100100000 J
+b1111010000100100000 L
+b111101000010010000 M
+b11110100001001000000 I
+1Q
+1,
+#40000
+0,
+#45000
+b100110001001011010000 >
+b100110001001011010000 ?
+b100110001001011010000 :
+b100110001001011010000 9
+b100110001001011010000 T
+b100110001001011010000 U
+1V
+1,
+#50000
+0,
+#55000
+b1001100010010110100000 >
+b1001100010010110100000 ?
+b1 O
+b1001100010010110100000 :
+b100110001001011010000 D
+b1001100010010110100000 9
+b100110001001011010000 E
+1,
+#60000
+10
+0,
+#65000
+b1110010011100001110000 >
+b1110010011100001110000 ?
+b10 O
+b1110010011100001110000 :
+b1001100010010110100000 D
+b1110010011100001110000 9
+b1001100010010110100000 E
+1P
+1,
+#70000
+00
+01
+0,
+#75000
+14
+b10011000100101101000000 >
+b10011000100101101000000 ?
+0P
+0Q
+1S
+b11 O
+b10011000100101101000000 :
+b1110010011100001110000 D
+b10011000100101101000000 9
+b1110010011100001110000 E
+1,
+#80000
+0,
+#85000
+b100110001001011010000 >
+b100110001001011010000 ?
+04
+b0 O
+b100110001001011010000 :
+b0 D
+b100110001001011010000 9
+b0 E
+1#
+1"
+1$
+b10011000100101101000000 %
+b10011000100101101000000 H
+b10011000100101101000000 &
+b10011000100101101000000 G
+0S
+0V
+1,
+#90000
+0,
+#95000
+0#
+0"
+1,
+#100000
+b1100100 8
+b0 7
+b1100100 =
+b0 <
+11
+b110010000000000000000000000000001100100 /
+b110010000000000000000000000000001100100 6
+0,
+#105000
+b0 N
+b10011100010000 K
+b0 J
+b0 L
+b0 M
+b10011100010000 I
+1Q
+1,
+#110000
+b1111111110011100 =
+b111111111001110000000000000000000000000001100100 /
+b111111111001110000000000000000000000000001100100 6
+0,
+#115000
+b10011100010000 >
+b10011100010000 ?
+b10011100010000 :
+b10011100010000 9
+b11111111111111111101100011110000 I
+b10011100010000 T
+b10011100010000 U
+1V
+1,
+#120000
+b1100100 =
+b110010000000000000000000000000001100100 /
+b110010000000000000000000000000001100100 6
+0,
+#125000
+b0 >
+b0 ?
+b1 O
+b100111000100000 :
+b10011100010000 D
+b0 9
+b10011100010000 E
+b111111111111111111101100011110000 U
+b10011100010000 I
+1,
+#130000
+b1111111110011100 =
+10
+b111111111001110000000000000000000000000001100100 /
+b111111111001110000000000000000000000000001100100 6
+0,
+#135000
+b10011100010000 >
+b10011100010000 ?
+b11111111111111111101100011110000 I
+1P
+b10011100010000 U
+b10 O
+b111010100110000 :
+b100111000100000 D
+b10011100010000 9
+b0 E
+1,
+#140000
+00
+01
+0,
+#145000
+14
+b0 >
+b0 ?
+b11 O
+b1001110001000000 :
+b111010100110000 D
+b0 9
+b10011100010000 E
+b111111111111111111101100011110000 U
+1S
+0P
+0Q
+1,
+#150000
+0,
+#155000
+04
+b10011100010000 >
+b10011100010000 ?
+0S
+0V
+b0 O
+b10011100010000 :
+b0 D
+b111111111111111111111111111111111101100011110000 9
+b0 E
+1#
+1"
+0$
+b1001110001000000 %
+b1001110001000000 H
+b0 &
+b0 G
+1,
+#160000
+0,
+#165000
+0#
+0"
+1,

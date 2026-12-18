@@ -36,7 +36,7 @@
 - **Cryo-Free Room-Temperature Diamond-NV Architecture**: Operates at $10.0\text{ GHz}$ (X-band) via 532 nm optically pumped Nitrogen-Vacancy ensembles inside a resonant copper WR-90 cavity and conformal **Diamond-Hull** tangent-ogive radome.
 - **Sub-10 ms Simulated Fire-Control Lock Architecture**: Pairs modeled Quantum Tensor Network State Discrimination (`0.85 ms` FPGA target) with a Photonic Fire-Control Bus (`4.50 ms`), reaching **$6.54 \pm 0.4\text{ ms}$** Monte Carlo system latency (**$464\times$** speedup over $3{,}036\text{ ms}$ classical AESA in Manuscript Table II) and **~6.8 ms** measured in the live Python tracking-loop benchmark ([`tests/benchmark_latency.py`](tests/benchmark_latency.py): `6.54 ms` modeled HW/bus budget + ~`0.2–0.3 ms` Python EKF/MTT step; software simulation timing distinct from physical RF/FPGA hardware latency).
 - **Verified Quantum Circuit Benchmarking**: Achieves Bell–CHSH inequality violation **$S = 2.8510$** (finite-shot `Cirq` 2000-shot sampling around $2\sqrt{2} \approx 2.8284$) and **$F = 1.0000$** 2–10 qubit GHZ multi-node coherence in `Cirq` + `Qiskit` verification runs.
-- **Production Solid B-Rep CAD Suite (Zero Primitives)**: 5 parametric `build123d` / OpenCASCADE assemblies (**189 / 189 watertight solids**) exported to **ISO STEP**, **GitHub-native PBR `.glb`**, **watertight `.stl`**, **`.obj`/`.mtl`**, **HLR `.svg` technical drawings**, **Fusion 360** & **Blender 4.x/3.x Z-up** scripts, plus a self-contained WebGL1 + 2D-fallback browser showcase ([`cad_output/qemws_cad_viewer.html`](cad_output/qemws_cad_viewer.html) &bull; [Asset Guide](cad_output/README.md) &bull; [GitHub Pages workflow](.github/workflows/pages.yml)).
+- **Production Solid B-Rep CAD Suite (7 Assemblies, Embedded Internals)**: 7 parametric `build123d` / OpenCASCADE assemblies (**245 / 245 watertight solids**, `< 0.085%` volume delta) with embedded RFSoC/VPX, skived Cu cold plates, SmCo `0.2544 T` bias yoke, 12-layer RO4350B/FR408HR stackup, `60-bar` Submarine Mast & AEW&C Conformal Array exported to **ISO STEP**, **`.glb`**, **watertight `.stl`**, **`.obj`/`.mtl`**, **HLR `.svg`**, plus an updated zero-CDN interactive 3D viewer ([`cad_output/qemws_cad_viewer.html`](cad_output/qemws_cad_viewer.html) &bull; [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md)).
 
 ---
 
@@ -49,7 +49,7 @@ Every assembly is parametrically modeled in millimeters with non-zero wall thick
     <td align="center" width="50%">
       <img src="cad_output/renders/QEMWS_Diamond_Hull_Pod_iso.png" alt="Diamond-Hull Pod" width="100%" /><br />
       <strong>Diamond-Hull Tactical Pod</strong><br />
-      <sub>1830 × 375 × 415 mm &bull; 68/68 Watertight &bull; MIL-STD-1760</sub><br />
+      <sub>1830 × 375 × 415 mm &bull; 79/79 Watertight &bull; MIL-STD-1760</sub><br />
       <a href="cad_output/glb/QEMWS_Diamond_Hull_Pod.glb">3D .GLB</a> &bull;
       <a href="cad_output/step/QEMWS_Diamond_Hull_Pod.step">.STEP</a> &bull;
       <a href="cad_output/stl/QEMWS_Diamond_Hull_Pod.stl">.STL</a> &bull;
@@ -58,7 +58,7 @@ Every assembly is parametrically modeled in millimeters with non-zero wall thick
     <td align="center" width="50%">
       <img src="cad_output/renders/QEMWS_Metamaterial_UnitCell_macro.png" alt="Metamaterial Unit Cell" width="100%" /><br />
       <strong>X-Band 3×3 Metamaterial Unit-Cell Tile</strong><br />
-      <sub>45 × 45 × 10.3 mm (15 mm λ/2 pitch) &bull; 8/8 Watertight</sub><br />
+      <sub>45 × 45 × 10.3 mm (15 mm λ/2 pitch) &bull; 12/12 Watertight</sub><br />
       <a href="cad_output/glb/QEMWS_Metamaterial_UnitCell.glb">3D .GLB</a> &bull;
       <a href="cad_output/step/QEMWS_Metamaterial_UnitCell.step">.STEP</a> &bull;
       <a href="cad_output/stl/QEMWS_Metamaterial_UnitCell.stl">.STL</a> &bull;
@@ -69,7 +69,7 @@ Every assembly is parametrically modeled in millimeters with non-zero wall thick
     <td align="center" width="50%">
       <img src="cad_output/renders/QEMWS_Mobile_8x8_TEL_iso.png" alt="Mobile 8x8 Tactical TEL" width="100%" /><br />
       <strong>Mobile 8×8 Tactical Radar-Launcher (Z-Up)</strong><br />
-      <sub>12.62 m Carrier &bull; 36/36 Watertight &bull; Ø2.8 m Parabolic Dish</sub><br />
+      <sub>12.62 m Carrier &bull; 43/43 Watertight &bull; Ø2.8 m Parabolic Dish</sub><br />
       <a href="cad_output/glb/QEMWS_Mobile_8x8_TEL.glb">3D .GLB</a> &bull;
       <a href="cad_output/step/QEMWS_Mobile_8x8_TEL.step">.STEP</a> &bull;
       <a href="cad_output/stl/QEMWS_Mobile_8x8_TEL.stl">.STL</a> &bull;
@@ -78,11 +78,31 @@ Every assembly is parametrically modeled in millimeters with non-zero wall thick
     <td align="center" width="50%">
       <img src="cad_output/renders/QEMWS_Naval_Mast_Module_iso.png" alt="Naval Stealth Mast" width="100%" /><br />
       <strong>Naval Destroyer Conformal Stealth Mast</strong><br />
-      <sub>5.22 m Tumblehome Tower &bull; 19/19 Watertight &bull; 4× Diamond-Hull Arrays</sub><br />
+      <sub>5.22 m Hollow Tumblehome Tower &bull; 25/25 Watertight &bull; 4× Cold Plates &amp; 440V/VPX</sub><br />
       <a href="cad_output/glb/QEMWS_Naval_Mast_Module.glb">3D .GLB</a> &bull;
       <a href="cad_output/step/QEMWS_Naval_Mast_Module.step">.STEP</a> &bull;
       <a href="cad_output/stl/QEMWS_Naval_Mast_Module.stl">.STL</a> &bull;
       <a href="cad_output/drawings/QEMWS_Naval_Mast_Module_drawing.svg">Ortho .SVG</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="cad_output/renders/QEMWS_Submarine_Periscope_Mast_iso.png" alt="Submarine 60-Bar Periscope Mast" width="100%" /><br />
+      <strong>Submarine 60-Bar Periscope Stealth Mast</strong><br />
+      <sub>Ø360 × 1637 mm Ti-6Al-4V Hull &bull; 10/10 Watertight &bull; 22 mm Diamond Window (SF=5.00)</sub><br />
+      <a href="cad_output/glb/QEMWS_Submarine_Periscope_Mast.glb">3D .GLB</a> &bull;
+      <a href="cad_output/step/QEMWS_Submarine_Periscope_Mast.step">.STEP</a> &bull;
+      <a href="cad_output/stl/QEMWS_Submarine_Periscope_Mast.stl">.STL</a> &bull;
+      <a href="cad_output/drawings/QEMWS_Submarine_Periscope_Mast_drawing.svg">Ortho .SVG</a>
+    </td>
+    <td align="center" width="50%">
+      <img src="cad_output/renders/QEMWS_AEWC_Conformal_Array_iso.png" alt="AEW&C Conformal Fuselage Array" width="100%" /><br />
+      <strong>AEW&amp;C 3-Panel Conformal Fuselage Array</strong><br />
+      <sub>R=2000 mm Curved Fairing &bull; 7/7 Watertight &bull; 24× T/R Bricks &amp; Optical Sync</sub><br />
+      <a href="cad_output/glb/QEMWS_AEWC_Conformal_Array.glb">3D .GLB</a> &bull;
+      <a href="cad_output/step/QEMWS_AEWC_Conformal_Array.step">.STEP</a> &bull;
+      <a href="cad_output/stl/QEMWS_AEWC_Conformal_Array.stl">.STL</a> &bull;
+      <a href="cad_output/drawings/QEMWS_AEWC_Conformal_Array_drawing.svg">Ortho .SVG</a>
     </td>
   </tr>
 </table>
@@ -183,7 +203,7 @@ Headless multi-domain integration renders produced by [`cad_simulations/RUN_CAD_
 | **Multi-Node GHZ Entanglement Scaling** (Fig. 4b) | $F = 1.0000$ across 2–10 qubits | `python -c "from quantum_verification.advanced_quantum_tests import AdvancedQuantumTests; AdvancedQuantumTests(num_shots=2000).test_ghz_entanglement()"` | [`quantum_verification/advanced_quantum_tests.py`](quantum_verification/advanced_quantum_tests.py) |
 | **Table II Fire-Control Latency Budget** (Table II, Fig. 5) | $6.54 \pm 0.4\text{ ms}$ Monte Carlo budget; ~6.8 ms live Python loop ($464\times$ / ~450× vs. AESA) | `python tests/benchmark_latency.py` | [`tests/benchmark_latency.py`](tests/benchmark_latency.py) |
 | **Manuscript Publication Figures** (Fig. 1–6) | 6 PNG + PDF publication plots in `docs/figures/` | `MPLBACKEND=Agg python scripts/generate_publication_figures.py` | [`scripts/generate_publication_figures.py`](scripts/generate_publication_figures.py) |
-| **Parametric B-Rep Solid CAD Suite** | **189 / 189** watertight solids (`< 0.09%` B-Rep vol delta) + interactive HTML viewer | `python cad_models/qemws_brep_cad.py && pytest tests/test_cad_models.py -v` | [`cad_models/qemws_brep_cad.py`](cad_models/qemws_brep_cad.py) |
+| **Parametric B-Rep Solid CAD Suite** | **245 / 245** watertight solids across 7 assemblies (`< 0.085%` B-Rep vol delta) + interactive HTML viewer | `python cad_models/qemws_brep_cad.py && pytest tests/test_cad_models.py -v` | [`cad_models/qemws_brep_cad.py`](cad_models/qemws_brep_cad.py) |
 | **Tactical Platform Integration Scenes** | 5 multi-domain renders (`sim_*.png`) | `MPLBACKEND=Agg python cad_simulations/RUN_CAD_SIMULATIONS.py --save-all cad_output/renders` | [`cad_simulations/RUN_CAD_SIMULATIONS.py`](cad_simulations/RUN_CAD_SIMULATIONS.py) |
 | **68+ Scenarios, Classification & Validation** | `10/10` classification, `7/7` spec validation, full `pytest` suite | `pytest -v && python tests/test_platform_classification.py && python run_demo.py` | [`tests/`](tests/), [`run_demo.py`](run_demo.py) |
 
@@ -223,7 +243,7 @@ python launch.py
 ### 3. Build & Validate Solid B-Rep CAD Assets
 
 ```bash
-# Generate all 5 STEP, GLB, watertight STL, OBJ/MTL, SVG drawings & studio PNGs
+# Generate all 7 STEP, GLB, watertight STL, OBJ/MTL, SVG drawings & studio PNGs
 python cad_models/qemws_brep_cad.py
 
 # Run headless tactical platform integration renders (Ship / Submarine / Aircraft / AWACS / BMD)
@@ -250,7 +270,7 @@ python tests/benchmark_latency.py
 python hardware/07_system_verification/run_full_hardware_audit.py
 ```
 
-See [`hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md`](hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md) for full S0–S7 specifications and traceability.
+See [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md) for the full DRDO/LRDE Preliminary Design Review (PDR) dossier (RTM, FMECA, MIL-HDBK-217F MTBF, live Yosys/VCD/ngspice/scikit-rf/FEM evidence) and [`hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md`](hardware/07_system_verification/HARDWARE_ARCHITECTURE_MASTER.md) for full traceability.
 
 ---
 

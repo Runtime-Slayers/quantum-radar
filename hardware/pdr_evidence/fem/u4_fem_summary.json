@@ -1,0 +1,47 @@
+{
+  "thermal_fem": {
+    "-40C": {
+      "coolant_temp_c": -35.0,
+      "coldplate_max_c": -29.69322127328463,
+      "max_junction_temp_c": -13.835,
+      "all_below_85c": true,
+      "n_tetrahedra": 4367
+    },
+    "25C": {
+      "coolant_temp_c": 30.0,
+      "coldplate_max_c": 35.30677872671532,
+      "max_junction_temp_c": 51.165,
+      "all_below_85c": true,
+      "n_tetrahedra": 4367
+    },
+    "55C": {
+      "coolant_temp_c": 60.0,
+      "coldplate_max_c": 65.30677872671531,
+      "max_junction_temp_c": 81.165,
+      "all_below_85c": true,
+      "n_tetrahedra": 4367
+    }
+  },
+  "structural_modal_fem": {
+    "pod_9g_lug_fem": {
+      "n_tets": 1376,
+      "max_von_mises_mpa": 3.661615546700782,
+      "safety_factor": 240.33107484288038
+    },
+    "submarine_60bar_window_fem": {
+      "n_tets": 3638,
+      "max_von_mises_mpa": 90.04883665386652,
+      "max_deflection_um": 30.093296170722542,
+      "safety_factor": 4.997288323998331
+    },
+    "chassis_modal_fem": {
+      "n_tets": 1587,
+      "modes_hz": [
+        2381.81,
+        2565.71,
+        3280.76,
+        4496.52
+      ]
+    }
+  }
+}

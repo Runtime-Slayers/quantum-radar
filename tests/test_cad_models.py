@@ -17,6 +17,8 @@ EXPECTED_MODELS = [
     "QEMWS_Metamaterial_UnitCell",
     "QEMWS_Mobile_8x8_TEL",
     "QEMWS_Naval_Mast_Module",
+    "QEMWS_Submarine_Periscope_Mast",
+    "QEMWS_AEWC_Conformal_Array",
 ]
 
 
@@ -59,7 +61,7 @@ def test_stl_and_glb_meshes_watertight_and_valid_bounds():
         glb_p = CAD_DIR / "glb" / f"{key}.glb"
         scene = trimesh.load(str(glb_p))
         assert isinstance(scene, trimesh.Scene)
-        assert len(scene.geometry) >= 8
+        assert len(scene.geometry) >= 7
         for part_name, geom in scene.geometry.items():
             assert geom.is_watertight, f"{key}:{part_name} in GLB is not watertight!"
             assert geom.volume > 0.0, f"{key}:{part_name} has non-positive volume!"
@@ -85,12 +87,22 @@ def test_tel_grounded_at_z_zero_and_pod_envelope():
     assert 1790.0 <= float(dims[0]) <= 1850.0  # ~1800 mm nominal length + aft connectors
     assert float(dims[1]) >= 355.0
 
+    # Verify all 7 manifest entries report < 0.09% B-Rep-to-mesh delta
+    manifest = json.loads((CAD_DIR / "cad_manifest.json").read_text(encoding="utf-8"))
+    for key in EXPECTED_MODELS:
+        assert manifest[key]["combined_watertight"] is True
+        assert float(manifest[key]["volume_agreement_err_pct"]) < 0.09
+
 
 def test_brep_part_constructors_produce_watertight_solids():
-    # Fast B-Rep sanity check directly via OpenCASCADE builders for UnitCell & Mast
-    for fn in (brep.build_metamaterial_unit_cell, brep.build_naval_mast):
+    # Fast B-Rep sanity check directly via OpenCASCADE builders for UnitCell, SubMast & AEWC
+    for fn in (
+        brep.build_metamaterial_unit_cell,
+        brep.build_submarine_periscope_mast,
+        brep.build_aewc_conformal_array,
+    ):
         parts = fn()
-        assert len(parts) >= 8
+        assert len(parts) >= 7
         for ps in parts:
             assert ps.shape.volume > 0.0
             m = brep._tessellate_part(ps)

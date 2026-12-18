@@ -101,7 +101,10 @@ cad_output/qemws_antenna_fusion360.json
 !docs/figures/*.pdf
 !cad_output/renders/
 !cad_output/renders/*.png
+!hardware/pdr_evidence/
+!hardware/pdr_evidence/**/*.png
 
-# SKiDL auto-generated scratch ERC/library files
+# SKiDL auto-generated scratch ERC/library files & oversized netlist JSON
 *.erc
 *_sklib.py
+hardware/pdr_evidence/rtl/beamformer_256ch_netlist.json

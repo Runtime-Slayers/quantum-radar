@@ -1,0 +1,163 @@
+=== QEMWS STAGE U2 LIVE YOSYS SYNTHESIS UTILIZATION REPORT ===
+
+--- MODULE: qtnsd_correlator (xilinx_xcup_ultrascale_plus) ---
+=== qtnsd_correlator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1554 wires
+     4629 wire bits
+       42 public wires
+     1041 public wire bits
+       15 ports
+      281 port bits
+     2876 cells
+        1   BUFG
+      109   CARRY4
+        6   DSP48E2
+      601   FDCE
+      133   IBUF
+      698   INV
+      162   LUT1
+      231   LUT2
+       49   LUT3
+       51   LUT4
+        1   LUT5
+      204   LUT6
+      322   MUXF7
+      160   MUXF8
+      148   OBUF
+
+5. Executing JSON backend.
+
+End of script. Logfile hash: 216b2f7603
+Yosys 0.57+268 (git sha1 47ca09a01, x86_64-w64-mingw32-g++ 13.2.1 -O3)
+Time spent: 1% 21x read_verilog (0 sec), 1% 19x opt_expr (0 sec), ...
+
+--- MODULE: beamformer_256ch (xilinx_xcup_ultrascale_plus) ---
+=== beamformer_256ch ===
+
+        +----------Local Count, excluding submodules.
+        | 
+   156633 wires
+   401202 wire bits
+      556 public wires
+    34646 public wire bits
+       10 ports
+    16468 port bits
+   220706 cells
+        1   BUFG
+     4948   CARRY4
+     1024   DSP48E2
+    18259   FDCE
+    16387   IBUF
+    18259   INV
+    17549   LUT2
+     1555   LUT3
+      193   LUT4
+     2402   LUT5
+    75901   LUT6
+    37631   MUXF7
+    17764   MUXF8
+     8752   MUXF9
+       81   OBUF
+
+4. Executing JSON backend.
+
+Warnings: 4 unique messages, 4 total
+End of script. Logfile hash: e04df44777
+Yosys 0.57+268 (git sha1 47ca09a01, x86_64-w64-mingw32-g++ 13.2.1 -O3)
+Time spent: 1% 20x read_verilog (0 sec), 1% 17x opt_expr (0 sec), ...
+
+--- MODULE: polyphase_channelizer (xilinx_xcup_ultrascale_plus) ---
+=== polyphase_channelizer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1253 wires
+     3568 wire bits
+       32 public wires
+      743 public wire bits
+       14 ports
+      324 port bits
+     2405 cells
+        1   BUFG
+       74   CARRY4
+      524   FDCE
+       35   IBUF
+      527   INV
+      157   LUT2
+        6   LUT3
+       20   LUT4
+       10   LUT5
+      524   LUT6
+      238   MUXF7
+      289   OBUF
+
+4. Executing JSON backend.
+
+Warnings: 4 unique messages, 4 total
+End of script. Logfile hash: 159219adbd
+Yosys 0.57+268 (git sha1 47ca09a01, x86_64-w64-mingw32-g++ 13.2.1 -O3)
+Time spent: 1% 23x opt_expr (0 sec), 1% 20x read_verilog (0 sec), ...
+
+--- MODULE: cfar_detector (xilinx_xcup_ultrascale_plus) ---
+=== cfar_detector ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5885 wires
+    13201 wire bits
+       24 public wires
+      530 public wire bits
+       11 ports
+      130 port bits
+     8682 cells
+        1   BUFG
+      120   CARRY4
+        4   DSP48E2
+      473   FDCE
+       56   IBUF
+      477   INV
+      548   LUT1
+      510   LUT2
+     2669   LUT3
+      182   LUT4
+      314   LUT5
+      949   LUT6
+     1601   MUXF7
+      576   MUXF8
+      128   MUXF9
+       74   OBUF
+
+4. Executing JSON backend.
+
+Warnings: 3 unique messages, 3 total
+End of script. Logfile hash: ec4d448b49
+Yosys 0.57+268 (git sha1 47ca09a01, x86_64-w64-mingw32-g++ 13.2.1 -O3)
+Time spent: 1% 29x opt_expr (0 sec), 1% 20x read_verilog (0 sec), ...
+
+--- MODULE: ekf_tracker_if (xilinx_xcup_ultrascale_plus) ---
+=== ekf_tracker_if ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      126 wires
+      566 wire bits
+       14 public wires
+      232 public wire bits
+       14 ports
+      232 port bits
+      435 cells
+        1   BUFG
+      100   FDCE
+      102   IBUF
+      100   INV
+        2   LUT5
+      130   OBUF
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: 0be421b359
+Yosys 0.57+268 (git sha1 47ca09a01, x86_64-w64-mingw32-g++ 13.2.1 -O3)
+Time spent: 1% 20x read_verilog (0 sec), 1% 17x opt_expr (0 sec), ...

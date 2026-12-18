@@ -1,24 +1,26 @@
-ref_des,subsystem,part_description,manufacturer,mpn,package,qty,unit_cost_usd,extended_cost_usd,power_budget_w
-U_RFSOC,RFSoC_DSP,Xilinx Zynq UltraScale+ RFSoC 16x16 ADC/DAC,AMD/Xilinx,XCZU49DR-2FFVF1760I,FFVF1760-BGA,1,11850.00,11850.00,94.0
-U_DDR4,RFSoC_DSP,8Gb DDR4 SDRAM 3200MT/s Industrial,Micron,MT40A512M16LY-062E,FBGA-96,4,14.50,58.00,5.8
-U_CLK,RFSoC_DSP,Dual-Loop Jitter Cleaner Clock Synthesizer,Texas Instruments,LMK04828BISQE,WQFN-64,1,24.80,24.80,2.2
-U_POL,RFSoC_DSP,Quad 4A Step-Down uModule POL Regulator,Analog Devices,LTM4644IY#PBF,BGA-77_9x15mm,4,32.50,130.00,13.0
-J_QSFP,Photonic_Bus,100GBASE-SR4 QSFP28 Optical Transceiver,Finisar/Coherent,FTLC9558REPM,QSFP28,2,89.00,178.00,7.0
-U_TPX,Photonic_Bus,Timepix3 Hybrid Pixel Detector ASIC Assembly,ASI/CERN,Timepix3-Wafer-Assembly,BGA-Module,1,4200.00,4200.00,28.0
-U_LNA,RF_Frontend,X-Band 7-14 GHz Low-Noise Amplifier MMIC,Qorvo,QPA2609,QFN-16_4x4mm,16,38.00,608.00,18.0
-U_PA,RF_Frontend,X-Band 8.5-10.5 GHz 30W GaN Power Amplifier MMIC,Qorvo,QPA1111,VFQFN-40_6x6mm,16,125.00,2000.00,224.0
-U_SW,RF_Frontend,100 MHz-30 GHz SPDT Reflective T/R RF Switch,Analog Devices,ADRF5020BCCZN,LGA-12_3x3mm,16,18.40,294.40,4.5
-U_MIX,RF_Frontend,8.5-13.5 GHz GaAs MMIC I/Q Demodulator Mixer,Analog Devices,HMC521ALC4,LCC-24_4x4mm,4,46.00,184.00,1.5
-U_PLL,RF_Frontend,13.6 GHz Fractional-N Wideband Synthesizer,Analog Devices,ADF5355BCPZ,LFCSP-32,1,28.50,28.50,3.8
-D_VAR,Metasurface,X-Band GaAs Hyperabrupt Tuning Varactor,MACOM,MAVR-000120-1141,0402-FlipChip,256,6.80,1740.80,0.5
-U_DAC,Metasurface,32-Channel 16-Bit Varactor Control DAC,Analog Devices,AD5372ABCZ,LQFP-64,8,64.00,512.00,4.2
-U_VAR_DRV,Metasurface,Low-Noise Precision 36V Op-Amp Driver,Texas Instruments,OPA211AIDR,SOIC-8,32,4.40,140.80,3.5
-D_PUMP,Optical_Pump,532 nm CW DPSS Pump Laser Subsystem,Coherent,OBIS-532nm-LS-Series,OEM-Block,1,3450.00,3450.00,130.0
-U_TEC,Optical_Pump,Monolithic Thermoelectric Cooler Controller,Analog Devices,ADN8834ACPZ-R7,LFCSP-24,2,11.20,22.40,6.0
-U_LD_BUCK,Optical_Pump,4-Switch Synchronous Buck-Boost Controller,Analog Devices,LTC3780EG,SSOP-24,2,14.90,29.80,4.0
-U_SURGE,Power_Mgmt,MIL-STD-704F/1275E Surge Stopper Controller,Analog Devices,LTC4364IDE-1,DFN-14,2,7.10,14.20,1.2
-U_BRICK_48V,Power_Mgmt,320W Isolated 16-50V-to-48V ChiP DC-DC Brick,Vicor,DCM3623T50M53C2T70,ChiP-3623,2,205.00,410.00,38.0
-U_BRICK_24V,Power_Mgmt,320W Isolated 16-50V-to-24V ChiP DC-DC Brick,Vicor,DCM3623T50M26C2T70,ChiP-3623,2,205.00,410.00,30.8
-PCB_RF,PCB_Stackup,12-Layer Rogers RO4350B + Isola FR408HR Hybrid PCB,Rogers Corp,RO4350B-0100,12L-240x240mm,2,420.00,840.00,0.0
-L_COIL,Helmholtz_Bias,SmCo Recoma-28 Halbach + Cu Trim Coil,Arnold Magnetic,RECOMA-28,Toroid-Assembly,1,680.00,680.00,25.0
-PUMP_COOL,Thermal_Cooling,24V Magnetic-Drive Micro-Gear Coolant Pump,Micropump,GA-T23.PFS.B,Inline-24V,1,390.00,390.00,55.0
+ref_des,subsystem,part_description,manufacturer,mpn,package,qty,unit_cost_usd,extended_cost_usd,power_budget_w,unit_mass_kg,extended_mass_kg,distributor_datasheet_ref
+U_RFSOC,RFSoC_DSP,Xilinx Zynq UltraScale+ RFSoC 16x16 ADC/DAC,AMD/Xilinx,XCZU49DR-2FFVF1760I,FFVF1760-BGA,1,11850.00,11850.00,94.0,0.420,0.420,DigiKey:122-XCZU49DR-2FFVF1760I / AMD DS889
+U_DDR4,RFSoC_DSP,8Gb DDR4 SDRAM 3200MT/s Industrial,Micron,MT40A512M16LY-062E,FBGA-96,4,14.50,58.00,5.8,0.015,0.060,Mouser:895-MT40A512M16LY062 / Micron DDR4 DS
+U_CLK,RFSoC_DSP,Dual-Loop Jitter Cleaner Clock Synthesizer,Texas Instruments,LMK04828BISQE,WQFN-64,1,24.80,24.80,2.2,0.010,0.010,TI:LMK04828 / SNAS605AR
+U_POL,RFSoC_DSP,Quad 4A Step-Down uModule POL Regulator,Analog Devices,LTM4644IY#PBF,BGA-77_9x15mm,4,32.50,130.00,13.0,0.012,0.048,ADI:LTM4644 / DigiKey:505-LTM4644IY#PBF
+J_QSFP,Photonic_Bus,100GBASE-SR4 QSFP28 Optical Transceiver,Finisar/Coherent,FTLC9558REPM,QSFP28,2,89.00,178.00,7.0,0.045,0.090,Coherent:FTLC9558REPM / Mouser
+U_TPX,Photonic_Bus,Timepix3 Hybrid Pixel Detector ASIC Assembly,ASI/CERN,Timepix3-Wafer-Assembly,BGA-Module,1,4200.00,4200.00,28.0,0.380,0.380,AmsterdamSciInst:TPX3-CAM-Module / CERN Medipix3
+U_LNA,RF_Frontend,X-Band 7-14 GHz Low-Noise Amplifier MMIC,Qorvo,QPA2609,QFN-16_4x4mm,16,38.00,608.00,18.0,0.003,0.048,Qorvo:QPA2609-DS / Mouser:772-QPA2609
+U_PA,RF_Frontend,X-Band 8.5-10.5 GHz 30W GaN Power Amplifier MMIC,Qorvo,QPA1111,VFQFN-40_6x6mm,16,125.00,2000.00,224.0,0.006,0.096,Qorvo:QPA1111-DS / RichardsonRFPD
+U_SW,RF_Frontend,100 MHz-30 GHz SPDT Reflective T/R RF Switch,Analog Devices,ADRF5020BCCZN,LGA-12_3x3mm,16,18.40,294.40,4.5,0.002,0.032,ADI:ADRF5020 / DigiKey:505-ADRF5020BCCZN
+U_MIX,RF_Frontend,8.5-13.5 GHz GaAs MMIC I/Q Demodulator Mixer,Analog Devices,HMC521ALC4,LCC-24_4x4mm,4,46.00,184.00,1.5,0.004,0.016,ADI:HMC521ALC4 / Mouser:584-HMC521ALC4
+U_PLL,RF_Frontend,13.6 GHz Fractional-N Wideband Synthesizer,Analog Devices,ADF5355BCPZ,LFCSP-32,1,28.50,28.50,3.8,0.005,0.005,ADI:ADF5355 / DigiKey:ADF5355BCPZ
+D_VAR,Metasurface,X-Band GaAs Hyperabrupt Tuning Varactor,MACOM,MAVR-000120-1141,0402-FlipChip,256,6.80,1740.80,0.5,0.0005,0.128,MACOM:MAVR-000120 / RichardsonRFPD
+U_DAC,Metasurface,32-Channel 16-Bit Varactor Control DAC,Analog Devices,AD5372ABCZ,LQFP-64,8,64.00,512.00,4.2,0.008,0.064,ADI:AD5372 / DigiKey:AD5372ABCZ
+U_VAR_DRV,Metasurface,Low-Noise Precision 36V Op-Amp Driver,Texas Instruments,OPA211AIDR,SOIC-8,32,4.40,140.80,3.5,0.002,0.064,TI:OPA211 / Mouser:595-OPA211AIDR
+D_PUMP,Optical_Pump,532 nm CW DPSS Pump Laser Subsystem,Coherent,OBIS-532nm-LS-Series,OEM-Block,1,3450.00,3450.00,130.0,1.150,1.150,Coherent:OBIS-LS-532nm-DS
+U_TEC,Optical_Pump,Monolithic Thermoelectric Cooler Controller,Analog Devices,ADN8834ACPZ-R7,LFCSP-24,2,11.20,22.40,6.0,0.004,0.008,ADI:ADN8834 / DigiKey:ADN8834ACPZ
+U_LD_BUCK,Optical_Pump,4-Switch Synchronous Buck-Boost Controller,Analog Devices,LTC3780EG,SSOP-24,2,14.90,29.80,4.0,0.006,0.012,ADI:LTC3780 / Mouser:584-LTC3780EG
+U_SURGE,Power_Mgmt,MIL-STD-704F/1275E Surge Stopper Controller,Analog Devices,LTC4364IDE-1,DFN-14,2,7.10,14.20,1.2,0.003,0.006,ADI:LTC4364 / DigiKey:LTC4364IDE-1
+U_BRICK_48V,Power_Mgmt,320W Isolated 16-50V-to-48V ChiP DC-DC Brick,Vicor,DCM3623T50M53C2T70,ChiP-3623,2,205.00,410.00,38.0,0.042,0.084,Vicor:DCM3623T50M53C2T70 / Mouser
+U_BRICK_24V,Power_Mgmt,320W Isolated 16-50V-to-24V ChiP DC-DC Brick,Vicor,DCM3623T50M26C2T70,ChiP-3623,2,205.00,410.00,30.8,0.042,0.084,Vicor:DCM3623T50M26C2T70 / Mouser
+PCB_RF,PCB_Stackup,12-Layer Rogers RO4350B + Isola FR408HR Hybrid PCB,Rogers Corp,RO4350B-0100,12L-240x240mm,2,420.00,840.00,0.0,0.480,0.960,Rogers:RO4350B-DS / Isola:FR408HR
+L_COIL,Helmholtz_Bias,SmCo Recoma-28 Halbach + Cu Trim Coil,Arnold Magnetic,RECOMA-28,Toroid-Assembly,1,680.00,680.00,25.0,5.600,5.600,ArnoldMagnetic:RECOMA-28-Grade
+PUMP_COOL,Thermal_Cooling,24V Magnetic-Drive Micro-Gear Coolant Pump,Micropump,GA-T23.PFS.B,Inline-24V,1,390.00,390.00,55.0,0.840,0.840,Micropump:GA-Series-DS
+CAV_OPT,Optical_Cav,OFHC Copper WR-90 Cavity + Element Six DNV-B1 Plate,Element Six,DNV-B1-3x3mm,Optical-Bench,1,2850.00,2850.00,0.0,6.650,6.650,ElementSix:DNV-B1-DS
+HULL_AIR,Pod_Airframe,Al-Li Fuselage + Ti-6Al-4V Bulkheads/Lugs + Harness,Arconic/ATI,ATI-6Al4V-AlLi2099,Pod-1800x360,1,8900.00,8900.00,0.0,55.145,55.145,MIL-STD-1760E / ATI-Ti6Al4V-DS

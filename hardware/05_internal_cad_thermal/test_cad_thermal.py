@@ -33,6 +33,7 @@ def test_s5_all_internal_breps_watertight_and_low_delta():
         "naval_mast_internals",
         "submarine_mast_internals",
         "tel_shelter_internals",
+        "aewc_conformal_array",
     }
     for asm, info in summary.items():
         assert info["all_watertight"] is True

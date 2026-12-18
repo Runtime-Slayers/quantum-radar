@@ -1,8 +1,10 @@
-"""Stage S7 Master Hardware Audit Runner.
+"""Stage S7 / U7 Master Hardware Audit Runner.
 
-Executes every stage's real deterministic verifier (S0-S6) end-to-end and asserts
-strict cross-stage parameter consistency (power, frequency, aperture pitch,
-MMIC-to-link-budget NF, mass, thermal junction limits, and latency separation).
+Executes every stage's real deterministic verifier (S0-S6), verifies all 7 upgraded B-Rep CAD
+assemblies in cad_output/cad_manifest.json (<0.09% delta, 100% watertight), confirms all live
+Stage U2-U6 PDR artifacts (Yosys JSONs, VCD waveforms, ngspice CSVs/PNGs, scikit-rf Touchstone .s2p,
+3D FEM PNGs, PCB diagrams, DRDO_PDR_PACKAGE.md, and nim_api_audit.jsonl), and asserts cross-stage
+physical & engineering consistency.
 """
 
 from __future__ import annotations
@@ -18,6 +20,52 @@ from typing import Any, Dict, List
 STAGE_DIR = Path(__file__).resolve().parent
 HW_DIR = STAGE_DIR.parent
 REPO_ROOT = HW_DIR.parent
+CAD_DIR = REPO_ROOT / "cad_output"
+PDR_DIR = HW_DIR / "pdr_evidence"
+
+EXPECTED_CAD_MODELS = (
+    "QEMWS_Diamond_Hull_Pod",
+    "QEMWS_Diamond_Hull_Pod_Cutaway",
+    "QEMWS_Metamaterial_UnitCell",
+    "QEMWS_Mobile_8x8_TEL",
+    "QEMWS_Naval_Mast_Module",
+    "QEMWS_Submarine_Periscope_Mast",
+    "QEMWS_AEWC_Conformal_Array",
+)
+
+REQUIRED_PDR_ARTIFACTS = (
+    "docs/DRDO_PDR_PACKAGE.md",
+    "cad_output/cad_manifest.json",
+    "cad_output/qemws_cad_viewer.html",
+    ".qemws_swarm_state/nim_api_audit.jsonl",
+    "hardware/04_pcb_electronics/reliability_fmeca_report.json",
+    "hardware/04_pcb_electronics/reliability_fmeca_table.md",
+    "hardware/pdr_evidence/rtl/yosys_utilization_report.json",
+    "hardware/pdr_evidence/rtl/qtnsd_correlator.vcd",
+    "hardware/pdr_evidence/rtl/dsp_pipeline.vcd",
+    "hardware/pdr_evidence/rtl/qtnsd_correlator_waveform.png",
+    "hardware/pdr_evidence/rtl/beamformer_waveform.png",
+    "hardware/pdr_evidence/spice/lna_ac_sweep.csv",
+    "hardware/pdr_evidence/spice/lna_noise_sweep.csv",
+    "hardware/pdr_evidence/spice/lna_iip3_fft.csv",
+    "hardware/pdr_evidence/spice/lna_s21_nf_sweep.png",
+    "hardware/pdr_evidence/spice/lna_iip3_twotone.png",
+    "hardware/pdr_evidence/spice/varactor_tuning_curve.png",
+    "hardware/pdr_evidence/em/unit_cell_varactor_0v.s2p",
+    "hardware/pdr_evidence/em/unit_cell_varactor_8v.s2p",
+    "hardware/pdr_evidence/em/unit_cell_varactor_20v.s2p",
+    "hardware/pdr_evidence/em/wr90_qwt_feed_transition.s2p",
+    "hardware/pdr_evidence/em/unit_cell_s11_phase_smith.png",
+    "hardware/pdr_evidence/em/array_patterns_2d_3d.png",
+    "hardware/pdr_evidence/physics/pd_vs_range_weather.png",
+    "hardware/pdr_evidence/physics/roc_and_no_signaling.png",
+    "hardware/pdr_evidence/physics/swap_c_path_a_vs_path_b.png",
+    "hardware/pdr_evidence/fem/thermal_3d_contours.png",
+    "hardware/pdr_evidence/fem/structural_60bar_9g_modal.png",
+    "hardware/pdr_evidence/fem/u4_fem_summary.json",
+    "hardware/pdr_evidence/pcb/stackup_diagram.png",
+    "hardware/pdr_evidence/pcb/power_tree_diagram.png",
+)
 
 
 def _run(cmd: List[str], label: str) -> None:
@@ -26,6 +74,51 @@ def _run(cmd: List[str], label: str) -> None:
     if proc.returncode != 0:
         raise RuntimeError(f"{label} failed (rc={proc.returncode}):\n{proc.stdout}\n{proc.stderr}")
     print(f"[PASS]  {label}")
+
+
+def verify_cad_and_pdr_artifacts() -> Dict[str, Any]:
+    """Verify all 7 B-Rep CAD models, live U2-U6 PDR artifacts, and NIM audit JSONL."""
+    manifest = json.loads((CAD_DIR / "cad_manifest.json").read_text(encoding="utf-8"))
+    cad_wt = 0
+    cad_parts = 0
+    for key in EXPECTED_CAD_MODELS:
+        assert key in manifest, f"Missing CAD model in manifest: {key}"
+        m = manifest[key]
+        assert m["combined_watertight"] is True
+        assert int(m["watertight_parts"]) == int(m["parts_count"])
+        assert float(m["volume_agreement_err_pct"]) < 0.09
+        cad_wt += int(m["watertight_parts"])
+        cad_parts += int(m["parts_count"])
+        for sub, ext in (("step", ".step"), ("glb", ".glb"), ("stl", ".stl"), ("obj", ".obj")):
+            fp = CAD_DIR / sub / f"{key}{ext}"
+            assert fp.exists() and fp.stat().st_size > 1000, f"Missing/empty CAD export: {fp}"
+
+    for rel in REQUIRED_PDR_ARTIFACTS:
+        p = REPO_ROOT / rel
+        assert p.exists() and p.stat().st_size > 200, f"Missing or tiny PDR artifact: {rel}"
+
+    # Verify Yosys report nonzero cells & DSP48E2 mapping
+    yrep = json.loads((PDR_DIR / "rtl" / "yosys_utilization_report.json").read_text(encoding="utf-8"))
+    assert yrep["xczu49dr_totals"]["total_cells"] > 200000
+    assert yrep["xczu49dr_totals"]["total_dsp48e2"] >= 1000
+
+    # Verify NIM API Audit log entries
+    audit_lines = [
+        json.loads(ln)
+        for ln in (REPO_ROOT / ".qemws_swarm_state" / "nim_api_audit.jsonl").read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+    assert len(audit_lines) >= 3, "Expected >= 3 real NIM audit entries in nim_api_audit.jsonl"
+    for entry in audit_lines:
+        assert entry.get("response_sha256") and entry.get("model_slug") and entry.get("stage")
+
+    return {
+        "cad_models_verified": len(EXPECTED_CAD_MODELS),
+        "cad_solids_watertight": f"{cad_wt}/{cad_parts}",
+        "pdr_artifacts_verified": len(REQUIRED_PDR_ARTIFACTS),
+        "nim_audit_records": len(audit_lines),
+        "yosys_total_cells": yrep["xczu49dr_totals"]["total_cells"],
+    }
 
 
 def verify_cross_stage_consistency() -> Dict[str, Any]:
@@ -92,6 +185,8 @@ def verify_cross_stage_consistency() -> Dict[str, Any]:
     tot_ms = float(s2["system_end_to_end_latency_breakdown_ms"]["total_modeled_fire_control_lock_ms"])
     assert 0.0 < fpga_ms < tot_ms < 150.0
 
+    pdr_meta = verify_cad_and_pdr_artifacts()
+
     return {
         "power_700w_consistent": True,
         "frequency_10ghz_and_15mm_pitch_consistent": True,
@@ -101,6 +196,7 @@ def verify_cross_stage_consistency() -> Dict[str, Any]:
         "fpga_pipeline_ms": fpga_ms,
         "total_modeled_lock_ms": tot_ms,
         "submarine_60bar_window_clamped_sf": float(s6["sea_sub_60bar_hydrostatic"]["window_clamped_sf"]),
+        "pdr_and_cad_inventory": pdr_meta,
     }
 
 

@@ -1,0 +1,143 @@
+{
+  "tool": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\yosys.exe",
+  "target_fpga": "AMD/Xilinx XCZU49DR-2FFVF1760I (UltraScale+ RFSoC)",
+  "xczu49dr_totals": {
+    "total_cells": 235104,
+    "total_luts": 104189,
+    "total_ffs": 19957,
+    "total_dsp48e2": 1034,
+    "xczu49dr_dsp48e2_available": 4272,
+    "xczu49dr_clb_lut_available": 425280
+  },
+  "modules": {
+    "qtnsd_correlator": {
+      "total_wires": 1554,
+      "total_cells": 2876,
+      "flip_flops": 601,
+      "luts": 698,
+      "dsp48e2_or_mul_cells": 6,
+      "carry_chains": 109,
+      "muxf_cells": 482,
+      "cell_breakdown": {
+        "BUFG": 1,
+        "CARRY4": 109,
+        "DSP48E2": 6,
+        "FDCE": 601,
+        "IBUF": 133,
+        "INV": 698,
+        "LUT1": 162,
+        "LUT2": 231,
+        "LUT3": 49,
+        "LUT4": 51,
+        "LUT5": 1,
+        "LUT6": 204,
+        "MUXF7": 322,
+        "MUXF8": 160,
+        "OBUF": 148
+      },
+      "synth_target": "xilinx_xcup_ultrascale_plus",
+      "netlist_json": "hardware/pdr_evidence/rtl/qtnsd_correlator_netlist.json"
+    },
+    "beamformer_256ch": {
+      "total_wires": 156633,
+      "total_cells": 220706,
+      "flip_flops": 18259,
+      "luts": 97600,
+      "dsp48e2_or_mul_cells": 1024,
+      "carry_chains": 4948,
+      "muxf_cells": 64147,
+      "cell_breakdown": {
+        "BUFG": 1,
+        "CARRY4": 4948,
+        "DSP48E2": 1024,
+        "FDCE": 18259,
+        "IBUF": 16387,
+        "INV": 18259,
+        "LUT2": 17549,
+        "LUT3": 1555,
+        "LUT4": 193,
+        "LUT5": 2402,
+        "LUT6": 75901,
+        "MUXF7": 37631,
+        "MUXF8": 17764,
+        "MUXF9": 8752,
+        "OBUF": 81
+      },
+      "synth_target": "xilinx_xcup_ultrascale_plus",
+      "netlist_json": "hardware/pdr_evidence/rtl/beamformer_256ch_netlist.json.gz"
+    },
+    "polyphase_channelizer": {
+      "total_wires": 1253,
+      "total_cells": 2405,
+      "flip_flops": 524,
+      "luts": 717,
+      "dsp48e2_or_mul_cells": 0,
+      "carry_chains": 74,
+      "muxf_cells": 238,
+      "cell_breakdown": {
+        "BUFG": 1,
+        "CARRY4": 74,
+        "FDCE": 524,
+        "IBUF": 35,
+        "INV": 527,
+        "LUT2": 157,
+        "LUT3": 6,
+        "LUT4": 20,
+        "LUT5": 10,
+        "LUT6": 524,
+        "MUXF7": 238,
+        "OBUF": 289
+      },
+      "synth_target": "xilinx_xcup_ultrascale_plus",
+      "netlist_json": "hardware/pdr_evidence/rtl/polyphase_channelizer_netlist.json"
+    },
+    "cfar_detector": {
+      "total_wires": 5885,
+      "total_cells": 8682,
+      "flip_flops": 473,
+      "luts": 5172,
+      "dsp48e2_or_mul_cells": 4,
+      "carry_chains": 120,
+      "muxf_cells": 2305,
+      "cell_breakdown": {
+        "BUFG": 1,
+        "CARRY4": 120,
+        "DSP48E2": 4,
+        "FDCE": 473,
+        "IBUF": 56,
+        "INV": 477,
+        "LUT1": 548,
+        "LUT2": 510,
+        "LUT3": 2669,
+        "LUT4": 182,
+        "LUT5": 314,
+        "LUT6": 949,
+        "MUXF7": 1601,
+        "MUXF8": 576,
+        "MUXF9": 128,
+        "OBUF": 74
+      },
+      "synth_target": "xilinx_xcup_ultrascale_plus",
+      "netlist_json": "hardware/pdr_evidence/rtl/cfar_detector_netlist.json"
+    },
+    "ekf_tracker_if": {
+      "total_wires": 126,
+      "total_cells": 435,
+      "flip_flops": 100,
+      "luts": 2,
+      "dsp48e2_or_mul_cells": 0,
+      "carry_chains": 0,
+      "muxf_cells": 0,
+      "cell_breakdown": {
+        "BUFG": 1,
+        "FDCE": 100,
+        "IBUF": 102,
+        "INV": 100,
+        "LUT5": 2,
+        "OBUF": 130
+      },
+      "synth_target": "xilinx_xcup_ultrascale_plus",
+      "netlist_json": "hardware/pdr_evidence/rtl/ekf_tracker_if_netlist.json"
+    }
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "standard": "MIL-HDBK-217F Notice 2 (Part-Stress Approximation at +55 C / Tj=81.17 C)",
+  "environments": {
+    "Airborne_Uninhabited_Fighter_AUF": {
+      "pi_E": 12.0,
+      "total_failure_rate_fpmh": 192.486,
+      "mtbf_hours": 5195.2,
+      "two_hour_mission_reliability": 0.999615,
+      "top_contributor": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+      "blocks": [
+        {
+          "ref": "U_RFSOC",
+          "name": "XCZU49DR RFSoC + DDR4 + LMK04828",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 12.096
+        },
+        {
+          "ref": "U_PA",
+          "name": "16x QPA1111 GaN PA MMICs (Parallel/Degraded)",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 10.416
+        },
+        {
+          "ref": "U_LNA_SW",
+          "name": "16x QPA2609 LNA + ADRF5020 T/R Switches",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 2.376
+        },
+        {
+          "ref": "U_MIX_PLL",
+          "name": "HMC521ALC4 Mixers + ADF5355 LO",
+          "effective_serial_count": 5.0,
+          "failure_rate_fpmh": 8.55
+        },
+        {
+          "ref": "D_VAR_DRV",
+          "name": "256x Varactors + 8x AD5372 + 32x OPA211 Drivers",
+          "effective_serial_count": 40.0,
+          "failure_rate_fpmh": 8.64
+        },
+        {
+          "ref": "D_PUMP",
+          "name": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 93.24
+        },
+        {
+          "ref": "U_BRICK",
+          "name": "Vicor DCM3623 48V/24V ChiPs + LTC4364 + LTM4644 POLs",
+          "effective_serial_count": 6.0,
+          "failure_rate_fpmh": 13.464
+        },
+        {
+          "ref": "PUMP_COOL",
+          "name": "Micropump GA-T23 + Liquid Cold-Plate Loop",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 35.28
+        },
+        {
+          "ref": "J_OPT_SEAL",
+          "name": "QSFP28 Optical Transceivers + Seals/Penetrators",
+          "effective_serial_count": 3.0,
+          "failure_rate_fpmh": 8.424
+        }
+      ]
+    },
+    "Naval_Sheltered_Mast_NS": {
+      "pi_E": 4.0,
+      "total_failure_rate_fpmh": 64.162,
+      "mtbf_hours": 15585.5,
+      "two_hour_mission_reliability": 0.999872,
+      "top_contributor": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+      "blocks": [
+        {
+          "ref": "U_RFSOC",
+          "name": "XCZU49DR RFSoC + DDR4 + LMK04828",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 4.032
+        },
+        {
+          "ref": "U_PA",
+          "name": "16x QPA1111 GaN PA MMICs (Parallel/Degraded)",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 3.472
+        },
+        {
+          "ref": "U_LNA_SW",
+          "name": "16x QPA2609 LNA + ADRF5020 T/R Switches",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 0.792
+        },
+        {
+          "ref": "U_MIX_PLL",
+          "name": "HMC521ALC4 Mixers + ADF5355 LO",
+          "effective_serial_count": 5.0,
+          "failure_rate_fpmh": 2.85
+        },
+        {
+          "ref": "D_VAR_DRV",
+          "name": "256x Varactors + 8x AD5372 + 32x OPA211 Drivers",
+          "effective_serial_count": 40.0,
+          "failure_rate_fpmh": 2.88
+        },
+        {
+          "ref": "D_PUMP",
+          "name": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 31.08
+        },
+        {
+          "ref": "U_BRICK",
+          "name": "Vicor DCM3623 48V/24V ChiPs + LTC4364 + LTM4644 POLs",
+          "effective_serial_count": 6.0,
+          "failure_rate_fpmh": 4.488
+        },
+        {
+          "ref": "PUMP_COOL",
+          "name": "Micropump GA-T23 + Liquid Cold-Plate Loop",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 11.76
+        },
+        {
+          "ref": "J_OPT_SEAL",
+          "name": "QSFP28 Optical Transceivers + Seals/Penetrators",
+          "effective_serial_count": 3.0,
+          "failure_rate_fpmh": 2.808
+        }
+      ]
+    },
+    "Subsea_Pressure_Hull_NU": {
+      "pi_E": 6.0,
+      "total_failure_rate_fpmh": 96.243,
+      "mtbf_hours": 10390.4,
+      "two_hour_mission_reliability": 0.999808,
+      "top_contributor": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+      "blocks": [
+        {
+          "ref": "U_RFSOC",
+          "name": "XCZU49DR RFSoC + DDR4 + LMK04828",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 6.048
+        },
+        {
+          "ref": "U_PA",
+          "name": "16x QPA1111 GaN PA MMICs (Parallel/Degraded)",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 5.208
+        },
+        {
+          "ref": "U_LNA_SW",
+          "name": "16x QPA2609 LNA + ADRF5020 T/R Switches",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 1.188
+        },
+        {
+          "ref": "U_MIX_PLL",
+          "name": "HMC521ALC4 Mixers + ADF5355 LO",
+          "effective_serial_count": 5.0,
+          "failure_rate_fpmh": 4.275
+        },
+        {
+          "ref": "D_VAR_DRV",
+          "name": "256x Varactors + 8x AD5372 + 32x OPA211 Drivers",
+          "effective_serial_count": 40.0,
+          "failure_rate_fpmh": 4.32
+        },
+        {
+          "ref": "D_PUMP",
+          "name": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 46.62
+        },
+        {
+          "ref": "U_BRICK",
+          "name": "Vicor DCM3623 48V/24V ChiPs + LTC4364 + LTM4644 POLs",
+          "effective_serial_count": 6.0,
+          "failure_rate_fpmh": 6.732
+        },
+        {
+          "ref": "PUMP_COOL",
+          "name": "Micropump GA-T23 + Liquid Cold-Plate Loop",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 17.64
+        },
+        {
+          "ref": "J_OPT_SEAL",
+          "name": "QSFP28 Optical Transceivers + Seals/Penetrators",
+          "effective_serial_count": 3.0,
+          "failure_rate_fpmh": 4.212
+        }
+      ]
+    },
+    "Ground_Mobile_TEL_GM": {
+      "pi_E": 9.3,
+      "total_failure_rate_fpmh": 149.177,
+      "mtbf_hours": 6703.5,
+      "two_hour_mission_reliability": 0.999702,
+      "top_contributor": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+      "blocks": [
+        {
+          "ref": "U_RFSOC",
+          "name": "XCZU49DR RFSoC + DDR4 + LMK04828",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 9.3744
+        },
+        {
+          "ref": "U_PA",
+          "name": "16x QPA1111 GaN PA MMICs (Parallel/Degraded)",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 8.0724
+        },
+        {
+          "ref": "U_LNA_SW",
+          "name": "16x QPA2609 LNA + ADRF5020 T/R Switches",
+          "effective_serial_count": 2.0,
+          "failure_rate_fpmh": 1.8414
+        },
+        {
+          "ref": "U_MIX_PLL",
+          "name": "HMC521ALC4 Mixers + ADF5355 LO",
+          "effective_serial_count": 5.0,
+          "failure_rate_fpmh": 6.6263
+        },
+        {
+          "ref": "D_VAR_DRV",
+          "name": "256x Varactors + 8x AD5372 + 32x OPA211 Drivers",
+          "effective_serial_count": 40.0,
+          "failure_rate_fpmh": 6.696
+        },
+        {
+          "ref": "D_PUMP",
+          "name": "532 nm CW OBIS DPSS Laser + ADN8834 TEC",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 72.261
+        },
+        {
+          "ref": "U_BRICK",
+          "name": "Vicor DCM3623 48V/24V ChiPs + LTC4364 + LTM4644 POLs",
+          "effective_serial_count": 6.0,
+          "failure_rate_fpmh": 10.4346
+        },
+        {
+          "ref": "PUMP_COOL",
+          "name": "Micropump GA-T23 + Liquid Cold-Plate Loop",
+          "effective_serial_count": 1.0,
+          "failure_rate_fpmh": 27.342
+        },
+        {
+          "ref": "J_OPT_SEAL",
+          "name": "QSFP28 Optical Transceivers + Seals/Penetrators",
+          "effective_serial_count": 3.0,
+          "failure_rate_fpmh": 6.5286
+        }
+      ]
+    }
+  },
+  "fmeca": [
+    {
+      "id": "FM-01",
+      "subsystem": "RF Front-End (QPA1111 / QPA2609)",
+      "failure_mode": "GaN PA gate bias latch / LNA ESD overdrive from nearby emitter",
+      "local_effect": "Single subarray tile RF output loss (-0.5 dB array gain)",
+      "system_effect": "Graceful beam sidelobe +0.8 dB degradation (<12% range loss)",
+      "severity": "III (Marginal)",
+      "occurrence": "Occasional",
+      "detection": "Built-in directional coupler VSWR + drain-current telemetry in ZU49DR",
+      "mitigation": "ADRF5020 limiter protection + per-PA drain switch + Taylor weight recalibration"
+    },
+    {
+      "id": "FM-02",
+      "subsystem": "RFSoC & QTNSD Correlator (XCZU49DR)",
+      "failure_mode": "SEU / DDR4 ECC double-bit upset at 15 km altitude",
+      "local_effect": "Corrupted QTNSD filter weight or AXI-S DMA stall",
+      "system_effect": "Temporary loss of track update (>16.5 us watchdog)",
+      "severity": "II (Critical)",
+      "occurrence": "Remote",
+      "detection": "Xilinx SEM IP scrubber + AXI4-Stream tlast timeout watchdog",
+      "mitigation": "TMR on QTNSD FSM + DDR4 inline ECC + <50 ms warm PL partial reconfiguration"
+    },
+    {
+      "id": "FM-03",
+      "subsystem": "532 nm Optical Pump & NV Cavity",
+      "failure_mode": "LD thermal drift / mode-hop reducing NV spin polarization",
+      "local_effect": "Loss of TMSV quantum correlation contrast",
+      "system_effect": "Quantum layer offline; radar reverts autonomously to TRL 8 AESA mode",
+      "severity": "III (Marginal)",
+      "occurrence": "Occasional",
+      "detection": "Timepix3 fluorescence photon-count drop + ADN8834 TEC thermistor",
+      "mitigation": "Dual-loop TEC PID lock + zero-downtime classical AESA cueing fallback"
+    },
+    {
+      "id": "FM-04",
+      "subsystem": "Varactor Bias Rail (AD5372 / OPA211)",
+      "failure_mode": "DAC rail short or 20 V ripple exceeding 50 mV",
+      "local_effect": "Phase-shifter bank locked to fixed beam angle",
+      "system_effect": "Loss of electronic +/-60 deg scan agility on affected 32-cell bank",
+      "severity": "II (Critical)",
+      "occurrence": "Remote",
+      "detection": "DAC readback ADC loop + 10 GHz calibration tone monitor",
+      "mitigation": "Current-limited 100 ohm + 10 nH choke bias-T + segmented 8-bank power switches"
+    },
+    {
+      "id": "FM-05",
+      "subsystem": "700 W Power Supply (Vicor DCM3623 / LTC4364)",
+      "failure_mode": "MIL-STD-704F/1275E 100 V load-dump spike or brick over-temp",
+      "local_effect": "Bus brownout or brick thermal shutdown above 100 C",
+      "system_effect": "Complete radar shutdown unless backup rail switches cleanly",
+      "severity": "I (Catastrophic to Mission)",
+      "occurrence": "Improbable",
+      "detection": "LTC4364 fault flag + PMBus brick status over I2C to ZU49DR",
+      "mitigation": "N+1 shared 48V/24V ChiP architecture + TVS clamping + soft-shed optical pump first"
+    },
+    {
+      "id": "FM-06",
+      "subsystem": "Liquid Cold-Plate & Cooling Pump (GA-T23)",
+      "failure_mode": "Coolant pump cavitation or EGW flow loss at +55 C ambient",
+      "local_effect": "Cold-plate rises above 75 C; GaN PA Tj approaches 85 C limit",
+      "system_effect": "Duty cycle derated from 25% to 10% to prevent thermal runaway",
+      "severity": "II (Critical)",
+      "occurrence": "Remote",
+      "detection": "RTD array on Cu cold plate + flow-meter tach feedback to ZU49DR",
+      "mitigation": "Closed-loop duty-cycle throttle (700 W -> 320 W safe mode) preserving track"
+    },
+    {
+      "id": "FM-07",
+      "subsystem": "60-Bar Submarine Window & Viton Seal",
+      "failure_mode": "Extrusion / micro-weep across AS568 Viton gland at 600 m depth",
+      "local_effect": "Internal Ti-6Al-4V hull pressure rise + condensation on optical core",
+      "system_effect": "Mast transceiver flood risk if second barrier absent",
+      "severity": "I (Critical Safety)",
+      "occurrence": "Extremely Improbable",
+      "detection": "Internal mast humidity/pressure MEMS sensor + Glenair penetrator interlock",
+      "mitigation": "Dual concentric AS568 Viton seals + PTFE anti-extrusion rings + SF=5.00 22mm window"
+    }
+  ]
+}

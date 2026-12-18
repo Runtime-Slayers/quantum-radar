@@ -71,19 +71,27 @@ def test_s4_bom_complete_integrity():
         rows = list(csv.DictReader(fh))
     assert len(rows) >= 20
     total_bom_power = 0.0
+    total_bom_mass_kg = 0.0
     for row in rows:
         mpn = row["mpn"].strip()
+        ds = row["distributor_datasheet_ref"].strip()
         assert mpn and "TBD" not in mpn and "TODO" not in mpn
+        assert ds and "TBD" not in ds and "TODO" not in ds
         qty = int(row["qty"])
         uc = float(row["unit_cost_usd"])
         ec = float(row["extended_cost_usd"])
+        um = float(row["unit_mass_kg"])
+        em = float(row["extended_mass_kg"])
         pw = float(row["power_budget_w"])
         assert qty >= 1
-        assert uc > 0.0
+        assert uc > 0.0 and um > 0.0
         assert ec == pytest.approx(qty * uc, rel=1e-4)
+        assert em == pytest.approx(qty * um, rel=1e-4)
         total_bom_power += pw
-    # BOM components match the canonical 700.0 W system prime power tree
+        total_bom_mass_kg += em
+    # BOM components match the canonical 700.0 W system prime power tree & 72.0 kg Fighter Pod mass
     assert total_bom_power == pytest.approx(700.0, abs=1e-4)
+    assert total_bom_mass_kg == pytest.approx(72.0, abs=1e-3)
     mpns = {r["mpn"].strip() for r in rows}
     assert "QPA1111" in mpns and "HMC521ALC4" in mpns
     assert "DCM3623T50M53C2T70" in mpns and "DCM3623T50M26C2T70" in mpns
