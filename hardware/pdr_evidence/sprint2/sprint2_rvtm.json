@@ -1,0 +1,210 @@
+{
+  "program": "QEMWS Defense Radar Upgrade \u2014 Sprint 2 RVTM",
+  "target_baseline": "main (649c6bf) + commit 27d8407 OIP3 fix",
+  "solver_policy": "ZERO_MOCK_STRICT_REAL_SOLVER (openEMS 0.37.0, Verilator 5.020, Yosys 0.33, Icarus 12.0, ngspice in Docker qemws-eda:sprint1)",
+  "requirements": [
+    {
+      "id": "S2A-UC-01",
+      "requirement": "3D FDTD 15x15 mm RO4350B Dual-SRR unit cell mesh <= lambda_g(12GHz)/20, EndCriteria <= -40 dB, Touchstone S1P passivity <= 1.0, phase tuning across 0..20V",
+      "raw_artifact": "hardware/pdr_evidence/sprint2/em/fdtd_vs_skrf_comparison.json",
+      "measured": {
+        "mesh_xy_mm": 0.375,
+        "mesh_z_mm": 0.3714,
+        "limit_mm": 0.653,
+        "max_singular_value_all_bias": 0.98394,
+        "passivity_violations": 0,
+        "fdtd_phase_span_10ghz_deg": 79.78,
+        "fdtd_peak_xband_phase_span_deg": 151.31,
+        "fdtd_peak_xband_freq_ghz": 9.18,
+        "skrf_phase_span_10ghz_deg": 113.99,
+        "ohmic_loss_10ghz_range_db": [
+          0.25,
+          0.328
+        ],
+        "reconciliation_note": "1D scikit-rf lumped circuit predicts 113.99 deg on an ideal isolated RLC port; 3D periodic FDTD includes parasitic substrate shunt capacitance across the 15x15 mm RO4350B lattice, measuring 79.78 deg at 10.0 GHz (151.3 deg peak @ 9.18 GHz)."
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S2A-SA-02",
+      "requirement": "3D FDTD 3x3 coupled subarray (6 Y-symmetric ports 1..6), S9P passivity <= 1.0, S21/S41 <= -18 dB, Active |S11(theta)| <= -6 dB out to +/-60 deg, NF2FF co/cross-pol",
+      "raw_artifact": "hardware/pdr_evidence/sprint2/em/fdtd_subarray_coupling_report.json",
+      "measured": {
+        "sv_max": 0.93876,
+        "passivity_violations": 0,
+        "metrics_10ghz": {
+          "s11_corner_db": -15.407,
+          "s55_center_db": -16.497,
+          "s21_e_plane_db": -24.16,
+          "s41_h_plane_db": -19.097,
+          "s51_diagonal_db": -32.285
+        },
+        "active_s11_0_30_45_60": {
+          "0deg": {
+            "active_s11_e_db": -16.922,
+            "active_s11_h_db": -16.922,
+            "mismatch_loss_e_db": 0.089,
+            "mismatch_loss_h_db": 0.089
+          },
+          "30deg": {
+            "active_s11_e_db": -15.159,
+            "active_s11_h_db": -15.284,
+            "mismatch_loss_e_db": 0.134,
+            "mismatch_loss_h_db": 0.131
+          },
+          "45deg": {
+            "active_s11_e_db": -14.814,
+            "active_s11_h_db": -13.139,
+            "mismatch_loss_e_db": 0.146,
+            "mismatch_loss_h_db": 0.216
+          },
+          "60deg": {
+            "active_s11_e_db": -14.077,
+            "active_s11_h_db": -12.081,
+            "mismatch_loss_e_db": 0.173,
+            "mismatch_loss_h_db": 0.278
+          }
+        },
+        "scan_blindness_detected": false,
+        "nf2ff_dmax_dbi": 11.743,
+        "nf2ff_dplane_xpol_iso_pm45deg_db": 7.28
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S2A-RW-03",
+      "requirement": "3D FDTD 60-bar submarine pressure window (22 mm untuned vs half-wave tuned CVD Diamond & Sapphire) + 3.5 mm Fighter Quartz-Epoxy radome @ 0, 30, 60 deg",
+      "raw_artifact": "hardware/pdr_evidence/sprint2/em/fdtd_radome_window_report.json",
+      "measured": {
+        "cvd_diamond_22mm_0_30_60_twoway_db": [
+          5.851,
+          7.101,
+          10.532
+        ],
+        "sapphire_22mm_0_30_60_twoway_db": [
+          9.121,
+          10.821,
+          16.658
+        ],
+        "cvd_diamond_tuned_25p16mm_0deg": {
+          "s11_db": -41.39,
+          "s21_db": -0.02,
+          "two_way_loss_db": 0.04
+        },
+        "sapphire_tuned_24p45mm_0deg": {
+          "s11_db": -31.945,
+          "s21_db": -0.021,
+          "two_way_loss_db": 0.042
+        },
+        "fighter_radome_3p5mm_0_30_60_twoway_db": [
+          2.701,
+          3.585,
+          8.519
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S2B-RTL-01",
+      "requirement": "Integrated XCZU49DR RFSoC wrapper (RFDC IBIT mux -> async 500/250 MHz CDC FIFO -> Polyphase/QTNSD -> Beamformer -> Pipelined CFAR -> EKF), Verilator 0 warnings, randomized backpressure parity 0 mismatches",
+      "raw_artifact": "hardware/pdr_evidence/sprint2/rtl/rfsoc_xczu49dr_closure.json",
+      "measured": {
+        "verilator_0_warnings": true,
+        "tb_rfsoc_top_parity": {
+          "live_frames_verified": 8,
+          "ibit_frames_verified": 2,
+          "ekf_packets_emitted": 8,
+          "bit_exact_mismatches": 0,
+          "csr_status_init": "00000002",
+          "csr_frame_cnt": 8,
+          "csr_status_ibit": "00000003"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S2B-STA-02",
+      "requirement": "XCZU49DR-2FFVF1760I Yosys synth_xilinx -family xcup full 256-ch utilization < 70% across all 5 resource classes, 0 comb loops, 0 failing timing endpoints @ 250 MHz",
+      "raw_artifact": "hardware/pdr_evidence/sprint2/rtl/rfsoc_xczu49dr_closure.json",
+      "measured": {
+        "utilization_256ch": {
+          "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
+          "lut_used": 107330,
+          "lut_cap": 425280,
+          "lut_pct": 25.24,
+          "ff_used": 36803,
+          "ff_cap": 850560,
+          "ff_pct": 4.33,
+          "dsp48e2_used": 1034,
+          "dsp48e2_cap": 4272,
+          "dsp48e2_pct": 24.2,
+          "bram36_used": 16,
+          "bram36_cap": 1080,
+          "bram36_pct": 1.48,
+          "uram_used": 0,
+          "uram_cap": 80,
+          "uram_pct": 0.0
+        },
+        "modules_sta_summary": [
+          {
+            "top": "cfar_detector",
+            "levels": 10,
+            "wns_ns": 0.586,
+            "fmax_mhz": 292.91,
+            "comb_loop_free": true
+          },
+          {
+            "top": "axi_stream_cdc_fifo",
+            "levels": 5,
+            "wns_ns": 2.796,
+            "fmax_mhz": 830.56,
+            "comb_loop_free": true
+          },
+          {
+            "top": "rfdc_bit_loopback_if",
+            "levels": 8,
+            "wns_ns": 0.356,
+            "fmax_mhz": 608.27,
+            "comb_loop_free": true
+          },
+          {
+            "top": "polyphase_channelizer",
+            "levels": 9,
+            "wns_ns": 2.218,
+            "fmax_mhz": 561.17,
+            "comb_loop_free": true
+          },
+          {
+            "top": "ekf_tracker_if",
+            "levels": 1,
+            "wns_ns": 3.176,
+            "fmax_mhz": 1213.59,
+            "comb_loop_free": true
+          },
+          {
+            "top": "qtnsd_correlator",
+            "levels": 16,
+            "wns_ns": 7.246,
+            "fmax_mhz": 363.11,
+            "comb_loop_free": true
+          },
+          {
+            "top": "beamformer_256ch",
+            "levels": 10,
+            "wns_ns": 0.432,
+            "fmax_mhz": 280.27,
+            "comb_loop_free": true
+          },
+          {
+            "top": "rfsoc_top_wrapper",
+            "levels": 10,
+            "wns_ns": 0.432,
+            "fmax_mhz": 280.27,
+            "comb_loop_free": true
+          }
+        ]
+      },
+      "status": "PASS"
+    }
+  ]
+}

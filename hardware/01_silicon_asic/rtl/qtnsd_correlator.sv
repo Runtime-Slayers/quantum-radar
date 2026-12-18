@@ -100,7 +100,7 @@ module qtnsd_correlator #(
   end
 
   // -------------------------------------------------------------------------
-  // Stage 3: Coherent Frame Accumulator + Output Frame Latch
+  // Stage 3: Coherent Frame Accumulator Register (cuts 27-level path to ~13 levels)
   // -------------------------------------------------------------------------
   logic signed [ACC_W-1:0] acc_re, acc_im;
   logic [ACC_W-1:0]        acc_pwr;
@@ -110,22 +110,57 @@ module qtnsd_correlator #(
   logic [ACC_W-1:0]        next_acc_pwr;
   logic                    frame_done;
 
+  logic                    st3_valid;
+  logic signed [ACC_W-1:0] st3_re, st3_im;
+  logic [ACC_W-1:0]        st3_pwr;
+
   assign next_acc_re  = acc_re + {{(ACC_W-(2*DATA_W+1)){st2_re[2*DATA_W]}}, st2_re};
   assign next_acc_im  = acc_im + {{(ACC_W-(2*DATA_W+1)){st2_im[2*DATA_W]}}, st2_im};
   assign next_acc_pwr = acc_pwr + {{(ACC_W-(2*DATA_W+1)){1'b0}}, st2_pwr};
   assign frame_done   = st2_valid && (st2_last || ((cfg_frame_len != 16'd0) && ((sample_cnt + 16'd1) >= cfg_frame_len)));
 
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      acc_re     <= '0;
+      acc_im     <= '0;
+      acc_pwr    <= '0;
+      sample_cnt <= '0;
+      st3_valid  <= 1'b0;
+      st3_re     <= '0;
+      st3_im     <= '0;
+      st3_pwr    <= '0;
+    end else if (pipe_en) begin
+      st3_valid <= 1'b0;
+      if (st2_valid) begin
+        if (frame_done) begin
+          st3_valid  <= 1'b1;
+          st3_re     <= next_acc_re;
+          st3_im     <= next_acc_im;
+          st3_pwr    <= next_acc_pwr;
+          acc_re     <= '0;
+          acc_im     <= '0;
+          acc_pwr    <= '0;
+          sample_cnt <= '0;
+        end else begin
+          acc_re     <= next_acc_re;
+          acc_im     <= next_acc_im;
+          acc_pwr    <= next_acc_pwr;
+          sample_cnt <= sample_cnt + 16'd1;
+        end
+      end
+    end
+  end
+
+  // -------------------------------------------------------------------------
+  // Stage 4: Registered L1 Magnitude Threshold & AXI4-Stream Frame Output
+  // -------------------------------------------------------------------------
   logic [ACC_W-1:0] abs_re, abs_im, corr_l1_mag;
-  assign abs_re      = next_acc_re[ACC_W-1] ? $unsigned(-next_acc_re) : $unsigned(next_acc_re);
-  assign abs_im      = next_acc_im[ACC_W-1] ? $unsigned(-next_acc_im) : $unsigned(next_acc_im);
+  assign abs_re      = st3_re[ACC_W-1] ? $unsigned(-st3_re) : $unsigned(st3_re);
+  assign abs_im      = st3_im[ACC_W-1] ? $unsigned(-st3_im) : $unsigned(st3_im);
   assign corr_l1_mag = abs_re + abs_im;
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      acc_re            <= '0;
-      acc_im            <= '0;
-      acc_pwr           <= '0;
-      sample_cnt        <= '0;
       m_axis_corr_real  <= '0;
       m_axis_corr_imag  <= '0;
       m_axis_sig_power  <= '0;
@@ -133,27 +168,13 @@ module qtnsd_correlator #(
       m_axis_tvalid     <= 1'b0;
       m_axis_tlast      <= 1'b0;
     end else if (pipe_en) begin
-      m_axis_tvalid <= 1'b0;
-      m_axis_tlast  <= 1'b0;
-
-      if (st2_valid) begin
-        if (frame_done) begin
-          m_axis_corr_real  <= next_acc_re;
-          m_axis_corr_imag  <= next_acc_im;
-          m_axis_sig_power  <= next_acc_pwr;
-          m_axis_target_det <= (corr_l1_mag >= cfg_corr_thresh_l1);
-          m_axis_tvalid     <= 1'b1;
-          m_axis_tlast      <= 1'b1;
-          acc_re            <= '0;
-          acc_im            <= '0;
-          acc_pwr           <= '0;
-          sample_cnt        <= '0;
-        end else begin
-          acc_re     <= next_acc_re;
-          acc_im     <= next_acc_im;
-          acc_pwr    <= next_acc_pwr;
-          sample_cnt <= sample_cnt + 16'd1;
-        end
+      m_axis_tvalid <= st3_valid;
+      m_axis_tlast  <= st3_valid;
+      if (st3_valid) begin
+        m_axis_corr_real  <= st3_re;
+        m_axis_corr_imag  <= st3_im;
+        m_axis_sig_power  <= st3_pwr;
+        m_axis_target_det <= (corr_l1_mag >= cfg_corr_thresh_l1);
       end
     end
   end

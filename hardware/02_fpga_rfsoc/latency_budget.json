@@ -16,12 +16,12 @@
     "polyphase_channelizer_ns": 20.0,
     "qtnsd_correlator_4096pt_cycles": 4099,
     "qtnsd_correlator_4096pt_us": 16.396,
-    "cfar_detector_window_cycles": 13,
-    "cfar_detector_window_ns": 52.0,
+    "cfar_detector_window_cycles": 19,
+    "cfar_detector_window_ns": 76.0,
     "ekf_tracker_if_cycles": 1,
     "ekf_tracker_if_ns": 4.0,
-    "total_fpga_pipeline_us": 16.500,
-    "total_fpga_pipeline_ms": 0.016500
+    "total_fpga_pipeline_us": 16.524,
+    "total_fpga_pipeline_ms": 0.016524
   },
   "system_end_to_end_latency_breakdown_ms": {
     "beam_steering_slew_ms": 0.0,

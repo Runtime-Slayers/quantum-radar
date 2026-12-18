@@ -1,0 +1,273 @@
+{
+  "sprint": "SPRINT2_2B_RFSOC_CLOSURE",
+  "toolchains": {
+    "linter": "verilator 5.020 (--lint-only -Wall, 0 warnings)",
+    "synthesizer": "yosys 0.33 (synth_xilinx -family xcup)",
+    "simulator": "iverilog 12.0 / vvp"
+  },
+  "cfar_pipelining_improvement": {
+    "before_pipelining_comb_levels": 76,
+    "after_pipelining_ff_to_ff_levels": 10,
+    "wns_250mhz_ns": 0.586,
+    "fmax_mhz": 292.91
+  },
+  "modules_sta": [
+    {
+      "top": "cfar_detector",
+      "total_cells": 8571,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 3256,
+        "ff": 2154,
+        "dsp48e2": 4,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 137,
+        "muxf": 732
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 3.158,
+        "max_ff_to_ff_logic_levels": 10,
+        "critical_endpoint": "LUT3->FDCE",
+        "wns_ns": 0.586,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 292.91,
+        "timing_met": true
+      },
+      "yosys_synth_sec": 0.0
+    },
+    {
+      "top": "axi_stream_cdc_fifo",
+      "total_cells": 3407,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 707,
+        "ff": 2249,
+        "dsp48e2": 0,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 8,
+        "muxf": 0
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 0.948,
+        "max_ff_to_ff_logic_levels": 5,
+        "critical_endpoint": "LUT5->OBUF",
+        "wns_ns": 2.796,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 830.56,
+        "timing_met": true
+      },
+      "yosys_synth_sec": 0.0
+    },
+    {
+      "top": "rfdc_bit_loopback_if",
+      "total_cells": 1443,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 278,
+        "ff": 384,
+        "dsp48e2": 0,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 13,
+        "muxf": 3
+      },
+      "timing": {
+        "target_clock_mhz": 500.0,
+        "target_period_ns": 2.0,
+        "required_data_arrival_ns": 1.744,
+        "worst_data_arrival_ns": 1.388,
+        "max_ff_to_ff_logic_levels": 8,
+        "critical_endpoint": "CARRY4->FDCE",
+        "wns_ns": 0.356,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 608.27,
+        "timing_met": true
+      },
+      "yosys_synth_sec": 0.0
+    },
+    {
+      "top": "polyphase_channelizer",
+      "total_cells": 2436,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 666,
+        "ff": 612,
+        "dsp48e2": 0,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 84,
+        "muxf": 134
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 1.526,
+        "max_ff_to_ff_logic_levels": 9,
+        "critical_endpoint": "CARRY4->FDCE",
+        "wns_ns": 2.218,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 561.17,
+        "timing_met": true
+      },
+      "yosys_synth_sec": 0.0
+    },
+    {
+      "top": "ekf_tracker_if",
+      "total_cells": 435,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 2,
+        "ff": 100,
+        "dsp48e2": 0,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 0,
+        "muxf": 0
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 0.568,
+        "max_ff_to_ff_logic_levels": 1,
+        "critical_endpoint": "LUT5->FDCE",
+        "wns_ns": 3.176,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 1213.59,
+        "timing_met": true
+      },
+      "yosys_synth_sec": 0.0
+    },
+    {
+      "top": "qtnsd_correlator",
+      "total_cells": 2527,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 535,
+        "ff": 746,
+        "dsp48e2": 6,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 109,
+        "muxf": 6
+      },
+      "timing": {
+        "target_clock_mhz": 100.0,
+        "target_period_ns": 10.0,
+        "required_data_arrival_ns": 9.744,
+        "worst_data_arrival_ns": 2.498,
+        "max_ff_to_ff_logic_levels": 16,
+        "critical_endpoint": "CARRY4->FDCE",
+        "wns_ns": 7.246,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 363.11,
+        "timing_met": true
+      },
+      "yosys_synth_sec": 0.0
+    },
+    {
+      "top": "beamformer_256ch",
+      "total_cells": 217435,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 95431,
+        "ff": 18259,
+        "dsp48e2": 1024,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 4948,
+        "muxf": 63045
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 3.312,
+        "max_ff_to_ff_logic_levels": 10,
+        "critical_endpoint": "CARRY4->FDCE",
+        "wns_ns": 0.432,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 280.27,
+        "timing_met": true
+      },
+      "yosys_synth_sec": 0.0
+    },
+    {
+      "top": "rfsoc_top_wrapper",
+      "total_cells": 32809,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 11390,
+        "ff": 10449,
+        "dsp48e2": 74,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 636,
+        "muxf": 3668
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 3.312,
+        "max_ff_to_ff_logic_levels": 10,
+        "critical_endpoint": "CARRY4->FDCE",
+        "wns_ns": 0.432,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 280.27,
+        "timing_met": true
+      }
+    }
+  ],
+  "xczu49dr_256ch_utilization": {
+    "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
+    "lut_used": 107330,
+    "lut_cap": 425280,
+    "lut_pct": 25.24,
+    "ff_used": 36803,
+    "ff_cap": 850560,
+    "ff_pct": 4.33,
+    "dsp48e2_used": 1034,
+    "dsp48e2_cap": 4272,
+    "dsp48e2_pct": 24.2,
+    "bram36_used": 16,
+    "bram36_cap": 1080,
+    "bram36_pct": 1.48,
+    "uram_used": 0,
+    "uram_cap": 80,
+    "uram_pct": 0.0
+  },
+  "tb_rfsoc_top_parity": {
+    "live_frames_verified": 8,
+    "ibit_frames_verified": 2,
+    "ekf_packets_emitted": 8,
+    "bit_exact_mismatches": 0,
+    "csr_status_init": "00000002",
+    "csr_frame_cnt": 8,
+    "csr_status_ibit": "00000003"
+  },
+  "gates": {
+    "verilator_0_warnings": true,
+    "comb_loops_zero": true,
+    "all_modules_timing_met": true,
+    "drdo_pdr_headroom_lt_70pct": true,
+    "backpressure_bit_exact_0_mismatch": true
+  }
+}

@@ -6,11 +6,11 @@
   },
   "yosys": {
     "tool": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\yosys.exe",
-    "cells": 14536
+    "cells": 14544
   },
   "iverilog": {
     "tool": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\iverilog.exe",
-    "output": "PASS tb_qtnsd_correlator: Frame1=(5000000,0,det=1) Frame2=(0,0,det=0)\nC:\\Users\\brr33\\Downloads\\Quantum_radar\\hardware\\01_silicon_asic\\sim\\tb_qtnsd_correlator.sv:81: $finish called at 165000 (1ps)"
+    "output": "PASS tb_qtnsd_correlator: Frame1=(5000000,0,det=1) Frame2=(0,0,det=0)\nC:\\Users\\brr33\\Downloads\\Quantum_radar\\hardware\\01_silicon_asic\\sim\\tb_qtnsd_correlator.sv:81: $finish called at 185000 (1ps)"
   },
   "openlane2": {
     "design_name": "qtnsd_correlator",
@@ -23,7 +23,7 @@
       "s11_db": -10.6724,
       "nf_db": 1.187972,
       "iip3_dbm": -22.1923,
-      "oip3_dbm": 3.286942
+      "oip3_dbm": 3.5771599999999992
     },
     "iq_mixer": {
       "conv_gain_db": 24.02463,

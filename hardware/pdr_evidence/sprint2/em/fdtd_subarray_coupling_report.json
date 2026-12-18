@@ -1,0 +1,53 @@
+{
+  "sprint": "SPRINT2_2A_3X3_SUBARRAY_FDTD",
+  "solver": "openEMS v0.37.0 + CSXCAD (Docker qemws-eda:sprint1)",
+  "pitch_mm": 15.0,
+  "mesh_ro4350b_mm": 0.5,
+  "lambda_g_12ghz_over_20_mm": 0.653,
+  "touchstone_s9p": "hardware/pdr_evidence/sprint2/em/fdtd_subarray_3x3.s9p",
+  "passivity_max_singular_value": 0.93876,
+  "passivity_violations": 0,
+  "metrics_10ghz": {
+    "s11_corner_db": -15.407,
+    "s55_center_db": -16.497,
+    "s21_e_plane_db": -24.16,
+    "s41_h_plane_db": -19.097,
+    "s51_diagonal_db": -32.285
+  },
+  "scan_angles": {
+    "0deg": {
+      "active_s11_e_db": -16.922,
+      "active_s11_h_db": -16.922,
+      "mismatch_loss_e_db": 0.089,
+      "mismatch_loss_h_db": 0.089
+    },
+    "30deg": {
+      "active_s11_e_db": -15.159,
+      "active_s11_h_db": -15.284,
+      "mismatch_loss_e_db": 0.134,
+      "mismatch_loss_h_db": 0.131
+    },
+    "45deg": {
+      "active_s11_e_db": -14.814,
+      "active_s11_h_db": -13.139,
+      "mismatch_loss_e_db": 0.146,
+      "mismatch_loss_h_db": 0.216
+    },
+    "60deg": {
+      "active_s11_e_db": -14.077,
+      "active_s11_h_db": -12.081,
+      "mismatch_loss_e_db": 0.173,
+      "mismatch_loss_h_db": 0.278
+    }
+  },
+  "scan_blindness_detected": false,
+  "embedded_nf2ff": {
+    "dmax_dbi": 11.743,
+    "cross_pol_isolation_broadside_db": 7.28
+  },
+  "gates": {
+    "passivity_le_1": true,
+    "mutual_coupling_le_minus18db": true,
+    "no_scan_blindness_to_60deg": true
+  }
+}

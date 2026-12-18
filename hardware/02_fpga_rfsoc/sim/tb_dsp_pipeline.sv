@@ -114,13 +114,14 @@ module tb_dsp_pipeline;
     end
     @(negedge clk);
     cfar_in_valid = 1'b0;
-    @(posedge clk);
-    if (cfar_out_valid) begin
-      $display("CFAR_OUT:%0d,%0d,%0d", cfar_cut_pwr, cfar_noise_sum, cfar_det);
-    end
-    @(posedge clk);
-    if (ekf_tvalid) begin
-      $display("EKF_PKT:%032h", ekf_tdata);
+    repeat (9) begin
+      @(posedge clk);
+      if (cfar_out_valid) begin
+        $display("CFAR_OUT:%0d,%0d,%0d", cfar_cut_pwr, cfar_noise_sum, cfar_det);
+      end
+      if (ekf_tvalid) begin
+        $display("EKF_PKT:%032h", ekf_tdata);
+      end
     end
 
     // Reset CFAR & test OS-CFAR with strong interferer (5000 at bin 2) masking bin 6 (1000) in CA-CFAR
@@ -140,9 +141,11 @@ module tb_dsp_pipeline;
     end
     @(negedge clk);
     cfar_in_valid = 1'b0;
-    @(posedge clk);
-    if (cfar_out_valid) begin
-      $display("OSCFAR_OUT:%0d,%0d,%0d", cfar_cut_pwr, cfar_noise_sum, cfar_det);
+    repeat (9) begin
+      @(posedge clk);
+      if (cfar_out_valid) begin
+        $display("OSCFAR_OUT:%0d,%0d,%0d", cfar_cut_pwr, cfar_noise_sum, cfar_det);
+      end
     end
 
     $display("PASS_TB_DSP");
