@@ -6,25 +6,32 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
 jobs:
   test-core:
     name: Core Simulation & CAD Suite (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install runtime, CAD & test dependencies
+      - name: Install OpenCASCADE runtime & Python dependencies
         run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libglu1-mesa libxt6 libxmu6 libxrender1
           python -m pip install --upgrade pip
           pip install -e ".[cad,dev]"
 
@@ -55,20 +62,22 @@ jobs:
           python run_demo.py
 
   hardware-architecture:
-    name: Hardware Architecture Audit (S0-S7)
+    name: Hardware Architecture Audit (S0-S7 + Sprint 1)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
       - name: Install open-source EDA, HDL, SPICE & Python hardware toolchains
         run: |
           sudo apt-get update
-          sudo apt-get install -y verilator yosys iverilog ngspice libgl1
+          sudo apt-get install -y verilator yosys iverilog ngspice libgl1 libglu1-mesa
           python -m pip install --upgrade pip
           pip install -e ".[cad,dev]"
           pip install scikit-rf skidl qutip gmsh networkx cocotb pyvista numba openai

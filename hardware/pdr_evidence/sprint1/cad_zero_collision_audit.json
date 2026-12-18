@@ -1,0 +1,88 @@
+{
+  "sprint": "1B",
+  "tool": "OpenCASCADE BRepAlgoAPI_Common + BRepCheck_Analyzer",
+  "threshold_overlap_mm3": 0.001,
+  "assemblies_audited": 7,
+  "all_assemblies_zero_collision_and_closed": true,
+  "total_open_shells": 0,
+  "total_colliding_pairs": 0,
+  "assemblies": [
+    {
+      "step_file": "QEMWS_Diamond_Hull_Pod.step",
+      "leaf_solids": 383,
+      "total_shells": 383,
+      "open_shells": 0,
+      "invalid_solids": 0,
+      "colliding_pairs_count": 0,
+      "colliding_pairs": [],
+      "elapsed_sec": 27.07,
+      "pass": true
+    },
+    {
+      "step_file": "QEMWS_Diamond_Hull_Pod_Cutaway.step",
+      "leaf_solids": 363,
+      "total_shells": 363,
+      "open_shells": 0,
+      "invalid_solids": 0,
+      "colliding_pairs_count": 0,
+      "colliding_pairs": [],
+      "elapsed_sec": 26.64,
+      "pass": true
+    },
+    {
+      "step_file": "QEMWS_Metamaterial_UnitCell.step",
+      "leaf_solids": 106,
+      "total_shells": 106,
+      "open_shells": 0,
+      "invalid_solids": 0,
+      "colliding_pairs_count": 0,
+      "colliding_pairs": [],
+      "elapsed_sec": 16.78,
+      "pass": true
+    },
+    {
+      "step_file": "QEMWS_Mobile_8x8_TEL.step",
+      "leaf_solids": 206,
+      "total_shells": 207,
+      "open_shells": 0,
+      "invalid_solids": 0,
+      "colliding_pairs_count": 0,
+      "colliding_pairs": [],
+      "elapsed_sec": 72.72,
+      "pass": true
+    },
+    {
+      "step_file": "QEMWS_Naval_Mast_Module.step",
+      "leaf_solids": 195,
+      "total_shells": 195,
+      "open_shells": 0,
+      "invalid_solids": 0,
+      "colliding_pairs_count": 0,
+      "colliding_pairs": [],
+      "elapsed_sec": 71.38,
+      "pass": true
+    },
+    {
+      "step_file": "QEMWS_Submarine_Periscope_Mast.step",
+      "leaf_solids": 35,
+      "total_shells": 35,
+      "open_shells": 0,
+      "invalid_solids": 0,
+      "colliding_pairs_count": 0,
+      "colliding_pairs": [],
+      "elapsed_sec": 3.51,
+      "pass": true
+    },
+    {
+      "step_file": "QEMWS_AEWC_Conformal_Array.step",
+      "leaf_solids": 83,
+      "total_shells": 83,
+      "open_shells": 0,
+      "invalid_solids": 0,
+      "colliding_pairs_count": 0,
+      "colliding_pairs": [],
+      "elapsed_sec": 2.3,
+      "pass": true
+    }
+  ]
+}

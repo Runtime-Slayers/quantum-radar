@@ -1,0 +1,13 @@
+# QEMWS Defense-Grade Code Ownership & Review Gate
+# Requires owner approval on all critical engineering, CAD, workflow, and governance files.
+
+*                               @Runtime-Slayers
+/hardware/                      @Runtime-Slayers
+/cad_models/                    @Runtime-Slayers
+/qemws_core/                    @Runtime-Slayers
+/.github/                       @Runtime-Slayers
+/docker/                        @Runtime-Slayers
+/scripts/                       @Runtime-Slayers
+/docs/DRDO_PDR_PACKAGE.md       @Runtime-Slayers
+/LICENSE                        @Runtime-Slayers
+/SECURITY.md                    @Runtime-Slayers

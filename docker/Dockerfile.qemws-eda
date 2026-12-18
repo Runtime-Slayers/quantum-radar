@@ -1,0 +1,82 @@
+# QEMWS Defense-Grade Real-Solver EDA / EM / FEA / CAD Container
+# Enforces NO-MOCK POLICY for Sprints 2-4 (openEMS, CalculiX ccx, KiCad, Verilator, Yosys, ngspice, Gmsh, build123d).
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    VIRTUAL_ENV=/opt/qemws-venv \
+    PATH="/opt/qemws-venv/bin:/opt/openEMS/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+    LD_LIBRARY_PATH="/opt/openEMS/lib"
+
+# 1. Core open-source EDA / HDL / SPICE / FEA / CAD system packages + openEMS build prerequisites
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    git \
+    build-essential \
+    cmake \
+    pkg-config \
+    autoconf \
+    automake \
+    libtool \
+    bison \
+    flex \
+    gengetopt \
+    help2man \
+    python3 \
+    python3-dev \
+    python3-pip \
+    python3-venv \
+    python3-setuptools \
+    cython3 \
+    libhdf5-dev \
+    libvtk9-dev \
+    libboost-all-dev \
+    libcgal-dev \
+    libtinyxml-dev \
+    libgl1 \
+    libglu1-mesa \
+    libxrender1 \
+    libxmu6 \
+    libxt6 \
+    calculix-ccx \
+    kicad \
+    verilator \
+    yosys \
+    iverilog \
+    ngspice \
+    gmsh \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Isolated Python virtual environment + core scientific/CAD/verification stack
+RUN python3 -m venv "${VIRTUAL_ENV}" \
+    && pip install --no-cache-dir --upgrade pip setuptools wheel cython \
+    && pip install --no-cache-dir \
+        numpy \
+        scipy \
+        matplotlib \
+        pyyaml \
+        build123d \
+        trimesh \
+        ezdxf \
+        qutip \
+        scikit-rf \
+        skidl \
+        gmsh \
+        networkx \
+        pytest \
+        ruff \
+        bandit
+
+# 3. Build headless openEMS + CSXCAD + Python bindings from upstream openEMS-Project (bounded -j2 for 3 GB VM)
+RUN git clone --depth 1 --recursive https://github.com/thliebig/openEMS-Project.git /tmp/openEMS-Project \
+    && cd /tmp/openEMS-Project \
+    && ./update_openEMS.sh --njobs=2 --disable-GUI --skip-dep-check --python /opt/openEMS \
+    && rm -rf /tmp/openEMS-Project
+
+WORKDIR /workspace
+COPY scripts/check_real_solvers.py /usr/local/bin/qemws-check-real-solvers
+
+# Verify NO-MOCK solver readiness at build time
+RUN python3 /usr/local/bin/qemws-check-real-solvers --strict
+
+CMD ["python3", "/usr/local/bin/qemws-check-real-solvers", "--strict"]

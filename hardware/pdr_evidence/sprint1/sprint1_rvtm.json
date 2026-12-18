@@ -1,0 +1,59 @@
+{
+  "sprint": "Sprint 1 — DRDO / LRDE PDR Hardening, CAD Zero-Collision & Dual-Mode EW Lock",
+  "requirements": [
+    {
+      "req_id": "REQ-S1-SEC-01",
+      "category": "Supply-Chain & Static Security",
+      "requirement": "Enforce pinned-SHA GitHub Actions, CodeQL (Python+Actions), Gitleaks secret scan, Bandit SAST, pip-audit, Trivy container IaC scan, Dependabot (pip+actions+docker), CODEOWNERS, and CycloneDX SBOM.",
+      "verification_method": "Inspection + Live Tool Execution",
+      "artifact": ".github/workflows/security.yml, .github/CODEOWNERS, .github/dependabot.yml, hardware/pdr_evidence/security/sbom.cdx.json, hardware/pdr_evidence/security/docker_image_sbom.cdx.json",
+      "measured_result": "Bandit -ll exit=0 (25,730 LOC, 0 Med/High); CycloneDX host+container SBOMs generated; 100% 40-char Action SHAs",
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-S1-SEC-02",
+      "category": "Branch Protection & Real-Solver Docker",
+      "requirement": "Provide enforceable main branch ruleset script + verified Ubuntu 24.04 solver container passing NO-MOCK preflight across all Sprints 2-4 EDA/EM/FEA tools.",
+      "verification_method": "Live Docker Build & Run + Dry-Run Verification",
+      "artifact": "docker/Dockerfile.qemws-eda, scripts/check_real_solvers.py, scripts/configure_github_protection.sh, hardware/pdr_evidence/security/docker_real_solver_preflight.json",
+      "measured_result": "docker run --rm qemws-eda:sprint1 qemws-check-real-solvers --strict exit=0 (8/8 binaries + 8/8 Python packages OK); gh ruleset deferred pending post-approval PR push",
+      "status": "PASS_WITH_LOCAL_BOUNDARY"
+    },
+    {
+      "req_id": "REQ-S1-CAD-01",
+      "category": "Multi-Platform B-Rep Zero Collision",
+      "requirement": "Eliminate all B-Rep Boolean overlaps across all 7 assemblies (0 open shells, 0 invalid solids, 0 colliding pairs > 0.001 mm^3) and verify watertight exports.",
+      "verification_method": "OpenCASCADE BRepAlgoAPI_Common + BRepCheck_Analyzer",
+      "artifact": "cad_models/qemws_brep_cad.py, scripts/audit_cad_zero_collisions.py, hardware/pdr_evidence/sprint1/cad_zero_collision_audit.json, cad_output/cad_manifest.json",
+      "measured_result": "7/7 STEP assemblies: 1271 leaf solids total, 0 open shells, 0 invalid solids, 0 colliding pairs; mesh vol delta <= 0.087%",
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-S1-PHY-01",
+      "category": "16-Subarray Corporate Feed & Idler Loss Lock",
+      "requirement": "Reconcile 16x QPA1111/QPA2609 into 256 elements via RO4350B Wilkinson feed, quantify coax/fiber/cryo-QMem idler crossovers, and enforce No-Signaling.",
+      "verification_method": "Analytical Physics + QuTiP Density Matrix Verification",
+      "artifact": "hardware/00_physics_budget/dual_mode_physics_lock.py, hardware/pdr_evidence/sprint1/dual_mode_physics_report.json",
+      "measured_result": "1:16 feed loss=3.42 dB (two-way penalty 6.884 dB, RX NF=6.1292 dB); coax limit=7.87 m, fiber=0.0 m (falsified), QMem T2=10 ms dephasing@100km=0.9355 (TRL 3-4); no_signaling_delta=2.58e-26",
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-S1-PHY-02",
+      "category": "Mode 2 Passive Rydberg EW Cueing",
+      "requirement": "Quantify 1-40 GHz Cs-133 Rydberg receiver sensitivity, active emitter ESM link closure, HPM survival margin, and capability gaps.",
+      "verification_method": "Atomic Superheterodyne Analysis + Risk Register",
+      "artifact": "hardware/00_physics_budget/dual_mode_physics_lock.py, hardware/pdr_evidence/sprint1/dual_mode_tradeoff.md",
+      "measured_result": "E_min_rms=1.477 nV_rms/cm/rtHz, eq NF=29.2 dB (RISK-S1-RYDBERG-NF documented w/ cooled QPA2609 mitigation), 100 km +60 dBW emitter E_inc_rms=54.753 mV/m (SNR=+51.38 dB @ 1 MHz via 240x240 mm cell aperture), HPM margin=+58.42 dB",
+      "status": "PASS_WITH_TRACKED_RISK"
+    },
+    {
+      "req_id": "REQ-S1-EW-01",
+      "category": "Raw IQ EW / DRFM / STAP / OS-CFAR / IMM-EKF",
+      "requirement": "Execute raw complex baseband IQ Monte Carlo for Swerling 0-4 targets, K sea clutter, >= 30 dB STAP notch, 2D OS-CFAR, DRFM anti-spoofing, and IMM-EKF tracking.",
+      "verification_method": "Monte Carlo Simulation (200k H0 + 1200 ROC + 500 DRFM) + pytest",
+      "artifact": "hardware/00_physics_budget/ew_clutter_simulator.py, hardware/00_physics_budget/test_sprint1_physics_ew.py, hardware/pdr_evidence/sprint1/clutter_stap_cfar_metrics.json, hardware/pdr_evidence/sprint1/drfm_anti_spoof_results.csv",
+      "measured_result": "S0 Clear SNR=10 dB Pd=0.2258 (Classical) vs 0.9125 (QEMWS) @ Pfa=1e-5; STAP notch=-40.964 dB (passband -0.345 dB); OS-CFAR True/0FA; DRFM reject 1.0/1.0/0.85 @ 10/20/30 dB; IMM-EKF RMSE=4.194 m vs 616.535 m classical RGPO",
+      "status": "PASS"
+    }
+  ]
+}

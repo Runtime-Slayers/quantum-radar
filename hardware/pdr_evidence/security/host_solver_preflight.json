@@ -1,0 +1,110 @@
+{
+  "policy": "NO_MOCK_REAL_SOLVER_GATE",
+  "binaries": {
+    "openEMS": {
+      "found": false,
+      "path": null,
+      "version_line": "",
+      "role": "3D FDTD Electromagnetic Solver (Sprint 2)"
+    },
+    "ccx": {
+      "found": false,
+      "path": null,
+      "version_line": "",
+      "role": "CalculiX CrunchiX 3D Structural/Thermal FEA (Sprint 4)"
+    },
+    "kicad-cli": {
+      "found": false,
+      "path": null,
+      "version_line": "",
+      "role": "KiCad PCB & Schematic CLI (Sprint 3)"
+    },
+    "verilator": {
+      "found": false,
+      "path": null,
+      "version_line": "",
+      "role": "SystemVerilog RTL Linter/Simulator"
+    },
+    "yosys": {
+      "found": true,
+      "path": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\yosys.EXE",
+      "returncode": 0,
+      "version_line": "Yosys 0.57+268 (git sha1 47ca09a01, x86_64-w64-mingw32-g++ 13.2.1 -O3)",
+      "role": "RTL Logic Synthesis"
+    },
+    "iverilog": {
+      "found": true,
+      "path": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\iverilog.EXE",
+      "returncode": 0,
+      "version_line": "Icarus Verilog version 13.0 (devel) (s20250103-70-ga4c90fb5f-dirty)",
+      "role": "IEEE-1364 / SV Simulator"
+    },
+    "ngspice": {
+      "found": true,
+      "path": "C:\\Users\\brr33\\scoop\\shims\\ngspice.EXE",
+      "returncode": 0,
+      "version_line": "******",
+      "role": "Analog/RF SPICE Simulator"
+    },
+    "gmsh": {
+      "found": false,
+      "path": null,
+      "version_line": "",
+      "role": "3D Tetrahedral Finite-Element Mesher"
+    }
+  },
+  "python_modules": {
+    "CSXCAD": {
+      "found": false,
+      "error": "No module named 'CSXCAD'",
+      "role": "openEMS CSXCAD Geometry Binding"
+    },
+    "openEMS": {
+      "found": false,
+      "error": "No module named 'openEMS'",
+      "role": "openEMS Python FDTD Binding"
+    },
+    "build123d": {
+      "found": true,
+      "version": "0.14.0",
+      "role": "OpenCASCADE Parametric B-Rep CAD"
+    },
+    "skrf": {
+      "found": true,
+      "version": "2.3.0",
+      "role": "scikit-rf Microwave Network Analysis"
+    },
+    "qutip": {
+      "found": true,
+      "version": "5.4.0",
+      "role": "Quantum Optics / Lindblad Solver"
+    },
+    "scipy": {
+      "found": true,
+      "version": "1.18.1",
+      "role": "Numerical Linear Algebra / Sparse Solvers"
+    },
+    "pytest": {
+      "found": true,
+      "version": "9.0.2",
+      "role": "Deterministic Verification Runner"
+    },
+    "ruff": {
+      "found": true,
+      "version": "installed",
+      "role": "Static Code Linter"
+    }
+  },
+  "missing_binaries": [
+    "openEMS",
+    "ccx",
+    "kicad-cli",
+    "verilator",
+    "gmsh"
+  ],
+  "missing_python_modules": [
+    "CSXCAD",
+    "openEMS"
+  ],
+  "all_present": false
+}

@@ -1,0 +1,4 @@
+jammer_to_signal_db,trials,classical_lfm_spoof_accept_rate,quantum_noise_drfm_reject_rate,quantum_true_target_preserve_rate
+10.0,500,1.0,1.0,1.0
+20.0,500,1.0,1.0,1.0
+30.0,500,1.0,0.85,1.0
