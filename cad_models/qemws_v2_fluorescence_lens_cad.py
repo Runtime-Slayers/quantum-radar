@@ -227,6 +227,13 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
     uv_lens_optic = _cyl_z(30.0, 8.0, 86.0, BS_CENTER_X, 0.0)
     parts.append(PartSpec("UV355_Collimator_Optic_Lens", uv_lens_optic, "photonic_bus", 0.35))
 
+    # Retaining bezel ring anchoring UV355 collimator lens inside top R=48 port bore
+    uv_retainer = (
+        _cyl_z(47.2, 10.0, 85.0, BS_CENTER_X, 0.0)
+        - _cyl_z(30.6, 14.0, 83.0, BS_CENTER_X, 0.0)
+    )
+    parts.append(PartSpec("Al7075_UV355_Lens_Retainer_Ring", uv_retainer, "al_frame", 0.40))
+
     uv_head = bd.Pos(BS_CENTER_X, 0.0, 232.0) * bd.Box(92.0, 84.0, 72.0)
     for x_off in (-36.0, -18.0, 0.0, 18.0, 36.0):
         uv_head = uv_head + bd.Pos(BS_CENTER_X + x_off, 0.0, 274.0) * bd.Box(5.0, 78.0, 14.0)
@@ -253,12 +260,16 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
     parts.append(PartSpec("Rb85_Heater_Plate_Top", heater_top, "gold", 0.35))
     parts.append(PartSpec("Rb85_Heater_Plate_Bottom", heater_bot, "gold", 0.35))
 
-    # Counter-propagating 780 nm Probe (+X) & 480 nm Coupling (-X) optical pump ports
+    # Counter-propagating 780 nm Probe (+X) & 480 nm Coupling (-X) optical pump ports + mounting collars
     probe_780 = _cyl_x(16.0, 46.0, BS_CENTER_X + CELL_LEN_X / 2.0 + 3.0, CELL_CENTER_Y, 0.0)
     parts.append(PartSpec("Rb85_780nm_Probe_Collimator", probe_780, "copper", 0.35))
+    probe_collar = _tube_x(16.5, 23.0, 10.0, BS_CENTER_X + CELL_LEN_X / 2.0 + 16.0, CELL_CENTER_Y, 0.0)
+    parts.append(PartSpec("PTFE_Rb85_780_Mount_Collar", probe_collar, "radome_white", 0.40))
 
     coup_480 = _cyl_x(16.0, 46.0, BS_CENTER_X - CELL_LEN_X / 2.0 - 49.0, CELL_CENTER_Y, 0.0)
     parts.append(PartSpec("Rb85_480nm_Coupling_Collimator", coup_480, "pump_green", 0.35))
+    coup_collar = _tube_x(16.5, 23.0, 10.0, BS_CENTER_X - CELL_LEN_X / 2.0 - 26.0, CELL_CENTER_Y, 0.0)
+    parts.append(PartSpec("PTFE_Rb85_480_Mount_Collar", coup_collar, "radome_white", 0.40))
 
     # ------------------------------------------------------------------
     # 4. Narrowband Filter + Timepix3 Camera + Skived Cu TEC Cold Plate
@@ -298,8 +309,14 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
     # ------------------------------------------------------------------
     # 5. Al-7075 Optical Bench Baseplate & Structural Saddle Cradles
     # ------------------------------------------------------------------
-    bench = bd.Pos(440.0, -20.0, BENCH_Z_TOP - BENCH_THICK / 2.0) * bd.Box(900.0, 300.0, BENCH_THICK)
+    # Widened to Y=[-225, +195] (420 mm) so main barrel (+/-177 mm) & Rb-85 oven (-208 mm) stay within footprint
+    bench = bd.Pos(440.0, -15.0, BENCH_Z_TOP - BENCH_THICK / 2.0) * bd.Box(900.0, 420.0, BENCH_THICK)
     parts.append(PartSpec("Al7075_Optical_Bench_Baseplate", bench, "al_hull", 0.70))
+
+    # Non-metallic PTFE structural pedestal anchoring heated Rb-85 oven to widened optical bench
+    # Oven bottom Z=-48, bench top Z=-192 -> pedestal Z in [-190, -50] (2 mm audit-safe seating clearance)
+    rb_ped = bd.Pos(BS_CENTER_X, CELL_CENTER_Y, -120.0) * bd.Box(102.0, 82.0, 140.0)
+    parts.append(PartSpec("PTFE_Rb85_Oven_Pedestal", rb_ped, "radome_white", 0.45))
 
     for idx, x_s in enumerate((130.0, 355.0)):
         # Curved saddle cradle beneath main barrel (2 mm clearance below r_out=166 -> Z_top = -168)

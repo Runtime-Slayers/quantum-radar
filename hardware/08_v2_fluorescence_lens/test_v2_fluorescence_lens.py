@@ -65,9 +65,15 @@ def test_channel_4a_live_solver_sanity() -> None:
 
     spec = TransceiverSpec()
     vac = WeatherRegime("vac", "Vacuum", 1e6, 0.0, 0.0, 0.0, "test")
+    # Resolved target: exact 1/R^2 scaling (5 km -> 10 km = 4x)
     p5 = compute_pixel_link_budget(spec, TARGET_SIGNATURES["ram_stealth_coating"], vac, 5.0)
     p10 = compute_pixel_link_budget(spec, TARGET_SIGNATURES["ram_stealth_coating"], vac, 10.0)
     assert math.isclose(p5["rx_photons_px_dwell"] / p10["rx_photons_px_dwell"], 4.0, rel_tol=1e-6)
+    # Unresolved target (fill_factor < 1): exact 1/R^4 radar scaling (100 km -> 200 km = 16x)
+    p100 = compute_pixel_link_budget(spec, TARGET_SIGNATURES["ram_stealth_coating"], vac, 100.0, target_area_m2=18.0)
+    p200 = compute_pixel_link_budget(spec, TARGET_SIGNATURES["ram_stealth_coating"], vac, 200.0, target_area_m2=18.0)
+    assert p100["fill_factor"] < 1.0 and p200["fill_factor"] < 1.0
+    assert math.isclose(p100["rx_photons_px_dwell"] / p200["rx_photons_px_dwell"], 16.0, rel_tol=1e-6)
 
 
 def test_channel_4b_rydberg_qutip_obe_and_airy() -> None:
@@ -89,6 +95,18 @@ def test_channel_4b_rydberg_qutip_obe_and_airy() -> None:
     at = data["autler_townes_results"]
     assert at["fluorescence_shift_delta_rho22"] > 0.01
     assert at["fluorescence_contrast_ratio"] > 2.0
+
+    # Verify AC Stark shift sign matches Hamiltonian convention (drf < 0 => |2> shifts DOWN)
+    stark = data["ac_stark_off_resonant_check"]
+    assert stark["detuning_from_29D_30P_mhz"] < 0.0
+    assert stark["ac_stark_shift_theory_mhz"] < 0.0
+    assert math.isclose(stark["ac_stark_shift_measured_dc_dip_mhz"], stark["ac_stark_shift_theory_mhz"], abs_tol=1.0)
+    assert stark["delta_rho_22_at_8mv_cm_94ghz_offres"] < 1e-5
+
+    # Verify 2D imaging preview uses exact W-band dipole (NOT X-band 1800 e*a0!)
+    img2d = data["imaging_2d_preview"]
+    assert math.isclose(img2d["dipole_ea0"], params["wband_dipole_ea0"], rel_tol=1e-6)
+    assert math.isclose(img2d["signal_freq_ghz"], params["wband_freq_ghz"], rel_tol=1e-3)
 
     # Verify Airy PSF diffraction ordering: 10 GHz > 94 GHz >> 355 nm
     audit = {row["band"]: row["cross_range_res_10km_m"] for row in data["diffraction_resolution_audit"]}
@@ -125,18 +143,45 @@ def test_channel_4c_aircraft_matcher_gates() -> None:
     assert primary["trials"] >= 500
     assert len(primary["confusion_matrix"]) == 5
     assert all(len(row) == 5 for row in primary["confusion_matrix"])
-    assert sum(sum(row) for row in primary["confusion_matrix"]) == primary["trials"]
+    assert sum(sum(row) for row in primary["confusion_matrix"]) + primary["abstained_count"] == primary["trials"]
+    assert primary["abstain_rate_pct"] < 5.0
 
     # Mandatory acceptance gates
     assert primary["top1_accuracy_pct"] >= 85.0
     assert primary["latency_ms_mean"] < 15.0
     assert primary["latency_ms_p95"] < 15.0
+    assert primary["latency_ms_p99"] < 15.0
 
-    # Honest operating envelope degradation checks
+    # Honest operating envelope degradation & cloud abstention checks
     env = data["operating_envelope"]
     assert env["clear_air_20_25km"]["top1_accuracy_pct"] < primary["top1_accuracy_pct"]
+    assert env["clear_air_20_25km"]["abstain_rate_pct"] > 50.0
     assert env["light_haze_8km_vis_5_15km"]["top1_accuracy_pct"] < primary["top1_accuracy_pct"]
-    assert env["heavy_cloud_0p1km_vis_5_15km"]["top1_accuracy_pct"] < 35.0
+    assert env["light_haze_8km_vis_5_15km"]["abstain_rate_pct"] > 80.0
+    assert env["heavy_cloud_0p1km_vis_5_15km"]["top1_accuracy_pct"] < 10.0
+    assert env["heavy_cloud_0p1km_vis_5_15km"]["abstain_rate_pct"] >= 90.0
+
+
+def test_channel_4c_live_cloud_rejection() -> None:
+    import numpy as np
+    from aircraft_fluorescence_matcher import (
+        build_aircraft_model,
+        extract_descriptors,
+        render_two_band_frame,
+    )
+    from uv_lif_transceiver_sim import TransceiverSpec, build_weather_regimes
+
+    spec = TransceiverSpec()
+    cloud_w = {w.key: w for w in build_weather_regimes()}["heavy_cloud_0p1km"]
+    c_f35 = build_aircraft_model("F-35A")
+    rng = np.random.default_rng(1234)
+    rejected = 0
+    for _ in range(30):
+        b1, b2, _ = render_two_band_frame(c_f35, spec, cloud_w, 10.0, 30.0, 20.0, 0.0, rng=rng, noisy=True)
+        feat = extract_descriptors(b1, b2, 10000.0 * spec.ifov_rad)
+        if not np.any(feat):
+            rejected += 1
+    assert rejected >= 27, f"Expected >=27/30 heavy-cloud frames rejected as noise, got {rejected}/30"
 
 
 def test_channel_4d_v2_cad_artifacts_and_zero_collisions() -> None:
@@ -156,3 +201,14 @@ def test_channel_4d_v2_cad_artifacts_and_zero_collisions() -> None:
     assert audit["invalid_solids"] == 0
     assert audit["colliding_pairs_count"] == 0
     assert audit["pass"] is True
+
+    # Live OpenCASCADE integrity verification on exported STEP file
+    import build123d as bd
+    from OCP.BRepCheck import BRepCheck_Analyzer
+
+    comp = bd.import_step(str(step_path))
+    solids = list(comp.solids())
+    shells = list(comp.shells())
+    assert len(solids) == audit["leaf_solids"]
+    assert sum(1 for sh in shells if not bool(sh.wrapped.Closed())) == 0
+    assert sum(1 for sol in solids if not BRepCheck_Analyzer(sol.wrapped).IsValid()) == 0

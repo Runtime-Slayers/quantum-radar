@@ -221,12 +221,33 @@ def run_simulation() -> Dict[str, Any]:
     fluorescence_contrast_ratio = rho22_rf_max / max(rho22_rf_off, 1e-12)
 
     # Off-resonant AC Stark shift check (94.0 GHz near 95.107 GHz W-band line -> Delta_rf = -1107 MHz)
+    # In H = -dp|1><1| - (dp+dc)|2><2| - (dp+dc+drf)|3><3| + (Orf/2)(|2><3|+|3><2|):
+    # E_2_eff = (Orf/2)^2 / (0 - (-drf)) = +Orf^2 / (4 * drf). For drf < 0, |2> shifts DOWN (-17.09 MHz).
     ac_stark_e_mv_cm = 500.0  # Strong near-field / mmWave pulse check (50 V/m)
     orf_w_mhz = rabi_mhz_from_e_field(ac_stark_e_mv_cm, dipole_wband_ea0)
     delta_rf_w_mhz = (94.0 - f_wband_ghz) * 1e3
-    ac_stark_theory_mhz = -(orf_w_mhz**2) / (4.0 * delta_rf_w_mhz)
+    ac_stark_theory_mhz = +(orf_w_mhz**2) / (4.0 * delta_rf_w_mhz)
     r22_stark_off, _, _ = solve_obe_point(0.0, omega_p_mhz, omega_c_mhz, 0.0, delta_rf_mhz=delta_rf_w_mhz)
     r22_stark_on, _, _ = solve_obe_point(0.0, omega_p_mhz, omega_c_mhz, orf_w_mhz, delta_rf_mhz=delta_rf_w_mhz)
+
+    # Measure actual QuTiP AC Stark shift of the EIT dark-state minimum vs coupling detuning delta_c
+    dc_scan = np.linspace(-30.0, 30.0, 121)
+    r22_dc_off = np.array([
+        float(np.real(qt.steadystate(*build_4level_obe_system(0.0, omega_p_mhz, omega_c_mhz, 0.0, delta_c_mhz=float(dc), delta_rf_mhz=delta_rf_w_mhz))[1, 1]))
+        for dc in dc_scan
+    ])
+    r22_dc_on = np.array([
+        float(np.real(qt.steadystate(*build_4level_obe_system(0.0, omega_p_mhz, omega_c_mhz, orf_w_mhz, delta_c_mhz=float(dc), delta_rf_mhz=delta_rf_w_mhz))[1, 1]))
+        for dc in dc_scan
+    ])
+    dc_dip_off_mhz = float(dc_scan[int(np.argmin(r22_dc_off))])
+    dc_dip_on_mhz = float(dc_scan[int(np.argmin(r22_dc_on))])
+    ac_stark_measured_mhz = dc_dip_on_mhz - dc_dip_off_mhz
+
+    # Also evaluate exact 94.0 GHz off-resonant response at E = 8 mV/cm for honest comparison vs resonant 95.11 GHz
+    r22_94g_8mv, _, _ = solve_obe_point(
+        0.0, omega_p_mhz, omega_c_mhz, rabi_mhz_from_e_field(8.0, dipole_wband_ea0), delta_rf_mhz=delta_rf_w_mhz
+    )
 
     # Honest Airy PSF diffraction-limit audit (D = 300 mm across all 3 bands)
     bands = [
@@ -255,18 +276,22 @@ def run_simulation() -> Dict[str, Any]:
             }
         )
 
-    # 2D Rb-85 vapor sheet fluorescence map for two incoming 94 GHz mmWave sources
-    # (+/- 1.5 deg azimuth through 300 mm PTFE RF lens, imaged at Delta_p = 0)
+    # 2D Rb-85 vapor sheet fluorescence map for two incoming resonant W-band (95.11 GHz, 29D5/2->30P3/2)
+    # sources through the 300 mm PTFE RF lens, imaged at Delta_p = 0, Delta_rf = 0 with exact W-band dipole.
+    # Unphased independent emitters combine incoherently in RMS E-field: E_rms = sqrt(E1^2 + E2^2).
     grid_deg = np.linspace(-3.0, 3.0, 61)
     gx, gy = np.meshgrid(np.radians(grid_deg), np.radians(grid_deg))
-    lam_94g = C_LIGHT / 94.0e9
-    psf_src1 = airy_psf_2d(gx - np.radians(-1.2), gy - np.radians(0.4), lam_94g, aperture_m)
-    psf_src2 = airy_psf_2d(gx - np.radians(1.1), gy - np.radians(-0.5), lam_94g, aperture_m)
-    e_map_mv_cm = 8.0 * np.sqrt(psf_src1) + 5.5 * np.sqrt(psf_src2)
-    # Fast interpolation of rho_22(E_rf) computed directly by QuTiP steadystate
+    lam_wband = C_LIGHT / (f_wband_ghz * 1e9)
+    psf_src1 = airy_psf_2d(gx - np.radians(-1.2), gy - np.radians(0.4), lam_wband, aperture_m)
+    psf_src2 = airy_psf_2d(gx - np.radians(1.1), gy - np.radians(-0.5), lam_wband, aperture_m)
+    e_map_mv_cm = np.hypot(8.0 * np.sqrt(psf_src1), 5.5 * np.sqrt(psf_src2))
+    # Exact QuTiP lookup table using W-band dipole_wband_ea0 (NOT X-band!) on 29D5/2 -> 30P3/2 resonance
     e_lut = np.linspace(0.0, float(np.max(e_map_mv_cm)) * 1.02, 24)
     rho22_lut = np.array(
-        [solve_obe_point(0.0, omega_p_mhz, omega_c_mhz, rabi_mhz_from_e_field(float(e), dipole_xband_ea0))[0] for e in e_lut]
+        [
+            solve_obe_point(0.0, omega_p_mhz, omega_c_mhz, rabi_mhz_from_e_field(float(e), dipole_wband_ea0), delta_rf_mhz=0.0)[0]
+            for e in e_lut
+        ]
     )
     fluor_map_2d = np.interp(e_map_mv_cm, e_lut, rho22_lut)
     fluor_map_norm = (fluor_map_2d - rho22_rf_off) / max(float(np.max(fluor_map_2d)) - rho22_rf_off, 1e-12)
@@ -313,16 +338,24 @@ def run_simulation() -> Dict[str, Any]:
             "e_field_mv_cm": ac_stark_e_mv_cm,
             "omega_rf_mhz": round(orf_w_mhz, 3),
             "ac_stark_shift_theory_mhz": round(ac_stark_theory_mhz, 4),
+            "ac_stark_shift_measured_dc_dip_mhz": round(ac_stark_measured_mhz, 3),
+            "dc_dip_rf_off_mhz": round(dc_dip_off_mhz, 3),
+            "dc_dip_rf_on_mhz": round(dc_dip_on_mhz, 3),
             "rho_22_rf_off": r22_stark_off,
             "rho_22_rf_on": r22_stark_on,
             "delta_rho_22": r22_stark_on - r22_stark_off,
+            "delta_rho_22_at_8mv_cm_94ghz_offres": r22_94g_8mv - r22_stark_off,
         },
         "diffraction_resolution_audit": diffraction_audit,
         "imaging_2d_preview": {
+            "transition": "29D5/2 -> 30P3/2",
+            "signal_freq_ghz": round(f_wband_ghz, 4),
+            "dipole_ea0": dipole_wband_ea0,
+            "field_combination": "incoherent_rms_hypot",
             "grid_deg": [round(float(d), 3) for d in grid_deg],
             "fluorescence_map_norm": [[round(float(v), 4) for v in row] for row in fluor_map_norm],
             "source_angles_deg": [[-1.2, 0.4], [1.1, -0.5]],
-            "note": "Normalized 780 nm Rb-85 fluorescence at PTFE RF lens focal plane (94 GHz Airy PSF, zero RF receiver).",
+            "note": f"Normalized 780 nm Rb-85 fluorescence at PTFE RF lens focal plane (resonant {f_wband_ghz:.2f} GHz 29D->30P Airy PSF, dipole={dipole_wband_ea0:.0f} e*a0, zero RF receiver).",
         },
     }
 
@@ -370,7 +403,8 @@ def plot_rydberg_results(data: Dict[str, Any], out_png: Path) -> None:
     cbar.set_label("Normalized 780 nm Fluorescence", fontsize=9)
     ax2.set_xlabel("Azimuth Angle (deg)", fontsize=10)
     ax2.set_ylabel("Elevation Angle (deg)", fontsize=10)
-    ax2.set_title("Rb-85 Vapor-Sheet Focal Plane Image\n2× 94 GHz Sources (300 mm PTFE RF Lens)", fontsize=11, fontweight="bold")
+    f_w_plot = data["imaging_2d_preview"]["signal_freq_ghz"]
+    ax2.set_title(f"Rb-85 Vapor-Sheet Focal Plane Image\n2× {f_w_plot:.2f} GHz Resonant Sources (300 mm PTFE)", fontsize=10.6, fontweight="bold")
 
     # Panel 3: Honest Airy PSF Diffraction-Limit Comparison (D = 300 mm)
     ax3 = axes[2]

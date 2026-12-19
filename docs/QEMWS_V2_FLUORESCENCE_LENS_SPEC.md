@@ -69,6 +69,8 @@ Long-Range Search (50–150 km, All-Weather)
 | **Light Haze (8 km vis)** | `0.8639` | `0.6683` | `0.5227` | **`4.0 km`** | **`3.0 km`** |
 | **Heavy Cloud (0.1 km vis)** | `39.120` | `39.120` | `39.120` | **`0.0 km`** | **`0.0 km`** |
 
+*TDC Gate Note:* `6.24 ns` (`0.94 m`) represents Timepix3's **post-capture per-pixel event-driven range-tracked gate** around each pixel's detected echo arrival time; for single-shot unknown-depth pre-gating across a `15–21 m` oblique aircraft (`33–67 ns` round-trip depth), the coarse `100 ns` volume gate applies (`+40.00 dB` solar rejection).
+
 *Spectral Note:* Under `355 nm` excitation, plume emission (`485–560 nm`) is physically modeled from PAH / unburned hydrocarbon aerosols and `NO₂`; resonant `OH A²Σ⁺–X²Π` LIF (`308–315 nm`) requires a tunable `283/308 nm` UV pump and is flagged for future multi-line upgrades.
 
 ### 4.2 Channel 4B — Rydberg Atomic-Vapor Fluorescence Lens (`rydberg_lens_fluorescence.json`)
@@ -80,7 +82,7 @@ Long-Range Search (50–150 km, All-Weather)
 - **QuTiP `steadystate` Lindblad OBE (`max |Tr(ρ) - 1| = 4.441 × 10⁻¹⁶`):**
   - Zero-RF EIT dark state `ρ₂₂(0) = 0.005800` → `10 mV/cm` RF `ρ₂₂ = 0.086959` (**`Δρ₂₂ = +0.081159`, `14.99×` optical fluorescence contrast!**)
   - Autler-Townes local-minimum dip splitting matches theory closely across the `0.5 MHz` detuning grid: `0.0→0.0`, `2.30→2.0`, `6.91→7.0`, `13.82→13.0`, `23.03→22.0 MHz`.
-  - Off-resonant W-band AC Stark check (`94.0 GHz`, `Δ_RF = -1106.85 MHz`, `500 mV/cm`): `Δf_AC = +17.0938 MHz`, `Δρ₂₂ = +0.080316`.
+  - Off-resonant W-band AC Stark check (`94.0 GHz`, `Δ_RF = -1106.85 MHz`, `500 mV/cm`): `Δf_AC = +Ω_RF²/(4Δ_RF) = -17.0938 MHz` (verified in QuTiP EIT dip shift `dc: 0.0 → -17.0 MHz`), `Δρ₂₂ = +0.080316`. At tactical `8 mV/cm`, off-resonant `94.0 GHz` yields `Δρ₂₂ = +1.301 × 10⁻⁷` (versus `+4.973 × 10⁻²` on the resonant `95.1069 GHz` `29D₅/₂→30P₃/₂` line used for the 2D focal-plane map with exact `430 e·a₀` dipole and incoherent RMS E-field addition).
 - **Honest Airy PSF Diffraction-Limit Audit (`θ = 1.22 λ / D`, `D = 300 mm`):**
 
 | Band | `θ_Airy` (deg) | Spot at `10 km` | Aperture `D` for `1 m` Res @ `10 km` | Resolves 15 m Fighter @ `10 km`? |
@@ -96,25 +98,26 @@ Long-Range Search (50–150 km, All-Weather)
 - **Classifier:** Deterministic pure-NumPy 35-dim vector (`7` Hu moments + `12` Fourier radial descriptors + `10` intensity-weighted geometry/size features + `6` 2-band spectral/plume ratios), Fisher-whitened against `570` noiseless coarse CAD prototypes (`R ∈ {6, 10, 14} km`, `pitch ∈ {0, 20, 40, 60}°`, `yaw` step `30°`, `roll = 0°`), `k=3` inverse-distance vote. Zero hardcoded labels, zero train/test leakage.
 - **Total Monte Carlo Frames Evaluated:** **`1,850`** randomized frames.
 
-| Split | Range (km) | `|pitch|` from Planform | Trials | Top-1 Accuracy | Mean / p95 Latency (ms) | Gate |
-| :--- | :---: | :---: | ---: | ---: | :---: | :---: |
-| **Clear Air Elevated (PRIMARY GATE)** | `5–15` | `0°–60°` | `600` | **`85.5%`** | **`9.85 / 12.81 ms`** | **PASS** |
-| Clear Air Elevated (Near) | `5–10` | `0°–60°` | `250` | **`96.0%`** | `10.01 / 12.56 ms` | — |
-| Clear Air Elevated (Mid) | `10–15` | `0°–60°` | `250` | `77.2%` | `10.17 / 13.70 ms` | — |
-| Clear Air Elevated (Far Stress) | `20–25` | `0°–60°` | `200` | `22.0%` | `9.59 / 12.99 ms` | Cutoff |
-| Nose/Tail Edge-On Stress | `5–15` | `60°–90°` | `150` | `48.0%` | `10.08 / 13.63 ms` | Degraded |
-| Surface Horizontal (`23 km` vis) | `5–12` | `0°–60°` | `150` | `40.0%` | `9.38 / 13.05 ms` | Degraded |
-| Light Haze (`8 km` vis) | `5–15` | `0°–60°` | `150` | `18.0%` | `9.23 / 12.08 ms` | Cutoff |
-| Heavy Cloud (`0.1 km` vis) | `5–15` | `0°–60°` | `100` | `18.0%` | `9.00 / 11.84 ms` | Cutoff |
+| Split | Range (km) | `|pitch|` from Planform | Trials | Top-1 Accuracy | Abstain % | Mean / p95 / p99 Latency (ms) | Gate |
+| :--- | :---: | :---: | ---: | ---: | ---: | :---: | :---: |
+| **Clear Air Elevated (PRIMARY GATE)** | `5–15` | `0°–60°` | `600` | **`85.17%`** | `0.67%` | **`7.04 / 9.76 / 14.21 ms`** | **PASS** |
+| Clear Air Elevated (Near) | `5–10` | `0°–60°` | `250` | **`96.0%`** | `0.00%` | `6.8–7.1 ms` | — |
+| Clear Air Elevated (Mid) | `10–15` | `0°–60°` | `250` | `75.6%` | `0.40%` | `~7.0 / 12.65 p99` | — |
+| Clear Air Elevated (Far Stress) | `20–25` | `0°–60°` | `200` | `1.5%` | **`96.0%`** | `7.39 p99` | Cutoff |
+| Nose/Tail Edge-On Stress | `5–15` | `60°–90°` | `150` | `45.33%` | `1.33%` | `15.43 p99` | Degraded |
+| Surface Horizontal (`23 km` vis) | `5–12` | `0°–60°` | `150` | `20.67%` | **`64.67%`** | `12.46 p99` | Degraded |
+| Light Haze (`8 km` vis) | `5–15` | `0°–60°` | `150` | `0.67%` | **`96.0%`** | `6.85 p99` | Cutoff |
+| Heavy Cloud (`0.1 km` vis) | `5–15` | `0°–60°` | `100` | `1.0%` | **`99.0%`** | `4.60 p99` | Cutoff |
 
-- **Primary Per-Class Accuracy (`N = 600`, `5–15 km`):** `F-35A: 90.83%`, `J-20: 80.00%`, `Su-57: 95.00%`, `Rafale: 68.33%`, `Tejas Mk2: 93.33%`. Stealth-vs-non-stealth binary separation: **`599 / 600` (`99.83%`)**.
+- **Primary Per-Class Accuracy (`N = 600`, `5–15 km`):** `F-35A: 95.00%`, `J-20: 85.00%`, `Su-57: 94.17%`, `Rafale: 62.50%`, `Tejas Mk2: 89.17%` (`511/600 = 85.17%` overall; `511/596 = 85.74%` conditional on classified frames; `4/600` low-SNR metal frames cleanly abstained). Stealth-vs-non-stealth binary separation on classified frames: **`596 / 596` (`100.0%`)**.
+- **Unrectified MAD Noise Gate:** Noise floor `σ_c` is estimated from unrectified `b1_s + b2_s` border pixels (`peak_raw >= 4.5 σ_c`, `mask >= 6 px`), cleanly abstaining (`pred = -1`, `conf = 0.0`) on `99%` of heavy-cloud frames and `96%` of haze/`20–25 km` frames rather than forcing false labels.
 
 ### 4.4 Channel 4D — OpenCASCADE B-Rep Optical Lens CAD (`v2_cad_collision_audit.json`)
 
-- **Assembly:** `QEMWS_V2_Fluorescence_Lens_Module` (`900.0 × 394.0 × 493.0 mm`, `36` PartSpecs / `47` leaf solids).
-- **Exports:** [`.step`](../cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step) (`1,166.9 KB`), [`.glb`](../cad_output/glb/QEMWS_V2_Fluorescence_Lens_Module.glb) (`772.3 KB`), [`.stl`](../cad_output/stl/QEMWS_V2_Fluorescence_Lens_Module.stl) (`2,121.4 KB`), [studio render](../cad_output/renders/QEMWS_V2_Fluorescence_Lens_iso.png).
-- **Audit (`BRepAlgoAPI_Common` + `BRepCheck_Analyzer`):** **`0` open shells**, **`0` invalid solids**, **`0` colliding pairs** (`> 0.001 mm³`), `36/36` watertight sub-meshes (`combined_watertight: true`, volume error `0.044%`), `43,444` triangles.
-- **Mass Note:** Unpocketed solid-envelope CAD mass is `103.89 kg` (includes thick monolithic baseplate & solid optical heads). Flight-weight CNC-pocketed optronics mass target is `24–28 kg` (tracked as a CDR structural-lightweighting item).
+- **Assembly:** `QEMWS_V2_Fluorescence_Lens_Module` (`900.0 × 420.0 × 493.0 mm`, `40` PartSpecs / `51` leaf solids; widened baseplate, PTFE Rb-85 oven pedestal, UV-355 lens retainer ring, and 780/480 nm pump collars).
+- **Exports:** [`.step`](../cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step) (`1,218.3 KB`), [`.glb`](../cad_output/glb/QEMWS_V2_Fluorescence_Lens_Module.glb) (`801.8 KB`), [`.stl`](../cad_output/stl/QEMWS_V2_Fluorescence_Lens_Module.stl) (`2,220.4 KB`), [studio render](../cad_output/renders/QEMWS_V2_Fluorescence_Lens_iso.png).
+- **Audit (`BRepAlgoAPI_Common` + `BRepCheck_Analyzer`):** **`0` open shells**, **`0` invalid solids**, **`0` colliding pairs** (`> 0.001 mm³`), `40/40` watertight sub-meshes (`combined_watertight: true`, volume error `0.04%`), `45,472` triangles.
+- **Mass Note:** Unpocketed solid-envelope CAD mass is `112.29 kg` (includes thick monolithic widened baseplate & solid optical heads/pedestals). Flight-weight CNC-pocketed optronics mass target is `24–28 kg` (tracked as a CDR structural-lightweighting item).
 
 ---
 

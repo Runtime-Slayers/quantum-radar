@@ -55,6 +55,7 @@ OUT_CM_PNG = OUT_DIR / "aircraft_confusion_matrix.png"
 
 AIRCRAFT_NAMES = ("F-35A", "J-20", "Su-57", "Rafale", "Tejas Mk2")
 IMG_SIZE = 96  # ROI crop on 256x256 Timepix3 focal plane
+_HU_YS, _HU_XS = np.indices((IMG_SIZE, IMG_SIZE), dtype=np.float64)
 
 
 @dataclass(frozen=True)
@@ -471,18 +472,26 @@ def _compute_hu_moments_pure_numpy(img: np.ndarray) -> np.ndarray:
     m00 = float(w.sum())
     if m00 <= 1e-12:
         return np.zeros(7, dtype=np.float64)
-    ys, xs = np.indices(w.shape, dtype=np.float64)
+    if w.shape == (IMG_SIZE, IMG_SIZE):
+        ys, xs = _HU_YS, _HU_XS
+    else:
+        ys, xs = np.indices(w.shape, dtype=np.float64)
     cx = float((xs * w).sum() / m00)
     cy = float((ys * w).sum() / m00)
     dx = xs - cx
     dy = ys - cy
+    dx2 = dx * dx
+    dy2 = dy * dy
 
-    def eta(p: int, q: int) -> float:
-        mu = float(((dx**p) * (dy**q) * w).sum())
-        return mu / (m00 ** (1.0 + 0.5 * (p + q)))
-
-    e20, e02, e11 = eta(2, 0), eta(0, 2), eta(1, 1)
-    e30, e03, e21, e12 = eta(3, 0), eta(0, 3), eta(2, 1), eta(1, 2)
+    inv_m2 = 1.0 / (m00 * m00)
+    inv_m25 = 1.0 / (m00 ** 2.5)
+    e20 = float((dx2 * w).sum()) * inv_m2
+    e02 = float((dy2 * w).sum()) * inv_m2
+    e11 = float((dx * dy * w).sum()) * inv_m2
+    e30 = float((dx2 * dx * w).sum()) * inv_m25
+    e03 = float((dy2 * dy * w).sum()) * inv_m25
+    e21 = float((dx2 * dy * w).sum()) * inv_m25
+    e12 = float((dx * dy2 * w).sum()) * inv_m25
 
     h1 = e20 + e02
     h2 = (e20 - e02) ** 2 + 4.0 * e11**2
@@ -539,16 +548,19 @@ def extract_descriptors(band1: np.ndarray, band2: np.ndarray, pixel_footprint_m:
     """
     b1_s = gaussian_filter(band1, sigma=0.95)
     b2_s = gaussian_filter(band2, sigma=0.95)
+    # Estimate noise_c from UNRECTIFIED zero-mean sum b1_s + b2_s!
+    # (Estimating MAD on half-wave rectified max(b,0) biases median>0 and halves sigma, letting pure cloud noise pass.)
+    raw_sum = b1_s + b2_s
+    border_raw = np.concatenate([raw_sum[:10, ::2].ravel(), raw_sum[-10:, ::2].ravel()])
+    noise_c = float(np.median(np.abs(border_raw - np.median(border_raw)))) * 1.4826 + 1e-6
+    raw_peak = float(raw_sum.max())
+    # Reject pure-noise frames (e.g. heavy cloud / beyond extinction cutoff)
+    if raw_peak < 4.5 * noise_c:
+        return np.zeros(35, dtype=np.float64)
+
     combined = np.maximum(b1_s, 0.0) + np.maximum(b2_s, 0.0)
     peak = float(combined.max())
     if peak <= 1e-6:
-        return np.zeros(35, dtype=np.float64)
-
-    # Fast border noise estimate (stride-2 slice for < 5 ms CPU latency)
-    border_c = np.concatenate([combined[:10, ::2].ravel(), combined[-10:, ::2].ravel()])
-    noise_c = float(np.median(np.abs(border_c - np.median(border_c)))) * 1.4826 + 1e-6
-    # Reject pure-noise frames (e.g. heavy cloud / beyond extinction cutoff)
-    if peak < 4.0 * noise_c:
         return np.zeros(35, dtype=np.float64)
 
     thresh = max(0.15 * peak, 3.2 * noise_c)
@@ -563,7 +575,7 @@ def extract_descriptors(band1: np.ndarray, band2: np.ndarray, pixel_footprint_m:
     mask = binary_fill_holes(mask)
 
     ys, xs = np.nonzero(mask)
-    if len(xs) < 4:
+    if len(xs) < 6:
         return np.zeros(35, dtype=np.float64)
 
     # Clean Band-1 airframe mask (reject sky speckles while keeping wings intact)
@@ -716,11 +728,14 @@ def classify_frame(
     sd: np.ndarray,
     weights: np.ndarray,
 ) -> Tuple[int, float]:
-    """Classify one 2-band fluorescence frame via k-NN (k=3) inverse-distance prototype vote."""
+    """Classify one 2-band fluorescence frame via k-NN (k=3) inverse-distance prototype vote.
+
+    Returns (-1, 0.0) when the frame is rejected as pure background/cloud-occluded noise
+    (honest abstention — never forces a bogus F-35A label on blank frames).
+    """
     f = extract_descriptors(band1, band2, pixel_footprint_m=pixel_footprint_m)
-    if np.allclose(f, 0.0):
-        # Honest fallback on blank/cloud-occluded frame: uniform-chance random/default index 0 with 0.0 confidence
-        return 0, 0.0
+    if not np.any(f):
+        return -1, 0.0
     fz = ((f - mu) / sd) * weights
     dists = np.linalg.norm(Xz_bank - fz, axis=1)
     # Inverse-distance-weighted score across top-3 nearest CAD prototypes per class
@@ -753,6 +768,7 @@ def run_eval_split(
     cm = np.zeros((len(AIRCRAFT_NAMES), len(AIRCRAFT_NAMES)), dtype=np.int32)
     lat_ms: List[float] = []
     correct = 0
+    abstained = 0
 
     for i in range(n_trials):
         true_cls = i % len(AIRCRAFT_NAMES)
@@ -775,13 +791,16 @@ def run_eval_split(
         pred_cls, _ = classify_frame(b1, b2, px_m, Xz_bank, y_bank, mu, sd, weights)
         lat_ms.append((time.perf_counter() - t0) * 1000.0)
 
+        if pred_cls < 0:
+            abstained += 1
+            continue
         cm[true_cls, pred_cls] += 1
         if pred_cls == true_cls:
             correct += 1
 
     acc = 100.0 * correct / n_trials
     per_class = {
-        AIRCRAFT_NAMES[c]: round(100.0 * float(cm[c, c]) / max(float(cm[c].sum()), 1.0), 2)
+        AIRCRAFT_NAMES[c]: round(100.0 * float(cm[c, c]) / max(float(n_trials / len(AIRCRAFT_NAMES)), 1.0), 2)
         for c in range(len(AIRCRAFT_NAMES))
     }
     return {
@@ -790,6 +809,9 @@ def run_eval_split(
         "range_km": [r_min_km, r_max_km],
         "abs_pitch_deg": [pitch_min_deg, pitch_max_deg],
         "trials": n_trials,
+        "classified_count": n_trials - abstained,
+        "abstained_count": abstained,
+        "abstain_rate_pct": round(100.0 * abstained / n_trials, 2),
         "correct": correct,
         "top1_accuracy_pct": round(acc, 2),
         "per_class_accuracy_pct": per_class,
@@ -834,7 +856,7 @@ def plot_gallery(
         )
         px_m = r_km * 1000.0 * spec.ifov_rad
         pred_idx, conf = classify_frame(b1, b2, px_m, Xz_bank, y_bank, mu, sd, weights)
-        pred_name = AIRCRAFT_NAMES[pred_idx]
+        pred_name = AIRCRAFT_NAMES[pred_idx] if pred_idx >= 0 else "ABSTAIN"
 
         # Normalize false-color RGB: Band 1 (RAM/metal) -> Cyan/Blue, Band 2 (Plume LIF) -> Orange/Pink
         # Center crop (48x48) for crisp silhouette display

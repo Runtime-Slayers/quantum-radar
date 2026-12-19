@@ -3,39 +3,39 @@
   "step_file": "QEMWS_V2_Fluorescence_Lens_Module.step",
   "tool": "OpenCASCADE BRepAlgoAPI_Common + BRepCheck_Analyzer",
   "threshold_overlap_mm3": 0.001,
-  "leaf_solids": 47,
-  "total_shells": 47,
+  "leaf_solids": 51,
+  "total_shells": 51,
   "open_shells": 0,
   "invalid_solids": 0,
   "colliding_pairs_count": 0,
   "colliding_pairs": [],
-  "elapsed_sec": 2.33,
+  "elapsed_sec": 2.07,
   "pass": true,
   "mesh_stats": {
-    "parts_count": 36,
-    "watertight_parts": 36,
+    "parts_count": 40,
+    "watertight_parts": 40,
     "combined_watertight": true,
-    "total_triangles": 43444,
-    "volume_agreement_err_pct": 0.044,
+    "total_triangles": 45472,
+    "volume_agreement_err_pct": 0.04,
     "dimensions_mm": [
       900.0,
-      394.0,
+      420.0,
       493.0
     ],
-    "cad_mass_kg_solid_envelope": 103.89,
+    "cad_mass_kg_solid_envelope": 112.29,
     "cg_mm": [
-      407.96,
-      -6.11,
-      -28.79
+      413.8,
+      -9.5,
+      -39.51
     ],
     "principal_moi_kg_m2": [
-      8.2133041,
-      7.53539277,
-      2.32412859
+      8.87539056,
+      8.25157215,
+      2.75023835
     ],
-    "step_kb": 1166.9,
-    "glb_kb": 772.3,
-    "stl_kb": 2121.4
+    "step_kb": 1218.3,
+    "glb_kb": 801.8,
+    "stl_kb": 2220.4
   },
   "outputs": {
     "step": "cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step",

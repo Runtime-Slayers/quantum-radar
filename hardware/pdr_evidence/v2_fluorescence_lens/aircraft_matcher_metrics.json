@@ -29,56 +29,59 @@
       60.0
     ],
     "trials": 600,
-    "correct": 513,
-    "top1_accuracy_pct": 85.5,
+    "classified_count": 596,
+    "abstained_count": 4,
+    "abstain_rate_pct": 0.67,
+    "correct": 511,
+    "top1_accuracy_pct": 85.17,
     "per_class_accuracy_pct": {
-      "F-35A": 90.83,
-      "J-20": 80.0,
-      "Su-57": 95.0,
-      "Rafale": 68.33,
-      "Tejas Mk2": 93.33
+      "F-35A": 95.0,
+      "J-20": 85.0,
+      "Su-57": 94.17,
+      "Rafale": 62.5,
+      "Tejas Mk2": 89.17
     },
     "confusion_matrix": [
       [
-        109,
-        5,
-        6,
-        0,
-        0
-      ],
-      [
-        11,
-        96,
-        13,
-        0,
-        0
-      ],
-      [
-        1,
-        5,
         114,
+        3,
+        3,
+        0,
+        0
+      ],
+      [
+        13,
+        102,
+        5,
         0,
         0
       ],
       [
         1,
+        6,
+        113,
         0,
-        0,
-        82,
-        37
+        0
       ],
       [
         0,
         0,
         0,
-        8,
-        112
+        75,
+        44
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        107
       ]
     ],
-    "latency_ms_mean": 9.846,
-    "latency_ms_median": 9.553,
-    "latency_ms_p95": 12.806,
-    "latency_ms_p99": 15.293
+    "latency_ms_mean": 7.04,
+    "latency_ms_median": 6.652,
+    "latency_ms_p95": 9.759,
+    "latency_ms_p99": 14.21
   },
   "operating_envelope": {
     "clear_air_5_10km": {
@@ -93,6 +96,9 @@
         60.0
       ],
       "trials": 250,
+      "classified_count": 250,
+      "abstained_count": 0,
+      "abstain_rate_pct": 0.0,
       "correct": 240,
       "top1_accuracy_pct": 96.0,
       "per_class_accuracy_pct": {
@@ -139,10 +145,10 @@
           49
         ]
       ],
-      "latency_ms_mean": 10.012,
-      "latency_ms_median": 9.802,
-      "latency_ms_p95": 12.558,
-      "latency_ms_p99": 14.202
+      "latency_ms_mean": 6.634,
+      "latency_ms_median": 6.567,
+      "latency_ms_p95": 8.389,
+      "latency_ms_p99": 11.056
     },
     "clear_air_10_15km": {
       "split": "clear_air_10_15km_oblique",
@@ -156,34 +162,37 @@
         60.0
       ],
       "trials": 250,
-      "correct": 193,
-      "top1_accuracy_pct": 77.2,
+      "classified_count": 249,
+      "abstained_count": 1,
+      "abstain_rate_pct": 0.4,
+      "correct": 189,
+      "top1_accuracy_pct": 75.6,
       "per_class_accuracy_pct": {
-        "F-35A": 84.0,
-        "J-20": 76.0,
-        "Su-57": 98.0,
-        "Rafale": 42.0,
-        "Tejas Mk2": 86.0
+        "F-35A": 90.0,
+        "J-20": 72.0,
+        "Su-57": 90.0,
+        "Rafale": 44.0,
+        "Tejas Mk2": 82.0
       },
       "confusion_matrix": [
         [
-          42,
-          0,
-          8,
-          0,
-          0
-        ],
-        [
-          4,
-          38,
-          8,
-          0,
-          0
-        ],
-        [
+          45,
           1,
+          4,
           0,
-          49,
+          0
+        ],
+        [
+          5,
+          36,
+          9,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          45,
           0,
           0
         ],
@@ -191,21 +200,21 @@
           0,
           0,
           0,
-          21,
-          29
+          22,
+          28
         ],
         [
           0,
           0,
           0,
-          7,
-          43
+          8,
+          41
         ]
       ],
-      "latency_ms_mean": 10.168,
-      "latency_ms_median": 9.991,
-      "latency_ms_p95": 13.699,
-      "latency_ms_p99": 16.279
+      "latency_ms_mean": 7.452,
+      "latency_ms_median": 7.195,
+      "latency_ms_p95": 9.697,
+      "latency_ms_p99": 12.648
     },
     "clear_air_20_25km": {
       "split": "clear_air_20_25km_oblique",
@@ -219,56 +228,59 @@
         60.0
       ],
       "trials": 200,
-      "correct": 44,
-      "top1_accuracy_pct": 22.0,
+      "classified_count": 8,
+      "abstained_count": 192,
+      "abstain_rate_pct": 96.0,
+      "correct": 3,
+      "top1_accuracy_pct": 1.5,
       "per_class_accuracy_pct": {
-        "F-35A": 60.0,
+        "F-35A": 2.5,
         "J-20": 0.0,
         "Su-57": 0.0,
-        "Rafale": 7.5,
-        "Tejas Mk2": 42.5
+        "Rafale": 0.0,
+        "Tejas Mk2": 5.0
       },
       "confusion_matrix": [
         [
-          24,
-          0,
-          0,
-          3,
-          13
-        ],
-        [
-          20,
-          0,
-          0,
-          0,
-          20
-        ],
-        [
-          23,
-          0,
-          0,
           1,
-          16
+          0,
+          0,
+          0,
+          0
         ],
         [
-          16,
+          1,
           0,
           0,
-          3,
-          21
+          0,
+          1
         ],
         [
-          20,
           0,
           0,
-          3,
-          17
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
         ]
       ],
-      "latency_ms_mean": 9.591,
-      "latency_ms_median": 9.42,
-      "latency_ms_p95": 12.992,
-      "latency_ms_p99": 15.803
+      "latency_ms_mean": 1.927,
+      "latency_ms_median": 1.542,
+      "latency_ms_p95": 4.163,
+      "latency_ms_p99": 7.385
     },
     "clear_air_edge_on_0_25deg": {
       "split": "clear_air_5_15km_nose_tail_edge_on",
@@ -282,14 +294,17 @@
         90.0
       ],
       "trials": 150,
-      "correct": 72,
-      "top1_accuracy_pct": 48.0,
+      "classified_count": 148,
+      "abstained_count": 2,
+      "abstain_rate_pct": 1.33,
+      "correct": 68,
+      "top1_accuracy_pct": 45.33,
       "per_class_accuracy_pct": {
         "F-35A": 100.0,
         "J-20": 13.33,
-        "Su-57": 20.0,
-        "Rafale": 10.0,
-        "Tejas Mk2": 96.67
+        "Su-57": 13.33,
+        "Rafale": 6.67,
+        "Tejas Mk2": 93.33
       },
       "confusion_matrix": [
         [
@@ -300,38 +315,38 @@
           0
         ],
         [
-          23,
+          25,
           4,
-          3,
+          1,
           0,
           0
         ],
         [
           13,
           0,
-          6,
+          4,
           0,
-          11
+          13
         ],
         [
           0,
           0,
           0,
-          3,
+          2,
           27
         ],
         [
-          0,
-          0,
-          0,
           1,
-          29
+          0,
+          0,
+          0,
+          28
         ]
       ],
-      "latency_ms_mean": 10.079,
-      "latency_ms_median": 9.625,
-      "latency_ms_p95": 13.631,
-      "latency_ms_p99": 15.647
+      "latency_ms_mean": 7.321,
+      "latency_ms_median": 7.026,
+      "latency_ms_p95": 9.642,
+      "latency_ms_p99": 15.429
     },
     "surface_horizontal_23km_vis_5_12km": {
       "split": "surface_23km_vis_5_12km",
@@ -345,56 +360,59 @@
         60.0
       ],
       "trials": 150,
-      "correct": 60,
-      "top1_accuracy_pct": 40.0,
+      "classified_count": 53,
+      "abstained_count": 97,
+      "abstain_rate_pct": 64.67,
+      "correct": 31,
+      "top1_accuracy_pct": 20.67,
       "per_class_accuracy_pct": {
-        "F-35A": 60.0,
-        "J-20": 26.67,
-        "Su-57": 23.33,
-        "Rafale": 20.0,
-        "Tejas Mk2": 70.0
+        "F-35A": 36.67,
+        "J-20": 20.0,
+        "Su-57": 16.67,
+        "Rafale": 6.67,
+        "Tejas Mk2": 23.33
       },
       "confusion_matrix": [
         [
-          18,
+          11,
           0,
-          1,
-          1,
-          10
+          0,
+          0,
+          3
         ],
         [
-          5,
-          8,
-          0,
-          0,
-          17
-        ],
-        [
-          4,
-          1,
-          7,
-          0,
-          18
-        ],
-        [
-          4,
-          0,
-          0,
+          2,
           6,
-          20
+          0,
+          1,
+          3
         ],
         [
-          4,
           0,
-          0,
+          1,
           5,
-          21
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          7
         ]
       ],
-      "latency_ms_mean": 9.376,
-      "latency_ms_median": 9.035,
-      "latency_ms_p95": 13.05,
-      "latency_ms_p99": 13.776
+      "latency_ms_mean": 3.735,
+      "latency_ms_median": 1.934,
+      "latency_ms_p95": 8.933,
+      "latency_ms_p99": 12.464
     },
     "light_haze_8km_vis_5_15km": {
       "split": "light_haze_8km_5_15km",
@@ -408,56 +426,59 @@
         60.0
       ],
       "trials": 150,
-      "correct": 27,
-      "top1_accuracy_pct": 18.0,
+      "classified_count": 6,
+      "abstained_count": 144,
+      "abstain_rate_pct": 96.0,
+      "correct": 1,
+      "top1_accuracy_pct": 0.67,
       "per_class_accuracy_pct": {
-        "F-35A": 33.33,
+        "F-35A": 0.0,
         "J-20": 0.0,
         "Su-57": 0.0,
         "Rafale": 0.0,
-        "Tejas Mk2": 56.67
+        "Tejas Mk2": 3.33
       },
       "confusion_matrix": [
         [
-          10,
           0,
           0,
           0,
-          20
+          0,
+          0
         ],
         [
-          8,
           0,
           0,
           0,
-          22
+          0,
+          0
         ],
         [
-          11,
+          1,
           0,
           0,
           0,
-          19
+          2
         ],
         [
-          8,
           0,
           0,
           0,
-          22
+          0,
+          2
         ],
         [
-          13,
           0,
           0,
           0,
-          17
+          0,
+          1
         ]
       ],
-      "latency_ms_mean": 9.229,
-      "latency_ms_median": 8.973,
-      "latency_ms_p95": 12.077,
-      "latency_ms_p99": 13.341
+      "latency_ms_mean": 2.234,
+      "latency_ms_median": 1.824,
+      "latency_ms_p95": 4.403,
+      "latency_ms_p99": 6.854
     },
     "heavy_cloud_0p1km_vis_5_15km": {
       "split": "heavy_cloud_0p1km_5_15km",
@@ -471,56 +492,59 @@
         60.0
       ],
       "trials": 100,
-      "correct": 18,
-      "top1_accuracy_pct": 18.0,
+      "classified_count": 1,
+      "abstained_count": 99,
+      "abstain_rate_pct": 99.0,
+      "correct": 1,
+      "top1_accuracy_pct": 1.0,
       "per_class_accuracy_pct": {
-        "F-35A": 25.0,
+        "F-35A": 0.0,
         "J-20": 0.0,
         "Su-57": 0.0,
         "Rafale": 0.0,
-        "Tejas Mk2": 65.0
+        "Tejas Mk2": 5.0
       },
       "confusion_matrix": [
         [
-          5,
           0,
           0,
           0,
-          15
+          0,
+          0
         ],
         [
-          2,
           0,
           0,
           0,
-          18
+          0,
+          0
         ],
         [
-          5,
           0,
           0,
           0,
-          15
+          0,
+          0
         ],
         [
-          5,
           0,
           0,
           0,
-          15
+          0,
+          0
         ],
         [
-          6,
           0,
           0,
-          1,
-          13
+          0,
+          0,
+          1
         ]
       ],
-      "latency_ms_mean": 8.995,
-      "latency_ms_median": 8.672,
-      "latency_ms_p95": 11.837,
-      "latency_ms_p99": 14.047
+      "latency_ms_mean": 1.801,
+      "latency_ms_median": 1.508,
+      "latency_ms_p95": 3.158,
+      "latency_ms_p99": 4.603
     }
   },
   "total_mc_frames_evaluated": 1850

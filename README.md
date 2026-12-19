@@ -242,22 +242,22 @@ Extends v1.0 **Modes 1–3** (all-weather `50–150 km` cueing) with a **zero-el
 | :--- | :--- | :--- | :--- |
 | **Channel 4A — 355 nm UV-LIF Link** | `1/R² = 100.0×` (`1→10 km`) &bull; `+58.07 dB` TDC solar rej. &bull; `16.0 km` clear alt / `0.0 km` cloud | No-Signaling &amp; Stokes-shifted | [`uv_lif_link_budget.json`](hardware/pdr_evidence/v2_fluorescence_lens/uv_lif_link_budget.json) |
 | **Channel 4B — Rb-85 Rydberg Lens** | `QuTiP` OBE `Δρ₂₂ = +0.0812` (`14.99×` contrast) &bull; `Tr err = 4.44e-16` &bull; Airy `1219 m` (10G) vs `1.44 cm` (UV) | `Δρ₂₂ > 0`, `|Tr−1| < 1e-12` | [`rydberg_lens_fluorescence.json`](hardware/pdr_evidence/v2_fluorescence_lens/rydberg_lens_fluorescence.json) |
-| **Channel 4C — 5-Class CAD Matcher** | **`85.5%`** Top-1 (`5–15 km`, `N=600`; **`96.0%`** @ `5–10 km`) &bull; **`9.85 ms` mean / `12.81 ms` p95** | `≥ 85%` @ `≤ 15 km`, `< 15 ms` | [`aircraft_matcher_metrics.json`](hardware/pdr_evidence/v2_fluorescence_lens/aircraft_matcher_metrics.json) |
-| **Channel 4D — Optical Lens B-Rep CAD** | **`47/47` valid solids** &bull; `36/36` watertight &bull; **`0` open shells, `0` collisions** (`vol err 0.044%`) | `0` open / `0` collisions | [`v2_cad_collision_audit.json`](hardware/pdr_evidence/v2_fluorescence_lens/v2_cad_collision_audit.json) |
+| **Channel 4C — 5-Class CAD Matcher** | **`85.17%`** Top-1 (`5–15 km`, `N=600`; **`96.0%`** @ `5–10 km`) &bull; **`7.04 ms` mean / `9.76 ms` p95 / `14.21 ms` p99** | `≥ 85%` @ `≤ 15 km`, `< 15 ms` | [`aircraft_matcher_metrics.json`](hardware/pdr_evidence/v2_fluorescence_lens/aircraft_matcher_metrics.json) |
+| **Channel 4D — Optical Lens B-Rep CAD** | **`51/51` valid solids** &bull; `40/40` watertight &bull; **`0` open shells, `0` collisions** (`vol err 0.04%`) | `0` open / `0` collisions | [`v2_cad_collision_audit.json`](hardware/pdr_evidence/v2_fluorescence_lens/v2_cad_collision_audit.json) |
 
 <table>
   <tr>
     <td align="center" colspan="2">
       <img src="hardware/pdr_evidence/v2_fluorescence_lens/fluorescence_aircraft_gallery.png" alt="QEMWS v2 Mode 4 Glowing UV-LIF Aircraft Images vs 3D CAD Overlays" width="98%" /><br />
       <strong>Channel 4C: 2-Band UV-LIF Lens Images (Cyan = RAM/Skin 400–465 nm, Orange = Plume 485–560 nm) vs Matched 3D CAD</strong><br />
-      <sub>F-35A &bull; J-20 &bull; Su-57 &bull; Rafale &bull; Tejas Mk2 &bull; Pure-NumPy 35-Dim Hu + Fourier + Spectral Classifier (9.85 ms mean, 0 hardcoded labels)</sub>
+      <sub>F-35A &bull; J-20 &bull; Su-57 &bull; Rafale &bull; Tejas Mk2 &bull; Pure-NumPy 35-Dim Hu + Fourier + Spectral Classifier (7.04 ms mean, 0 hardcoded labels)</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="cad_output/renders/QEMWS_V2_Fluorescence_Lens_iso.png" alt="QEMWS v2 Mode 4 Optical Fluorescence-Lens B-Rep CAD" width="100%" /><br />
       <strong>Mode 4 Optical Fluorescence-Lens Module (B-Rep)</strong><br />
-      <sub>900 × 394 × 493 mm &bull; 300 mm F/2.5 CaF₂/PTFE &bull; Rb-85 Cell &bull; Timepix3 + TEC</sub><br />
+      <sub>900 × 420 × 493 mm &bull; 300 mm F/2.5 CaF₂/PTFE &bull; Rb-85 Cell &bull; Timepix3 + TEC</sub><br />
       <a href="cad_output/glb/QEMWS_V2_Fluorescence_Lens_Module.glb">3D .GLB</a> &bull;
       <a href="cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step">.STEP</a> &bull;
       <a href="cad_output/stl/QEMWS_V2_Fluorescence_Lens_Module.stl">.STL</a>
@@ -265,7 +265,7 @@ Extends v1.0 **Modes 1–3** (all-weather `50–150 km` cueing) with a **zero-el
     <td align="center" width="50%">
       <img src="hardware/pdr_evidence/v2_fluorescence_lens/aircraft_confusion_matrix.png" alt="5x5 Confusion Matrix and Honest Operating Envelope Degradation" width="100%" /><br />
       <strong>5×5 Confusion Matrix &amp; Operating Envelope</strong><br />
-      <sub>96.0% (5–10 km) &bull; 85.5% (5–15 km) &bull; 22.0% (20–25 km) &bull; 18.0% (Haze/Cloud)</sub>
+      <sub>96.0% (5–10 km) &bull; 85.2% (5–15 km) &bull; 1.5% (20–25 km, 96% abstain) &bull; 1.0% (Cloud, 99% abstain)</sub>
     </td>
   </tr>
   <tr>
