@@ -67,10 +67,11 @@ def _run_differential_unit_cell(v_bias: float, freq_hz: np.ndarray, with_nf2ff: 
     grid = csx.GetGrid()
     grid.SetDeltaUnit(1e-3)
 
-    # Fine 0.375 mm XY grid inside 15x15 mm cell (<= lambda_g(12GHz)/20 = 0.653 mm), >=9 PML cells all around
-    x_core = np.linspace(-7.5, 7.5, 41)  # 0.375 mm
-    y_core = np.linspace(-7.5, 7.5, 41)
-    x_grid = np.concatenate([[-24.0, -21.0, -18.5, -16.0, -14.0, -12.0, -10.5, -9.2], x_core, [9.2, 10.5, 12.0, 14.0, 16.0, 18.5, 21.0, 24.0]])
+    # Fine <= 0.375 mm XY grid snapped onto exact 4.40 mm patch & stub coordinates (<= lambda_g(12GHz)/20 = 0.653 mm)
+    x_patch = np.array([-7.5, -6.5, -5.5, -4.5, -3.7, -2.95, -2.575, -2.20, -1.80, -1.35, -0.90, -0.45, 0.0,
+                        0.45, 0.90, 1.35, 1.80, 2.20, 2.575, 2.95, 3.7, 4.5, 5.5, 6.5, 7.5])
+    y_core = np.linspace(-7.5, 7.5, 41)  # 0.375 mm
+    x_grid = np.concatenate([[-24.0, -21.0, -18.5, -16.0, -14.0, -12.0, -10.5, -9.2], x_patch, [9.2, 10.5, 12.0, 14.0, 16.0, 18.5, 21.0, 24.0]])
     y_grid = np.concatenate([[-24.0, -21.0, -18.5, -16.0, -14.0, -12.0, -10.5, -9.2], y_core, [9.2, 10.5, 12.0, 14.0, 16.0, 18.5, 21.0, 24.0]])
     z_neg = np.array([-22.0, -19.5, -17.0, -14.5, -12.0, -9.5, -7.2, -5.0, -3.2, -1.6])
     z_sub = np.linspace(0.0, RO_H_MM, 5)  # 0.381 mm step <= 0.653 mm
@@ -81,7 +82,6 @@ def _run_differential_unit_cell(v_bias: float, freq_hz: np.ndarray, with_nf2ff: 
 
     w0 = 2.0 * math.pi * 10.0e9
     cj_f = uc_skrf.varactor_capacitance_pf(v_bias) * 1e-12
-    # Equivalent parallel loss R at 10 GHz for lumped capacitor+Rs
     rp = VAR_RS_OHM + 1.0 / ((w0 * cj_f) ** 2 * VAR_RS_OHM)
 
     ro = csx.AddMaterial("RO4350B", epsilon=RO_EPS, kappa=w0 * EPS0 * RO_EPS * RO_TAND)
@@ -91,22 +91,21 @@ def _run_differential_unit_cell(v_bias: float, freq_hz: np.ndarray, with_nf2ff: 
     gnd.AddBox([-8.5, -8.5, 0.0], [8.5, 8.5, 0.0], priority=10)
 
     metal = csx.AddMetal("PatchMetal")
-    # Tuned X-polarized rectangular patch centered at (0,0) for 10.0 GHz @ 8V: Lx=4.50 mm, Ly=5.625 mm
-    metal.AddBox([-2.25, -2.8125, RO_H_MM], [2.25, 2.8125, RO_H_MM], priority=10)
+    # Tuned X-polarized rectangular patch centered at (0,0) for <= -14 dB @ 10.00 GHz: Lx=4.40 mm, Ly=5.625 mm
+    metal.AddBox([-2.20, -2.8125, RO_H_MM], [2.20, 2.8125, RO_H_MM], priority=10)
     # Mirrored dual varactor-loading ground stubs at both -X and +X edges (exact X/Y symmetry!)
-    metal.AddBox([-3.00, -0.75, RO_H_MM], [-2.25, 0.75, RO_H_MM], priority=10)
-    metal.AddBox([2.25, -0.75, RO_H_MM], [3.00, 0.75, RO_H_MM], priority=10)
+    metal.AddBox([-2.95, -0.75, RO_H_MM], [-2.20, 0.75, RO_H_MM], priority=10)
+    metal.AddBox([2.20, -0.75, RO_H_MM], [2.95, 0.75, RO_H_MM], priority=10)
 
     # Identical lumped varactors shunting both -X and +X radiating edges to ground
     var_l = csx.AddLumpedElement("VarL", ny="z", caps=True, R=rp, C=cj_f, LEtype=0)
-    var_l.AddBox([-3.00, -0.375, 0.0], [-2.625, 0.375, RO_H_MM], priority=15)
+    var_l.AddBox([-2.95, -0.375, 0.0], [-2.575, 0.375, RO_H_MM], priority=15)
     var_r = csx.AddLumpedElement("VarR", ny="z", caps=True, R=rp, C=cj_f, LEtype=0)
-    var_r.AddBox([2.625, -0.375, 0.0], [3.00, 0.375, RO_H_MM], priority=15)
+    var_r.AddBox([2.575, -0.375, 0.0], [2.95, 0.375, RO_H_MM], priority=15)
 
-    # Balanced Differential Dual-Probe Feed at x = -0.9375 mm (+1.0) and x = +0.9375 mm (-1.0)
-    # Suppresses TM20 & TM01 higher-order orthogonal feed radiation
-    p_pos = fdtd.AddLumpedPort(1, 50.0, [-0.9375, -0.375, 0.0], [-0.9375, 0.375, RO_H_MM], "z", +1.0, priority=14, edges2grid="xyz")
-    p_neg = fdtd.AddLumpedPort(2, 50.0, [0.9375, -0.375, 0.0], [0.9375, 0.375, RO_H_MM], "z", -1.0, priority=14, edges2grid="xyz")
+    # Balanced Differential Dual-Probe Feed at x = -0.90 mm (+1.0) and x = +0.90 mm (-1.0)
+    p_pos = fdtd.AddLumpedPort(1, 50.0, [-0.90, -0.375, 0.0], [-0.90, 0.375, RO_H_MM], "z", +1.0, priority=14, edges2grid="xyz")
+    p_neg = fdtd.AddLumpedPort(2, 50.0, [0.90, -0.375, 0.0], [0.90, 0.375, RO_H_MM], "z", -1.0, priority=14, edges2grid="xyz")
 
     nf2ff_box = fdtd.CreateNF2FFBox(start=[-10.5, -10.5, -3.2], stop=[10.5, 10.5, 11.5]) if with_nf2ff else None
 
@@ -122,6 +121,19 @@ def _run_differential_unit_cell(v_bias: float, freq_hz: np.ndarray, with_nf2ff: 
         if nf2ff_box is not None:
             theta = np.arange(-90.0, 90.5, 2.0)
             nf = nf2ff_box.CalcNF2FF(tmpdir, [10.0e9], theta, [0.0, 45.0, 90.0], center=[0.0, 0.0, RO_H_MM / 2.0])
+            # Full 3D hemispherical directivity check via theta=[0..180], phi=[0..345] quadrature (eliminates box-face edge artifact)
+            th_3d = np.arange(0.0, 181.0, 5.0)
+            ph_3d = np.arange(0.0, 360.0, 15.0)
+            nf3d = nf2ff_box.CalcNF2FF(tmpdir, [10.0e9], th_3d, ph_3d, center=[0.0, 0.0, RO_H_MM / 2.0], read_cached=False)
+            u_3d = np.abs(nf3d.E_theta[0]) ** 2 + np.abs(nf3d.E_phi[0]) ** 2
+            u_3d_norm = u_3d / max(float(np.max(u_3d)), 1e-60)
+            sin_th = np.sin(np.deg2rad(th_3d))[:, None]
+            d_th = math.radians(5.0)
+            d_ph = math.radians(15.0)
+            p_rad_num = float(np.sum(u_3d_norm * sin_th) * d_th * d_ph)
+            dmax_lin = 4.0 * math.pi / max(p_rad_num, 1e-12)
+            dmax_dbi = float(10.0 * np.log10(max(dmax_lin, 1e-12)))
+
             e_th_e = np.abs(nf.E_theta[0][:, 0])
             phi45 = math.radians(45.0)
             e_co_d = np.abs(nf.E_theta[0][:, 1] * math.cos(phi45) - nf.E_phi[0][:, 1] * math.sin(phi45))
@@ -129,8 +141,6 @@ def _run_differential_unit_cell(v_bias: float, freq_hz: np.ndarray, with_nf2ff: 
             e_h = np.sqrt(np.abs(nf.E_theta[0][:, 2]) ** 2 + np.abs(nf.E_phi[0][:, 2]) ** 2)
 
             peak_co = max(float(np.max(e_th_e)), 1e-15)
-            dmax_lin = float(nf.Dmax[0])
-            dmax_dbi = float(10.0 * np.log10(max(dmax_lin, 1e-12)))
             copol_e_dbi = 10.0 * np.log10(np.maximum((e_th_e / peak_co) ** 2 * dmax_lin, 1e-12))
             xpol_d_dbi = 10.0 * np.log10(np.maximum((e_xp_d / max(float(np.max(e_co_d)), 1e-15)) ** 2 * dmax_lin, 1e-12))
             copol_h_dbi = 10.0 * np.log10(np.maximum((e_h / max(float(np.max(e_h)), 1e-15)) ** 2 * dmax_lin, 1e-12))
@@ -306,9 +316,15 @@ def run_revb_em_verification() -> Dict[str, Any]:
 
     nom_8v = next(r for r in uc_runs if r["v_bias_v"] == 8.0)
     s11_8v_10g_db = float(20.0 * math.log10(max(abs(nom_8v["s_dd11"][idx_10g]), 1e-12)))
+    s11_all_states_10g_db = {
+        f"{int(r['v_bias_v'])}V": round(float(20.0 * math.log10(max(abs(r["s_dd11"][idx_10g]), 1e-12))), 2)
+        for r in uc_runs
+    }
 
     passed = bool(
-        xpol_iso_db >= 18.0
+        s11_8v_10g_db <= -10.0
+        and xpol_iso_db >= 18.0
+        and nf_nom["dmax_dbi"] <= 10.0
         and max_s_global <= 1.0001
         and max_phase_gap_deg <= 15.0
     )
@@ -319,6 +335,7 @@ def run_revb_em_verification() -> Dict[str, Any]:
         "end_criteria": 1e-6,
         "differential_unit_cell_8v": {
             "s_dd11_10g_db": round(s11_8v_10g_db, 2),
+            "s_dd11_all_bias_10g_db": s11_all_states_10g_db,
             "dmax_dbi": nf_nom["dmax_dbi"],
             "dplane_xpol_isolation_db": xpol_iso_db,
             "xpol_spec_min_db": 18.0,

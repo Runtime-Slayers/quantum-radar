@@ -66,9 +66,11 @@ def build_final_rvtm() -> Dict[str, Any]:
         },
         {
             "req_id": "RTM-05",
-            "title": "Rev-B Differential FDTD X-Pol >= 18 dB & 2-Bit Full 360-Deg Steering",
-            "threshold": "X-pol iso >= 18.0 dB, max gap <= 15.0 deg, passivity 0 viol",
+            "title": "Rev-B Differential FDTD S_dd11 <= -10 dB, X-Pol >= 18 dB & 2-Bit 360-Deg Steering",
+            "threshold": "S_dd11(10G) <= -10.0 dB, X-pol iso >= 18.0 dB, max gap <= 15.0 deg, passivity 0 viol",
             "measured": {
+                "s_dd11_10g_db": s3_em["differential_unit_cell_8v"]["s_dd11_10g_db"],
+                "dmax_dbi": s3_em["differential_unit_cell_8v"]["dmax_dbi"],
                 "xpol_iso_db": s3_em["differential_unit_cell_8v"]["dplane_xpol_isolation_db"],
                 "composite_gap_deg": s3_em["composite_360_max_gap_deg"],
                 "varactor_span_deg": s3_em["varactor_continuous_span_deg"],
@@ -137,11 +139,21 @@ def build_final_rvtm() -> Dict[str, Any]:
         },
         {
             "req_id": "RTM-11",
-            "title": "ITAR-Free DRDO/BEL Alternate BOM & Sub-8L Phase-0 Benchtop HIL",
-            "threshold": "All 25 BOM rows mapped to non-ITAR/India alternates; Phase-0 <= INR 800k",
-            "measured": {"bom_rows": len(bom_rows), "phase0_total_inr": p0_inr},
+            "title": "ITAR-Free Non-US/Indian Alternate BOM (700 W / 72 kg) & Sub-8L Phase-0 Benchtop HIL",
+            "threshold": "All 25 BOM rows non-US/India alternates, 700.0 W, 72.0 kg; Phase-0 <= INR 800k",
+            "measured": {
+                "bom_rows": len(bom_rows),
+                "bom_total_w": round(sum(float(r["power_budget_w"]) for r in bom_rows), 3),
+                "bom_total_kg": round(sum(float(r["extended_mass_kg"]) for r in bom_rows), 3),
+                "phase0_total_inr": p0_inr,
+            },
             "artifact": "hardware/04_pcb_electronics/bom_complete.csv",
-            "pass": bool(len(bom_rows) == 25 and 300000 <= p0_inr <= 800000),
+            "pass": bool(
+                len(bom_rows) == 25
+                and abs(sum(float(r["power_budget_w"]) for r in bom_rows) - 700.0) < 1e-3
+                and abs(sum(float(r["extended_mass_kg"]) for r in bom_rows) - 72.0) < 1e-3
+                and 300000 <= p0_inr <= 800000
+            ),
         },
     ]
 

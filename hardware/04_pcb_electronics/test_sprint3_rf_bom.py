@@ -18,6 +18,7 @@ def test_revb_lna_and_limiter_specs() -> None:
     assert rep["pass"] is True
     assert rep["s21_10g_db"] >= 20.0
     assert rep["s11_10g_db"] <= -10.0
+    assert rep["s11_max_8_12g_db"] <= -10.0
     assert rep["nf_10g_ieee_db"] <= 1.40
     assert rep["oip3_dbm"] >= 15.0
     assert rep["limiter_clamp_at_40dbm_dbm"] <= 14.0
@@ -29,6 +30,8 @@ def test_revb_lna_and_limiter_specs() -> None:
 def test_revb_differential_and_2bit_fdtd() -> None:
     rep = json.loads((RF_DIR / "fdtd_revb_cell_report.json").read_text(encoding="utf-8"))
     assert rep["pass"] is True
+    assert rep["differential_unit_cell_8v"]["s_dd11_10g_db"] <= -10.0
+    assert rep["differential_unit_cell_8v"]["dmax_dbi"] <= 10.0
     assert rep["differential_unit_cell_8v"]["dplane_xpol_isolation_db"] >= 18.0
     assert rep["passivity_violations"] == 0
     assert rep["max_singular_or_s_mag_global"] <= 1.0001

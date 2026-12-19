@@ -17,9 +17,8 @@ import argparse
 import json
 import math
 import subprocess
-import sys
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, Optional, Sequence, Tuple
 
 # Support execution under /usr/bin/python3 (pcbnew) or /opt/qemws-venv/bin/python3 (--render-only)
 try:
@@ -48,6 +47,7 @@ def _create_base_board(path: Path) -> "pcbnew.BOARD":
     board.SetCopperLayerCount(12)
 
     ds = board.GetDesignSettings()
+    ds.SetBoardThickness(pcbnew.FromMM(2.318))
     ds.m_TrackMinWidth = pcbnew.FromMM(0.10)
     ds.m_ViasMinSize = pcbnew.FromMM(0.45)
     ds.m_ViasMinDrill = pcbnew.FromMM(0.20)
@@ -126,13 +126,19 @@ def _add_fp_with_pads(
 ) -> Dict[str, Tuple[float, float]]:
     """Place a clean SMD footprint at (cx_mm, cy_mm) and drop immediate GND vias if desired."""
     fp = pcbnew.FOOTPRINT(board)
+    fp.SetFPID(pcbnew.LIB_ID("QEMWS", val))
     fp.SetReference(ref)
     fp.SetValue(val)
     fp.SetPosition(_mm_pt(cx_mm, cy_mm))
-    fp.Reference().SetLayer(pcbnew.F_Fab)
+    fp.Reference().SetLayer(pcbnew.F_SilkS)
     fp.Reference().SetPosition(_mm_pt(cx_mm, cy_mm - 2.4))
     fp.Reference().SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
     fp.Value().SetVisible(False)
+
+    # All SMD pads must expose F.Cu + F.Mask (aperture) + F.Paste (stencil)!
+    smd_lset = pcbnew.LSET(pcbnew.F_Cu)
+    smd_lset.AddLayer(pcbnew.F_Mask)
+    smd_lset.AddLayer(pcbnew.F_Paste)
 
     abs_coords: Dict[str, Tuple[float, float]] = {}
     gnd_net = _get_or_add_net(board, nets, "GND")
@@ -144,7 +150,9 @@ def _add_fp_with_pads(
         pad.SetAttribute(pcbnew.PAD_ATTRIB_SMD)
         pad.SetShape(pcbnew.PAD_SHAPE_RECT)
         pad.SetSize(_mm_pt(pw, ph))
-        pad.SetLayerSet(pcbnew.LSET(pcbnew.F_Cu))
+        pad.SetLayerSet(smd_lset)
+        pad.SetLocalSolderMaskMargin(pcbnew.FromMM(0.05))
+        pad.SetLocalSolderPasteMargin(pcbnew.FromMM(-0.02))
         pad.SetPos0(_mm_pt(dx, dy))
         pad.SetPosition(_mm_pt(px, py))
         pad.SetNet(_get_or_add_net(board, nets, net_name))
@@ -543,14 +551,16 @@ def build_rfsoc_carrier_board(out_pcb: Path) -> Dict[str, object]:
         ("V3V3", -4.0, 3.5, 0.9, 1.1, "VCC_3V3"),
         ("GND", 0.0, 0.0, 2.5, 2.5, "GND"),
     ])
-    # PDN Bulk + MLCC Array right next to U_RFSOC core rails
-    for ci, cx_off in enumerate((-5.0, 0.0, 5.0), 1):
-        c_dec = _add_fp_with_pads(board, nets, f"C_PDN{ci}", "MLCC_22UF_PDN", 82.0 + cx_off, 25.0, [
+    # PDN Bulk + MLCC Array right next to U_RFSOC core rails (y=25 and y=74, strictly left of x=91.0 VCC_1V8)
+    pdn_sites = [(-10.0, 25.0), (-5.0, 25.0), (0.0, 25.0), (4.0, 25.0), (-10.0, 74.0), (-5.0, 74.0), (0.0, 74.0), (4.0, 74.0)]
+    for ci, (cx_off, py_cap) in enumerate(pdn_sites, 1):
+        c_dec = _add_fp_with_pads(board, nets, f"C_PDN{ci}", "MLCC_22UF_0603", 82.0 + cx_off, py_cap, [
             ("1", -0.8, 0.0, 0.80, 0.90, "VCC_0V85_INT"),
             ("2", 0.8, 0.0, 0.80, 0.90, "GND"),
         ])
-        _add_via(board, nets["VCC_0V85_INT"], c_dec["1"][0], c_dec["1"][1] - 1.2, 0.65, 0.30)
-        _add_track(board, nets["VCC_0V85_INT"], [c_dec["1"], (c_dec["1"][0], c_dec["1"][1] - 1.2)], 0.50)
+        dy_via = -1.2 if py_cap < 50.0 else 1.2
+        _add_via(board, nets["VCC_0V85_INT"], c_dec["1"][0], c_dec["1"][1] + dy_via, 0.65, 0.30)
+        _add_track(board, nets["VCC_0V85_INT"], [c_dec["1"], (c_dec["1"][0], c_dec["1"][1] + dy_via)], 0.50)
 
     # 4. LMK04828 Clock Tree (x=48, y=38) + 2x DDR4 Modules (x=118, y=28 & y=72) + SMPM RFADC Launches (x=148)
     u_clk = _add_fp_with_pads(board, nets, "U_CLK1", "LMK04828B", 46.0, 36.0, [
@@ -660,7 +670,7 @@ def build_rfsoc_carrier_board(out_pcb: Path) -> Dict[str, object]:
     # 5. Internal GND Planes (L2/L4/L9/L11) & Core Power Plane (L7 VCC_0V85_INT)
     for gnd_lyr in (pcbnew.In1_Cu, pcbnew.In3_Cu, pcbnew.In8_Cu, pcbnew.In10_Cu):
         _add_copper_zone(board, gnd, gnd_lyr)
-    _add_copper_zone(board, nets["VCC_0V85_INT"], pcbnew.In6_Cu, x0=44.0, y0=12.0, x1=105.0, y1=70.0)
+    _add_copper_zone(board, nets["VCC_0V85_INT"], pcbnew.In6_Cu, x0=44.0, y0=12.0, x1=105.0, y1=78.5)
 
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(str(out_pcb))
@@ -670,6 +680,9 @@ def build_rfsoc_carrier_board(out_pcb: Path) -> Dict[str, object]:
 def _run_drc_and_fab(pcb_path: Path, out_sub: Path) -> Dict[str, object]:
     out_sub.mkdir(parents=True, exist_ok=True)
     gbr_dir = out_sub / "gerbers"
+    if gbr_dir.exists():
+        for old_f in gbr_dir.iterdir():
+            old_f.unlink()
     gbr_dir.mkdir(exist_ok=True)
 
     board = pcbnew.LoadBoard(str(pcb_path))
@@ -677,6 +690,7 @@ def _run_drc_and_fab(pcb_path: Path, out_sub: Path) -> Dict[str, object]:
     ok = pcbnew.WriteDRCReport(board, str(drc_rpt), pcbnew.EDA_UNITS_MILLIMETRES, True)
     rpt_txt = drc_rpt.read_text(encoding="utf-8")
 
+    import csv
     import re
 
     def _extract(pattern: str) -> int:
@@ -689,11 +703,49 @@ def _run_drc_and_fab(pcb_path: Path, out_sub: Path) -> Dict[str, object]:
     unconn = _extract(r"\*\*\s+Found\s+(\d+)\s+unconnected\s+pads")
     fp_err = _extract(r"\*\*\s+Found\s+(\d+)\s+Footprint\s+errors?")
 
-    # Real kicad-cli exports
-    subprocess.run(["kicad-cli", "pcb", "export", "gerbers", "--output", str(gbr_dir) + "/", str(pcb_path)], check=True, capture_output=True)
+    # Real kicad-cli exports (21 valid production layers — no empty User_* boilerplate)
+    fab_layers = ",".join([
+        "F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu",
+        "In6.Cu", "In7.Cu", "In8.Cu", "In9.Cu", "In10.Cu", "B.Cu",
+        "F.Mask", "B.Mask", "F.Paste", "B.Paste", "F.Silkscreen", "B.Silkscreen",
+        "F.Fab", "B.Fab", "Edge.Cuts",
+    ])
+    subprocess.run(["kicad-cli", "pcb", "export", "gerbers", "-l", fab_layers, "--output", str(gbr_dir) + "/", str(pcb_path)], check=True, capture_output=True)
     subprocess.run(["kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm", "--generate-map", "--map-format", "svg", "-o", str(gbr_dir) + "/", str(pcb_path)], check=True, capture_output=True)
+
+    # Patch *-job.gbrjob so thickness=2.318 mm, Finish=ENIG, Rogers RO4350B + Isola FR408HR match IPC-6012 Class 3 notes
+    job_p = gbr_dir / f"{pcb_path.stem}-job.gbrjob"
+    if job_p.exists():
+        jd = json.loads(job_p.read_text(encoding="utf-8"))
+        jd.setdefault("Header", {}).setdefault("GenerationSoftware", {})
+        jd.setdefault("GeneralSpecs", {}).update({
+            "BoardThickness": 2.318,
+            "LayerNumber": 12,
+            "Finish": "ENIG (Immersion Gold)",
+            "Revision": "Rev-B",
+        })
+        if "MaterialStackup" in jd:
+            diel_idx = 0
+            for item in jd["MaterialStackup"]:
+                if item.get("Type") == "Dielectric":
+                    item["Material"] = "Rogers RO4350B" if diel_idx in (0, 10) else "Isola FR408HR"
+                    diel_idx += 1
+        job_p.write_text(json.dumps(jd, indent=2), encoding="utf-8")
+
+    # Export CPL and populate explicit Footprint Package & Orientation from KiCad board objects
     cpl_csv = out_sub / f"{pcb_path.stem}_cpl.csv"
     subprocess.run(["kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "-o", str(cpl_csv), str(pcb_path)], check=True, capture_output=True)
+    fp_pkg_map = {fp.GetReference(): (fp.GetFPID().GetLibItemName() or fp.GetValue()) for fp in board.GetFootprints()}
+    rows = list(csv.DictReader(cpl_csv.open(encoding="utf-8")))
+    if rows:
+        with cpl_csv.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            for r in rows:
+                if not r.get("Package"):
+                    r["Package"] = fp_pkg_map.get(r["Ref"], r.get("Val", ""))
+                w.writerow(r)
+
     svg_top = out_sub / f"{pcb_path.stem}_top.svg"
     subprocess.run(["kicad-cli", "pcb", "export", "svg", "-l", "F.Cu,In4.Cu,Edge.Cuts,F.Silkscreen", "-o", str(svg_top), str(pcb_path)], check=True, capture_output=True)
     step_pcb = out_sub / f"{pcb_path.stem}.step"

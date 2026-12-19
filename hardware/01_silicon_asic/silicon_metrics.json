@@ -1,33 +1,33 @@
 {
   "stage": "S1_SILICON_ASIC_MMIC",
   "verilator": {
-    "tool": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\verilator_bin.exe",
+    "tool": "/usr/bin/verilator_bin",
     "returncode": 0
   },
   "yosys": {
-    "tool": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\yosys.exe",
-    "cells": 14544
+    "tool": "/usr/bin/yosys",
+    "cells": 3522
   },
   "iverilog": {
-    "tool": "C:\\Users\\brr33\\.apio\\packages\\oss-cad-suite\\bin\\iverilog.exe",
-    "output": "PASS tb_qtnsd_correlator: Frame1=(5000000,0,det=1) Frame2=(0,0,det=0)\nC:\\Users\\brr33\\Downloads\\Quantum_radar\\hardware\\01_silicon_asic\\sim\\tb_qtnsd_correlator.sv:81: $finish called at 185000 (1ps)"
+    "tool": "/usr/bin/iverilog",
+    "output": "PASS tb_qtnsd_correlator: Frame1=(5000000,0,det=1) Frame2=(0,0,det=0)\n/workspace/hardware/01_silicon_asic/sim/tb_qtnsd_correlator.sv:81: $finish called at 185000 (1ps)"
   },
   "openlane2": {
     "design_name": "qtnsd_correlator",
     "clock_period_ns": 10.0
   },
   "ngspice": {
-    "tool": "C:\\Users\\brr33\\scoop\\shims\\ngspice_con.exe",
+    "tool": "/usr/bin/ngspice",
     "lna": {
       "s21_db": 25.76946,
       "s11_db": -10.6724,
       "nf_db": 1.187972,
-      "iip3_dbm": -22.1923,
-      "oip3_dbm": 3.5771599999999992
+      "iip3_dbm": -21.9626,
+      "oip3_dbm": 3.8068600000000004
     },
     "iq_mixer": {
-      "conv_gain_db": 24.02463,
-      "lo_rf_rej_db": 113.5775
+      "conv_gain_db": 23.81861,
+      "lo_rf_rej_db": 116.0288
     },
     "varactor_bias_driver": {
       "v_min": 0.999968,

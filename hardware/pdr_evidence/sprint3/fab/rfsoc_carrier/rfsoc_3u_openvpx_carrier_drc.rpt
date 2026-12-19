@@ -1,55 +1,87 @@
 ** Drc report for /workspace/hardware/04_pcb_electronics/kicad/rfsoc_3u_openvpx_carrier.kicad_pcb **
-** Created on 2026-12-18 15:12:49 **
+** Created on 2026-12-18 16:02:34 **
 
-** Found 16 DRC violations **
-[lib_footprint_issues]: The current configuration does not include the library ''.
+** Found 26 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(86.0000 mm, 22.6000 mm): Reference 'C_PDN4'
+    @(82.0000 mm, 22.6000 mm): Reference 'C_PDN3'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(86.0000 mm, 71.6000 mm): Reference 'C_PDN8'
+    @(82.0000 mm, 71.6000 mm): Reference 'C_PDN7'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(12.0000 mm, 15.6000 mm): Reference 'J_VPX_P0'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(82.0000 mm, 47.6000 mm): Reference 'U_RFSOC1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(12.0000 mm, 49.6000 mm): Reference 'J_VPX_P1'
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(86.0000 mm, 25.0000 mm): Footprint C_PDN4
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(72.0000 mm, 25.0000 mm): Footprint C_PDN1
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(86.0000 mm, 74.0000 mm): Footprint C_PDN8
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(12.0000 mm, 18.0000 mm): Footprint J_VPX_P0
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(77.0000 mm, 25.0000 mm): Footprint C_PDN2
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
     Local override; Severity: warning
     @(82.0000 mm, 50.0000 mm): Footprint U_RFSOC1
-[lib_footprint_issues]: The current configuration does not include the library ''.
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
     Local override; Severity: warning
-    @(118.0000 mm, 28.0000 mm): Footprint U_DDR1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(148.0000 mm, 49.0000 mm): Footprint J_RFADC2
-[lib_footprint_issues]: The current configuration does not include the library ''.
+    @(118.0000 mm, 72.0000 mm): Footprint U_DDR2
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
     Local override; Severity: warning
     @(148.0000 mm, 54.0000 mm): Footprint J_RFADC3
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(12.0000 mm, 52.0000 mm): Footprint J_VPX_P1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(148.0000 mm, 44.0000 mm): Footprint J_RFADC1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(12.0000 mm, 18.0000 mm): Footprint J_VPX_P0
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(12.0000 mm, 80.0000 mm): Footprint J_QSFP1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(118.0000 mm, 72.0000 mm): Footprint U_DDR2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(148.0000 mm, 59.0000 mm): Footprint J_RFADC4
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(87.0000 mm, 25.0000 mm): Footprint C_PDN3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
     @(80.0000 mm, 50.0000 mm): Footprint H_MNT
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(46.0000 mm, 36.0000 mm): Footprint U_CLK1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(82.0000 mm, 25.0000 mm): Footprint C_PDN2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(77.0000 mm, 25.0000 mm): Footprint C_PDN1
-[lib_footprint_issues]: The current configuration does not include the library ''.
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
     Local override; Severity: warning
     @(52.0000 mm, 16.0000 mm): Footprint U_POL1
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(77.0000 mm, 74.0000 mm): Footprint C_PDN6
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(72.0000 mm, 74.0000 mm): Footprint C_PDN5
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(12.0000 mm, 52.0000 mm): Footprint J_VPX_P1
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(148.0000 mm, 59.0000 mm): Footprint J_RFADC4
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(148.0000 mm, 44.0000 mm): Footprint J_RFADC1
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(12.0000 mm, 80.0000 mm): Footprint J_QSFP1
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(148.0000 mm, 49.0000 mm): Footprint J_RFADC2
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(82.0000 mm, 25.0000 mm): Footprint C_PDN3
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(118.0000 mm, 28.0000 mm): Footprint U_DDR1
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(46.0000 mm, 36.0000 mm): Footprint U_CLK1
+[lib_footprint_issues]: The current configuration does not include the library 'QEMWS'.
+    Local override; Severity: warning
+    @(82.0000 mm, 74.0000 mm): Footprint C_PDN7
 
 ** Found 0 unconnected pads **
 

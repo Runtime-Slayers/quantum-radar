@@ -37,16 +37,16 @@ Clim_sh lim_n2 0 0.04p
 Dlim2a lim_n2 0 DLIM_PIN
 Dlim2b 0 lim_n2 DLIM_PIN
 
-* Low-loss X-Band Input Noise & Power Match centered at 10.0 GHz
-Cin  lim_n2 n_in 0.85p
-Lin  n_in   b1   0.64n
-Rbg1 b1     vb1  2.2k
+* Low-loss Broadband X-Band Input Noise & Power Match (S11 <= -10 dB across 8.0-12.0 GHz)
+Cin  lim_n2 n_in 1.15p
+Lin  n_in   b1   0.70n
+Rbg1 b1     vb1  1.5k
 Cbp1 vb1    0    100p
 
 * Stage 1 Low-Noise High-Linearity Cascode (4x area, Ic ~ 15 mA, Re1+Ls1 matched to 50 Ohm)
 Q1 c1 b1 e1 0 QHBT_LIN 4.0
-Re1 e1 e1g 0.6
-Ls1 e1g 0 0.085n
+Re1 e1 e1g 1.0
+Ls1 e1g 0 0.095n
 Q2 c2 vb2 c1 0 QHBT_LIN 4.0
 Rbg2 vb2 0 100k
 Cbp2 vb2 0 100p
@@ -68,7 +68,7 @@ Cbp4 vb4 0 100p
 
 * Output 10 GHz Match -> 50 Ohm Load
 Ltank2 c4 vcc 1.25n
-Rtank2 c4 vcc 160
+Rtank2 c4 vcc 110
 Cout   c4 out 0.65p
 Lout   out 0  0.60n
 Rload  out 0  50
@@ -114,7 +114,7 @@ let v_im3 = max(v_im3_lo, v_im3_hi)
 let imd3_dbc = 20*log10(v_fund / (v_im3 + 1e-18))
 let p_fund_dbm = 10*log10((v_fund * v_fund) / (2 * 50) * 1000)
 let iip3_dbm = p_in_dbm + 0.5 * imd3_dbc
-let oip3_dbm = iip3_dbm + ac1.s21_10g
+let oip3_dbm = p_fund_dbm + 0.5 * imd3_dbc
 print v_fund v_im3 imd3_dbc p_fund_dbm iip3_dbm oip3_dbm
 quit
 .endc

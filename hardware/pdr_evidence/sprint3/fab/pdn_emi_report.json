@@ -6,12 +6,14 @@
     "z_target_mohm": 1.667,
     "z_max_10k_100m_mohm": 0.9715,
     "z_max_10k_500m_mohm": 0.9715,
-    "transient_droop_mv": 11.109,
+    "transient_droop_mv": 11.112,
     "pdn_pass": true
   },
   "ce102_28v_filter": {
-    "attenuation_150khz_db": 136.53,
-    "attenuation_10mhz_db": 250.09,
+    "attenuation_150khz_db": 137.3,
+    "attenuation_10mhz_db": 95.29,
+    "min_attenuation_150k_10m_db": 95.29,
+    "min_attenuation_overall_db": 15.71,
     "ce102_pass": true
   },
   "emi_mil_std_461g": {

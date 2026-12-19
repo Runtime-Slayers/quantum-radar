@@ -24,11 +24,20 @@ def test_routed_kicad_pcbs_zero_drc_and_fab_outputs() -> None:
         assert entry["drc_errors"] == 0
         assert entry["unconnected_pads"] == 0
         assert entry["footprint_errors"] == 0
-        assert entry["gerber_and_drill_files"] >= 40
+        assert entry["gerber_and_drill_files"] >= 22
         assert entry["cpl_components"] >= 15
         assert entry["step_bytes"] > 10000
         assert entry["svg_bytes"] > 50000
         assert entry["pass"] is True
+
+    # Verify non-empty SMD solder mask apertures & paste stencils + real stackup job metadata
+    for sub, stem in (("rf_frontend", "rf_frontend_12layer_ro4350b"), ("rfsoc_carrier", "rfsoc_3u_openvpx_carrier")):
+        gbr = FAB_DIR / sub / "gerbers"
+        assert (gbr / f"{stem}-F_Mask.gts").stat().st_size > 1200, f"Empty F_Mask in {sub}"
+        assert (gbr / f"{stem}-F_Paste.gtp").stat().st_size > 1200, f"Empty F_Paste in {sub}"
+        jb = json.loads((gbr / f"{stem}-job.gbrjob").read_text(encoding="utf-8"))
+        assert jb["GeneralSpecs"]["BoardThickness"] == 2.318
+        assert "ENIG" in jb["GeneralSpecs"]["Finish"]
 
     assert (FAB_DIR / "openvpx_pcb_layouts.png").stat().st_size > 50000
     assert (FAB_DIR / "fab_notes_ipc6012_class3.md").exists()

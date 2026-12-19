@@ -15,7 +15,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 9.35,
+      "elapsed_sec": 9.38,
       "pass": true
     },
     {
@@ -26,7 +26,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 11.34,
+      "elapsed_sec": 12.39,
       "pass": true
     },
     {
@@ -37,7 +37,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 5.89,
+      "elapsed_sec": 5.75,
       "pass": true
     },
     {
@@ -48,7 +48,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 33.07,
+      "elapsed_sec": 36.97,
       "pass": true
     },
     {
@@ -59,7 +59,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 28.31,
+      "elapsed_sec": 33.11,
       "pass": true
     },
     {
@@ -70,7 +70,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 1.12,
+      "elapsed_sec": 1.04,
       "pass": true
     },
     {
@@ -81,7 +81,7 @@
       "invalid_solids": 0,
       "colliding_pairs_count": 0,
       "colliding_pairs": [],
-      "elapsed_sec": 0.72,
+      "elapsed_sec": 1.09,
       "pass": true
     }
   ]

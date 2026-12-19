@@ -43,9 +43,9 @@
         3.42
       ],
       "principal_moi_kg_m2": [
-        0.0,
-        0.0,
-        0.0
+        1.9e-05,
+        1.007e-05,
+        1.005e-05
       ],
       "brep_volume_mm3": 12318.09,
       "watertight_parts": 12

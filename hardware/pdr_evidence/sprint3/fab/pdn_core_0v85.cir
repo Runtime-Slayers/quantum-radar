@@ -26,23 +26,24 @@ L_mlc3 n_m3 n_m3b   0.0029n
 C_mlc3 n_m3b 0      22.56u
 
 * 12-Layer Buried Capacitance Power-Ground Plane Pair (2.0 mil FR408HR, C=65 nF, L_spread=1.5 pH)
-C_pln  v_plane 0    65n
+L_spr  v_plane v_p2 1.5p
+C_pln  v_p2    0    65n
 
-* XCZU49DR BGA Package + On-Die Decoupling (C_die=140 uF effective w/ 45 uOhm on-die R, L_pkg=0.45 pH)
-L_pkg  v_plane v_die 0.00045n
+* XCZU49DR FFVF1760 BGA Package + On-Die Decoupling (L_pkg=35 pH, R_pkg=0.18 mOhm, C_die=140 uF)
+L_pkg  v_plane v_die 0.035n
 R_pkg  v_die   n_die 0.18m
 C_die  n_die   0     140u
 R_leak v_die   0     0.017
 
-* 1 A AC / 15 A load current sink step at BGA die node (v_die -> 0 for negative droop)
-Iac    v_die 0 DC 0 AC 1.0 PULSE(0 15.0 2u 50n 50n 20u 100u)
+* 1 A AC / 15 A fast dynamic load current step (5 ns edge -> true ~3 A/ns di/dt)
+Iac    v_die 0 DC 0 AC 1.0 PULSE(0 15.0 2u 5n 5n 20u 100u)
 
 .control
 set wr_vecnames
 set wr_singlescale
 ac dec 80 10k 500Meg
 wrdata pdn_core_ac.txt vdb(v_die) vm(v_die) vp(v_die)
-tran 5n 40u
+tran 2.5n 40u
 wrdata pdn_core_tran.txt v(v_die)
 quit
 .endc

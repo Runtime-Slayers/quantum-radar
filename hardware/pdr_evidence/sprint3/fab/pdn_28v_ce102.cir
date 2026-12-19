@@ -1,35 +1,45 @@
-* QEMWS 28V MIL-STD-704F -> Vicor Input Pi-Filter (MIL-STD-461G CE102)
-.title QEMWS 28V Input Filter Attenuation (10 kHz - 100 MHz)
+* QEMWS 28V MIL-STD-704F -> Vicor CM+DM EMI Filter (MIL-STD-461G CE102, 50 Ohm LISN + Bypass Parasitics)
+.title QEMWS 28V Realistic Input CM+DM EMI Filter Attenuation (10 kHz - 100 MHz)
 
-* 50 uH LISN per MIL-STD-461G
-Vsrc   n_src  0    AC 1.0
-Rlisn  n_src  n_in 50m
-Llisn  n_in   n_f1 50u
-Clisn  n_f1   0    0.25u
+* 50 uH LISN + 50 Ohm RF Measurement Port per MIL-STD-461G
+Vsrc   n_src  0     AC 1.0
+Rlisn  n_src  n_in  50m
+Llisn  n_in   n_f1  50u
+Clisn  n_in   n_m   0.1u
+Rmeas  n_m    0     50.0
+Rbus   n_f1   0     1.0k
 
-* Dual-Stage Pi Input EMI Filter with realistic ESR, ESL & choke bypass capacitance
+* Dual-Stage Damped DM+CM EMI Filter with realistic PCB trace ESL (1.8 nH) & bypass C (18 pF)
+* Stage 1: RC Damped Bulk + Film (reduces 15 kHz resonance Q)
+C_damp n_f1   n_d1  47u
+R_damp n_d1   0     0.85
 C1     n_f1   n_c1a 4.7u
 R_c1   n_c1a  n_c1b 35m
-L_c1   n_c1b  0     1.2n
+L_c1   n_c1b  0     1.8n
+
+* Choke 1 (12 uH DM + parasitic bypass C & PCB input-output inductive bypass R_gnd_ret)
 R_l1p  n_f1   n_f2  20m
 L_dm1  n_f2   n_f2r 12u
-Cp_l1  n_f1   n_f2r 45p
+Cp_l1  n_f1   n_f2r 18p
 C2     n_f2r  n_c2a 22u
 R_c2   n_c2a  n_c2b 45m
-L_c2   n_c2b  0     1.2n
+L_c2   n_c2b  0     1.8n
+
+* Choke 2 (4.7 uH + CM choke contribution + parasitic high-frequency capacitive/radiated feedthrough C_leak)
 R_l2p  n_f2r  n_f3a 15m
 L_dm2  n_f3a  n_f3  4.7u
-Cp_l2  n_f2r  n_f3  45p
+Cp_l2  n_f2r  n_f3  18p
+C_leak n_in   n_f3  2.2p
 C3     n_f3   n_c3a 100u
 R_c3   n_c3a  n_c3b 25m
-L_c3   n_c3b  0     1.5n
+L_c3   n_c3b  0     2.0n
 Rload  n_f3   0     1.12
 
 .control
 set wr_vecnames
 set wr_singlescale
 ac dec 60 10k 100Meg
-wrdata pdn_ce102_ac.txt vdb(n_in) vdb(n_f3)
+wrdata pdn_ce102_ac.txt vdb(n_m) vdb(n_f3)
 quit
 .endc
 .end

@@ -1922,7 +1922,7 @@ def export_glb_and_stl(parts: Sequence[PartSpec], name: str, out_dir: Path) -> T
         "dimensions_mm": [round(x, 2) for x in dims],
         "cad_mass_kg": round(float(total_mass_kg), 2),
         "cg_mm": [round(float(x), 2) for x in cg_mm],
-        "principal_moi_kg_m2": [round(float(x), 4) for x in principal_moi],
+        "principal_moi_kg_m2": [round(float(x), 8) for x in principal_moi],
         "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
         "step_kb": 0.0,
         "glb_kb": round(glb_path.stat().st_size / 1024.0, 1),

@@ -127,12 +127,12 @@
       3.42
     ],
     "principal_moi_kg_m2": [
-      0.0,
-      0.0,
-      0.0
+      1.9e-05,
+      1.007e-05,
+      1.005e-05
     ],
     "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
-    "step_kb": 3720.0,
+    "step_kb": 3719.9,
     "glb_kb": 2812.1,
     "stl_kb": 1095.2,
     "obj_kb": 5025.9,

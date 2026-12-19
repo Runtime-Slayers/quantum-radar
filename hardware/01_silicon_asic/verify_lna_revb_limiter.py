@@ -193,9 +193,11 @@ def run_verify_lna_revb() -> Dict[str, object]:
     plt.savefig(plot_path, dpi=300)
     plt.close(fig)
 
+    s11_max_band = float(np.max(ac_arr[:, 2]))
     passed = bool(
         s21_10g >= 20.0
         and s11_10g <= -10.0
+        and s11_max_band <= -10.0
         and nf_10g <= 1.40
         and oip3_dbm >= 15.0
         and row_40["p_after_limiter_dbm"] <= 14.0
@@ -205,6 +207,7 @@ def run_verify_lna_revb() -> Dict[str, object]:
         "circuit": str(REVB_CIR.relative_to(REPO_ROOT).as_posix()),
         "s21_10g_db": round(s21_10g, 3),
         "s11_10g_db": round(s11_10g, 3),
+        "s11_max_8_12g_db": round(s11_max_band, 3),
         "limiter_small_sig_loss_10g_db": round(lim_loss_10g, 3),
         "nf_10g_ieee_db": round(nf_10g, 3),
         "imd3_dbc_at_minus45dbm": round(imd3_dbc, 2),

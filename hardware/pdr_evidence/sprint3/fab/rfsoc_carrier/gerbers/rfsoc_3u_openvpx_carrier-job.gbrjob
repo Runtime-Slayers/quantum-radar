@@ -5,21 +5,22 @@
       "Application": "Pcbnew",
       "Version": "7.0.11+dfsg-1build4"
     },
-    "CreationDate": "2026-12-18T15:12:50+00:00"
+    "CreationDate": "2026-12-18T16:02:35+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "rfsoc_3u_openvpx_carrier",
       "GUID": "7266736f-635f-4337-955f-6f70656e7670",
-      "Revision": "rev?"
+      "Revision": "Rev-B"
     },
     "Size": {
       "X": 160.15,
       "Y": 100.15
     },
     "LayerNumber": 12,
-    "BoardThickness": 1.6,
-    "Finish": "None"
+    "BoardThickness": 2.318,
+    "Finish": "ENIG (Immersion Gold)",
+    "Revision": "Rev-B"
   },
   "DesignRules": [
     {
@@ -101,16 +102,6 @@
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rfsoc_3u_openvpx_carrier-F_Adhesive.gta",
-      "FileFunction": "Glue,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-B_Adhesive.gba",
-      "FileFunction": "Glue,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
       "Path": "rfsoc_3u_openvpx_carrier-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
@@ -141,26 +132,6 @@
       "FilePolarity": "Negative"
     },
     {
-      "Path": "rfsoc_3u_openvpx_carrier-User_Drawings.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_Comments.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_Eco1.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_Eco2.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
       "Path": "rfsoc_3u_openvpx_carrier-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
@@ -173,51 +144,6 @@
     {
       "Path": "rfsoc_3u_openvpx_carrier-B_Fab.gbr",
       "FileFunction": "AssemblyDrawing,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_1.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_2.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_3.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_4.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_5.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_6.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_7.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_8.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "rfsoc_3u_openvpx_carrier-User_9.gbr",
-      "FileFunction": "Other,User",
       "FilePolarity": "Positive"
     }
   ],
@@ -240,7 +166,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Rogers RO4350B",
       "Name": "F.Cu/In1.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to In1.Cu)"
     },
@@ -250,7 +176,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In1.Cu/In2.Cu",
       "Notes": "Type: dielectric layer 2 (from In1.Cu to In2.Cu)"
     },
@@ -260,7 +186,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In2.Cu/In3.Cu",
       "Notes": "Type: dielectric layer 3 (from In2.Cu to In3.Cu)"
     },
@@ -270,7 +196,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In3.Cu/In4.Cu",
       "Notes": "Type: dielectric layer 4 (from In3.Cu to In4.Cu)"
     },
@@ -280,7 +206,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In4.Cu/In5.Cu",
       "Notes": "Type: dielectric layer 5 (from In4.Cu to In5.Cu)"
     },
@@ -290,7 +216,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In5.Cu/In6.Cu",
       "Notes": "Type: dielectric layer 6 (from In5.Cu to In6.Cu)"
     },
@@ -300,7 +226,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In6.Cu/In7.Cu",
       "Notes": "Type: dielectric layer 7 (from In6.Cu to In7.Cu)"
     },
@@ -310,7 +236,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In7.Cu/In8.Cu",
       "Notes": "Type: dielectric layer 8 (from In7.Cu to In8.Cu)"
     },
@@ -320,7 +246,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In8.Cu/In9.Cu",
       "Notes": "Type: dielectric layer 9 (from In8.Cu to In9.Cu)"
     },
@@ -330,7 +256,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Isola FR408HR",
       "Name": "In9.Cu/In10.Cu",
       "Notes": "Type: dielectric layer 10 (from In9.Cu to In10.Cu)"
     },
@@ -340,7 +266,7 @@
     },
     {
       "Type": "Dielectric",
-      "Material": "FR4",
+      "Material": "Rogers RO4350B",
       "Name": "In10.Cu/B.Cu",
       "Notes": "Type: dielectric layer 11 (from In10.Cu to B.Cu)"
     },

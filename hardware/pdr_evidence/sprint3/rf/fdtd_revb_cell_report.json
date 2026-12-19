@@ -3,12 +3,19 @@
   "substrate": "Rogers RO4350B h=1.524 mm, eps_r=3.66, tand=0.0037",
   "end_criteria": 1e-06,
   "differential_unit_cell_8v": {
-    "s_dd11_10g_db": -9.44,
-    "dmax_dbi": 14.836,
-    "dplane_xpol_isolation_db": 19.16,
+    "s_dd11_10g_db": -11.23,
+    "s_dd11_all_bias_10g_db": {
+      "0V": -0.18,
+      "4V": -1.71,
+      "8V": -11.23,
+      "14V": -6.71,
+      "20V": -3.5
+    },
+    "dmax_dbi": 7.62,
+    "dplane_xpol_isolation_db": 19.18,
     "xpol_spec_min_db": 18.0
   },
-  "varactor_continuous_span_deg": 290.46,
+  "varactor_continuous_span_deg": 179.91,
   "switched_2bit_fdtd_states": [
     {
       "bit_state_deg": 0,
@@ -39,8 +46,8 @@
       "max_col_norm": 0.858486
     }
   ],
-  "composite_360_max_gap_deg": 9.69,
-  "max_singular_or_s_mag_global": 0.978784,
+  "composite_360_max_gap_deg": 8.23,
+  "max_singular_or_s_mag_global": 0.98088,
   "passivity_violations": 0,
   "pass": true,
   "plot_png": "hardware/pdr_evidence/sprint3/rf/fdtd_revb_unit_cell_plots.png"

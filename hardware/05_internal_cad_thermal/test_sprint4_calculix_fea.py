@@ -36,12 +36,14 @@ def test_calculix_multiphysics_thermal_subsea_vib_shock() -> None:
 
     sub = rep["subsea_60bar"]
     assert sub["window_thickness_mm"] == 25.16
+    assert sub["diamond_peak_principal_s1_mpa"] < 150.0
     assert sub["diamond_sf_vs_450mpa"] >= 3.0
     assert sub["ti_hull_sf_vs_880mpa"] >= 3.0
-    assert sub["ti_hull_buckling_lambda1"] >= 5.0
+    assert 5.0 <= sub["ti_hull_buckling_lambda1"] <= 60.0
     assert sub["pass"] is True
 
     st = rep["aerospace_vib_shock"]
+    assert st["pod_fea_mass_kg"] == 72.0
     assert st["f1_hz"] > 100.0
     assert st["vib_3sigma_vm_mpa"] < st["vib_allowable_yield_div_1p5_mpa"]
     assert st["sf_40g_lug_shear"] >= 1.5
