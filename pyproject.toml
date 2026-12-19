@@ -55,9 +55,13 @@ cad = [
 ai = [
   "torch>=2.0",
 ]
+v2 = [
+  "qutip>=5.0",
+]
 dev = [
   "pytest>=8.0",
   "ruff>=0.6",
+  "qutip>=5.0",
 ]
 
 [project.urls]

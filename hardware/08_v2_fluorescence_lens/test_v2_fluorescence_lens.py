@@ -146,7 +146,9 @@ def test_channel_4c_aircraft_matcher_gates() -> None:
     assert sum(sum(row) for row in primary["confusion_matrix"]) + primary["abstained_count"] == primary["trials"]
     assert primary["abstain_rate_pct"] < 5.0
 
-    # Mandatory acceptance gates
+    # Mandatory acceptance gates (single shared predicate)
+    assert data["gates"]["latency_lt_15ms_p99"] is True
+    assert data["gates"]["all_gates_pass"] is True
     assert primary["top1_accuracy_pct"] >= 85.0
     assert primary["latency_ms_mean"] < 15.0
     assert primary["latency_ms_p95"] < 15.0

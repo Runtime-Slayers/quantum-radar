@@ -227,11 +227,11 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
     uv_lens_optic = _cyl_z(30.0, 8.0, 86.0, BS_CENTER_X, 0.0)
     parts.append(PartSpec("UV355_Collimator_Optic_Lens", uv_lens_optic, "photonic_bus", 0.35))
 
-    # Retaining bezel ring anchoring UV355 collimator lens inside top R=48 port bore
-    uv_retainer = (
-        _cyl_z(47.2, 10.0, 85.0, BS_CENTER_X, 0.0)
-        - _cyl_z(30.6, 14.0, 83.0, BS_CENTER_X, 0.0)
-    )
+    # Retaining bezel ring anchoring UV355 collimator lens inside top R=48 port bore (exact contact on r=30 lens & r=48 bore)
+    uv_retainer_sleeve = _cyl_z(48.0, 8.0, 86.0, BS_CENTER_X, 0.0) - _cyl_z(30.0, 12.0, 84.0, BS_CENTER_X, 0.0)
+    uv_retainer_lower = _cyl_z(48.0, 2.0, 84.0, BS_CENTER_X, 0.0) - _cyl_z(28.0, 6.0, 82.0, BS_CENTER_X, 0.0)
+    uv_retainer_upper = _cyl_z(48.0, 2.0, 94.0, BS_CENTER_X, 0.0) - _cyl_z(28.0, 6.0, 92.0, BS_CENTER_X, 0.0)
+    uv_retainer = uv_retainer_sleeve + uv_retainer_lower + uv_retainer_upper
     parts.append(PartSpec("Al7075_UV355_Lens_Retainer_Ring", uv_retainer, "al_frame", 0.40))
 
     uv_head = bd.Pos(BS_CENTER_X, 0.0, 232.0) * bd.Box(92.0, 84.0, 72.0)
@@ -260,15 +260,21 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
     parts.append(PartSpec("Rb85_Heater_Plate_Top", heater_top, "gold", 0.35))
     parts.append(PartSpec("Rb85_Heater_Plate_Bottom", heater_bot, "gold", 0.35))
 
-    # Counter-propagating 780 nm Probe (+X) & 480 nm Coupling (-X) optical pump ports + mounting collars
+    # Counter-propagating 780 nm Probe (+X) & 480 nm Coupling (-X) optical pump ports + contacting flange collars
     probe_780 = _cyl_x(16.0, 46.0, BS_CENTER_X + CELL_LEN_X / 2.0 + 3.0, CELL_CENTER_Y, 0.0)
     parts.append(PartSpec("Rb85_780nm_Probe_Collimator", probe_780, "copper", 0.35))
-    probe_collar = _tube_x(16.5, 23.0, 10.0, BS_CENTER_X + CELL_LEN_X / 2.0 + 16.0, CELL_CENTER_Y, 0.0)
+    probe_collar = (
+        bd.Pos(BS_CENTER_X + 67.0, CELL_CENTER_Y, 0.0) * bd.Box(12.0, 58.0, 58.0)
+        - _cyl_x(16.0, 16.0, BS_CENTER_X + 59.0, CELL_CENTER_Y, 0.0)
+    )
     parts.append(PartSpec("PTFE_Rb85_780_Mount_Collar", probe_collar, "radome_white", 0.40))
 
     coup_480 = _cyl_x(16.0, 46.0, BS_CENTER_X - CELL_LEN_X / 2.0 - 49.0, CELL_CENTER_Y, 0.0)
     parts.append(PartSpec("Rb85_480nm_Coupling_Collimator", coup_480, "pump_green", 0.35))
-    coup_collar = _tube_x(16.5, 23.0, 10.0, BS_CENTER_X - CELL_LEN_X / 2.0 - 26.0, CELL_CENTER_Y, 0.0)
+    coup_collar = (
+        bd.Pos(BS_CENTER_X - 67.0, CELL_CENTER_Y, 0.0) * bd.Box(12.0, 58.0, 58.0)
+        - _cyl_x(16.0, 16.0, BS_CENTER_X - 75.0, CELL_CENTER_Y, 0.0)
+    )
     parts.append(PartSpec("PTFE_Rb85_480_Mount_Collar", coup_collar, "radome_white", 0.40))
 
     # ------------------------------------------------------------------
@@ -313,23 +319,23 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
     bench = bd.Pos(440.0, -15.0, BENCH_Z_TOP - BENCH_THICK / 2.0) * bd.Box(900.0, 420.0, BENCH_THICK)
     parts.append(PartSpec("Al7075_Optical_Bench_Baseplate", bench, "al_hull", 0.70))
 
-    # Non-metallic PTFE structural pedestal anchoring heated Rb-85 oven to widened optical bench
-    # Oven bottom Z=-48, bench top Z=-192 -> pedestal Z in [-190, -50] (2 mm audit-safe seating clearance)
-    rb_ped = bd.Pos(BS_CENTER_X, CELL_CENTER_Y, -120.0) * bd.Box(102.0, 82.0, 140.0)
+    # Non-metallic PTFE structural pedestal contacting oven bottom (Z=-48) and bench top (Z=-192)
+    rb_ped = bd.Pos(BS_CENTER_X, CELL_CENTER_Y, -120.0) * bd.Box(102.0, 82.0, 144.0)
     parts.append(PartSpec("PTFE_Rb85_Oven_Pedestal", rb_ped, "radome_white", 0.45))
 
     for idx, x_s in enumerate((130.0, 355.0)):
-        # Curved saddle cradle beneath main barrel (2 mm clearance below r_out=166 -> Z_top = -168)
+        # Curved saddle cradle contacting bench top (Z=-192) and matching exact barrel OD (R=166.0)
+        # Blank Z in [-192, -156] width 110 mm ensures R=166 cutter carves a true curved arc seat
         saddle = (
-            bd.Pos(x_s, 0.0, -179.0) * bd.Box(38.0, 178.0, 22.0)
-            - _cyl_x(BARREL_OR_MM + 2.0, 44.0, x_s - 22.0)
+            bd.Pos(x_s, 0.0, -174.0) * bd.Box(38.0, 110.0, 36.0)
+            - _cyl_x(BARREL_OR_MM, 44.0, x_s - 22.0)
         )
         parts.append(PartSpec(f"Al7075_Barrel_Saddle_{idx+1}", saddle, "al_frame", 0.50))
 
-    bs_ped = bd.Pos(BS_CENTER_X, 0.0, -146.0) * bd.Box(128.0, 152.0, 88.0)  # Z in [-190, -102]
+    bs_ped = bd.Pos(BS_CENTER_X, 0.0, -146.0) * bd.Box(128.0, 152.0, 92.0)  # Z in [-192, -100]
     parts.append(PartSpec("Al7075_BeamSplitter_Pedestal", bs_ped, "al_frame", 0.50))
 
-    cam_ped = bd.Pos(755.0, 0.0, -133.0) * bd.Box(64.0, 120.0, 114.0)  # Z in [-190, -76]
+    cam_ped = bd.Pos(755.0, 0.0, -133.0) * bd.Box(64.0, 120.0, 118.0)  # Z in [-192, -74]
     parts.append(PartSpec("Al7075_Camera_Pedestal", cam_ped, "al_frame", 0.50))
 
     return parts
@@ -340,11 +346,12 @@ def _bbox(sol: bd.Solid) -> Tuple[float, float, float, float, float, float]:
     return (bb.min.X, bb.min.Y, bb.min.Z, bb.max.X, bb.max.Y, bb.max.Z)
 
 
-def _overlaps(b1: Tuple[float, ...], b2: Tuple[float, ...], tol: float = 1e-3) -> bool:
+def _overlaps(b1: Tuple[float, ...], b2: Tuple[float, ...]) -> bool:
+    """Conservative axis-aligned bbox test; volume threshold applied only after Boolean common."""
     return not (
-        b1[3] <= b2[0] + tol or b2[3] <= b1[0] + tol
-        or b1[4] <= b2[1] + tol or b2[4] <= b1[1] + tol
-        or b1[5] <= b2[2] + tol or b2[5] <= b1[2] + tol
+        b1[3] < b2[0] or b2[3] < b1[0]
+        or b1[4] < b2[1] or b2[4] < b1[1]
+        or b1[5] < b2[2] or b2[5] < b1[2]
     )
 
 
@@ -403,6 +410,14 @@ def main() -> int:
 
     step_p = base_cad.export_step_assembly(parts, ASSEMBLY_NAME, CAD_OUT_DIR)
     glb_p, stl_p, obj_p, stats = base_cad.export_glb_and_stl(parts, ASSEMBLY_NAME, CAD_OUT_DIR)
+    print(f"[4D] Running OpenCASCADE BRepAlgoAPI_Common + BRepCheck_Analyzer on {step_p.name} ...", flush=True)
+    audit = audit_step_file(step_p)
+    audit_badge = (
+        f"STEP Audit: {audit['open_shells']} Open / {audit['colliding_pairs_count']} Coll."
+        if audit["pass"]
+        else f"STEP Audit: FAIL ({audit['open_shells']}O/{audit['invalid_solids']}I/{audit['colliding_pairs_count']}C)"
+    )
+
     render_p = CAD_OUT_DIR / "renders" / "QEMWS_V2_Fluorescence_Lens_iso.png"
     base_cad.render_studio_png(
         parts,
@@ -417,12 +432,9 @@ def main() -> int:
             "Vapor Cell: Rb-85 (780/480)",
             "Detector: Timepix3 + TEC",
             "RF Chain: Zero LNA/Mix/ADC",
-            "STEP Audit: 0 Open / 0 Coll.",
+            audit_badge,
         ],
     )
-
-    print(f"[4D] Running OpenCASCADE BRepAlgoAPI_Common + BRepCheck_Analyzer on {step_p.name} ...", flush=True)
-    audit = audit_step_file(step_p)
     audit["mesh_stats"] = {
         "parts_count": stats.get("parts_count"),
         "watertight_parts": stats.get("watertight_parts"),

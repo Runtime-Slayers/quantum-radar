@@ -15,6 +15,7 @@
     "accuracy_ge_85pct_at_le_15km": true,
     "latency_lt_15ms_mean": true,
     "latency_lt_15ms_p95": true,
+    "latency_lt_15ms_p99": true,
     "all_gates_pass": true
   },
   "primary_clear_air_5_15km": {
@@ -78,10 +79,10 @@
         107
       ]
     ],
-    "latency_ms_mean": 7.04,
-    "latency_ms_median": 6.652,
-    "latency_ms_p95": 9.759,
-    "latency_ms_p99": 14.21
+    "latency_ms_mean": 5.449,
+    "latency_ms_median": 4.865,
+    "latency_ms_p95": 8.926,
+    "latency_ms_p99": 11.111
   },
   "operating_envelope": {
     "clear_air_5_10km": {
@@ -145,10 +146,10 @@
           49
         ]
       ],
-      "latency_ms_mean": 6.634,
-      "latency_ms_median": 6.567,
-      "latency_ms_p95": 8.389,
-      "latency_ms_p99": 11.056
+      "latency_ms_mean": 5.217,
+      "latency_ms_median": 4.475,
+      "latency_ms_p95": 9.518,
+      "latency_ms_p99": 12.47
     },
     "clear_air_10_15km": {
       "split": "clear_air_10_15km_oblique",
@@ -211,10 +212,10 @@
           41
         ]
       ],
-      "latency_ms_mean": 7.452,
-      "latency_ms_median": 7.195,
-      "latency_ms_p95": 9.697,
-      "latency_ms_p99": 12.648
+      "latency_ms_mean": 5.44,
+      "latency_ms_median": 4.617,
+      "latency_ms_p95": 10.454,
+      "latency_ms_p99": 14.106
     },
     "clear_air_20_25km": {
       "split": "clear_air_20_25km_oblique",
@@ -277,10 +278,10 @@
           2
         ]
       ],
-      "latency_ms_mean": 1.927,
-      "latency_ms_median": 1.542,
-      "latency_ms_p95": 4.163,
-      "latency_ms_p99": 7.385
+      "latency_ms_mean": 1.496,
+      "latency_ms_median": 0.968,
+      "latency_ms_p95": 4.331,
+      "latency_ms_p99": 6.875
     },
     "clear_air_edge_on_0_25deg": {
       "split": "clear_air_5_15km_nose_tail_edge_on",
@@ -343,10 +344,10 @@
           28
         ]
       ],
-      "latency_ms_mean": 7.321,
-      "latency_ms_median": 7.026,
-      "latency_ms_p95": 9.642,
-      "latency_ms_p99": 15.429
+      "latency_ms_mean": 3.76,
+      "latency_ms_median": 3.435,
+      "latency_ms_p95": 6.099,
+      "latency_ms_p99": 6.768
     },
     "surface_horizontal_23km_vis_5_12km": {
       "split": "surface_23km_vis_5_12km",
@@ -409,10 +410,10 @@
           7
         ]
       ],
-      "latency_ms_mean": 3.735,
-      "latency_ms_median": 1.934,
-      "latency_ms_p95": 8.933,
-      "latency_ms_p99": 12.464
+      "latency_ms_mean": 1.907,
+      "latency_ms_median": 1.051,
+      "latency_ms_p95": 4.332,
+      "latency_ms_p99": 5.871
     },
     "light_haze_8km_vis_5_15km": {
       "split": "light_haze_8km_5_15km",
@@ -475,10 +476,10 @@
           1
         ]
       ],
-      "latency_ms_mean": 2.234,
-      "latency_ms_median": 1.824,
-      "latency_ms_p95": 4.403,
-      "latency_ms_p99": 6.854
+      "latency_ms_mean": 1.037,
+      "latency_ms_median": 0.683,
+      "latency_ms_p95": 2.289,
+      "latency_ms_p99": 4.331
     },
     "heavy_cloud_0p1km_vis_5_15km": {
       "split": "heavy_cloud_0p1km_5_15km",
@@ -541,10 +542,10 @@
           1
         ]
       ],
-      "latency_ms_mean": 1.801,
-      "latency_ms_median": 1.508,
-      "latency_ms_p95": 3.158,
-      "latency_ms_p99": 4.603
+      "latency_ms_mean": 0.866,
+      "latency_ms_median": 0.636,
+      "latency_ms_p95": 1.956,
+      "latency_ms_p99": 2.622
     }
   },
   "total_mc_frames_evaluated": 1850

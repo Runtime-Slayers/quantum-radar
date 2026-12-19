@@ -389,9 +389,10 @@ def plot_rydberg_results(data: Dict[str, Any], out_png: Path) -> None:
     ax2 = axes[1]
     g_deg = np.array(data["imaging_2d_preview"]["grid_deg"])
     fmap = np.array(data["imaging_2d_preview"]["fluorescence_map_norm"])
+    half_step = 0.5 * float(g_deg[1] - g_deg[0])
     im = ax2.imshow(
         fmap,
-        extent=[g_deg[0], g_deg[-1], g_deg[0], g_deg[-1]],
+        extent=[g_deg[0] - half_step, g_deg[-1] + half_step, g_deg[0] - half_step, g_deg[-1] + half_step],
         origin="lower",
         cmap="inferno",
         vmin=0.0,

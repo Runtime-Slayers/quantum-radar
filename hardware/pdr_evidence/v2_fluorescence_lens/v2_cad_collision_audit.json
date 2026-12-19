@@ -9,33 +9,33 @@
   "invalid_solids": 0,
   "colliding_pairs_count": 0,
   "colliding_pairs": [],
-  "elapsed_sec": 2.07,
+  "elapsed_sec": 2.36,
   "pass": true,
   "mesh_stats": {
     "parts_count": 40,
     "watertight_parts": 40,
     "combined_watertight": true,
-    "total_triangles": 45472,
-    "volume_agreement_err_pct": 0.04,
+    "total_triangles": 45576,
+    "volume_agreement_err_pct": 0.038,
     "dimensions_mm": [
       900.0,
       420.0,
       493.0
     ],
-    "cad_mass_kg_solid_envelope": 112.29,
+    "cad_mass_kg_solid_envelope": 112.66,
     "cg_mm": [
-      413.8,
-      -9.5,
-      -39.51
+      414.94,
+      -9.72,
+      -39.56
     ],
     "principal_moi_kg_m2": [
-      8.87539056,
-      8.25157215,
-      2.75023835
+      8.89443658,
+      8.2718748,
+      2.75491357
     ],
-    "step_kb": 1218.3,
-    "glb_kb": 801.8,
-    "stl_kb": 2220.4
+    "step_kb": 1249.5,
+    "glb_kb": 807.2,
+    "stl_kb": 2178.2
   },
   "outputs": {
     "step": "cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step",

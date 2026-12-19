@@ -766,12 +766,14 @@ def run_eval_split(
     Xz_bank, y_bank, mu, sd, weights = bank
     rng = np.random.default_rng(seed)
     cm = np.zeros((len(AIRCRAFT_NAMES), len(AIRCRAFT_NAMES)), dtype=np.int32)
+    class_trials = np.zeros(len(AIRCRAFT_NAMES), dtype=np.int32)
     lat_ms: List[float] = []
     correct = 0
     abstained = 0
 
     for i in range(n_trials):
         true_cls = i % len(AIRCRAFT_NAMES)
+        class_trials[true_cls] += 1
         cloud = clouds[AIRCRAFT_NAMES[true_cls]]
         r_km = float(rng.uniform(r_min_km, r_max_km))
         yaw = float(rng.uniform(0.0, 360.0))
@@ -800,7 +802,7 @@ def run_eval_split(
 
     acc = 100.0 * correct / n_trials
     per_class = {
-        AIRCRAFT_NAMES[c]: round(100.0 * float(cm[c, c]) / max(float(n_trials / len(AIRCRAFT_NAMES)), 1.0), 2)
+        AIRCRAFT_NAMES[c]: round(100.0 * float(cm[c, c]) / max(float(class_trials[c]), 1.0), 2)
         for c in range(len(AIRCRAFT_NAMES))
     }
     return {
@@ -879,7 +881,7 @@ def plot_gallery(
         if col == 0:
             ax_top.set_ylabel("Raw Timepix3\n2-Band LIF Image", fontsize=10, fontweight="bold", color="#38bdf8")
 
-        # Row 1: Matched 3D CAD wireframe overlay on Band-1 fluorescence
+        # Row 1: Ground-truth 3D CAD reference wireframe overlay on Band-1 fluorescence (prediction shown separately above)
         ax_bot = axes[1, col]
         ax_bot.imshow(b1n, origin="lower", cmap=cmap_ram, vmin=0.0, vmax=1.0)
         cx, cy = 24.0, 24.0
@@ -888,16 +890,16 @@ def plot_gallery(
             q1 = rot @ p1
             ax_bot.plot([q0[0] / px_m + cx, q1[0] / px_m + cx], [q0[1] / px_m + cy, q1[1] / px_m + cy], color="#fbbf24", linewidth=1.15, alpha=0.92)
         ok_color = "#34d399" if pred_name == name else "#ef4444"
-        ax_bot.set_title(f"Pred: {pred_name} ({conf*100:.0f}%)\nRAM={AIRCRAFT_SPECS[name].ram_fraction*100:.0f}%", fontsize=9.2, color=ok_color, fontweight="bold", pad=8)
+        ax_bot.set_title(f"Pred: {pred_name} ({conf*100:.0f}%)\nTrue: {name} | RAM={AIRCRAFT_SPECS[name].ram_fraction*100:.0f}%", fontsize=9.0, color=ok_color, fontweight="bold", pad=8)
         ax_bot.set_xlim(0, 47)
         ax_bot.set_ylim(0, 47)
         ax_bot.set_xticks([])
         ax_bot.set_yticks([])
         if col == 0:
-            ax_bot.set_ylabel("Matched 3D CAD\nWireframe Overlay", fontsize=10, fontweight="bold", color="#fbbf24")
+            ax_bot.set_ylabel("Ground-Truth 3D CAD\nReference Overlay", fontsize=10, fontweight="bold", color="#fbbf24")
 
     fig.suptitle(
-        "QEMWS v2 Mode 4 — Glowing UV-LIF Lens Images (Cyan=RAM/Skin 400–465 nm, Orange=Plume 485–560 nm) vs Matched 3D CAD",
+        "QEMWS v2 Mode 4 — Glowing UV-LIF Lens Images (Cyan=RAM/Skin 400–465 nm, Orange=Plume 485–560 nm) vs Ground-Truth 3D CAD Reference",
         fontsize=12.0,
         fontweight="bold",
         color="#f8fafc",
@@ -1029,7 +1031,13 @@ def run_matcher_pipeline() -> Dict[str, Any]:
             "accuracy_ge_85pct_at_le_15km": bool(primary["top1_accuracy_pct"] >= 85.0),
             "latency_lt_15ms_mean": bool(primary["latency_ms_mean"] < 15.0),
             "latency_lt_15ms_p95": bool(primary["latency_ms_p95"] < 15.0),
-            "all_gates_pass": bool(primary["top1_accuracy_pct"] >= 85.0 and primary["latency_ms_mean"] < 15.0),
+            "latency_lt_15ms_p99": bool(primary["latency_ms_p99"] < 15.0),
+            "all_gates_pass": bool(
+                primary["top1_accuracy_pct"] >= 85.0
+                and primary["latency_ms_mean"] < 15.0
+                and primary["latency_ms_p95"] < 15.0
+                and primary["latency_ms_p99"] < 15.0
+            ),
         },
         "primary_clear_air_5_15km": primary,
         "operating_envelope": {

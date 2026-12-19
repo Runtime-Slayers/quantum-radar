@@ -12,7 +12,7 @@
 Mode 4 strictly obeys the **No-Signaling Theorem** and conservation of energy:
 - **Zero "zero-returning-photon" or instantaneous collapse claims.** Every Mode 4 measurement requires physical electromagnetic quanta (Stokes-shifted UV/optical fluorescence photons in Channel 4A, or incoming RF/mmWave E-fields in Channel 4B) propagating from the target to the lens aperture.
 - **Zero Electronic RF Receiver in Mode 4.** Mode 4 contains **no LNA, no RF mixer, and no RF ADC**. The `300 mm F/2.5 CaF2/PTFE` lens + `Rb-85` Rydberg vapor sheet + `Timepix3` focal plane directly convert returning UV-LIF fluorescence OR incoming RF/mmWave fields into a 2D optical fluorescence image.
-- **Stealth-Defeating Mechanism.** Radar-Absorbing Material (RAM) polymer/epoxy/ferrite binders absorb GHz microwaves — they do **not** absorb `355 nm` UV photons. Under `355 nm` pulsed excitation, RAM emits broadband Stokes-shifted fluorescence (`390–550 nm`, Band 1 effective yield `1.647 × 10^-4`), **`29.33×` brighter** in Band 1 than bare Al/Ti airframe native oxide (`5.616 × 10^-6`).
+- **Stealth-Defeating Mechanism (Model Output).** Radar-Absorbing Material (RAM) polymer/epoxy/ferrite binders absorb GHz microwaves and, in the simulator's assumed UV-LIF signature model (`absorptivity_355nm = 0.88`), also absorb `355 nm` UV excitation and re-emit broadband Stokes-shifted fluorescence (`390–550 nm`, modeled Band-1 effective yield `1.647 × 10^-4`). This yields a modeled **`29.33×` contrast** in Band 1 over bare Al/Ti native oxide (`5.616 × 10^-6`); both yields are analytical model parameters pending empirical coupon fluorimetry, not measured coating properties.
 
 ---
 
