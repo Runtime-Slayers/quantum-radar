@@ -96,7 +96,7 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     # Zone 1A: 355 nm UV Laser Head heat spreader (Al6061, 45 W load) on liquid cold plate
     blk_uv = occ.addBox(0.018, 0.030, 0.014, 0.110, 0.180, 0.012)
 
-    # Zone 1B: Timepix3 + TEC cold-plate assembly (Cu spreader, 35 W total: 22W cam + 13W TEC)
+    # Zone 1B: Timepix3 + TEC hot-side spreader (Cu spreader, 35 W total rejected heat: 22W cam + 13W TEC)
     blk_tpx = occ.addBox(0.145, 0.055, 0.014, 0.075, 0.130, 0.010)
 
     # Zone 2 Isolation Bridge: PEEK thermal isolation standoff block (low k = 0.25 W/mK)
@@ -139,34 +139,38 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
     surfs_uv_top, surfs_tpx_top, surfs_rb_top = [], [], []
     surfs_cp_uv, surfs_cp_tpx, surfs_bay_bot = [], [], []
-    surfs_oven_sides, surfs_rb_sides = [], []
+    surfs_oven_sides, surfs_oven_top_rim, surfs_rb_sides = [], [], []
 
     for _dim, tag in occ.getEntities(2):
         bb = gmsh.model.occ.getBoundingBox(2, tag)
         x0, y0, z0, x1, y1, z1 = bb
         cx = 0.5 * (x0 + x1)
+        dz = abs(z1 - z0)
         if abs(z0) < 1e-4 and abs(z1) < 1e-4:
-            # Bottom face of Ti baseplate: split conceptually by cold-plate pads vs bay air
+            # Bottom face of Ti baseplate: split later by exact element face centroid
             if x1 <= 0.145:
                 surfs_cp_uv.append(tag)
             else:
                 surfs_bay_bot.append(tag)
-        elif abs(z0 - 0.026) < 1e-4 and abs(z1 - 0.026) < 1e-4 and cx < 0.135:
+        elif abs(z0 - 0.026) < 1e-4 and dz < 1e-4 and cx < 0.135:
             surfs_uv_top.append(tag)
-        elif abs(z0 - 0.024) < 1e-4 and abs(z1 - 0.024) < 1e-4 and 0.135 <= cx <= 0.230:
+        elif abs(z0 - 0.024) < 1e-4 and dz < 1e-4 and 0.135 <= cx <= 0.230:
             surfs_tpx_top.append(tag)
-        elif abs(z0 - 0.064) < 1e-4 and abs(z1 - 0.064) < 1e-4 and cx > 0.230:
+        elif abs(z0 - 0.064) < 1e-4 and dz < 1e-4 and cx > 0.230:
             surfs_rb_top.append(tag)
-        elif abs(z0 - 0.014) < 1e-4 and abs(z1 - 0.014) < 1e-4:
-            continue
-        elif z0 >= 0.030 - 1e-4 and z1 <= 0.052 + 1e-4 and cx > 0.230:
+        elif abs(z0 - 0.052) < 1e-4 and dz < 1e-4 and cx > 0.230:
+            # Exterior exposed rim of oven sleeve (0.090x0.100 minus inner 0.050x0.050 Rb cell)
+            # Exclude interior contact patch (x in [0.265, 0.315], y in [0.095, 0.145])
+            if (x1 - x0) > 0.060 or (y1 - y0) > 0.060:
+                surfs_oven_top_rim.append(tag)
+        elif dz > 1e-3 and z0 >= 0.030 - 1e-4 and z1 <= 0.052 + 1e-4 and cx > 0.230:
+            # Strictly VERTICAL exterior side walls of oven sleeve (ZERO internal interfaces!)
             surfs_oven_sides.append(tag)
-        elif z0 >= 0.052 - 1e-4 and z1 <= 0.064 + 1e-4 and cx > 0.230:
+        elif dz > 1e-3 and z0 >= 0.052 - 1e-4 and z1 <= 0.064 + 1e-4 and cx > 0.230:
+            # Strictly VERTICAL exterior side walls of Rb-85 quartz vapor cell
             surfs_rb_sides.append(tag)
 
-    # Make sure bottom cold-plate region under Timepix3 is tagged cleanly by splitting with a line
-    # (Or cool Timepix3 from bottom face of Ti plate under blk_tpx — actually better: assign film
-    # directly per element face centroid below for exact 3-zone cold-plate cooling!)
+    # Make sure bottom cold-plate region under Timepix3 is tagged cleanly by element face centroid below
     gmsh.option.setNumber("Mesh.CharacteristicLengthMax", 0.012)
     gmsh.option.setNumber("Mesh.ElementOrder", 2)
     gmsh.model.mesh.generate(3)
@@ -177,6 +181,7 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
             "S_TPX_TOP": surfs_tpx_top,
             "S_RB_TOP": surfs_rb_top,
             "S_OVEN_SIDES": surfs_oven_sides,
+            "S_OVEN_TOP_RIM": surfs_oven_top_rim,
             "S_RB_SIDES": surfs_rb_sides,
             "S_BOT_ALL": surfs_cp_uv + surfs_bay_bot,
         },
@@ -206,15 +211,23 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     a_tpx = 0.075 * 0.130   # 0.00975 m^2
     q_tpx = 35.0 / a_tpx    # 3,589.7 W/m^2 (35 W Timepix3 + TEC load)
 
-    # Rb-85 oven: 15.0 W rated bifilar heater on outer oven sleeve walls
-    # Under steady-state PID regulation to 80 C in +55 C bay, calculate exact heat loss
-    # through PEEK standoffs + MLI-wrapped oven sides:
-    # A_oven_sides = 2*(0.090+0.100)*0.022 = 0.00836 m^2; A_rb_exposed = 0.05*0.05 + 4*0.05*0.012 = 0.0049 m^2
-    # P_loss_peek ~ k_peek * A / L * dT = 0.25 * 0.009 / 0.016 * 25 = 3.52 W
-    # P_loss_air  ~ h_mli * A * dT = 8.0 * 0.0133 * 25 = 2.66 W -> total PID steady ~ 6.2 W (41% duty of 15 W!)
-    p_oven_pid_w = 5.45  # tuned so CalculiX equilibrium centers right at 80.0 C (checked below!)
-    a_oven_sides = 2.0 * (0.090 + 0.100) * 0.022
-    q_oven_pid = p_oven_pid_w / a_oven_sides
+    # Compute EXACT meshed face areas for integrated power audit (no hand-estimated mismatch!)
+    def _face_area(eid: int, fid: int) -> float:
+        c = tets[eid]
+        i, j, k = ccx_face_verts[fid - 1]
+        a, b, d = nodes[c[i]], nodes[c[j]], nodes[c[k]]
+        return 0.5 * float(np.linalg.norm(np.cross(b - a, d - a)))
+
+    a_uv_mesh = sum(_face_area(e, f) for e, f in surf_faces["S_UV_TOP"])
+    a_tpx_mesh = sum(_face_area(e, f) for e, f in surf_faces["S_TPX_TOP"])
+    a_oven_sides = sum(_face_area(e, f) for e, f in surf_faces["S_OVEN_SIDES"])
+    assert abs(a_uv_mesh - a_uv) < 1e-5, f"UV face area mismatch: {a_uv_mesh} vs {a_uv}"
+    assert abs(a_tpx_mesh - a_tpx) < 1e-5, f"TPX face area mismatch: {a_tpx_mesh} vs {a_tpx}"
+    assert abs(a_oven_sides - 2.0 * (0.090 + 0.100) * 0.022) < 1e-5, f"Oven side area mismatch: {a_oven_sides} (internal interface leak!)"
+
+    # Rb-85 oven: 15.0 W rated bifilar heater on EXTERIOR vertical oven sleeve walls ONLY
+    p_oven_init_w = 5.0
+    q_oven_pid = p_oven_init_w / a_oven_sides
 
     # Run a 2-pass exact root-find on q_oven_pid so CalculiX reaches mean(T_rb) == 80.0 C naturally!
     def _solve_thermal(q_ov: float, tag: str) -> Tuple[Path, Dict[str, Any]]:
@@ -268,13 +281,14 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         _write_surf_dflux(lines, "TPX", surf_faces["S_TPX_TOP"], q_tpx)
         _write_surf_dflux(lines, "OV", surf_faces["S_OVEN_SIDES"], q_ov)
         lines.append("*FILM")
-        # Pod liquid cold-plate loop (32 C coolant, pin-fin Cu micro-channel h=3000 W/m2K) under UV laser
+        # Shared pod liquid cold-plate loop (32 C coolant, pin-fin Cu micro-channel h=3000 W/m2K)
+        # under BOTH 355 nm UV laser (45 W) and Timepix3+TEC hot-side spreader (35 W = 22W cam + 13W TEC)
         _write_surf_film(lines, cp_uv_faces, 32.0, 3000.0)
-        # Closed-loop TEC cold face (20 C regulated, h=4500 W/m2K) holding Timepix3 <= 45 C
-        _write_surf_film(lines, cp_tpx_faces, 20.0, 4500.0)
-        # +55 C hot-day pod bay ambient on Zone-2 bottom + insulated MLI oven walls + quartz viewports
+        _write_surf_film(lines, cp_tpx_faces, 32.0, 3000.0)
+        # +55 C hot-day pod bay ambient on Zone-2 bottom + exterior MLI oven walls/rim + quartz viewports
         _write_surf_film(lines, bay_bot_faces, 55.0, 12.0)
         _write_surf_film(lines, surf_faces["S_OVEN_SIDES"], 55.0, 6.0)
+        _write_surf_film(lines, surf_faces["S_OVEN_TOP_RIM"], 55.0, 6.0)
         _write_surf_film(lines, surf_faces["S_RB_TOP"], 55.0, 4.0)
         _write_surf_film(lines, surf_faces["S_RB_SIDES"], 55.0, 4.0)
         lines.extend([
@@ -331,13 +345,16 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     for p in OUT_DIR.glob("mode4_thermal_dualzone_cal*"):
         p.unlink(missing_ok=True)
 
-    # Thermo-elastic axial defocus drift over 0.750 m metering span (20 C assembly -> hot-day Ti/Invar avg)
+    # Thermo-elastic axial defocus drift over 0.750 m metering span (20 C assembly -> operating & +55 C soak)
     t_struct_c = r_fin["ti_mean_c"]
     dt_k = t_struct_c - 20.0
+    dt_soak_k = 55.0 - 20.0
     alpha_ti64 = 8.6e-6      # /K
     alpha_invar36 = 1.2e-6   # /K (ROD_INVAR in BOM)
     dz_ti_only_um = alpha_ti64 * FOCAL_LENGTH_M * dt_k * 1e6
     dz_invar_um = alpha_invar36 * FOCAL_LENGTH_M * dt_k * 1e6
+    dz_ti_soak_um = alpha_ti64 * FOCAL_LENGTH_M * dt_soak_k * 1e6
+    dz_invar_soak_um = alpha_invar36 * FOCAL_LENGTH_M * dt_soak_k * 1e6
 
     summary = {
         "job": r_fin["job"],
@@ -346,18 +363,20 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         "element_count": len(tets),
         "ambient_hot_day_c": 55.0,
         "heat_loads_w": {
-            "uv_laser_355nm_w": 45.0,
-            "timepix3_tec_total_w": 35.0,
+            "uv_laser_355nm_w": round(q_uv * a_uv_mesh, 3),
+            "timepix3_tec_total_w": round(q_tpx * a_tpx_mesh, 3),
             "rb85_oven_heater_rated_w": 15.0,
             "rb85_oven_pid_steady_state_w": round(p_eq_w, 3),
             "rb85_oven_pid_duty_pct": round(100.0 * p_eq_w / 15.0, 1),
+            "oven_heater_surface_area_m2": round(a_oven_sides, 6),
         },
         "boundary_conditions": {
             "uv_liquid_coldplate_c": 32.0,
             "uv_liquid_coldplate_h_wm2k": 3000.0,
-            "timepix3_tec_cold_face_c": 20.0,
-            "timepix3_tec_contact_h_wm2k": 4500.0,
+            "timepix3_tec_hot_side_loop_c": 32.0,
+            "timepix3_tec_hot_side_h_wm2k": 3000.0,
             "pod_bay_ambient_c": 55.0,
+            "oven_interior_interfaces_insulated": True,
         },
         "temperatures_c": {
             "uv_laser_max_c": round(r_fin["uv_max_c"], 2),
@@ -376,11 +395,13 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
             "delta_t_from_20c_k": round(dt_k, 2),
             "ti64_uncompensated_defocus_um": round(dz_ti_only_um, 2),
             "invar36_athermal_defocus_um": round(dz_invar_um, 2),
+            "hot_soak_55c_ti64_defocus_um": round(dz_ti_soak_um, 2),
+            "hot_soak_55c_invar36_defocus_um": round(dz_invar_soak_um, 2),
             "pixel_limited_dof_um": DOF_PIXEL_UM,
             "half_dof_pixel_limit_um": HALF_DOF_PIXEL_UM,
             "wave_optics_rayleigh_dof_um": round(DOF_RAYLEIGH_UM, 2),
-            "athermal_within_half_dof_pixel": dz_invar_um <= HALF_DOF_PIXEL_UM,
-            "piezo_fine_focus_note": "Active +-50 um piezo stage required only for diffraction-limited Rayleigh DoF (5.41 um); Invar-36 rods passively hold pixel-limited DoF.",
+            "athermal_within_half_dof_pixel": (dz_invar_um <= HALF_DOF_PIXEL_UM and dz_invar_soak_um <= HALF_DOF_PIXEL_UM),
+            "piezo_fine_focus_note": "Invar-36 rods hold pixel-limited DoF (<=137.5 um) at both operating dT and +55 C uncooled soak; active +-50 um piezo + CaF2/FS dn/dT balancing required for diffraction-limited Rayleigh DoF (5.41 um).",
         },
     }
 
@@ -415,6 +436,9 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     # Rear Timepix3 focal-plane Ti-6Al-4V bulkhead ring/plate (z = 0.730 .. 0.750 m)
     rear_plate = occ.addCylinder(0.0, 0.0, 0.730, 0.0, 0.0, 0.020, 0.150)
 
+    # Explicit Rb-85 vapor cell + non-magnetic PEEK/Ti oven mount housing inside rear cavity (z = 0.670 .. 0.730 m)
+    rb_mount = occ.addBox(-0.045, -0.050, 0.670, 0.090, 0.100, 0.060)
+
     # Rigid side mounting ears (bolted to pod optical cradle at z = 0.12..0.22 & 0.54..0.64)
     ear_f_p = occ.addBox(0.151, -0.028, 0.120, 0.024, 0.056, 0.100)
     ear_f_n = occ.addBox(-0.175, -0.028, 0.120, 0.024, 0.056, 0.100)
@@ -426,27 +450,32 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         [(3, ear_f_p), (3, ear_f_n), (3, ear_r_p), (3, ear_r_n)],
     )[0][0][1]
 
-    occ.fragment([(3, fused)], [(3, lens_caf2), (3, rear_plate)])
+    occ.fragment([(3, fused)], [(3, lens_caf2), (3, rear_plate), (3, rb_mount)])
     occ.synchronize()
 
-    vols_ti, vols_caf2, vols_rear = [], [], []
+    vols_ti, vols_caf2, vols_rear, vols_rb = [], [], [], []
     for _dim, tag in occ.getEntities(3):
         _, _, cz = gmsh.model.occ.getCenterOfMass(3, tag)
+        bb = gmsh.model.occ.getBoundingBox(3, tag)
+        max_xy = max(abs(bb[0]), abs(bb[3]), abs(bb[1]), abs(bb[4]))
         if cz < 0.0285:
-            # Distinguish inner lens vs outer barrel ring by bbox radius
-            bb = gmsh.model.occ.getBoundingBox(3, tag)
-            if max(abs(bb[0]), abs(bb[3])) < 0.1515:
+            if max_xy < 0.1515:
                 vols_caf2.append(tag)
             else:
                 vols_ti.append(tag)
         elif cz > 0.728:
-            bb = gmsh.model.occ.getBoundingBox(3, tag)
-            if max(abs(bb[0]), abs(bb[3])) < 0.1515:
+            if max_xy < 0.1515:
                 vols_rear.append(tag)
             else:
                 vols_ti.append(tag)
+        elif 0.668 <= cz <= 0.731 and max_xy < 0.080:
+            vols_rb.append(tag)
         else:
             vols_ti.append(tag)
+
+    assert vols_caf2 and vols_rear and vols_rb and vols_ti, (
+        f"Volume classification error: ti={len(vols_ti)}, caf2={len(vols_caf2)}, rear={len(vols_rear)}, rb={len(vols_rb)}"
+    )
 
     # Identify fixed bolt-ear outer faces (|x| >= 0.174 m)
     fix_surfs = []
@@ -461,7 +490,7 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
     nodes, tets, el_sets, surf_faces, surf_nodes = _extract_gmsh_c3d10(
         {"S_FIX": fix_surfs},
-        {"E_TI": vols_ti, "E_CAF2": vols_caf2, "E_REAR": vols_rear},
+        {"E_TI": vols_ti, "E_CAF2": vols_caf2, "E_REAR": vols_rear, "E_RB_MOUNT": vols_rb},
     )
     gmsh.finalize()
 
@@ -477,16 +506,19 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     v_ti = _tet_vol(el_sets["E_TI"])
     v_caf2 = _tet_vol(el_sets["E_CAF2"])
     v_rear = _tet_vol(el_sets["E_REAR"])
+    v_rb = _tet_vol(el_sets["E_RB_MOUNT"])
 
     rho_caf2 = 3180.0  # Real CaF2 density (kg/m^3)
     m_caf2 = rho_caf2 * v_caf2
-    # Allocate remaining optical payload mass (total 30.275 kg per bom_mode4_optics.csv)
-    # Rear bulkhead carries Timepix3 + TEC + Rb-85 oven/cell (~6.5 kg lump mass)
-    m_rear = 6.50
+    # Explicit Rb-85 cell + oven mount mass per BOM (CELL_RB85 0.220 + OVEN_RB 0.750 = 0.970 kg)
+    m_rb = 0.970
+    rho_rb = m_rb / v_rb
+    # Rear bulkhead carries Timepix3 + TEC + ECDL/filters (~5.53 kg remaining rear payload)
+    m_rear = 5.530
     rho_rear = m_rear / v_rear
-    m_ti = 30.275 - m_caf2 - m_rear
+    m_ti = 30.275 - m_caf2 - m_rear - m_rb
     rho_ti = max(4430.0, m_ti / v_ti)
-    m_total_model = rho_ti * v_ti + rho_caf2 * v_caf2 + rho_rear * v_rear
+    m_total_model = rho_ti * v_ti + rho_caf2 * v_caf2 + rho_rear * v_rear + rho_rb * v_rb
 
     def _base_deck(heading: str) -> List[str]:
         lines = [f"*HEADING\n{heading}\n*NODE"]
@@ -518,9 +550,15 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
             "113.8E9, 0.342",
             "*DENSITY",
             f"{rho_rear:.2f}",
+            "*MATERIAL, NAME=RB_OVEN_MOUNT",
+            "*ELASTIC",
+            "113.8E9, 0.342",
+            "*DENSITY",
+            f"{rho_rb:.2f}",
             "*SOLID SECTION, ELSET=E_TI, MATERIAL=TI64",
             "*SOLID SECTION, ELSET=E_CAF2, MATERIAL=CAF2_OPT",
             "*SOLID SECTION, ELSET=E_REAR, MATERIAL=REAR_PAYLOAD",
+            "*SOLID SECTION, ELSET=E_RB_MOUNT, MATERIAL=RB_OVEN_MOUNT",
             "*BOUNDARY",
             "NFIX, 1, 3, 0.0",
         ])
@@ -540,34 +578,61 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     _run_ccx(OUT_DIR, job_mod, threads=2)
     dat_txt = (OUT_DIR / f"{job_mod}.dat").read_text(encoding="utf-8", errors="ignore")
     freqs_hz: List[float] = []
-    in_eig = False
+    eff_mass_xyz: List[Tuple[float, float, float]] = []
+    section = None
     for ln in dat_txt.splitlines():
         if "E I G E N V A L U E   O U T P U T" in ln:
-            in_eig = True
+            section = "EIG"
             continue
-        if in_eig:
-            if "P A R T I C I P A T I O N" in ln:
-                break
+        if "P A R T I C I P A T I O N   F A C T O R S" in ln:
+            section = "PART"
+            continue
+        if "E F F E C T I V E   M O D A L   M A S S" in ln:
+            section = "EFF"
+            continue
+        if "T O T A L   E F F E C T I V E   M A S S" in ln:
+            section = None
+            continue
+        if section == "EIG":
             m = re.match(r"\s*(\d+)\s+([0-9.E+\-]+)\s+([0-9.E+\-]+)\s+([0-9.E+\-]+)", ln)
             if m:
                 freqs_hz.append(float(m.group(4)))
+        elif section == "EFF":
+            m = re.match(
+                r"\s*(\d+)\s+([0-9.E+\-]+)\s+([0-9.E+\-]+)\s+([0-9.E+\-]+)",
+                ln,
+            )
+            if m:
+                eff_mass_xyz.append((float(m.group(2)), float(m.group(3)), float(m.group(4))))
 
     f1_hz = freqs_hz[0]
+    dom_x_idx = int(np.argmax([em[0] for em in eff_mass_xyz]))
+    dom_y_idx = int(np.argmax([em[1] for em in eff_mass_xyz]))
+    f_dom_x_hz = freqs_hz[dom_x_idx]
+    f_dom_y_hz = freqs_hz[dom_y_idx]
+
     # MIL-STD-810H random vib PSD (0.04 g^2/Hz aerospace airborne pod, Q=10) -> Miles 3-sigma RMS
+    # Evaluated at EACH axis's TRUE dominant bending mode from effective modal mass!
     s_a_g2_hz = 0.04
     q_factor = 10.0
-    g_rms = math.sqrt((math.pi / 2.0) * f1_hz * q_factor * s_a_g2_hz)
-    g_3sigma = 3.0 * g_rms
+    g_rms_x = math.sqrt((math.pi / 2.0) * f_dom_x_hz * q_factor * s_a_g2_hz)
+    g_3sigma_x = 3.0 * g_rms_x
+    g_rms_y = math.sqrt((math.pi / 2.0) * f_dom_y_hz * q_factor * s_a_g2_hz)
+    g_3sigma_y = 3.0 * g_rms_y
 
-    # --- 2B: Multi-step Static (9g Maneuver, 40g Shock, 3-sigma Random Vib) ---
-    # Direction: transverse Y (worst case for lens bending & boresight tilt!)
+    # --- 2B: Multi-step Static across ALL critical axes (9g X/Y, 40g X/Y/Z shock, 3-sigma Vib X/Y) ---
+    load_cases = [
+        ("9G_X", 9.0, 1.0, 0.0, 0.0),
+        ("9G_Y", 9.0, 0.0, 1.0, 0.0),
+        ("40G_X_SHOCK", 40.0, 1.0, 0.0, 0.0),
+        ("40G_Y_SHOCK", 40.0, 0.0, 1.0, 0.0),
+        ("40G_Z_AXIAL", 40.0, 0.0, 0.0, 1.0),
+        ("VIB3SIG_X", g_3sigma_x, 1.0, 0.0, 0.0),
+        ("VIB3SIG_Y", g_3sigma_y, 0.0, 1.0, 0.0),
+    ]
     job_st = "mode4_shock_vib_9g_c3d10"
-    st_lines = _base_deck("QEMWS v2.1 Mode 4 Structural 9g/40g/3sig-Vib (C3D10)")
-    for step_name, g_load in [("9G_Y", 9.0), ("40G_Z_AXIAL", 40.0), ("VIB3SIG_Y", g_3sigma)]:
-        if "Z_AXIAL" in step_name:
-            ax, ay, az = 0.0, 0.0, 1.0
-        else:
-            ax, ay, az = 0.0, 1.0, 0.0
+    st_lines = _base_deck("QEMWS v2.1 Mode 4 Multi-Axis Structural 9g/40g/3sig-Vib (C3D10)")
+    for step_name, g_load, ax, ay, az in load_cases:
         st_lines.extend([
             f"*STEP",
             "*STATIC",
@@ -575,6 +640,7 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
             f"E_TI, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",
             f"E_CAF2, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",
             f"E_REAR, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",
+            f"E_RB_MOUNT, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",
             "*NODE FILE",
             "U",
             "*EL FILE",
@@ -597,16 +663,16 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         caf2_vm = max(_stress_vm(smap[n]) / 1e6 for n in caf2_nodes)
         ti_vm = max(_stress_vm(smap[n]) / 1e6 for n in ti_nodes)
         max_disp_mm = max(math.sqrt(sum(v * v for v in dmap[n][:3])) * 1e3 for n in dmap)
-        # Boresight tip/tilt: relative transverse Y deflection between CaF2 lens center & Timepix3 focal plane
-        lens_y = float(np.mean([dmap[n][1] for n in caf2_nodes]))
-        rear_y = float(np.mean([dmap[n][1] for n in rear_nodes]))
-        # Also compute exact local normal tilt on front CaF2 face (fit plane uz = a*x + b*y + c)
+        # Boresight tip/tilt: relative transverse (X,Y) deflection between CaF2 lens center & Timepix3 focal plane
+        lens_xy = np.array([np.mean([dmap[n][0] for n in caf2_nodes]), np.mean([dmap[n][1] for n in caf2_nodes])])
+        rear_xy = np.array([np.mean([dmap[n][0] for n in rear_nodes]), np.mean([dmap[n][1] for n in rear_nodes])])
+        # Exact local normal tilt on front CaF2 face (fit plane uz = a*x + b*y + c)
         front_nodes = [n for n in caf2_nodes if nodes[n][2] < 0.002]
         pts = np.array([[nodes[n][0], nodes[n][1], 1.0] for n in front_nodes])
         uzs = np.array([dmap[n][2] for n in front_nodes])
         coeff, *_ = np.linalg.lstsq(pts, uzs, rcond=None)
         lens_normal_tilt_urad = math.hypot(coeff[0], coeff[1]) * 1e6
-        chord_tilt_urad = abs(lens_y - rear_y) / FOCAL_LENGTH_M * 1e6
+        chord_tilt_urad = float(np.linalg.norm(lens_xy - rear_xy)) / FOCAL_LENGTH_M * 1e6
         return {
             "caf2_sigma1_mpa": caf2_s1,
             "caf2_vm_mpa": caf2_vm,
@@ -621,11 +687,26 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
             "smap": smap,
         }
 
-    m_9g = _step_metrics(0)
-    m_40g = _step_metrics(1)
-    m_vib = _step_metrics(2)
+    m_9g_x = _step_metrics(0)
+    m_9g_y = _step_metrics(1)
+    m_40g_x = _step_metrics(2)
+    m_40g_y = _step_metrics(3)
+    m_40g_z = _step_metrics(4)
+    m_vib_x = _step_metrics(5)
+    m_vib_y = _step_metrics(6)
 
-    worst_caf2_s1 = max(m_40g["caf2_sigma1_mpa"], m_vib["caf2_sigma1_mpa"])
+    m_9g_worst = m_9g_x if m_9g_x["boresight_worst_urad"] >= m_9g_y["boresight_worst_urad"] else m_9g_y
+    worst_9g_axis = "X" if m_9g_worst is m_9g_x else "Y"
+
+    shock_vib_cases = {
+        "40G_X_SHOCK": m_40g_x,
+        "40G_Y_SHOCK": m_40g_y,
+        "40G_Z_AXIAL": m_40g_z,
+        "VIB3SIG_X": m_vib_x,
+        "VIB3SIG_Y": m_vib_y,
+    }
+    worst_case_name = max(shock_vib_cases, key=lambda k: shock_vib_cases[k]["caf2_sigma1_mpa"])
+    worst_caf2_s1 = shock_vib_cases[worst_case_name]["caf2_sigma1_mpa"]
     worst_caf2_sf = CAF2_FLEXURAL_STRENGTH_MPA / max(worst_caf2_s1, 1e-6)
 
     summary = {
@@ -636,42 +717,80 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         "element_count": len(tets),
         "masses_kg": {
             "caf2_lens_kg": round(m_caf2, 3),
+            "rb85_mount_kg": round(m_rb, 3),
             "rear_payload_lumped_kg": round(m_rear, 3),
             "ti64_barrel_kg": round(rho_ti * v_ti, 3),
             "total_model_kg": round(m_total_model, 3),
         },
         "modal_frequencies_hz": [round(f, 2) for f in freqs_hz],
         "f1_hz": round(f1_hz, 2),
+        "dominant_bending_modes": {
+            "x_mode_no": dom_x_idx + 1,
+            "x_freq_hz": round(f_dom_x_hz, 2),
+            "x_eff_mass_kg": round(eff_mass_xyz[dom_x_idx][0], 3),
+            "y_mode_no": dom_y_idx + 1,
+            "y_freq_hz": round(f_dom_y_hz, 2),
+            "y_eff_mass_kg": round(eff_mass_xyz[dom_y_idx][1], 3),
+        },
         "miles_random_vib": {
             "psd_g2_hz": s_a_g2_hz,
             "q_factor": q_factor,
-            "g_rms": round(g_rms, 2),
-            "g_3sigma": round(g_3sigma, 2),
+            "x_axis_f_hz": round(f_dom_x_hz, 2),
+            "x_g_rms": round(g_rms_x, 2),
+            "x_g_3sigma": round(g_3sigma_x, 2),
+            "y_axis_f_hz": round(f_dom_y_hz, 2),
+            "y_g_rms": round(g_rms_y, 2),
+            "y_g_3sigma": round(g_3sigma_y, 2),
         },
         "load_case_9g_maneuver": {
-            "caf2_sigma1_mpa": round(m_9g["caf2_sigma1_mpa"], 3),
-            "ti64_vm_mpa": round(m_9g["ti64_vm_mpa"], 3),
-            "max_disp_mm": round(m_9g["max_disp_mm"], 5),
-            "boresight_chord_tilt_urad": round(m_9g["boresight_chord_tilt_urad"], 3),
-            "lens_normal_tilt_urad": round(m_9g["lens_normal_tilt_urad"], 3),
-            "boresight_worst_urad": round(m_9g["boresight_worst_urad"], 3),
+            "worst_axis": worst_9g_axis,
+            "x_boresight_worst_urad": round(m_9g_x["boresight_worst_urad"], 3),
+            "y_boresight_worst_urad": round(m_9g_y["boresight_worst_urad"], 3),
+            "caf2_sigma1_mpa": round(m_9g_worst["caf2_sigma1_mpa"], 3),
+            "ti64_vm_mpa": round(m_9g_worst["ti64_vm_mpa"], 3),
+            "max_disp_mm": round(m_9g_worst["max_disp_mm"], 5),
+            "boresight_chord_tilt_urad": round(m_9g_worst["boresight_chord_tilt_urad"], 3),
+            "lens_normal_tilt_urad": round(m_9g_worst["lens_normal_tilt_urad"], 3),
+            "boresight_worst_urad": round(m_9g_worst["boresight_worst_urad"], 3),
             "timepix3_ifov_urad": TIMEPIX3_IFOV_URAD,
-            "pct_of_1_ifov_pixel": round(100.0 * m_9g["boresight_worst_urad"] / TIMEPIX3_IFOV_URAD, 2),
+            "pct_of_1_ifov_pixel": round(100.0 * m_9g_worst["boresight_worst_urad"] / TIMEPIX3_IFOV_URAD, 2),
+        },
+        "load_case_40g_x_shock": {
+            "caf2_sigma1_mpa": round(m_40g_x["caf2_sigma1_mpa"], 3),
+            "caf2_vm_mpa": round(m_40g_x["caf2_vm_mpa"], 3),
+            "caf2_sf_vs_36mpa": round(m_40g_x["caf2_sf_vs_36mpa"], 2),
+            "ti64_vm_mpa": round(m_40g_x["ti64_vm_mpa"], 3),
+            "ti64_sf_vs_880mpa": round(m_40g_x["ti64_sf_vs_880mpa"], 2),
+        },
+        "load_case_40g_y_shock": {
+            "caf2_sigma1_mpa": round(m_40g_y["caf2_sigma1_mpa"], 3),
+            "caf2_vm_mpa": round(m_40g_y["caf2_vm_mpa"], 3),
+            "caf2_sf_vs_36mpa": round(m_40g_y["caf2_sf_vs_36mpa"], 2),
+            "ti64_vm_mpa": round(m_40g_y["ti64_vm_mpa"], 3),
+            "ti64_sf_vs_880mpa": round(m_40g_y["ti64_sf_vs_880mpa"], 2),
         },
         "load_case_40g_axial_shock": {
-            "caf2_sigma1_mpa": round(m_40g["caf2_sigma1_mpa"], 3),
-            "caf2_vm_mpa": round(m_40g["caf2_vm_mpa"], 3),
-            "caf2_sf_vs_36mpa": round(m_40g["caf2_sf_vs_36mpa"], 2),
-            "ti64_vm_mpa": round(m_40g["ti64_vm_mpa"], 3),
-            "ti64_sf_vs_880mpa": round(m_40g["ti64_sf_vs_880mpa"], 2),
+            "caf2_sigma1_mpa": round(m_40g_z["caf2_sigma1_mpa"], 3),
+            "caf2_vm_mpa": round(m_40g_z["caf2_vm_mpa"], 3),
+            "caf2_sf_vs_36mpa": round(m_40g_z["caf2_sf_vs_36mpa"], 2),
+            "ti64_vm_mpa": round(m_40g_z["ti64_vm_mpa"], 3),
+            "ti64_sf_vs_880mpa": round(m_40g_z["ti64_sf_vs_880mpa"], 2),
+        },
+        "load_case_3sigma_random_vib_x": {
+            "caf2_sigma1_mpa": round(m_vib_x["caf2_sigma1_mpa"], 3),
+            "caf2_vm_mpa": round(m_vib_x["caf2_vm_mpa"], 3),
+            "caf2_sf_vs_36mpa": round(m_vib_x["caf2_sf_vs_36mpa"], 2),
+            "ti64_vm_mpa": round(m_vib_x["ti64_vm_mpa"], 3),
+            "ti64_sf_vs_880mpa": round(m_vib_x["ti64_sf_vs_880mpa"], 2),
         },
         "load_case_3sigma_random_vib_y": {
-            "caf2_sigma1_mpa": round(m_vib["caf2_sigma1_mpa"], 3),
-            "caf2_vm_mpa": round(m_vib["caf2_vm_mpa"], 3),
-            "caf2_sf_vs_36mpa": round(m_vib["caf2_sf_vs_36mpa"], 2),
-            "ti64_vm_mpa": round(m_vib["ti64_vm_mpa"], 3),
-            "ti64_sf_vs_880mpa": round(m_vib["ti64_sf_vs_880mpa"], 2),
+            "caf2_sigma1_mpa": round(m_vib_y["caf2_sigma1_mpa"], 3),
+            "caf2_vm_mpa": round(m_vib_y["caf2_vm_mpa"], 3),
+            "caf2_sf_vs_36mpa": round(m_vib_y["caf2_sf_vs_36mpa"], 2),
+            "ti64_vm_mpa": round(m_vib_y["ti64_vm_mpa"], 3),
+            "ti64_sf_vs_880mpa": round(m_vib_y["ti64_sf_vs_880mpa"], 2),
         },
+        "worst_caf2_load_case": worst_case_name,
         "worst_caf2_tensile_sigma1_mpa": round(worst_caf2_s1, 3),
         "worst_caf2_sf_vs_36mpa": round(worst_caf2_sf, 2),
     }
@@ -680,8 +799,11 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         "nodes": nodes,
         "caf2_nodes": caf2_nodes,
         "ti_nodes": ti_nodes,
-        "smap_40g": m_40g["smap"],
-        "dmap_9g": m_9g["dmap"],
+        "smap_worst": shock_vib_cases[worst_case_name]["smap"],
+        "worst_label": worst_case_name,
+        "worst_sf": worst_caf2_sf,
+        "dmap_9g": m_9g_worst["dmap"],
+        "worst_9g_axis": worst_9g_axis,
         "freqs_hz": freqs_hz,
     }
     return summary, plot_data
@@ -716,11 +838,11 @@ def render_contour_plate(
     ax1.set_ylim(-5, 78)
     ax1.grid(True, alpha=0.25, linestyle="--")
 
-    # Panel 2: CaF2 300 mm Objective Lens Principal Tensile Stress sigma_1 (40g Shock, C3D10)
+    # Panel 2: CaF2 300 mm Objective Lens Principal Tensile Stress sigma_1 (Worst Case, C3D10)
     ax2 = fig.add_subplot(gs[0, 1])
     ns = st_plot["nodes"]
     cn = st_plot["caf2_nodes"]
-    smap = st_plot["smap_40g"]
+    smap = st_plot["smap_worst"]
     cx = np.array([ns[n][0] * 1e3 for n in cn])
     cy = np.array([ns[n][1] * 1e3 for n in cn])
     s1 = np.array([_principal_tensile_max(smap[n]) / 1e6 for n in cn])
@@ -731,25 +853,27 @@ def render_contour_plate(
     ax2.set_xlabel("X (mm)", fontsize=9)
     ax2.set_ylabel("Y (mm)", fontsize=9)
     ax2.set_title(
-        f"CaF₂ 300 mm Lens σ₁ @ 40g Shock (SF={st_sum['load_case_40g_axial_shock']['caf2_sf_vs_36mpa']:.1f}× vs 36 MPa)",
+        f"CaF₂ Lens σ₁ @ {st_plot['worst_label']} (SF={st_plot['worst_sf']:.1f}× vs 36 MPa)",
         fontsize=10,
         fontweight="bold",
     )
     ax2.grid(True, alpha=0.25, linestyle="--")
 
-    # Panel 3: 9g Maneuver Barrel Transverse Deflection Profile along Z (C3D10)
+    # Panel 3: 9g Maneuver Barrel Transverse Deflection Profile along Z (Worst Axis, C3D10)
     ax3 = fig.add_subplot(gs[1, 0])
     dmap9 = st_plot["dmap_9g"]
+    w9_axis = st_plot["worst_9g_axis"]
+    disp_idx = 0 if w9_axis == "X" else 1
     all_n = sorted(dmap9.keys())
     zz = np.array([ns[n][2] * 1e3 for n in all_n])
-    uy = np.array([dmap9[n][1] * 1e6 for n in all_n])  # um
-    sc3 = ax3.scatter(zz, uy, c=np.abs(uy), s=5, cmap="plasma", alpha=0.75)
+    ut = np.array([dmap9[n][disp_idx] * 1e6 for n in all_n])  # um
+    sc3 = ax3.scatter(zz, ut, c=np.abs(ut), s=5, cmap="plasma", alpha=0.75)
     cb3 = plt.colorbar(sc3, ax=ax3, pad=0.02)
-    cb3.set_label("|u_y| (µm)", fontsize=8.5)
+    cb3.set_label(f"|u_{w9_axis.lower()}| (µm)", fontsize=8.5)
     ax3.set_xlabel("Optical Axis Z (mm)", fontsize=9)
-    ax3.set_ylabel("Transverse Y Deflection (µm)", fontsize=9)
+    ax3.set_ylabel(f"Transverse {w9_axis} Deflection (µm)", fontsize=9)
     ax3.set_title(
-        f"9g Maneuver Deflection — Tilt = {st_sum['load_case_9g_maneuver']['boresight_worst_urad']:.2f} µrad (< 50 µrad gate)",
+        f"9g-{w9_axis} Maneuver — Tilt = {st_sum['load_case_9g_maneuver']['boresight_worst_urad']:.2f} µrad (< 50 µrad gate)",
         fontsize=10,
         fontweight="bold",
     )

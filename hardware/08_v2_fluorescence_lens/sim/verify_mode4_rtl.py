@@ -150,6 +150,25 @@ def build_synthetic_frames(seed: int = 20261219) -> Tuple[List[Dict[str, Any]], 
     ]
     add_frame("gate_bypass_burst_64", 0, 100, 200, 0, f5)
 
+    # Frame 6: Circular 14-bit ToF wrap-around range gate (toa_min=16300 > toa_max=100)
+    f6 = [
+        (10, 20, 16299, 100, 0),   # just below wrap min (reject)
+        (12, 22, 16300, 110, 0),   # exact wrap min (accept)
+        (14, 24, 16383, 120, 1),   # upper edge (accept)
+        (16, 26, 0, 130, 0),       # wrapped lower edge (accept)
+        (18, 28, 100, 140, 1),     # exact wrap max (accept)
+        (20, 30, 101, 150, 0),     # just above wrap max (reject)
+        (22, 32, 8000, 160, 1),    # mid-gap solar background (reject)
+    ]
+    add_frame("tof_wraparound_gated", 1, 16300, 100, 0, f6)
+
+    # Frame 7: Sustained downstream stall back-to-back burst (fills CDC FIFO & drops s_axis_tpx_tready)
+    f7 = [
+        (rng.randint(0, 255), rng.randint(0, 255), rng.randint(0, 16383), rng.randint(1, 512), rng.randint(0, 1))
+        for _ in range(36)
+    ]
+    add_frame("cdc_backpressure_stress", 0, 0, 16383, 0, f7)
+
     # Compute exact golden moments & counters
     expected: List[Dict[str, int]] = []
     tot_acc = 0
@@ -157,7 +176,12 @@ def build_synthetic_frames(seed: int = 20261219) -> Tuple[List[Dict[str, Any]], 
     for fidx, fr in enumerate(frames):
         m00 = m10 = m01 = m20 = m02 = m11 = b1 = b2 = 0
         for x, y, toa, tot, band in fr["packets"]:
-            keep = (fr["gate_en"] == 0) or (fr["toa_min"] <= toa <= fr["toa_max"])
+            if fr["gate_en"] == 0:
+                keep = True
+            elif fr["toa_min"] <= fr["toa_max"]:
+                keep = fr["toa_min"] <= toa <= fr["toa_max"]
+            else:
+                keep = (toa >= fr["toa_min"]) or (toa <= fr["toa_max"])
             if not keep:
                 tot_rej += 1
                 continue
@@ -246,7 +270,9 @@ def run_iverilog_sim(sv_files: List[Path]) -> Dict[str, Any]:
         r"DESC frame_id=(\d+) tlast=(\d+) m00=(\d+) m10=(\d+) m01=(\d+) "
         r"m20=(\d+) m02=(\d+) m11=(\d+) b1=(\d+) b2=(\d+) lat_ns=([0-9.]+)"
     )
-    pat_stats = re.compile(r"STATS accepted=(\d+) rejected=(\d+) rx_frames=(\d+) emitted=(\d+)")
+    pat_stats = re.compile(
+        r"STATS accepted=(\d+) rejected=(\d+) rx_frames=(\d+) emitted=(\d+) fifo_af_seen=(\d+) tpx_stall_seen=(\d+)"
+    )
     for ln in rproc.stdout.splitlines():
         md = pat_desc.search(ln)
         if md:
@@ -270,6 +296,8 @@ def run_iverilog_sim(sv_files: List[Path]) -> Dict[str, Any]:
                 "rejected": int(ms.group(2)),
                 "rx_frames": int(ms.group(3)),
                 "emitted": int(ms.group(4)),
+                "fifo_af_seen": int(ms.group(5)) == 1,
+                "tpx_stall_seen": int(ms.group(6)) == 1,
             }
 
     return {"descriptors": desc_rows, "stats": stats_line, "raw_stdout": rproc.stdout}
@@ -364,7 +392,7 @@ def parse_vcd_and_plot(vcd_path: Path, png_path: Path, desc_rows: List[Dict[str,
         ("m_axis_desc_tlast", "#8c564b"),
     ]
     t_end = cur_t if cur_t > 0 else 1000.0
-    t_win = min(t_end, 2600.0)
+    t_win = min(t_end, 3100.0)
     for idx, (sig, col) in enumerate(reversed(plot_sigs)):
         pts = series.get(sig, [])
         if not pts:
@@ -392,13 +420,16 @@ def parse_vcd_and_plot(vcd_path: Path, png_path: Path, desc_rows: List[Dict[str,
     fids = [f"F{r['frame_id']}" for r in desc_rows]
     lats = [r["lat_ns"] / 1000.0 for r in desc_rows]  # us
     bars = ax_lat.bar(fids, lats, color="#2b6cb0", edgecolor="#1a365d", width=0.6)
-    ax_lat.axhline(50.0, color="#c53030", linestyle="--", linewidth=1.2, label="Gate: 50.0 µs (0.05 ms)")
+    ax_lat.text(
+        0.98, 0.94, "Mandatory Gate: ≤ 50.0 µs\n(all frames > 100× faster)",
+        transform=ax_lat.transAxes, ha="right", va="top", fontsize=7.5,
+        color="#9b2c2c", bbox=dict(boxstyle="round,pad=0.25", facecolor="#fff5f5", edgecolor="#feb2b2"),
+    )
     for b, v in zip(bars, lats):
-        ax_lat.text(b.get_x() + b.get_width() / 2, v + max(lats) * 0.04, f"{v:.3f} µs", ha="center", va="bottom", fontsize=7.5)
+        ax_lat.text(b.get_x() + b.get_width() / 2, v + max(lats) * 0.04, f"{v:.3f}", ha="center", va="bottom", fontsize=7.0)
     ax_lat.set_ylabel("Frame-End Latency (µs)", fontsize=9)
-    ax_lat.set_title("Frame-End tlast → Descriptor Latency", fontsize=10, fontweight="bold")
-    ax_lat.set_ylim(0, max(max(lats) * 1.35, 0.5))
-    ax_lat.legend(fontsize=7.5, loc="upper left")
+    ax_lat.set_title("Frame-End tlast → Descriptor Latency (µs)", fontsize=10, fontweight="bold")
+    ax_lat.set_ylim(0, max(max(lats) * 1.45, 0.25))
     ax_lat.grid(True, axis="y", alpha=0.3, linestyle="--")
 
     x_pos = np.arange(len(fids))
@@ -431,7 +462,7 @@ def main() -> int:
     lint_res = run_verilator_lint(sv_files)
     print(f"      PASS: {lint_res['total_warnings']} warnings across {len(sv_files)} SV files")
 
-    print("[2/5] Building 6 synthetic UV-LIF Timepix3 frames & golden Python reference...")
+    print("[2/5] Building 8 synthetic UV-LIF Timepix3 frames & golden Python reference...")
     frames, expected, exp_acc, exp_rej = build_synthetic_frames()
     stim_path = SIM_DIR / "mode4_stimulus.txt"
     write_stimulus_file(frames, stim_path)
@@ -506,6 +537,7 @@ def main() -> int:
         "verilator_0_warnings": lint_res["total_warnings"] == 0,
         "testbench_ge_4_frames": len(got_desc) >= 4,
         "golden_0_mismatches": mismatches == 0,
+        "cdc_fifo_backpressure_exercised": bool(stats and stats["fifo_af_seen"] and stats["tpx_stall_seen"]),
         "frame_end_latency_lt_0p05ms": (max_lat_ns / 1e6) < 0.05,
         "comb_loops_zero": comb_loop_free,
         "wns_gt_0ns_at_250mhz": min_wns_ns > 0.0,
@@ -529,6 +561,8 @@ def main() -> int:
             "total_accepted_photons": exp_acc,
             "total_rejected_solar_photons": exp_rej,
             "bit_exact_mismatches": mismatches,
+            "cdc_fifo_almost_full_exercised": bool(stats and stats["fifo_af_seen"]),
+            "upstream_tready_stall_exercised": bool(stats and stats["tpx_stall_seen"]),
             "mean_frame_end_latency_ns": round(mean_lat_ns, 2),
             "max_frame_end_latency_ns": round(max_lat_ns, 2),
             "max_frame_end_latency_ms": round(max_lat_ns / 1e6, 6),

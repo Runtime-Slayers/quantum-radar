@@ -51,8 +51,11 @@ module timepix3_rx_unpacker (
   wire [7:0]  pkt_y       = s_axis_tdata[22:15];
   wire [7:0]  pkt_x       = s_axis_tdata[14:7];
 
-  // Inclusive range-gate check; supports bypass when cfg_gate_en == 1'b0
-  wire in_gate_window = (~cfg_gate_en) | ((pkt_toa >= cfg_toa_min) & (pkt_toa <= cfg_toa_max));
+  // Inclusive range-gate check with 14-bit circular ToF wrap-around support
+  // (when cfg_toa_min > cfg_toa_max, gate wraps across 16383 -> 0); bypass when cfg_gate_en == 1'b0.
+  wire gate_normal_match = (pkt_toa >= cfg_toa_min) & (pkt_toa <= cfg_toa_max);
+  wire gate_wrap_match   = (pkt_toa >= cfg_toa_min) | (pkt_toa <= cfg_toa_max);
+  wire in_gate_window    = (~cfg_gate_en) | ((cfg_toa_min <= cfg_toa_max) ? gate_normal_match : gate_wrap_match);
 
   // Accept input whenever output register is empty or consumer is ready
   wire out_can_accept = (~m_axis_tvalid) | m_axis_tready;

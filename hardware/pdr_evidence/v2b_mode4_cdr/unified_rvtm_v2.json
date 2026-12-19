@@ -190,8 +190,10 @@
       "threshold": "lint=0, 0 mismatch, lat<0.05ms, LUT<35%, DSP<30%, BRAM<10%, WNS>0, P0<=850k INR",
       "measured": {
         "verilator_warnings": 0,
+        "frames_verified": 8,
         "sim_mismatches": 0,
-        "max_frame_end_latency_ms": 3.4e-05,
+        "cdc_fifo_backpressure_exercised": true,
+        "max_frame_end_latency_ms": 0.000198,
         "combined_lut_pct": 25.41,
         "combined_dsp_pct": 24.39,
         "combined_bram_pct": 1.48,
@@ -210,14 +212,17 @@
       "threshold": "C3D10, TPX3<=45C, Rb 80+/-2C, defocus<=0.5*DoF, f1>=120Hz, CaF2 s1 SF>=3.0, 9g<50urad",
       "measured": {
         "element_type": "C3D10",
-        "timepix3_max_c": 27.4,
-        "rb85_min_c": 78.69,
-        "rb85_max_c": 80.77,
-        "invar_defocus_um": 12.15,
-        "f1_hz": 375.85,
-        "caf2_worst_sigma1_mpa": 1.376,
-        "caf2_worst_sf": 26.16,
-        "boresight_9g_urad": 3.561
+        "timepix3_hot_side_max_c": 38.96,
+        "rb85_min_c": 78.7,
+        "rb85_max_c": 80.78,
+        "rb85_pid_steady_state_w": 7.129,
+        "invar_defocus_um": 17.02,
+        "hot_soak_55c_invar_defocus_um": 31.5,
+        "f1_hz": 375.75,
+        "caf2_worst_load_case": "40G_Y_SHOCK",
+        "caf2_worst_sigma1_mpa": 4.393,
+        "caf2_worst_sf": 8.19,
+        "boresight_9g_worst_urad": 4.956
       },
       "artifact": "hardware/pdr_evidence/v2b_mode4_cdr/calculix/calculix_mode4_fea_summary.json",
       "pass": true

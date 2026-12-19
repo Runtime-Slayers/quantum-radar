@@ -78,6 +78,10 @@ module tb_mode4_optical_top;
   integer  out_frame_idx;
   integer  stall_seed;
   reg      enable_random_stalls;
+  reg      force_desc_stall;
+  integer  stall_hold_cnt;
+  reg      fifo_af_seen;
+  reg      tpx_stall_seen;
 
   // Output descriptor unpacking
   wire [31:0] desc_m00      = m_axis_desc_tdata[31:0];
@@ -91,14 +95,31 @@ module tb_mode4_optical_top;
   wire [31:0] desc_frame_id = m_axis_desc_tdata[351:320];
 
   // Randomized AXI4-Stream backpressure driver (dsp_aclk domain)
+  // Auto-releases force_desc_stall after 48 dsp_aclk cycles so send_packet() unblocks cleanly
+  // after proving CDC FIFO full & upstream s_axis_tpx_tready==0 backpressure propagation!
   always @(posedge dsp_aclk or negedge dsp_aresetn) begin
     if (!dsp_aresetn) begin
       m_axis_desc_tready <= 1'b1;
+      stall_hold_cnt     <= 0;
+    end else if (force_desc_stall && stall_hold_cnt < 48) begin
+      m_axis_desc_tready <= 1'b0;
+      stall_hold_cnt     <= stall_hold_cnt + 1;
     end else if (enable_random_stalls) begin
       // 45% stall probability to aggressively stress hold/handshake logic
       m_axis_desc_tready <= (($random(stall_seed) & 32'h0000_00FF) > 115);
     end else begin
       m_axis_desc_tready <= 1'b1;
+    end
+  end
+
+  // Track real CDC FIFO almost-full & upstream AXI4-Stream backpressure events
+  always @(posedge tpx_aclk or negedge tpx_aresetn) begin
+    if (!tpx_aresetn) begin
+      fifo_af_seen   <= 1'b0;
+      tpx_stall_seen <= 1'b0;
+    end else begin
+      if (stat_fifo_almost_full) fifo_af_seen <= 1'b1;
+      if (s_axis_tpx_tvalid && !s_axis_tpx_tready) tpx_stall_seen <= 1'b1;
     end
   end
 
@@ -164,6 +185,7 @@ module tb_mode4_optical_top;
     stall_seed           = 32'h51A1_7EED;
     src_seed             = 32'h1234_ABCD;
     enable_random_stalls = 1'b0;
+    force_desc_stall     = 1'b0;
 
     repeat (6) @(posedge tpx_aclk);
     tpx_aresetn = 1'b1;
@@ -183,8 +205,10 @@ module tb_mode4_optical_top;
     end
 
     for (f_idx = 0; f_idx < num_frames; f_idx = f_idx + 1) begin
-      // Wait for previous frame descriptor to clear before updating runtime cfg regs
-      if (f_idx > 0) begin
+      // Wait for previous frame descriptor to clear before updating runtime cfg regs,
+      // EXCEPT for final backpressure frame (f_idx == 7) which deliberately streams
+      // back-to-back behind a stalled descriptor to fill the CDC FIFO & drop s_axis_tpx_tready.
+      if (f_idx > 0 && f_idx != 7) begin
         while (out_frame_idx < f_idx) @(posedge dsp_aclk);
         repeat (2) @(posedge tpx_aclk);
       end
@@ -201,14 +225,20 @@ module tb_mode4_optical_top;
       cfg_use_tot          = u_tot[0];
       // Enable aggressive downstream stalls on frame 1, 2, 4, 5
       enable_random_stalls = (f_idx == 1 || f_idx == 2 || f_idx == 4 || f_idx == 5);
-      // Frame 5 drives burst packets with minimal gaps for back-to-back stress
+      // Force sustained stall across frame 6->7 boundary so CDC FIFO fills completely
+      if (f_idx == 7) begin
+        force_desc_stall = 1'b1;
+      end else begin
+        force_desc_stall = 1'b0;
+      end
+      // Frame 5 & 7 drive burst packets with zero gaps
       for (p_idx = 0; p_idx < pkt_count; p_idx = p_idx + 1) begin
         rc = $fscanf(fd, "%h %d\n", pkt_word, pkt_last_int);
         if (rc != 2) begin
           $display("ERROR: Failed reading frame %0d packet %0d", f_idx, p_idx);
           $fatal(1);
         end
-        if (f_idx == 5) begin
+        if (f_idx == 5 || f_idx == 7) begin
           gap_c = 0;
         end else begin
           gap_c = ($random(src_seed) & 32'h0000_0003) == 0 ? 1 : 0;
@@ -217,9 +247,15 @@ module tb_mode4_optical_top;
       end
       s_axis_tpx_tvalid <= 1'b0;
       s_axis_tpx_tlast  <= 1'b0;
+      if (f_idx == 6) begin
+        // Hold descriptor output stalled entering frame 7
+        stall_hold_cnt   = 0;
+        force_desc_stall = 1'b1;
+      end
     end
 
     $fclose(fd);
+    force_desc_stall = 1'b0;
 
     // Wait for all descriptors to flush with stalls released after timeout window
     fork
@@ -229,6 +265,7 @@ module tb_mode4_optical_top;
       begin
         repeat (500) @(posedge dsp_aclk);
         enable_random_stalls = 1'b0;
+    force_desc_stall     = 1'b0;
         repeat (500) @(posedge dsp_aclk);
         $display("ERROR: Timeout waiting for descriptors (%0d/%0d)", out_frame_idx, num_frames);
         $fatal(1);
@@ -237,8 +274,8 @@ module tb_mode4_optical_top;
     disable fork;
 
     repeat (6) @(posedge dsp_aclk);
-    $display("STATS accepted=%0d rejected=%0d rx_frames=%0d emitted=%0d",
-      stat_accepted_cnt, stat_rejected_cnt, stat_frame_cnt, out_frame_idx);
+    $display("STATS accepted=%0d rejected=%0d rx_frames=%0d emitted=%0d fifo_af_seen=%0d tpx_stall_seen=%0d",
+      stat_accepted_cnt, stat_rejected_cnt, stat_frame_cnt, out_frame_idx, fifo_af_seen, tpx_stall_seen);
     $finish;
   end
 

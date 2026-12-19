@@ -124,10 +124,10 @@ Long-Range Search (50–150 km, All-Weather)
 ## 5. Mode 4 Track-B Hardware-to-CDR Closure (v2.1, `15/15` RVTM PASS)
 
 ### 5.1 WP 5A — Timepix3 Optical Readout & Spatial Moments RTL (`mode4_rtl_closure.json`)
-- **Modules:** `timepix3_rx_unpacker.sv` (48-bit Timepix3 decoder + `1.56 ns` ToF range gate with deadlock-free EOF sentinel), reused v1.0 `axi_stream_cdc_fifo.sv` (dual-clock `200 MHz` → `250 MHz`), `fluorescence_centroid_moments.sv` (3-stage fixed-point `M00/M10/M01/M20/M02/M11` + Band-1/Band-2 sums, zero FP cores), and `mode4_optical_top.sv`.
+- **Modules:** `timepix3_rx_unpacker.sv` (48-bit Timepix3 decoder + `1.56 ns` ToF range gate with 14-bit wrap-around & deadlock-free EOF sentinel), reused v1.0 `axi_stream_cdc_fifo.sv` (dual-clock `200 MHz` → `250 MHz`), `fluorescence_centroid_moments.sv` (3-stage fixed-point `M00/M10/M01/M20/M02/M11` + Band-1/Band-2 sums with start-of-frame `cfg_use_tot` latch, zero FP cores), and `mode4_optical_top.sv` (2-FF CDC sync on `cfg_use_tot`).
 - **Verilator `--lint-only -Wall`:** **`0` warnings** across all 4 SV files.
-- **Icarus Verilog `12.0` (`tb_mode4_optical_top.sv`):** **`0` mismatches** across `6` synthetic UV-LIF frames (`253` accepted / `138` rejected solar photons) with aggressive randomized `tready` backpressure stalls; max frame-end latency = **`34.50 ns` (`0.000034 ms` vs `0.05 ms` gate)**.
-- **Flattened Yosys `synth_xilinx -flatten -family xcup`:** `mode4_optical_top` = `737 LUT`, `1,554 FF`, `8 DSP48E2`, `0 BRAM36`, `comb_loop_free = true`, **`WNS = +1.656 ns` (`Fmax = 426.62 MHz`)**.
+- **Icarus Verilog `12.0` (`tb_mode4_optical_top.sv`):** **`0` mismatches** across `8` synthetic UV-LIF frames (`293` accepted / `141` rejected solar photons) including circular ToF wrap-around (`F6`) and sustained CDC FIFO full/backpressure stall (`F7`); max frame-end latency = **`197.50 ns` (`0.000198 ms` vs `0.05 ms` gate)**.
+- **Flattened Yosys `synth_xilinx -flatten -family xcup`:** `mode4_optical_top` = `749 LUT`, `1,558 FF`, `8 DSP48E2`, `0 BRAM36`, `comb_loop_free = true`, **`WNS = +1.656 ns` (`Fmax = 426.62 MHz`)**.
 - **Combined XCZU49DR-2 Utilization (v1.0 `256`-ch RFSoC + v2.1 Mode 4):** **`25.41%` LUT** (`<35%`), **`4.51%` FF**, **`24.39%` DSP48E2** (`<30%`), **`1.48%` BRAM36** (`<10%`).
 
 ### 5.2 WP 5B — ITAR-Free Flight Optical BOM & Phase-0 Lab Bench Kit
@@ -136,14 +136,14 @@ Long-Range Search (50–150 km, All-Weather)
 
 ### 5.3 WP 5C — Real CalculiX `ccx 2.21` Multi-Physics FEA (`calculix_mode4_fea_summary.json`)
 - **Dual-Zone Coupled Thermal (`DC3D10`, `15,924` nodes, `8,712` elements, `+55 °C` hot-day bay):**
-  - Loads: `355 nm` UV laser head (`45 W`, liquid cold plate `32 °C`), Timepix3 + TEC (`35 W`, active cold face `20 °C`), Rb-85 oven (`15 W` rated; `3.08 W` PID steady-state on PEEK standoffs).
-  - Timepix3 focal-plane **`T_max = 27.40 °C`** (gate `<= 45.0 °C`).
-  - Rb-85 vapor cell **`78.69–80.77 °C`** (mean `80.00 °C`, `±1.04 °C`, gate `80 ± 2 °C`).
-  - Thermo-elastic axial defocus (`ΔT = +13.5 K` over `0.75 m`): **`12.15 µm`** (Invar-36 athermal rods, `<= 137.5 µm` `0.5 × DoF_px`) vs `87.10 µm` uncompensated Ti-6Al-4V (`±50 µm` piezo noted for wave-optics `5.41 µm` Rayleigh DoF).
-- **MIL-STD-810H Structural (`C3D10` quadratic tets, `15,626` nodes, `7,935` elements, `31.12 kg` flight-weight `5 mm` Ti-6Al-4V barrel + `CaF2` lens):**
-  - First natural frequency **`f1 = 375.85 Hz`** (gate `>= 120 Hz`).
-  - Brittle CaF2 objective lens max tensile principal stress **`σ₁ = 1.376 MPa`** (`46.1g` Miles 3-σ random vib, **`SF = 26.16×` vs `36 MPa`**; `40g` axial shock `σ₁ = 1.093 MPa`, `SF = 32.93×`; gate `>= 3.0×`).
-  - `9g` aircraft maneuver boresight tip/tilt = **`3.561 µrad`** (`4.86%` of 1 Timepix3 `73.33 µrad` IFOV pixel, gate `< 50.0 µrad`).
+  - Loads: `355 nm` UV laser head (`45 W`), Timepix3 + TEC hot-side (`35 W`), both on shared `32 °C` liquid cold plate (`h = 3000 W/m²K`), plus Rb-85 oven (`15 W` rated; **`7.13 W` exterior vertical-wall PID steady-state**, `0` interior interface leaks) on PEEK standoffs.
+  - Timepix3 + TEC hot-side spreader **`T_max = 38.96 °C`** (gate `<= 45.0 °C`).
+  - Rb-85 vapor cell **`78.70–80.78 °C`** (mean `80.00 °C`, `±1.04 °C`, gate `80 ± 2 °C`).
+  - Thermo-elastic axial defocus (`0.75 m` span): **`17.02 µm`** operating (`ΔT = +18.9 K`) / **`31.50 µm`** `+55 °C` soak (`<= 137.5 µm` `0.5 × DoF_px`) using Invar-36 rods vs `121.98 / 225.75 µm` uncompensated Ti-6Al-4V (`±50 µm` piezo + `dn/dT` balancing noted for wave-optics `5.41 µm` Rayleigh DoF).
+- **MIL-STD-810H Multi-Axis Structural (`C3D10` quadratic tets, `16,112` nodes, `8,204` elements, `31.12 kg` `5 mm` Ti-6Al-4V barrel + `CaF2` lens + `0.97 kg` `Rb-85` mount):**
+  - First natural frequency **`f1 = 375.75 Hz`** (`X`-dom; `M3` `Y`-dom `704.51 Hz`; gate `>= 120 Hz`).
+  - Brittle CaF2 objective lens max tensile principal stress (7 multi-axis steps): worst **`σ₁ = 4.393 MPa`** (`40G_Y_SHOCK`, **`SF = 8.19×` vs `36 MPa`**; `40G_X` `8.49×`; `40G_Z` `11.68×`; `63.1g` Y-vib `9.02×`; `46.1g` X-vib `9.93×`; gate `>= 3.0×`).
+  - `9g` aircraft maneuver boresight tip/tilt = **`4.956 µrad`** (`9g-Y`; `3.548 µrad` `9g-X`; `6.76%` of 1 Timepix3 `73.33 µrad` IFOV pixel, gate `< 50.0 µrad`).
 
 ### 5.4 WP 5D — Unified RVTM & Hostile CDR Audit
 - **Unified RVTM (`hardware/pdr_evidence/v2b_mode4_cdr/unified_rvtm_v2.json`):** **`15 / 15` PASS** (`RTM-01..11` v1.0 + `RTM-12..15` v2.0/v2.1).

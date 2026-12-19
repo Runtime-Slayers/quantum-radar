@@ -63,7 +63,12 @@ module fluorescence_centroid_moments (
   wire [9:0]  in_tot     = s_axis_tdata[25:16];
   wire        in_band_id = s_axis_tdata[26];
   wire        in_px_val  = s_axis_tuser[0];
-  wire [9:0]  in_weight  = in_px_val ? (cfg_use_tot ? in_tot : 10'd1) : 10'd0;
+
+  // Latch cfg_use_tot at start-of-frame so a runtime update cannot corrupt an in-flight frame
+  logic       in_frame;
+  logic       latched_use_tot;
+  wire        active_use_tot = in_frame ? latched_use_tot : cfg_use_tot;
+  wire [9:0]  in_weight      = in_px_val ? (active_use_tot ? in_tot : 10'd1) : 10'd0;
 
   // Stage 1 registers: coordinates, weight, and 16-bit coordinate products
   logic        s1_valid;
@@ -121,6 +126,9 @@ module fluorescence_centroid_moments (
 
   always_ff @(posedge aclk or negedge aresetn) begin
     if (!aresetn) begin
+      in_frame           <= 1'b0;
+      latched_use_tot    <= 1'b0;
+
       s1_valid           <= 1'b0;
       s1_last            <= 1'b0;
       s1_px_val          <= 1'b0;
@@ -164,6 +172,16 @@ module fluorescence_centroid_moments (
       end
 
       if (pipe_en) begin
+        // Update start-of-frame weighting mode latch on accepted input beat
+        if (in_fire) begin
+          if (s_axis_tlast) begin
+            in_frame <= 1'b0;
+          end else if (!in_frame) begin
+            in_frame        <= 1'b1;
+            latched_use_tot <= cfg_use_tot;
+          end
+        end
+
         // Stage 1: Latch & square coordinates
         s1_valid   <= in_fire;
         s1_last    <= in_fire & s_axis_tlast;

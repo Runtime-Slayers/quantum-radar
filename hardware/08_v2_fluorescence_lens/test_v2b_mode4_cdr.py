@@ -42,9 +42,16 @@ def test_wp5a_mode4_rtl_closure_and_headroom() -> None:
     assert data["zero_floating_point_cores"] is True
 
     sim = data["simulation"]
-    assert sim["frames_verified"] >= 4
+    assert sim["frames_verified"] >= 7
     assert sim["bit_exact_mismatches"] == 0
+    assert sim["cdc_fifo_almost_full_exercised"] is True
+    assert sim["upstream_tready_stall_exercised"] is True
     assert sim["max_frame_end_latency_ms"] < 0.05
+
+    # Independently check raw Mode 4 SV sources for zero floating-point types/cores
+    for sv in (MODE4_DIR / "rtl").glob("*.sv"):
+        src = re.sub(r"//.*", "", sv.read_text(encoding="utf-8"))
+        assert re.search(r"\b(real|shortreal|realtime)\b", src) is None, f"Floating-point type in {sv.name}"
 
     # Verify flattened top-level Yosys output (non-zero real primitives & no loops)
     top_res = data["mode4_top_resources"]
@@ -116,10 +123,116 @@ def test_wp5c_calculix_raw_decks_and_physics_gates() -> None:
             assert fp.exists(), f"Missing raw CalculiX output: {fp}"
         assert (CCX_DIR / f"{job}.frd").stat().st_size > 50000
 
-    # Directly verify quadratic C3D10 in structural .inp (ZERO C3D4 elements!)
-    st_inp = (CCX_DIR / "mode4_shock_vib_9g_c3d10.inp").read_text(encoding="utf-8")
-    assert "TYPE=C3D10" in st_inp
-    assert "TYPE=C3D4" not in st_inp
+    # Directly verify quadratic C3D10 & explicit Rb-85 mount in BOTH structural decks (ZERO C3D4!)
+    for inp_name in ("mode4_modal_c3d10.inp", "mode4_shock_vib_9g_c3d10.inp"):
+        txt = (CCX_DIR / inp_name).read_text(encoding="utf-8")
+        assert "TYPE=C3D10" in txt, f"Missing TYPE=C3D10 in {inp_name}"
+        assert "TYPE=C3D4" not in txt, f"Forbidden C3D4 element found in {inp_name}"
+        assert "ELSET=E_RB_MOUNT" in txt, f"Missing explicit Rb-85 mount E_RB_MOUNT in {inp_name}"
+
+    data = json.loads(summary_path.read_text(encoding="utf-8"))
+    th = data["thermal_dualzone"]
+    st = data["structural_mil810h"]
+
+    # Independently audit raw thermal .inp integrated *DFLUX powers & ZERO interior interface leaks
+    th_inp = (CCX_DIR / "mode4_thermal_dualzone_p55c.inp").read_text(encoding="utf-8")
+    th_nodes: dict[int, tuple[float, float, float]] = {}
+    th_tets: dict[int, list[int]] = {}
+    el_groups: dict[str, list[int]] = {}
+    dflux_rows: list[tuple[int, int, float]] = []
+    film_rows: list[tuple[int, int, float, float]] = []
+    cur_mode = None
+    cur_elset = None
+    for ln in th_inp.splitlines():
+        s = ln.strip()
+        if s.startswith("*NODE FILE"):
+            cur_mode = None
+            continue
+        if s.startswith("*NODE"):
+            cur_mode = "NODE"
+            continue
+        if s.startswith("*ELEMENT"):
+            cur_mode = "ELEM"
+            m_es = re.search(r"ELSET=(\w+)", s)
+            cur_elset = m_es.group(1) if m_es else None
+            if cur_elset:
+                el_groups.setdefault(cur_elset, [])
+            continue
+        if s.startswith("*DFLUX"):
+            cur_mode = "DFLUX"
+            continue
+        if s.startswith("*FILM"):
+            cur_mode = "FILM"
+            continue
+        if s.startswith("*"):
+            cur_mode = None
+            continue
+        if cur_mode == "NODE":
+            p = s.split(",")
+            th_nodes[int(p[0])] = (float(p[1]), float(p[2]), float(p[3]))
+        elif cur_mode == "ELEM":
+            p = [int(x) for x in s.split(",")]
+            th_tets[p[0]] = p[1:]
+            if cur_elset:
+                el_groups[cur_elset].append(p[0])
+        elif cur_mode == "DFLUX":
+            p = s.split(",")
+            dflux_rows.append((int(p[0]), int(p[1].strip()[1:]), float(p[2])))
+        elif cur_mode == "FILM":
+            p = s.split(",")
+            film_rows.append((int(p[0]), int(p[1].strip()[1:]), float(p[2]), float(p[3])))
+
+    ccx_f = [(0, 1, 2), (0, 3, 1), (1, 3, 2), (2, 3, 0)]
+
+    def _farea_and_zs(eid: int, fid: int) -> tuple[float, float, float]:
+        c = th_tets[eid]
+        i, j, k = ccx_f[fid - 1]
+        ax, ay, az = th_nodes[c[i]]
+        bx, by, bz = th_nodes[c[j]]
+        dx, dy, dz = th_nodes[c[k]]
+        ux, uy, uz = bx - ax, by - ay, bz - az
+        vx, vy, vz = dx - ax, dy - ay, dz - az
+        cx, cy, cz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+        return 0.5 * math.sqrt(cx * cx + cy * cy + cz * cz), min(az, bz, dz), max(az, bz, dz)
+
+    # Zero *DFLUX on horizontal z=0.030 or z=0.052 internal contact interfaces
+    total_dflux_w = 0.0
+    for eid, fid, q in dflux_rows:
+        area, zmin, zmax = _farea_and_zs(eid, fid)
+        total_dflux_w += area * q
+        assert not (abs(zmin - 0.030) < 1e-4 and abs(zmax - 0.030) < 1e-4), "Interior PEEK/oven *DFLUX leak!"
+        assert not (abs(zmin - 0.052) < 1e-4 and abs(zmax - 0.052) < 1e-4), "Interior oven/Rb *DFLUX leak!"
+
+    exp_tot_w = (
+        th["heat_loads_w"]["uv_laser_355nm_w"]
+        + th["heat_loads_w"]["timepix3_tec_total_w"]
+        + th["heat_loads_w"]["rb85_oven_pid_steady_state_w"]
+    )
+    assert math.isclose(total_dflux_w, exp_tot_w, abs_tol=0.05), (
+        f"Raw thermal .inp power {total_dflux_w:.3f} W != summary {exp_tot_w:.3f} W"
+    )
+    # Zero magic 20 C cold sink on pod liquid loop (all cold-plate film BCs >= 32 C)
+    assert all(ts >= 32.0 for _, _, ts, _ in film_rows), "Unphysical cold-plate sink < 32 C found in thermal deck"
+
+    # Cross-check raw thermal .frd NDTEMP directly against summary JSON
+    t_raw: dict[int, float] = {}
+    in_nt = False
+    for ln in (CCX_DIR / "mode4_thermal_dualzone_p55c.frd").read_text(encoding="utf-8", errors="ignore").splitlines():
+        if ln.startswith(" -4  NDTEMP"):
+            in_nt = True
+            continue
+        if in_nt and ln.startswith(" -3"):
+            break
+        if in_nt and ln.startswith(" -1"):
+            t_raw[int(ln[3:13])] = float(ln[13:25].strip())
+    tpx_nodes = {n for eid in el_groups["E_TPX"] for n in th_tets[eid]}
+    rb_nodes = {n for eid in el_groups["E_RB"] for n in th_tets[eid]}
+    raw_tpx_max = max(t_raw[n] for n in tpx_nodes)
+    raw_rb_min = min(t_raw[n] for n in rb_nodes)
+    raw_rb_max = max(t_raw[n] for n in rb_nodes)
+    assert math.isclose(raw_tpx_max, th["temperatures_c"]["timepix3_sensor_max_c"], abs_tol=0.05)
+    assert math.isclose(raw_rb_min, th["temperatures_c"]["rb85_cell_min_c"], abs_tol=0.05)
+    assert math.isclose(raw_rb_max, th["temperatures_c"]["rb85_cell_max_c"], abs_tol=0.05)
 
     # Cross-check raw modal .dat first frequency against summary JSON
     mod_dat = (CCX_DIR / "mode4_modal_c3d10.dat").read_text(encoding="utf-8")
@@ -127,9 +240,10 @@ def test_wp5c_calculix_raw_decks_and_physics_gates() -> None:
     assert m_f1 is not None, "Could not parse mode 1 from mode4_modal_c3d10.dat"
     raw_f1_hz = float(m_f1.group(1))
 
-    data = json.loads(summary_path.read_text(encoding="utf-8"))
-    th = data["thermal_dualzone"]
-    st = data["structural_mil810h"]
+    # Cross-check raw structural .frd has all 7 multi-axis load steps
+    st_frd_txt = (CCX_DIR / "mode4_shock_vib_9g_c3d10.frd").read_text(encoding="utf-8", errors="ignore")
+    assert st_frd_txt.count(" -4  STRESS") == 7, "Expected 7 multi-axis STRESS steps in structural .frd"
+    assert st_frd_txt.count(" -4  DISP") == 7, "Expected 7 multi-axis DISP steps in structural .frd"
 
     assert math.isclose(raw_f1_hz, st["f1_hz"], abs_tol=0.1)
     assert st["element_type"] == "C3D10"
@@ -153,4 +267,6 @@ def test_wp5d_unified_rvtm_15_of_15() -> None:
     assert rvtm["all_passed"] is True
     ids = [r["req_id"] for r in rvtm["requirements"]]
     assert ids == [f"RTM-{i:02d}" for i in range(1, 16)]
-    assert all(r["pass"] is True for r in rvtm["requirements"])
+    for req in rvtm["requirements"]:
+        assert req["pass"] is True
+        assert (REPO_ROOT / req["artifact"]).exists(), f"Missing RVTM artifact for {req['req_id']}: {req['artifact']}"

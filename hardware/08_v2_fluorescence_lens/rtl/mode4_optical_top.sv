@@ -102,10 +102,24 @@ module mode4_optical_top #(
     .m_axis_almost_empty (stat_fifo_almost_empty)
   );
 
+  // 2-FF CDC synchronizer for cfg_use_tot into dsp_aclk domain
+  logic cfg_use_tot_s1;
+  logic cfg_use_tot_dsp;
+
+  always_ff @(posedge dsp_aclk or negedge dsp_aresetn) begin
+    if (!dsp_aresetn) begin
+      cfg_use_tot_s1  <= 1'b0;
+      cfg_use_tot_dsp <= 1'b0;
+    end else begin
+      cfg_use_tot_s1  <= cfg_use_tot;
+      cfg_use_tot_dsp <= cfg_use_tot_s1;
+    end
+  end
+
   fluorescence_centroid_moments u_moments (
     .aclk               (dsp_aclk),
     .aresetn            (dsp_aresetn),
-    .cfg_use_tot        (cfg_use_tot),
+    .cfg_use_tot        (cfg_use_tot_dsp),
     .s_axis_tdata       (cdc_tdata),
     .s_axis_tuser       (cdc_tuser),
     .s_axis_tvalid      (cdc_tvalid),

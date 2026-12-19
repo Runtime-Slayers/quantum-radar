@@ -11,95 +11,137 @@
       "uv_laser_355nm_w": 45.0,
       "timepix3_tec_total_w": 35.0,
       "rb85_oven_heater_rated_w": 15.0,
-      "rb85_oven_pid_steady_state_w": 3.083,
-      "rb85_oven_pid_duty_pct": 20.6
+      "rb85_oven_pid_steady_state_w": 7.129,
+      "rb85_oven_pid_duty_pct": 47.5,
+      "oven_heater_surface_area_m2": 0.00836
     },
     "boundary_conditions": {
       "uv_liquid_coldplate_c": 32.0,
       "uv_liquid_coldplate_h_wm2k": 3000.0,
-      "timepix3_tec_cold_face_c": 20.0,
-      "timepix3_tec_contact_h_wm2k": 4500.0,
-      "pod_bay_ambient_c": 55.0
+      "timepix3_tec_hot_side_loop_c": 32.0,
+      "timepix3_tec_hot_side_h_wm2k": 3000.0,
+      "pod_bay_ambient_c": 55.0,
+      "oven_interior_interfaces_insulated": true
     },
     "temperatures_c": {
-      "uv_laser_max_c": 36.4,
-      "timepix3_sensor_min_c": 26.81,
-      "timepix3_sensor_max_c": 27.4,
-      "rb85_cell_min_c": 78.69,
-      "rb85_cell_max_c": 80.77,
+      "uv_laser_max_c": 36.84,
+      "timepix3_sensor_min_c": 38.36,
+      "timepix3_sensor_max_c": 38.96,
+      "rb85_cell_min_c": 78.7,
+      "rb85_cell_max_c": 80.78,
       "rb85_cell_mean_c": 80.0,
-      "rb85_cell_spread_pm_c": 1.042,
-      "oven_sleeve_max_c": 80.83,
-      "chassis_ti_mean_c": 33.5,
-      "chassis_ti_max_c": 49.92
+      "rb85_cell_spread_pm_c": 1.044,
+      "oven_sleeve_max_c": 80.92,
+      "chassis_ti_mean_c": 38.91,
+      "chassis_ti_max_c": 54.01
     },
     "thermo_elastic_defocus": {
       "focal_length_m": 0.75,
-      "delta_t_from_20c_k": 13.5,
-      "ti64_uncompensated_defocus_um": 87.1,
-      "invar36_athermal_defocus_um": 12.15,
+      "delta_t_from_20c_k": 18.91,
+      "ti64_uncompensated_defocus_um": 121.98,
+      "invar36_athermal_defocus_um": 17.02,
+      "hot_soak_55c_ti64_defocus_um": 225.75,
+      "hot_soak_55c_invar36_defocus_um": 31.5,
       "pixel_limited_dof_um": 275.0,
       "half_dof_pixel_limit_um": 137.5,
       "wave_optics_rayleigh_dof_um": 5.41,
       "athermal_within_half_dof_pixel": true,
-      "piezo_fine_focus_note": "Active +-50 um piezo stage required only for diffraction-limited Rayleigh DoF (5.41 um); Invar-36 rods passively hold pixel-limited DoF."
+      "piezo_fine_focus_note": "Invar-36 rods hold pixel-limited DoF (<=137.5 um) at both operating dT and +55 C uncooled soak; active +-50 um piezo + CaF2/FS dn/dT balancing required for diffraction-limited Rayleigh DoF (5.41 um)."
     }
   },
   "structural_mil810h": {
     "modal_job": "mode4_modal_c3d10",
     "structural_job": "mode4_shock_vib_9g_c3d10",
     "element_type": "C3D10",
-    "node_count": 15626,
-    "element_count": 7935,
+    "node_count": 16112,
+    "element_count": 8204,
     "masses_kg": {
       "caf2_lens_kg": 6.271,
-      "rear_payload_lumped_kg": 6.5,
+      "rb85_mount_kg": 0.97,
+      "rear_payload_lumped_kg": 5.53,
       "ti64_barrel_kg": 18.349,
       "total_model_kg": 31.12
     },
     "modal_frequencies_hz": [
-      375.85,
-      589.74,
-      704.47,
-      799.12,
-      805.27,
-      862.5,
-      1022.2,
-      1114.81
+      375.75,
+      593.15,
+      704.51,
+      799.46,
+      806.0,
+      867.27,
+      1022.68,
+      1115.46
     ],
-    "f1_hz": 375.85,
+    "f1_hz": 375.75,
+    "dominant_bending_modes": {
+      "x_mode_no": 1,
+      "x_freq_hz": 375.75,
+      "x_eff_mass_kg": 21.529,
+      "y_mode_no": 3,
+      "y_freq_hz": 704.51,
+      "y_eff_mass_kg": 3.197
+    },
     "miles_random_vib": {
       "psd_g2_hz": 0.04,
       "q_factor": 10.0,
-      "g_rms": 15.37,
-      "g_3sigma": 46.1
+      "x_axis_f_hz": 375.75,
+      "x_g_rms": 15.37,
+      "x_g_3sigma": 46.1,
+      "y_axis_f_hz": 704.51,
+      "y_g_rms": 21.04,
+      "y_g_3sigma": 63.12
     },
     "load_case_9g_maneuver": {
-      "caf2_sigma1_mpa": 0.287,
-      "ti64_vm_mpa": 1.684,
-      "max_disp_mm": 0.00374,
-      "boresight_chord_tilt_urad": 0.116,
-      "lens_normal_tilt_urad": 3.561,
-      "boresight_worst_urad": 3.561,
+      "worst_axis": "Y",
+      "x_boresight_worst_urad": 3.548,
+      "y_boresight_worst_urad": 4.956,
+      "caf2_sigma1_mpa": 0.988,
+      "ti64_vm_mpa": 4.847,
+      "max_disp_mm": 0.02281,
+      "boresight_chord_tilt_urad": 0.198,
+      "lens_normal_tilt_urad": 4.956,
+      "boresight_worst_urad": 4.956,
       "timepix3_ifov_urad": 73.333,
-      "pct_of_1_ifov_pixel": 4.86
+      "pct_of_1_ifov_pixel": 6.76
+    },
+    "load_case_40g_x_shock": {
+      "caf2_sigma1_mpa": 4.241,
+      "caf2_vm_mpa": 4.929,
+      "caf2_sf_vs_36mpa": 8.49,
+      "ti64_vm_mpa": 24.588,
+      "ti64_sf_vs_880mpa": 35.79
+    },
+    "load_case_40g_y_shock": {
+      "caf2_sigma1_mpa": 4.393,
+      "caf2_vm_mpa": 5.07,
+      "caf2_sf_vs_36mpa": 8.19,
+      "ti64_vm_mpa": 21.541,
+      "ti64_sf_vs_880mpa": 40.85
     },
     "load_case_40g_axial_shock": {
-      "caf2_sigma1_mpa": 1.093,
-      "caf2_vm_mpa": 1.756,
-      "caf2_sf_vs_36mpa": 32.93,
-      "ti64_vm_mpa": 3.759,
-      "ti64_sf_vs_880mpa": 234.13
+      "caf2_sigma1_mpa": 3.082,
+      "caf2_vm_mpa": 6.227,
+      "caf2_sf_vs_36mpa": 11.68,
+      "ti64_vm_mpa": 21.172,
+      "ti64_sf_vs_880mpa": 41.56
+    },
+    "load_case_3sigma_random_vib_x": {
+      "caf2_sigma1_mpa": 3.625,
+      "caf2_vm_mpa": 6.925,
+      "caf2_sf_vs_36mpa": 9.93,
+      "ti64_vm_mpa": 23.753,
+      "ti64_sf_vs_880mpa": 37.05
     },
     "load_case_3sigma_random_vib_y": {
-      "caf2_sigma1_mpa": 1.376,
-      "caf2_vm_mpa": 2.631,
-      "caf2_sf_vs_36mpa": 26.16,
-      "ti64_vm_mpa": 9.77,
-      "ti64_sf_vs_880mpa": 90.07
+      "caf2_sigma1_mpa": 3.991,
+      "caf2_vm_mpa": 7.093,
+      "caf2_sf_vs_36mpa": 9.02,
+      "ti64_vm_mpa": 26.253,
+      "ti64_sf_vs_880mpa": 33.52
     },
-    "worst_caf2_tensile_sigma1_mpa": 1.376,
-    "worst_caf2_sf_vs_36mpa": 26.16
+    "worst_caf2_load_case": "40G_Y_SHOCK",
+    "worst_caf2_tensile_sigma1_mpa": 4.393,
+    "worst_caf2_sf_vs_36mpa": 8.19
   },
   "gates": {
     "quadratic_c3d10_used": true,
