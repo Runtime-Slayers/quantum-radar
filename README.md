@@ -244,6 +244,10 @@ Extends v1.0 **Modes 1–3** (all-weather `50–150 km` cueing) with a **zero-el
 | **Channel 4B — Rb-85 Rydberg Lens** | `QuTiP` OBE `Δρ₂₂ = +0.0812` (`14.99×` contrast) &bull; `Tr err = 4.44e-16` &bull; Airy `1219 m` (10G) vs `1.44 cm` (UV) | `Δρ₂₂ > 0`, `|Tr−1| < 1e-12` | [`rydberg_lens_fluorescence.json`](hardware/pdr_evidence/v2_fluorescence_lens/rydberg_lens_fluorescence.json) |
 | **Channel 4C — 5-Class CAD Matcher** | **`85.17%`** Top-1 (`5–15 km`, `N=600`; **`96.0%`** @ `5–10 km`) &bull; **`5.45 ms` mean / `8.93 ms` p95 / `11.11 ms` p99** | `≥ 85%` @ `≤ 15 km`, `< 15 ms` | [`aircraft_matcher_metrics.json`](hardware/pdr_evidence/v2_fluorescence_lens/aircraft_matcher_metrics.json) |
 | **Channel 4D — Optical Lens B-Rep CAD** | **`51/51` valid solids** &bull; `40/40` watertight &bull; **`0` open shells, `0` collisions** (`vol err 0.038%`) | `0` open / `0` collisions | [`v2_cad_collision_audit.json`](hardware/pdr_evidence/v2_fluorescence_lens/v2_cad_collision_audit.json) |
+| **v2.1 WP 5A — Timepix3 RTL (`XCZU49DR`)** | `0` lint warns &bull; `6` frames `0` mismatch (`34.5 ns` lat) &bull; **`25.41%` LUT / `24.39%` DSP / `+1.656 ns` WNS** | `<35%` LUT, `<30%` DSP, `WNS>0` | [`mode4_rtl_closure.json`](hardware/pdr_evidence/v2b_mode4_cdr/rtl/mode4_rtl_closure.json) |
+| **v2.1 WP 5B — ITAR-Free BOM & Phase-0** | `18/18` (`100%`) alternates (`$177,310`, `30.275 kg`) &bull; **Phase-0 Lab Kit `₹7,95,000`** (`$9,540`) | `100%` alt., `<= ₹8,50,000` | [`bom_mode4_optics.csv`](hardware/08_v2_fluorescence_lens/bom_mode4_optics.csv) &bull; [`PHASE0_MODE4_OPTICAL_BENCH_PLAN.md`](docs/PHASE0_MODE4_OPTICAL_BENCH_PLAN.md) |
+| **v2.1 WP 5C — CalculiX `ccx 2.21` FEA** | `DC3D10`: TPX3 **`27.4 °C`**, Rb **`80.0 ± 1.04 °C`**, defocus `12.15 µm` &bull; `C3D10`: **`f1 375.9 Hz`**, CaF₂ **`SF 26.2×`**, `9g` **`3.56 µrad`** | `≤45°C`, `f1≥120Hz`, `SF≥3×`, `<50µrad` | [`calculix_mode4_fea_summary.json`](hardware/pdr_evidence/v2b_mode4_cdr/calculix/calculix_mode4_fea_summary.json) |
+| **v2.1 WP 5D — Unified RVTM & Audit** | **`15 / 15` PASS** (`RTM-01..15`) &bull; **`VERDICT: PASS`** (`0` Critical / `0` Major) | `15/15` PASS | [`unified_rvtm_v2.json`](hardware/pdr_evidence/v2b_mode4_cdr/unified_rvtm_v2.json) &bull; [`DRDO_HOSTILE_AUDIT_V2B_CDR.md`](hardware/pdr_evidence/v2b_mode4_cdr/DRDO_HOSTILE_AUDIT_V2B_CDR.md) |
 
 <table>
   <tr>
@@ -278,6 +282,18 @@ Extends v1.0 **Modes 1–3** (all-weather `50–150 km` cueing) with a **zero-el
       <img src="hardware/pdr_evidence/v2_fluorescence_lens/rydberg_at_splitting_imaging.png" alt="Channel 4B QuTiP Rb-85 Rydberg AT Splitting and Airy PSF Audit" width="100%" /><br />
       <strong>Channel 4B: QuTiP Rb-85 Rydberg Fluorescence Lens</strong><br />
       <sub>59D₅/₂→60P₃/₂ (10.26 GHz) &bull; 29D₅/₂→30P₃/₂ (95.11 GHz) &bull; Airy Audit</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="hardware/pdr_evidence/v2b_mode4_cdr/rtl/mode4_rtl_waveforms.png" alt="Mode 4 Timepix3 Optical Readout RTL VCD Waveforms" width="100%" /><br />
+      <strong>v2.1 WP 5A: Mode 4 Timepix3 RTL Waveforms (Icarus + Yosys)</strong><br />
+      <sub>0 Mismatches (6 Frames) &bull; 34.5 ns Latency &bull; 25.41% LUT / +1.656 ns WNS</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="hardware/pdr_evidence/v2b_mode4_cdr/calculix/calculix_mode4_thermal_structural_contours.png" alt="Mode 4 CalculiX ccx 2.21 Dual-Zone Thermal and C3D10 Structural Contours" width="100%" /><br />
+      <strong>v2.1 WP 5C: CalculiX ccx 2.21 Multi-Physics FEA (DC3D10 + C3D10)</strong><br />
+      <sub>TPX3 27.4°C &bull; Rb-85 80.0±1.04°C &bull; f₁ 375.9 Hz &bull; CaF₂ SF 26.2× &bull; 9g 3.56 µrad</sub>
     </td>
   </tr>
 </table>

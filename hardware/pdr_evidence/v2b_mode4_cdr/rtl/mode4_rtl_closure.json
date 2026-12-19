@@ -1,0 +1,279 @@
+{
+  "work_package": "WP_5A_MODE4_TIMEPIX3_OPTICAL_RTL",
+  "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
+  "reused_v1_cdc_fifo": "hardware/02_fpga_rfsoc/rtl/axi_stream_cdc_fifo.sv",
+  "verilator_lint": {
+    "total_warnings": 0,
+    "files": [
+      {
+        "file": "hardware/08_v2_fluorescence_lens/rtl/timepix3_rx_unpacker.sv",
+        "returncode": 0,
+        "warnings_count": 0,
+        "messages": []
+      },
+      {
+        "file": "hardware/08_v2_fluorescence_lens/rtl/fluorescence_centroid_moments.sv",
+        "returncode": 0,
+        "warnings_count": 0,
+        "messages": []
+      },
+      {
+        "file": "hardware/02_fpga_rfsoc/rtl/axi_stream_cdc_fifo.sv",
+        "returncode": 0,
+        "warnings_count": 0,
+        "messages": []
+      },
+      {
+        "file": "hardware/08_v2_fluorescence_lens/rtl/mode4_optical_top.sv",
+        "returncode": 0,
+        "warnings_count": 0,
+        "messages": []
+      }
+    ]
+  },
+  "simulation": {
+    "simulator": "iverilog 12.0 / vvp",
+    "tpx_aclk_mhz": 200.0,
+    "dsp_aclk_mhz": 250.0,
+    "frames_verified": 6,
+    "frame_names": [
+      "ram_stealth_daytime_gated",
+      "plume_tot_weighted",
+      "bare_metal_rejected_tlast",
+      "heavy_cloud_all_rejected",
+      "boundary_corner_stress",
+      "gate_bypass_burst_64"
+    ],
+    "total_accepted_photons": 253,
+    "total_rejected_solar_photons": 138,
+    "bit_exact_mismatches": 0,
+    "mean_frame_end_latency_ns": 31.5,
+    "max_frame_end_latency_ns": 34.5,
+    "max_frame_end_latency_ms": 3.4e-05,
+    "descriptors": [
+      {
+        "frame_id": 0,
+        "tlast": 1,
+        "m00": 90,
+        "m10": 11098,
+        "m01": 10026,
+        "m20": 1397540,
+        "m02": 1133526,
+        "m11": 1239259,
+        "b1": 74,
+        "b2": 16,
+        "lat_ns": 29.5
+      },
+      {
+        "frame_id": 1,
+        "tlast": 1,
+        "m00": 28022,
+        "m10": 4222304,
+        "m01": 3706123,
+        "m20": 642776610,
+        "m02": 491931053,
+        "m11": 558288317,
+        "b1": 2897,
+        "b2": 25125,
+        "lat_ns": 31.5
+      },
+      {
+        "frame_id": 2,
+        "tlast": 1,
+        "m00": 25,
+        "m10": 2412,
+        "m01": 3960,
+        "m20": 234798,
+        "m02": 628294,
+        "m11": 381876,
+        "b1": 20,
+        "b2": 5,
+        "lat_ns": 31.5
+      },
+      {
+        "frame_id": 3,
+        "tlast": 1,
+        "m00": 0,
+        "m10": 0,
+        "m01": 0,
+        "m20": 0,
+        "m02": 0,
+        "m11": 0,
+        "b1": 0,
+        "b2": 0,
+        "lat_ns": 32.5
+      },
+      {
+        "frame_id": 4,
+        "tlast": 1,
+        "m00": 3581,
+        "m10": 586754,
+        "m01": 326401,
+        "m20": 141299198,
+        "m02": 74909183,
+        "m11": 74843647,
+        "b1": 1535,
+        "b2": 2046,
+        "lat_ns": 34.5
+      },
+      {
+        "frame_id": 5,
+        "tlast": 1,
+        "m00": 64,
+        "m10": 9079,
+        "m01": 8590,
+        "m20": 1655565,
+        "m02": 1505152,
+        "m11": 1286170,
+        "b1": 36,
+        "b2": 28,
+        "lat_ns": 29.5
+      }
+    ]
+  },
+  "yosys_synthesis_modules": [
+    {
+      "top": "timepix3_rx_unpacker",
+      "total_cells": 505,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 57,
+        "ff": 110,
+        "dsp48e2": 0,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 24,
+        "muxf": 2
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 1.388,
+        "max_ff_to_ff_logic_levels": 8,
+        "critical_endpoint": "CARRY4->FDCE",
+        "wns_ns": 2.356,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 608.27,
+        "timing_met": true
+      }
+    },
+    {
+      "top": "fluorescence_centroid_moments",
+      "total_cells": 2940,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 624,
+        "ff": 912,
+        "dsp48e2": 8,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 88,
+        "muxf": 0
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 2.222,
+        "max_ff_to_ff_logic_levels": 14,
+        "critical_endpoint": "LUT6->FDCE",
+        "wns_ns": 1.522,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 403.55,
+        "timing_met": true
+      }
+    },
+    {
+      "top": "mode4_optical_top",
+      "total_cells": 4039,
+      "comb_loop_free": true,
+      "resources": {
+        "lut": 737,
+        "ff": 1554,
+        "dsp48e2": 8,
+        "bram36": 0,
+        "uram": 0,
+        "carry4": 120,
+        "muxf": 0
+      },
+      "timing": {
+        "target_clock_mhz": 250.0,
+        "target_period_ns": 4.0,
+        "required_data_arrival_ns": 3.744,
+        "worst_data_arrival_ns": 2.088,
+        "max_ff_to_ff_logic_levels": 13,
+        "critical_endpoint": "LUT5->FDCE",
+        "wns_ns": 1.656,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "estimated_fmax_mhz": 426.62,
+        "timing_met": true
+      }
+    }
+  ],
+  "mode4_top_resources": {
+    "lut": 737,
+    "ff": 1554,
+    "dsp48e2": 8,
+    "bram36": 0,
+    "uram": 0,
+    "carry4": 120,
+    "muxf": 0
+  },
+  "mode4_top_timing_250mhz": {
+    "target_clock_mhz": 250.0,
+    "target_period_ns": 4.0,
+    "required_data_arrival_ns": 3.744,
+    "worst_data_arrival_ns": 2.088,
+    "max_ff_to_ff_logic_levels": 13,
+    "critical_endpoint": "LUT5->FDCE",
+    "wns_ns": 1.656,
+    "tns_ns": 0.0,
+    "failing_endpoints": 0,
+    "estimated_fmax_mhz": 426.62,
+    "timing_met": true
+  },
+  "combined_xczu49dr_utilization": {
+    "lut_v1": 107330,
+    "lut_mode4": 737,
+    "lut_combined": 108067,
+    "lut_cap": 425280,
+    "lut_pct": 25.41,
+    "ff_v1": 36803,
+    "ff_mode4": 1554,
+    "ff_combined": 38357,
+    "ff_cap": 850560,
+    "ff_pct": 4.51,
+    "dsp48e2_v1": 1034,
+    "dsp48e2_mode4": 8,
+    "dsp48e2_combined": 1042,
+    "dsp48e2_cap": 4272,
+    "dsp48e2_pct": 24.39,
+    "bram36_v1": 16,
+    "bram36_mode4": 0,
+    "bram36_combined": 16,
+    "bram36_cap": 1080,
+    "bram36_pct": 1.48,
+    "uram_v1": 0,
+    "uram_mode4": 0,
+    "uram_combined": 0,
+    "uram_cap": 80,
+    "uram_pct": 0.0
+  },
+  "zero_floating_point_cores": true,
+  "gates": {
+    "verilator_0_warnings": true,
+    "testbench_ge_4_frames": true,
+    "golden_0_mismatches": true,
+    "frame_end_latency_lt_0p05ms": true,
+    "comb_loops_zero": true,
+    "wns_gt_0ns_at_250mhz": true,
+    "combined_lut_lt_35pct": true,
+    "combined_dsp_lt_30pct": true,
+    "combined_bram_lt_10pct": true,
+    "all_gates_pass": true
+  }
+}

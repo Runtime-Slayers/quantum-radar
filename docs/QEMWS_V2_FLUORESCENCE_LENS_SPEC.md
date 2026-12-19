@@ -121,20 +121,37 @@ Long-Range Search (50–150 km, All-Weather)
 
 ---
 
-## 5. Mode 4 Add-On BOM Delta (Estimated COTS Rough Order-of-Magnitude, Non-ITAR)
+## 5. Mode 4 Track-B Hardware-to-CDR Closure (v2.1, `15/15` RVTM PASS)
 
-| Item | Description | Est. Power (W) | Est. Flight Mass (kg) | Est. Unit Cost (USD) |
-| :--- | :--- | ---: | ---: | ---: |
-| `355 nm` Pulsed UV Laser | Frequency-tripled Nd:YAG (`500 mJ`, `100 Hz`, diode-pumped) | `180` | `8.5` | `$24,000` |
-| `300 mm F/2.5` Optics + Barrel | CaF₂ + Fused Silica + PTFE RF meniscus + Ti-6Al-4V barrel | `0` | `10.5` | `$18,500` |
-| Dichroic + Narrowband Filters | `355 nm` R / `400–560 nm` T dichroic + dual filter cell | `0` | `1.2` | `$2,800` |
-| `Rb-85` Cell + Pump Lasers | Quartz vapor cell, PTFE oven, `780 nm` + `480 nm` fiber lasers | `28` | `2.6` | `$9,500` |
-| Intensified `Timepix3` + TEC | `256×256` MCP-Timepix3 + skived Cu TEC cold plate | `22` | `2.8` | `$22,000` |
-| **Mode 4 Total Delta** *(above v1.0 `$39,945.70` / `700 W`)* | **Add-on pod / mast optronics bay** | **`+230 W`** | **`+25.6 kg`** | **`+$76,800` (ROM)** |
+### 5.1 WP 5A — Timepix3 Optical Readout & Spatial Moments RTL (`mode4_rtl_closure.json`)
+- **Modules:** `timepix3_rx_unpacker.sv` (48-bit Timepix3 decoder + `1.56 ns` ToF range gate with deadlock-free EOF sentinel), reused v1.0 `axi_stream_cdc_fifo.sv` (dual-clock `200 MHz` → `250 MHz`), `fluorescence_centroid_moments.sv` (3-stage fixed-point `M00/M10/M01/M20/M02/M11` + Band-1/Band-2 sums, zero FP cores), and `mode4_optical_top.sv`.
+- **Verilator `--lint-only -Wall`:** **`0` warnings** across all 4 SV files.
+- **Icarus Verilog `12.0` (`tb_mode4_optical_top.sv`):** **`0` mismatches** across `6` synthetic UV-LIF frames (`253` accepted / `138` rejected solar photons) with aggressive randomized `tready` backpressure stalls; max frame-end latency = **`34.50 ns` (`0.000034 ms` vs `0.05 ms` gate)**.
+- **Flattened Yosys `synth_xilinx -flatten -family xcup`:** `mode4_optical_top` = `737 LUT`, `1,554 FF`, `8 DSP48E2`, `0 BRAM36`, `comb_loop_free = true`, **`WNS = +1.656 ns` (`Fmax = 426.62 MHz`)**.
+- **Combined XCZU49DR-2 Utilization (v1.0 `256`-ch RFSoC + v2.1 Mode 4):** **`25.41%` LUT** (`<35%`), **`4.51%` FF**, **`24.39%` DSP48E2** (`<30%`), **`1.48%` BRAM36** (`<10%`).
+
+### 5.2 WP 5B — ITAR-Free Flight Optical BOM & Phase-0 Lab Bench Kit
+- **Flight BOM (`hardware/08_v2_fluorescence_lens/bom_mode4_optics.csv`):** `18` line items, **`$177,310.00`**, **`125.5 W`**, **`30.275 kg`**, **`18/18` (`100%`)** DRDO-IRDE / BEL / LASTEC / EU / non-ITAR alternates.
+- **Phase-0 Lab Benchtop Kit (`phase0_mode4_optical_bench_bom.csv` & `docs/PHASE0_MODE4_OPTICAL_BENCH_PLAN.md`):** `10` line items, **`INR 7,95,000`** (`$9,540`, `INR 55,000` under the `INR 8,50,000` cap) for a `20 m` corridor RAM-coating & Rb-85 validation bench with IEC 60825-1 Class 3B/4 safety protocol.
+
+### 5.3 WP 5C — Real CalculiX `ccx 2.21` Multi-Physics FEA (`calculix_mode4_fea_summary.json`)
+- **Dual-Zone Coupled Thermal (`DC3D10`, `15,924` nodes, `8,712` elements, `+55 °C` hot-day bay):**
+  - Loads: `355 nm` UV laser head (`45 W`, liquid cold plate `32 °C`), Timepix3 + TEC (`35 W`, active cold face `20 °C`), Rb-85 oven (`15 W` rated; `3.08 W` PID steady-state on PEEK standoffs).
+  - Timepix3 focal-plane **`T_max = 27.40 °C`** (gate `<= 45.0 °C`).
+  - Rb-85 vapor cell **`78.69–80.77 °C`** (mean `80.00 °C`, `±1.04 °C`, gate `80 ± 2 °C`).
+  - Thermo-elastic axial defocus (`ΔT = +13.5 K` over `0.75 m`): **`12.15 µm`** (Invar-36 athermal rods, `<= 137.5 µm` `0.5 × DoF_px`) vs `87.10 µm` uncompensated Ti-6Al-4V (`±50 µm` piezo noted for wave-optics `5.41 µm` Rayleigh DoF).
+- **MIL-STD-810H Structural (`C3D10` quadratic tets, `15,626` nodes, `7,935` elements, `31.12 kg` flight-weight `5 mm` Ti-6Al-4V barrel + `CaF2` lens):**
+  - First natural frequency **`f1 = 375.85 Hz`** (gate `>= 120 Hz`).
+  - Brittle CaF2 objective lens max tensile principal stress **`σ₁ = 1.376 MPa`** (`46.1g` Miles 3-σ random vib, **`SF = 26.16×` vs `36 MPa`**; `40g` axial shock `σ₁ = 1.093 MPa`, `SF = 32.93×`; gate `>= 3.0×`).
+  - `9g` aircraft maneuver boresight tip/tilt = **`3.561 µrad`** (`4.86%` of 1 Timepix3 `73.33 µrad` IFOV pixel, gate `< 50.0 µrad`).
+
+### 5.4 WP 5D — Unified RVTM & Hostile CDR Audit
+- **Unified RVTM (`hardware/pdr_evidence/v2b_mode4_cdr/unified_rvtm_v2.json`):** **`15 / 15` PASS** (`RTM-01..11` v1.0 + `RTM-12..15` v2.0/v2.1).
+- **Hostile CDR Audit (`hardware/pdr_evidence/v2b_mode4_cdr/DRDO_HOSTILE_AUDIT_V2B_CDR.md`):** **`VERDICT: PASS`** (`0` Critical, `0` Major, `6` Minor CDR-2 tracking items).
 
 ---
 
 ## 6. Environment & Audit Disclosure
 
-- **Execution Environment:** Host Windows Python `.venv` (`Python 3.13.3`, `build123d 0.14.0`, `qutip 5.4.0`, `scipy 1.18.1`, `numpy 2.4.1`, `matplotlib 3.10.8`, `trimesh 5.2.5`, `pytest 9.0.2`). Docker Desktop daemon was not running on the host during this session (`dockerDesktopLinuxEngine` unavailable).
-- **NVIDIA NIM Swarm Disclosure:** `NIM_API_KEY_*` / `NVIDIA_API_KEY` environment variables and `nvidia-nim` MCP tools were not exposed in this subagent session. Zero synthetic entries were written to `.qemws_swarm_state/nim_api_audit.jsonl`.
+- **Execution Environment:** Docker `qemws-eda:sprint1` (`verilator 5.020`, `yosys 0.33`, `iverilog 12.0`, `gmsh 4.15.2`, `ccx 2.21`, `Python 3.12.3`) + Windows host `.venv` (`Python 3.13.3`, `qutip 5.4.0`, `build123d 0.14.0`, `pytest 9.0.2`).
+- **NVIDIA NIM Swarm Disclosure:** `NIM_API_KEY_*` / `NVIDIA_API_KEY` environment variables were unset in the execution shell. Zero synthetic entries were written to `.qemws_swarm_state/nim_api_audit.jsonl`.
