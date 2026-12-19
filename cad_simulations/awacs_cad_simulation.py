@@ -1,513 +1,402 @@
+"""QEMWS AEW&C Integration Showcase — A-50EI Phalcon + Conformal B-Rep Arrays.
+
+Renders an aerospace PBR 3D studio scene mounting actual OpenCASCADE B-Rep
+``QEMWS_AEWC_Conformal_Array.glb`` cheek & dorsal panels onto a sculpted
+Ilyushin Il-76TD / A-50EI Phalcon airframe, paired with a crisp non-overlapping
+ECM/DRFM immunity tactical envelope diagram and verified telemetry card.
 """
-QEMWS AEW&C (AIRBORNE EARLY WARNING) CAD SIMULATION
-=====================================================
-Interactive 3D visualization of QEMWS integration on A-50 / IL-76 platform
-"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import os
+import sys
+from pathlib import Path
+from typing import Tuple
 
 import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+from PIL import ImageDraw
+import pyvista as pv
+import trimesh
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import _showcase_renderer as sr
+
+
+def _build_a50ei_phalcon() -> dict[str, trimesh.Trimesh]:
+    """Construct a proportionally accurate A-50EI Phalcon (Il-76TD, 46.6 m x 50.5 m)."""
+    parts: dict[str, trimesh.Trimesh] = {}
+
+    # Lofted Il-76 fuselage (X=0 nose -> X=46.6 tailcone)
+    fuse_stations = [
+        (0.0, 0.14, 0.14, -0.35, 2.0),
+        (1.4, 0.92, 0.85, -0.30, 2.0),
+        (3.2, 1.72, 1.55, -0.15, 2.1),
+        (6.0, 2.38, 2.35, 0.05, 2.1),
+        (11.0, 2.52, 2.52, 0.10, 2.0),
+        (29.0, 2.52, 2.52, 0.10, 2.0),
+        (36.0, 2.30, 2.32, 0.40, 2.0),
+        (42.0, 1.48, 1.65, 1.15, 2.0),
+        (46.6, 0.35, 0.45, 1.65, 2.0),
+    ]
+    rings = [sr.superellipse_ring(x, ry, rz, z_center=zc, power=pw, n=52) for x, ry, rz, zc, pw in fuse_stations]
+    parts["fuselage"] = sr.loft_sections(rings)
+
+    # Landing gear sponson cheek blisters (iconic Il-76 silhouette)
+    blisters = []
+    for side in (-1.0, 1.0):
+        b_stations = [
+            (11.5, 0.30, 0.45, -1.55),
+            (14.0, 0.92, 1.10, -1.50),
+            (23.5, 0.92, 1.10, -1.50),
+            (26.5, 0.32, 0.48, -1.55),
+        ]
+        b_rings = [sr.superellipse_ring(x, ry, rz, z_center=zc, y_center=side * 2.25, power=2.2, n=28) for x, ry, rz, zc in b_stations]
+        blisters.append(sr.loft_sections(b_rings))
+    parts["blisters"] = trimesh.util.concatenate(blisters)
+
+    # Glazed navigator nose bubble + sleek flush cockpit brow fairing
+    nav_glass = trimesh.creation.icosphere(subdivisions=3, radius=0.88)
+    nav_glass.apply_transform(sr.make_transform(scale=(1.22, 0.92, 0.65), translate=(1.05, 0.0, -0.52)))
+    cockpit = trimesh.creation.icosphere(subdivisions=3, radius=1.0)
+    cockpit.apply_transform(sr.make_transform(scale=(1.65, 1.48, 0.56), rot_y_deg=-22.0, translate=(4.95, 0.0, 1.48)))
+    parts["glass"] = trimesh.util.concatenate([nav_glass, cockpit])
+
+    # High-mounted swept anhedral wings (50.5 m span)
+    wing_l = sr.make_airfoil_wing([14.2, 2.1, 2.18], [26.8, 25.25, 0.65], 8.6, 2.35, 0.13, 0.08)
+    wing_r = sr.make_airfoil_wing([14.2, -2.1, 2.18], [26.8, -25.25, 0.65], 8.6, 2.35, 0.13, 0.08)
+    parts["wings"] = trimesh.util.concatenate([wing_l, wing_r])
+
+    # Four underwing PS-90/D-30KP turbofan nacelles + pylons
+    nacelles, intakes, pylons = [], [], []
+    for side in (-1.0, 1.0):
+        for ex, ey, ez in ((16.2, side * 6.8, 0.55), (19.6, side * 12.1, 0.18)):
+            n_rings = [
+                sr.superellipse_ring(ex, 0.86, 0.86, z_center=ez, y_center=ey, power=2.0, n=32),
+                sr.superellipse_ring(ex + 1.8, 0.94, 0.94, z_center=ez, y_center=ey, power=2.0, n=32),
+                sr.superellipse_ring(ex + 4.4, 0.78, 0.78, z_center=ez, y_center=ey, power=2.0, n=32),
+                sr.superellipse_ring(ex + 5.1, 0.62, 0.62, z_center=ez, y_center=ey, power=2.0, n=32),
+            ]
+            nacelles.append(sr.loft_sections(n_rings))
+            fan = trimesh.creation.cylinder(radius=0.76, height=0.25, sections=28)
+            fan.apply_transform(sr.make_transform(rot_y_deg=90.0, translate=(ex + 0.14, ey, ez)))
+            spinner = trimesh.creation.cone(radius=0.22, height=0.42, sections=20)
+            spinner.apply_transform(sr.make_transform(rot_y_deg=-90.0, translate=(ex + 0.18, ey, ez)))
+            intakes.append(fan)
+            intakes.append(spinner)
+            pyl = trimesh.creation.box(extents=[2.8, 0.30, 1.55])
+            pyl.apply_translation([ex + 2.2, ey, ez + 1.1])
+            pylons.append(pyl)
+    parts["nacelles"] = trimesh.util.concatenate(nacelles)
+    parts["intakes"] = trimesh.util.concatenate(intakes)
+    parts["pylons"] = trimesh.util.concatenate(pylons)
+
+    # Iconic Il-76 T-tail + aerodynamic bullet fairing
+    vstab = sr.make_airfoil_wing([35.5, 0.0, 2.0], [42.0, 0.0, 12.6], 9.2, 5.2, 0.10, 0.08, vertical=True)
+    hstab_l = sr.make_airfoil_wing([41.4, 0.0, 12.6], [46.2, 9.8, 12.1], 5.3, 2.0, 0.09, 0.07)
+    hstab_r = sr.make_airfoil_wing([41.4, 0.0, 12.6], [46.2, -9.8, 12.1], 5.3, 2.0, 0.09, 0.07)
+    bullet = trimesh.creation.icosphere(subdivisions=3, radius=1.0)
+    bullet.apply_transform(sr.make_transform(scale=(4.0, 0.72, 0.68), translate=(44.2, 0.0, 12.6)))
+    parts["tail"] = trimesh.util.concatenate([vstab, hstab_l, hstab_r, bullet])
+
+    # Iconic Phalcon mushroom rotodome (9.0 m diameter, 1.9 m thick) on twin airfoil struts
+    dome_prof = []
+    for k in range(13):
+        t = k / 12.0
+        ang = t * math.pi
+        r = max(0.08, 4.65 * math.sin(ang))
+        z = 6.95 + 0.92 * math.cos(ang)
+        th = np.linspace(0.0, 2.0 * np.pi, 48, endpoint=False)
+        dome_prof.append(np.column_stack([24.5 + r * np.cos(th), r * np.sin(th), np.full_like(th, z)]))
+    parts["rotodome"] = sr.loft_sections(dome_prof)
+    dome_band = trimesh.creation.cylinder(radius=4.68, height=0.58, sections=48)
+    dome_band.apply_translation([24.5, 0.0, 6.95])
+    parts["dome_band"] = dome_band
+
+    strut_l = sr.make_airfoil_wing([22.8, 1.25, 2.1], [22.8, 1.65, 6.45], 3.4, 3.2, 0.14, 0.14, vertical=True)
+    strut_r = sr.make_airfoil_wing([22.8, -1.25, 2.1], [22.8, -1.65, 6.45], 3.4, 3.2, 0.14, 0.14, vertical=True)
+    parts["struts"] = trimesh.util.concatenate([strut_l, strut_r])
+
+    # Dorsal fuselage spine housing optical sync bus (starts behind dorsal conformal array!)
+    spine = trimesh.creation.box(extents=[18.6, 0.95, 0.38])
+    spine.apply_translation([21.2, 0.0, 2.63])
+    parts["spine"] = spine
+
+    return parts
+
 
 class AEWCADSimulation:
-    def __init__(self):
-        self.fig = plt.figure(figsize=(16, 10))
-        self.fig.patch.set_facecolor('#0a1a2e')
-        
-        # Main 3D view
-        self.ax = self.fig.add_subplot(121, projection='3d')
-        self.ax.set_facecolor('#0a1a2e')
-        
-        # Coverage diagram
-        self.ax2 = self.fig.add_subplot(122)
-        self.ax2.set_facecolor('#0a1a2e')
-        
-    def draw_fuselage(self):
-        """Draw IL-76 fuselage"""
-        # IL-76 parameters (scale: 1 unit = 2m)
-        length = 23  # 46m
-        
-        # Nose section (rounded)
-        nose_length = 3
-        for i in range(20):
-            t = i / 20
-            x = t * nose_length
-            radius = 2.0 * np.sqrt(t)
-            
-            theta = np.linspace(0, 2 * np.pi, 20)
-            y = radius * np.cos(theta)
-            z = radius * np.sin(theta)
-            x_arr = np.full_like(y, x)
-            
-            self.ax.plot(x_arr, y, z, color='#4a6080', alpha=0.4, linewidth=0.5)
-        
-        # Main fuselage (constant section)
-        main_length = 16
-        fuselage_radius = 2.3
-        
-        for x in np.linspace(nose_length, nose_length + main_length, 25):
-            theta = np.linspace(0, 2 * np.pi, 20)
-            y = fuselage_radius * np.cos(theta)
-            z = fuselage_radius * np.sin(theta)
-            x_arr = np.full_like(y, x)
-            
-            self.ax.plot(x_arr, y, z, color='#4a6080', alpha=0.4, linewidth=0.5)
-        
-        # Tail section (tapered)
-        tail_start = nose_length + main_length
-        tail_length = length - tail_start
-        
-        for i in range(15):
-            t = i / 15
-            x = tail_start + t * tail_length
-            radius = fuselage_radius * (1 - t * 0.5)
-            
-            theta = np.linspace(0, 2 * np.pi, 20)
-            y = radius * np.cos(theta)
-            z = radius * np.sin(theta)
-            x_arr = np.full_like(y, x)
-            
-            self.ax.plot(x_arr, y, z, color='#4a6080', alpha=0.4, linewidth=0.5)
-        
-        # Fuselage surface
-        fuse_verts = []
-        x_coords = [0, 3, 19, 23]
-        radii = [0, 2.3, 2.3, 1.2]
-        
-        for i in range(len(x_coords) - 1):
-            # Top panel
-            verts = [
-                [x_coords[i], -radii[i], radii[i] * 0.5],
-                [x_coords[i+1], -radii[i+1], radii[i+1] * 0.5],
-                [x_coords[i+1], radii[i+1], radii[i+1] * 0.5],
-                [x_coords[i], radii[i], radii[i] * 0.5]
-            ]
-            fuse_verts.append(verts)
-        
-        fuse_surface = Poly3DCollection(fuse_verts, alpha=0.7)
-        fuse_surface.set_facecolor('#3d5060')
-        fuse_surface.set_edgecolor('#5a7080')
-        self.ax.add_collection3d(fuse_surface)
-        
-        # Cockpit windows
-        for i in range(4):
-            self.ax.plot([1.5 + i * 0.4, 1.5 + i * 0.4], [-0.8, -0.8], [1.2, 1.6], 
-                        'cyan', linewidth=2, alpha=0.7)
-        
-    def draw_wings(self):
-        """Draw high-mounted swept wings"""
-        wing_root_x = 8
-        wing_span = 12.5  # Half span (50m total / 2 / scale)
-        wing_chord_root = 6
-        wing_chord_tip = 2
-        sweep_angle = 25  # degrees
-        
-        wing_z = 2.3  # High-mounted
-        
-        # Port wing
-        tip_x = wing_root_x + wing_span * np.tan(np.radians(sweep_angle))
-        
-        wing_port = [
-            [wing_root_x, 2.3, wing_z],
-            [tip_x, wing_span, wing_z - 0.5],
-            [tip_x + wing_chord_tip, wing_span, wing_z - 0.5],
-            [wing_root_x + wing_chord_root, 2.3, wing_z]
-        ]
-        
-        wing_star = [
-            [wing_root_x, -2.3, wing_z],
-            [tip_x, -wing_span, wing_z - 0.5],
-            [tip_x + wing_chord_tip, -wing_span, wing_z - 0.5],
-            [wing_root_x + wing_chord_root, -2.3, wing_z]
-        ]
-        
-        for verts in [wing_port, wing_star]:
-            wing = Poly3DCollection([verts], alpha=0.8)
-            wing.set_facecolor('#3d5060')
-            wing.set_edgecolor('#6a8090')
-            self.ax.add_collection3d(wing)
-        
-        # Wing thickness
-        wing_port_bottom = [
-            [wing_root_x + 1, 2.3, wing_z - 0.4],
-            [tip_x + 0.5, wing_span, wing_z - 0.8],
-            [tip_x + wing_chord_tip - 0.5, wing_span, wing_z - 0.8],
-            [wing_root_x + wing_chord_root - 1, 2.3, wing_z - 0.4]
-        ]
-        
-        wing_star_bottom = [
-            [wing_root_x + 1, -2.3, wing_z - 0.4],
-            [tip_x + 0.5, -wing_span, wing_z - 0.8],
-            [tip_x + wing_chord_tip - 0.5, -wing_span, wing_z - 0.8],
-            [wing_root_x + wing_chord_root - 1, -2.3, wing_z - 0.4]
-        ]
-        
-        for verts in [wing_port_bottom, wing_star_bottom]:
-            wing = Poly3DCollection([verts], alpha=0.6)
-            wing.set_facecolor('#2d4050')
-            wing.set_edgecolor('#5a7080')
-            self.ax.add_collection3d(wing)
-    
-    def draw_engines(self):
-        """Draw four turbofan engines"""
-        engine_positions = [
-            (10, 4.5, 1.5),   # Port outer
-            (9.5, 3.2, 1.8),  # Port inner
-            (9.5, -3.2, 1.8), # Star inner
-            (10, -4.5, 1.5),  # Star outer
-        ]
-        
-        for pos in engine_positions:
-            x, y, z = pos
-            
-            # Engine nacelle
-            for i, dx in enumerate(np.linspace(0, 2.5, 15)):
-                t = i / 15
-                radius = 0.5 * (1 - 0.1 * t)
-                
-                theta = np.linspace(0, 2 * np.pi, 20)
-                ex = x + dx
-                ey = y + radius * np.cos(theta)
-                ez = z + radius * np.sin(theta)
-                
-                self.ax.plot(np.full_like(ey, ex), ey, ez, 
-                           color='#3d5060', alpha=0.5, linewidth=0.5)
-            
-            # Engine inlet
-            theta = np.linspace(0, 2 * np.pi, 30)
-            inlet_y = y + 0.5 * np.cos(theta)
-            inlet_z = z + 0.5 * np.sin(theta)
-            self.ax.plot(np.full_like(inlet_y, x), inlet_y, inlet_z, 
-                        color='#2a3a4a', linewidth=2)
-            
-            # Pylon
-            self.ax.plot([x + 1, x + 1], [y, y * 0.7], [z + 0.5, 2.0], 
-                        color='#4a6080', linewidth=2)
-    
-    def draw_tail(self):
-        """Draw T-tail configuration"""
-        # Vertical stabilizer
-        tail_x = 19
-        tail_height = 5
-        
-        vert_stab = [
-            [tail_x, 0, 2.0],
-            [tail_x + 3, 0, 2.0],
-            [tail_x + 4, 0, tail_height + 2],
-            [tail_x + 1, 0, tail_height + 2]
-        ]
-        
-        vstab = Poly3DCollection([vert_stab], alpha=0.8)
-        vstab.set_facecolor('#3d5060')
-        vstab.set_edgecolor('#6a8090')
-        self.ax.add_collection3d(vstab)
-        
-        # Horizontal stabilizer (T-tail)
-        horiz_span = 5
-        horiz_z = tail_height + 2
-        
-        horiz_stab_port = [
-            [tail_x + 2, 0, horiz_z],
-            [tail_x + 3, horiz_span, horiz_z],
-            [tail_x + 4.5, horiz_span, horiz_z],
-            [tail_x + 4, 0, horiz_z]
-        ]
-        
-        horiz_stab_star = [
-            [tail_x + 2, 0, horiz_z],
-            [tail_x + 3, -horiz_span, horiz_z],
-            [tail_x + 4.5, -horiz_span, horiz_z],
-            [tail_x + 4, 0, horiz_z]
-        ]
-        
-        for verts in [horiz_stab_port, horiz_stab_star]:
-            hstab = Poly3DCollection([verts], alpha=0.8)
-            hstab.set_facecolor('#3d5060')
-            hstab.set_edgecolor('#6a8090')
-            self.ax.add_collection3d(hstab)
-    
-    def draw_radar_dome(self):
-        """Draw the rotating radar dome (rotodome)"""
-        dome_x = 12
-        dome_z = 4.5  # Above fuselage
-        dome_radius = 3.5
-        dome_height = 1.0
-        
-        # Dome surface
-        theta = np.linspace(0, 2 * np.pi, 40)
-        phi = np.linspace(0, np.pi / 2, 20)
-        THETA, PHI = np.meshgrid(theta, phi)
-        
-        # Oblate spheroid (flattened)
-        X = dome_x + dome_height * np.cos(PHI)
-        Y = dome_radius * np.sin(PHI) * np.cos(THETA)
-        Z = dome_z + dome_radius * 0.3 * np.sin(PHI) * np.sin(THETA)
-        
-        # Draw dome outline
-        for i in range(0, 40, 4):
-            self.ax.plot(X[:, i], Y[:, i], Z[:, i], color='#6a8090', alpha=0.5, linewidth=0.5)
-        
-        for i in range(0, 20, 4):
-            self.ax.plot(X[i, :], Y[i, :], Z[i, :], color='#6a8090', alpha=0.5, linewidth=0.5)
-        
-        # Dome support pylons
-        self.ax.plot([dome_x - 1, dome_x - 1], [0, 0], [2.3, dome_z], 
-                    color='#4a6080', linewidth=3)
-        self.ax.plot([dome_x + 1, dome_x + 1], [0, 0], [2.3, dome_z], 
-                    color='#4a6080', linewidth=3)
-        
-        # Label
-        self.ax.text(dome_x, 0, dome_z + 2, 'PHALCON\nRADAR', 
-                    color='#90a0b0', fontsize=9, ha='center')
-    
-    def draw_qemws_arrays(self):
-        """Draw QEMWS conformal arrays on fuselage"""
-        array_positions = [
-            (10, 2.4, 0.5, 0),      # Port side
-            (10, -2.4, 0.5, 180),   # Starboard side
-            (5, 0, 2.3, 90),        # Top forward
-            (15, 0, 2.0, 270),      # Top aft
-        ]
-        
-        for x, y, z, _angle in array_positions:
-            # Array panel (1.2m x 0.6m scaled)
-            panel_w = 0.6
-            panel_h = 0.3
-            
-            # Create panel based on position
-            if abs(y) > 2:  # Side mounted
-                verts = [
-                    [x - panel_w, y, z - panel_h],
-                    [x + panel_w, y, z - panel_h],
-                    [x + panel_w, y, z + panel_h],
-                    [x - panel_w, y, z + panel_h]
-                ]
-            else:  # Top mounted
-                verts = [
-                    [x - panel_w, -panel_h, z],
-                    [x + panel_w, -panel_h, z],
-                    [x + panel_w, panel_h, z],
-                    [x - panel_w, panel_h, z]
-                ]
-            
-            panel = Poly3DCollection([verts], alpha=0.9)
-            panel.set_facecolor('#ffd700')
-            panel.set_edgecolor('#ff8c00')
-            self.ax.add_collection3d(panel)
-            
-            # Detection cone
-            cone_len = 8
-            n_rays = 8
-            
-            for i in range(n_rays):
-                ray_angle = 2 * np.pi * i / n_rays
-                
-                if abs(y) > 2:  # Side array
-                    end_y = y + np.sign(y) * cone_len
-                    end_x = x + cone_len * 0.3 * np.cos(ray_angle)
-                    end_z = z + cone_len * 0.3 * np.sin(ray_angle)
-                else:  # Top array
-                    end_z = z + cone_len * 0.3
-                    end_x = x + cone_len * np.cos(ray_angle)
-                    end_y = cone_len * np.sin(ray_angle)
-                
-                self.ax.plot([x, end_x], [y, end_y], [z, end_z],
-                           color='#00ff00', alpha=0.15, linewidth=1)
-        
-        # Label elevated and offset right of Phalcon radome with leader line
-        self.ax.plot([10, 8], [0, 6.2], [3.6, 4.8],
-                    color='#ffd700', linestyle=':', linewidth=1.1, alpha=0.85)
-        self.ax.text(8, 6.8, 5.0, 'QEMWS\nARRAY', 
-                    color='#ffd700', fontsize=10, ha='center', fontweight='bold')
-    
-    def draw_coverage_diagram(self):
-        """Draw 2D coverage diagram"""
-        self.ax2.clear()
-        self.ax2.set_facecolor('#0a1a2e')
-        
-        # Earth curve (simplified)
-        theta = np.linspace(-np.pi/3, np.pi/3, 100)
-        earth_radius = 40  # Scaled
-        earth_x = earth_radius * np.sin(theta)
-        earth_y = -earth_radius * np.cos(theta) + earth_radius - 5
-        self.ax2.fill(earth_x, earth_y, color='#1a3a2a', alpha=0.5)
-        self.ax2.plot(earth_x, earth_y, color='#2a5a3a', linewidth=2)
-        
-        # AEW&C aircraft
-        aircraft_alt = 10  # 30,000 ft scaled
-        self.ax2.scatter([0], [aircraft_alt], color='#4a6080', s=200, marker='^', zorder=10)
-        self.ax2.text(0, aircraft_alt + 2, 'A-50 PHALCON\n(30,000 ft)', 
-                     color='white', fontsize=9, ha='center')
-        
-        # Radar coverage (limited by jamming)
-        radar_range = 25
-        radar_theta = np.linspace(-np.pi/2.5, np.pi/2.5, 50)
-        radar_x = radar_range * np.sin(radar_theta)
-        radar_y = aircraft_alt + radar_range * np.cos(radar_theta) - radar_range
-        self.ax2.fill(np.append(radar_x, 0), np.append(radar_y, aircraft_alt), 
-                     color='#ff4444', alpha=0.2)
-        self.ax2.plot(radar_x, radar_y, color='#ff4444', linewidth=1, linestyle='--',
-                     label='Radar (jammable)')
-        
-        # QEMWS coverage (jam-proof)
-        qemws_range = 30
-        qemws_theta = np.linspace(-np.pi/2, np.pi/2, 50)
-        qemws_x = qemws_range * np.sin(qemws_theta)
-        qemws_y = aircraft_alt + qemws_range * np.cos(qemws_theta) - qemws_range
-        self.ax2.fill(np.append(qemws_x, 0), np.append(qemws_y, aircraft_alt), 
-                     color='#00ff00', alpha=0.15)
-        self.ax2.plot(qemws_x, qemws_y, color='#00ff00', linewidth=2,
-                     label='QEMWS (jam-proof)')
-        
-        # Enemy aircraft with ECM
-        enemy_x = -15
-        enemy_y = 3
-        self.ax2.scatter([enemy_x], [enemy_y], color='red', s=100, marker='>', zorder=10)
-        self.ax2.text(enemy_x - 2.0, enemy_y - 1.6, 'ENEMY\n(ECM ON)', 
-                     color='red', fontsize=8, ha='right', va='top',
-                     bbox=dict(boxstyle='round,pad=0.2', facecolor='#0a1a2e', edgecolor='none', alpha=0.84))
-        
-        # ECM jamming cone
-        jam_theta = np.linspace(np.pi/3, 2*np.pi/3, 20)
-        jam_range = 10.5
-        jam_x = enemy_x + jam_range * np.cos(jam_theta)
-        jam_y = enemy_y + jam_range * np.sin(jam_theta)
-        self.ax2.fill(np.append(jam_x, enemy_x), np.append(jam_y, enemy_y), 
-                     color='#ff8800', alpha=0.25)
-        self.ax2.text(enemy_x - 0.5, enemy_y + 11.2, 'ECM\nJAMMING', 
-                     color='#ff8800', fontsize=8, ha='center',
-                     bbox=dict(boxstyle='round,pad=0.18', facecolor='#0a1a2e', edgecolor='none', alpha=0.82))
-        
-        # Detection lines
-        # Radar blocked by ECM
-        self.ax2.plot([0, enemy_x + 3], [aircraft_alt, enemy_y + 2], 
-                     color='#ff4444', linewidth=1, linestyle=':', alpha=0.6)
-        self.ax2.text(-4.8, 5.6, 'RADAR\nJAMMED', color='#ff4444', fontsize=7.5, ha='center',
-                     bbox=dict(boxstyle='round,pad=0.18', facecolor='#0a1a2e', edgecolor='none', alpha=0.84))
-        
-        # QEMWS sees through
-        self.ax2.plot([0, enemy_x], [aircraft_alt, enemy_y], 
-                     color='#00ff00', linewidth=2)
-        self.ax2.text(-8.6, 3.6, 'QEMWS\nTRACKS', color='#00ff00', fontsize=7.5, ha='center',
-                     bbox=dict(boxstyle='round,pad=0.18', facecolor='#0a1a2e', edgecolor='none', alpha=0.84))
-        
-        # Friendly aircraft
-        friendly_x = 10
-        friendly_y = 5
-        self.ax2.scatter([friendly_x], [friendly_y], color='cyan', s=100, marker='^', zorder=10)
-        self.ax2.text(friendly_x, friendly_y - 2.2, 'FRIENDLY\n(IFF OK)', 
-                     color='cyan', fontsize=8, ha='center')
-        
-        # S-400 battery on ground
-        self.ax2.scatter([5], [-3], color='#ffd700', s=150, marker='s', zorder=10)
-        self.ax2.text(5, -6.5, 'S-400\n(QEMWS DATA)', color='#ffd700', fontsize=8, ha='center')
-        
-        # Data link
-        self.ax2.plot([0, 5], [aircraft_alt, -3], color='#ffd700', 
-                     linewidth=1, linestyle='-.', alpha=0.7)
-        
-        # Framed specifications card on right (clear of 30 km coverage arc)
-        self.ax2.add_patch(plt.Rectangle((22.0, -5.0), 21.0, 21.0,
-                                         facecolor='#0f2238', edgecolor='#2a4a6a', linewidth=1.2, alpha=0.92, zorder=5))
-        specs = [
-            "A-50EI PHALCON + QEMWS:",
-            "",
-            "RADAR (Phalcon):",
-            "  Range: 400 km",
-            "  Tracks: 100 targets",
-            "  VULNERABLE TO ECM",
-            "",
-            "QEMWS ARRAYS (300 K):",
-            "  Ref: 50 km X-band (700 W)",
-            "  Scale: P^1/4 power-law",
-            "  ECM IMMUNE (QTNSD)",
-            "",
-            "COMBINED CAPABILITY:",
-            "  - Holographic ID",
-            "  - Jamming penetration",
-            "  - Quantum IFF",
-            "  - Photonic Bus handoff"
-        ]
-        
-        for i, spec in enumerate(specs):
-            if 'VULNERABLE' in spec:
-                color = '#ff5555'
-            elif 'IMMUNE' in spec or 'QEMWS' in spec:
-                color = '#00ff88'
-            elif ':' in spec:
-                color = 'cyan'
-            else:
-                color = 'white'
-            self.ax2.text(23.0, 14.5 - i * 1.12, spec, color=color, fontsize=7.2, zorder=6)
-        
-        self.ax2.set_xlim(-29, 44.5)
-        self.ax2.set_ylim(-8.5, 22)
-        self.ax2.set_aspect('equal')
-        self.ax2.legend(loc='upper left', fontsize=8, framealpha=0.85, facecolor='#0a1a2e', edgecolor='#2a4a6a')
-        self.ax2.set_title('OPERATIONAL COVERAGE - ECM IMMUNITY', 
-                          color='white', fontsize=12, fontweight='bold')
-        self.ax2.axis('off')
-    
-    def setup_view(self):
-        """Setup 3D view"""
-        self.ax.set_xlim(-5, 30)
-        self.ax.set_ylim(-15, 15)
-        self.ax.set_zlim(-3, 10)
-        
-        self.ax.set_xlabel('Length (x2m)', color='white')
-        self.ax.set_ylabel('Span (x2m)', color='white')
-        self.ax.set_zlabel('Height (x2m)', color='white')
-        
-        self.ax.tick_params(colors='white')
-        self.ax.xaxis.pane.fill = False
-        self.ax.yaxis.pane.fill = False
-        self.ax.zaxis.pane.fill = False
-        
-        self.ax.set_title('QEMWS AEW&C INTEGRATION - 3D CAD VIEW\nA-50EI Phalcon (IL-76 based)', 
-                         color='white', fontsize=12, fontweight='bold', pad=8)
-    
-    def run(self, save_path=None, show=True):
-        """Run simulation"""
-        self.draw_fuselage()
-        self.draw_wings()
-        self.draw_engines()
-        self.draw_tail()
-        self.draw_radar_dome()
-        self.draw_qemws_arrays()
-        self.draw_coverage_diagram()
-        self.setup_view()
-        
-        self.ax.view_init(elev=20, azim=45)
-        
-        plt.suptitle('QUANTUM ELECTROMAGNETIC METAMATERIAL WARFARE SYSTEM (QEMWS)\nAEW&C INTEGRATION - AIRBORNE EARLY WARNING', 
-                    color='#ffd700', fontsize=15, fontweight='bold', y=0.98)
-        plt.tight_layout(rect=[0.075, 0.02, 0.98, 0.90])
-        
-        if save_path:
-            plt.savefig(save_path, dpi=180, bbox_inches='tight', pad_inches=0.25, facecolor=self.fig.get_facecolor())
-        if show and not save_path:
-            plt.show()
-        else:
-            plt.close(self.fig)
+    """A-50EI Phalcon AEW&C + Conformal QEMWS B-Rep Arrays showcase."""
+
+    def __init__(self) -> None:
+        self.width = 1920
+        self.height = 1080
+        self.vp_rect = (18, 96, 1218, 1022)
+        self.diag_card = (1234, 96, 1902, 540)
+        self.spec_card = (1234, 556, 1902, 1022)
+
+    def _render_main_scene(self, off_screen: bool = True) -> Tuple[np.ndarray, dict[str, Tuple[float, float]]]:
+        vp_w = self.vp_rect[2] - self.vp_rect[0]
+        vp_h = self.vp_rect[3] - self.vp_rect[1]
+        pl = sr.create_plotter(window_size=(vp_w, vp_h), bg_bottom="#0d1e34", bg_top="#040914", off_screen=off_screen, bright_studio=True)
+
+        meshes = _build_a50ei_phalcon()
+        sr.add_pbr_mesh(pl, meshes["fuselage"], color="#9aa7b6", metallic=0.45, roughness=0.44, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["blisters"], color="#8895a5", metallic=0.42, roughness=0.46, feature_angle=34.0)
+        sr.add_pbr_mesh(pl, meshes["wings"], color="#a2afbd", metallic=0.42, roughness=0.44, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["nacelles"], color="#7c8a99", metallic=0.55, roughness=0.40, feature_angle=32.0)
+        sr.add_pbr_mesh(pl, meshes["intakes"], color="#1e293b", metallic=0.80, roughness=0.32, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["pylons"], color="#6d7b8c", metallic=0.52, roughness=0.42, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["tail"], color="#95a2b2", metallic=0.44, roughness=0.45, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["rotodome"], color="#cbd5e1", metallic=0.14, roughness=0.36, feature_angle=45.0)
+        sr.add_pbr_mesh(pl, meshes["dome_band"], color="#334155", metallic=0.55, roughness=0.42, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["struts"], color="#64748b", metallic=0.55, roughness=0.40, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["spine"], color="#6e7c8d", metallic=0.45, roughness=0.44, feature_angle=35.0)
+        sr.add_pbr_mesh(pl, meshes["glass"], color="#38bdf8", metallic=0.20, roughness=0.10, opacity=0.56, pbr=False, specular=0.95)
+
+        # Mount REAL OpenCASCADE B-Rep QEMWS_AEWC_Conformal_Array.glb on starboard/port cheek & dorsal stations
+        # Enlarged 2.4x visually on 46.6 m airframe so conformal Diamond-NV tiles shine cleanly
+        sr.add_glb_assembly(
+            pl, "QEMWS_AEWC_Conformal_Array.glb",
+            transform=sr.make_transform(scale=0.0024, rot_x_deg=90.0, translate=(11.5, -2.55, 0.35)),
+            glow_radome=True,
+        )
+        sr.add_glb_assembly(
+            pl, "QEMWS_AEWC_Conformal_Array.glb",
+            transform=sr.make_transform(scale=0.0024, rot_x_deg=-90.0, translate=(11.5, 2.55, 0.35)),
+            glow_radome=True,
+        )
+        sr.add_glb_assembly(
+            pl, "QEMWS_AEWC_Conformal_Array.glb",
+            transform=sr.make_transform(scale=0.0021, rot_x_deg=0.0, translate=(10.2, 0.0, 2.60)),
+            glow_radome=True,
+        )
+        sr.add_glb_assembly(
+            pl, "QEMWS_AEWC_Conformal_Array.glb",
+            transform=sr.make_transform(scale=0.0024, rot_x_deg=90.0, translate=(30.8, -2.42, 0.55)),
+            glow_radome=True,
+        )
+
+        # Translucent emerald quantum beam fan extending laterally from cheek conformal arrays
+        cone_s = sr.make_translucent_beam_cone((11.5, -2.85, 0.35), (-0.18, -0.96, -0.18), length=17.0, half_angle_deg=22.0, resolution=44)
+        cone_a = sr.make_translucent_beam_cone((30.8, -2.75, 0.55), (0.18, -0.96, -0.18), length=15.0, half_angle_deg=20.0, resolution=44)
+        pl.add_mesh(cone_s, color="#34d399", opacity=0.12, smooth_shading=True, lighting=False)
+        pl.add_mesh(cone_a, color="#22d3ee", opacity=0.10, smooth_shading=True, lighting=False)
+
+        # High-altitude cloud deck reference plane
+        ref_grid = pv.Plane(center=(23.0, 0.0, -5.2), direction=(0, 0, 1), i_size=68, j_size=56, i_resolution=17, j_resolution=14)
+        pl.add_mesh(ref_grid, style="wireframe", color="#1e3a5f", opacity=0.22, line_width=1.0, lighting=False)
+
+        pl.camera.position = (-16.0, -56.0, 18.0)
+        pl.camera.focal_point = (23.5, 0.0, 2.8)
+        pl.camera.up = (0.0, 0.0, 1.0)
+        pl.camera.view_angle = 36.0
+        pl.renderer.ResetCameraClippingRange()
+
+        if off_screen:
+            img = pl.screenshot(return_img=True)
+            anchors = {
+                "rotodome": sr.project_world_to_pixel(pl, (24.5, -2.8, 7.6), (vp_w, vp_h)),
+                "array_fwd": sr.project_world_to_pixel(pl, (11.5, -2.75, 0.35), (vp_w, vp_h)),
+                "array_top": sr.project_world_to_pixel(pl, (10.2, 0.0, 2.85), (vp_w, vp_h)),
+                "array_aft": sr.project_world_to_pixel(pl, (30.8, -2.65, 0.55), (vp_w, vp_h)),
+                "engine": sr.project_world_to_pixel(pl, (16.6, -6.8, 0.25), (vp_w, vp_h)),
+                "tail": sr.project_world_to_pixel(pl, (43.5, 0.0, 12.6), (vp_w, vp_h)),
+            }
+            pl.close()
+            return img, anchors
+
+        pl.show()
+        return np.zeros((vp_h, vp_w, 3), dtype=np.uint8), {}
+
+    def _draw_ecm_immunity_diagram(self, canvas: sr.Image.Image, box: Tuple[int, int, int, int], fonts: dict) -> None:
+        """Draw crystal-clear non-overlapping ECM immunity tactical diagram."""
+        x0, y0, x1, y1 = box
+        draw = ImageDraw.Draw(canvas, "RGBA")
+        w = x1 - x0
+        h = y1 - y0
+        cx = x0 + w * 0.50
+        earth_cy = y1 + h * 1.48
+        earth_r = h * 1.66
+
+        # True RGBA overlay layer so translucent polygons alpha-blend cleanly!
+        ov, odraw = sr.new_overlay(canvas)
+
+        # Curved Earth ground fill
+        earth_pts = []
+        for ang in np.linspace(-0.42, 0.42, 64):
+            earth_pts.append((cx + earth_r * math.sin(ang), earth_cy - earth_r * math.cos(ang)))
+        odraw.polygon(earth_pts + [(x1, y1), (x0, y1)], fill=(12, 34, 28, 175))
+        odraw.line(earth_pts, fill=(52, 211, 153, 195), width=2)
+
+        # AEW&C position
+        ax, ay = cx, y0 + h * 0.22
+
+        # QEMWS jam-proof coverage arc (soft translucent emerald)
+        qr = h * 0.62
+        q_pts = [(ax, ay)]
+        for ang in np.linspace(math.radians(-68), math.radians(68), 48):
+            q_pts.append((ax + qr * math.sin(ang), ay + qr * math.cos(ang)))
+        odraw.polygon(q_pts, fill=(16, 185, 129, 44))
+        odraw.line(q_pts[1:], fill=(*sr.ACCENT_EMERALD, 240), width=3)
+
+        # Classical Phalcon radar coverage (soft translucent red dashed)
+        rr = h * 0.48
+        r_arc = []
+        for ang in np.linspace(math.radians(-58), math.radians(58), 48):
+            r_arc.append((ax + rr * math.sin(ang), ay + rr * math.cos(ang)))
+        r_pts = [(ax, ay)] + r_arc
+        odraw.polygon(r_pts, fill=(248, 113, 113, 42))
+        for i in range(0, len(r_arc) - 1, 2):
+            odraw.line([r_arc[i], r_arc[i + 1]], fill=(*sr.ACCENT_RED, 230), width=2)
+
+        # Enemy aircraft with active ECM jamming cone
+        ex, ey = cx - w * 0.30, y0 + h * 0.56
+        jam_pts = [(ex, ey)]
+        for ang in np.linspace(math.radians(-38), math.radians(22), 24):
+            jam_pts.append((ex + 135 * math.sin(ang), ey - 135 * math.cos(ang)))
+        odraw.polygon(jam_pts, fill=(251, 146, 60, 62))
+        odraw.line(jam_pts[1:], fill=(*sr.ACCENT_AMBER, 200), width=1)
+        odraw.polygon([(ex, ey - 9), (ex + 12, ey), (ex, ey + 9)], fill=(*sr.ACCENT_RED, 255))
+
+        # Composite translucent fills BEFORE drawing crisp opaque lines & pills
+        canvas.alpha_composite(ov)
+        draw = ImageDraw.Draw(canvas, "RGBA")
+
+        # Blocked radar line vs QEMWS track-through line
+        mid_rx, mid_ry = ax * 0.42 + ex * 0.58, ay * 0.42 + ey * 0.58 - 10
+        draw.line([(ax, ay), (mid_rx, mid_ry)], fill=(*sr.ACCENT_RED, 210), width=2)
+        draw.line([(mid_rx - 6, mid_ry - 6), (mid_rx + 6, mid_ry + 6)], fill=(*sr.ACCENT_RED, 255), width=2)
+        draw.line([(mid_rx - 6, mid_ry + 6), (mid_rx + 6, mid_ry - 6)], fill=(*sr.ACCENT_RED, 255), width=2)
+        draw.line([(ax, ay), (ex, ey)], fill=(*sr.ACCENT_EMERALD, 255), width=3)
+
+        # Friendly aircraft (Quantum IFF verified)
+        fx, fy = cx + w * 0.27, y0 + h * 0.50
+        draw.line([(ax, ay), (fx, fy)], fill=(*sr.ACCENT_CYAN_SOFT, 210), width=2)
+        draw.polygon([(fx, fy - 10), (fx - 9, fy + 8), (fx + 9, fy + 8)], fill=(*sr.ACCENT_CYAN_SOFT, 255))
+
+        # Ground S-400 battery receiving Photonic Bus handoff
+        sx, sy = cx + w * 0.08, earth_cy - earth_r * math.cos(math.asin((w * 0.08) / earth_r)) - 6
+        for i in range(0, 10):
+            t0, t1 = i / 10.0, (i + 0.55) / 10.0
+            draw.line([(ax + (sx - ax) * t0, ay + (sy - ay) * t0), (ax + (sx - ax) * t1, ay + (sy - ay) * t1)], fill=(*sr.ACCENT_GOLD, 220), width=2)
+        draw.rectangle([(sx - 8, sy - 8), (sx + 8, sy + 8)], fill=(*sr.ACCENT_GOLD, 255), outline=(255, 255, 255, 220))
+
+        # AEW&C icon at apex
+        draw.polygon([(ax, ay - 12), (ax - 12, ay + 8), (ax + 12, ay + 8)], fill=(*sr.ACCENT_CYAN, 255), outline=(255, 255, 255, 235))
+
+        # Crisp non-overlapping text pills
+        def _pill(tx: float, ty: float, lines: list[str], col: Tuple[int, int, int]) -> None:
+            pw = max(draw.textlength(ln, font=fonts["small_bold"]) for ln in lines) + 14
+            ph = 14 * len(lines) + 8
+            bx0, by0 = int(tx - pw / 2), int(ty - ph / 2)
+            draw.rounded_rectangle([(bx0, by0), (bx0 + int(pw), by0 + ph)], radius=4, fill=(6, 12, 24, 232), outline=(*col, 190), width=1)
+            for idx, ln in enumerate(lines):
+                lw = draw.textlength(ln, font=fonts["small_bold"])
+                draw.text((bx0 + (pw - lw) / 2, by0 + 4 + idx * 14), ln, font=fonts["small_bold"], fill=(*col, 255))
+
+        _pill(ax, ay - 34, ["A-50EI PHALCON  (30,000 ft)"], sr.TEXT_PRIMARY)
+        _pill(ex - 42, ey - 148, ["ECM / DRFM", "JAMMING LOBE"], sr.ACCENT_AMBER)
+        _pill(ex - 36, ey + 34, ["ENEMY (ECM ON)"], sr.ACCENT_RED)
+        _pill(mid_rx - 32, mid_ry - 34, ["RADAR JAMMED"], sr.ACCENT_RED)
+        _pill(ax * 0.45 + ex * 0.55 + 48, ay * 0.45 + ey * 0.55 + 24, ["QTNSD TRACKS"], sr.ACCENT_EMERALD)
+        _pill(fx + 22, fy + 34, ["FRIENDLY", "BELL-IFF OK"], sr.ACCENT_CYAN_SOFT)
+        _pill(sx + 68, sy + 20, ["S-400 BATTERY", "PHOTONIC HANDOFF"], sr.ACCENT_GOLD)
+
+        # Clean high-contrast Legend (top-left, readable text!)
+        lg_x, lg_y = x0 + 10, y0 + 10
+        draw.rounded_rectangle([(lg_x, lg_y), (lg_x + 190, lg_y + 54)], radius=5, fill=(6, 12, 24, 235), outline=(46, 98, 148, 185), width=1)
+        draw.line([(lg_x + 10, lg_y + 18), (lg_x + 34, lg_y + 18)], fill=(*sr.ACCENT_RED, 235), width=2)
+        draw.text((lg_x + 42, lg_y + 11), "Phalcon (jammable)", font=fonts["small"], fill=(*sr.TEXT_PRIMARY, 245))
+        draw.line([(lg_x + 10, lg_y + 38), (lg_x + 34, lg_y + 38)], fill=(*sr.ACCENT_EMERALD, 255), width=3)
+        draw.text((lg_x + 42, lg_y + 31), "QEMWS (jam-proof)", font=fonts["small"], fill=(*sr.ACCENT_EMERALD, 255))
+
+    def run(self, save_path: str | None = None, show: bool = True) -> None:
+        off_screen = bool(save_path) or not show
+        if not off_screen:
+            self._render_main_scene(off_screen=False)
+            return
+
+        fonts = sr.load_fonts()
+        canvas = sr.make_canvas(self.width, self.height)
+
+        main_img, anchors = self._render_main_scene(off_screen=True)
+        sr.paste_viewport_image(canvas, main_img, self.vp_rect)
+
+        vx0, vy0 = self.vp_rect[0], self.vp_rect[1]
+        sr.draw_callout(canvas, anchors["rotodome"], (610, 128), "PHALCON ROTODOME (9 m)", "Legacy 400 km AESA  |  ECM-Vulnerable", fonts, sr.TEXT_PRIMARY, "left", (vx0, vy0), self.vp_rect)
+        sr.draw_callout(canvas, anchors["array_top"], (315, 195), "DORSAL CONFORMAL ARRAY", "Real B-Rep (R=2000 mm Arc)", fonts, sr.ACCENT_CYAN_SOFT, "right", (vx0, vy0), self.vp_rect)
+        sr.draw_callout(canvas, anchors["array_fwd"], (245, 760), "QEMWS CHEEK ARRAYS (4x)", "24x T/R Bricks  |  Optical Sync Bus", fonts, sr.ACCENT_GOLD, "left", (vx0, vy0), self.vp_rect)
+        sr.draw_callout(canvas, anchors["array_aft"], (895, 815), "AFT CONFORMAL PANEL", "Zero-Drag Fuselage Integration", fonts, sr.ACCENT_EMERALD, "left", (vx0, vy0), self.vp_rect)
+        sr.draw_callout(canvas, anchors["tail"], (1150, 345), "T-TAIL EM PENNAGE", "46.6 m LOA  |  50.5 m Span", fonts, sr.TEXT_MUTED, "right", (vx0, vy0), self.vp_rect)
+
+        sr.draw_viewport_hud(
+            canvas,
+            self.vp_rect,
+            fonts,
+            "AIRFRAME: 46.6 m (1:1)  |  CONFORMAL ARRAYS SCALED 2.4x FOR VISIBILITY",
+            "A-50EI PHALCON // IL-76TD PLATFORM",
+            accent_rgb=sr.ACCENT_EMERALD,
+        )
+
+        diag_box = sr.draw_panel_card(canvas, self.diag_card, "TACTICAL COVERAGE — ECM / DRFM IMMUNITY", fonts, sr.ACCENT_EMERALD)
+        self._draw_ecm_immunity_diagram(canvas, diag_box, fonts)
+
+        spec_box = sr.draw_panel_card(canvas, self.spec_card, "AEW&C INTEGRATION SPECIFICATIONS", fonts, sr.ACCENT_CYAN)
+        sr.draw_spec_sections(
+            canvas,
+            spec_box,
+            [
+                ("HOST PLATFORM — A-50EI PHALCON (IL-76TD)", [
+                    ("Length / Wingspan", "46.6 m  /  50.5 m", sr.TEXT_PRIMARY),
+                    ("Patrol Altitude", "30,000 ft (9.1 km) MSL", sr.TEXT_PRIMARY),
+                    ("Legacy Rotodome", "400 km / 100 Tracks (Jammable)", sr.ACCENT_RED),
+                    ("Air-Defense Link", "S-400 Photonic Bus Handoff", sr.ACCENT_GOLD),
+                ]),
+                ("CONFORMAL ARRAY MODULE (B-REP)", [
+                    ("True 1:1 Envelope", "1374.5 x 606.9 x 138.0 mm", sr.ACCENT_GOLD),
+                    ("Fuselage Fairing", "R=2000 mm Curved Arc (7/7 Solids)", sr.ACCENT_GOLD),
+                    ("RF Architecture", "3x Varactor Panels + 24x T/R Bricks", sr.ACCENT_CYAN_SOFT),
+                    ("Thermal / Sync", "Bleed-Air Cu Cold Plate + Dual Fiber", sr.TEXT_PRIMARY),
+                ]),
+                ("COMBINED QUANTUM CAPABILITY", [
+                    ("QEMWS X-Band Ref (300 K)", "50 km (700 W)  |  P^(1/4) Scale", sr.ACCENT_EMERALD),
+                    ("EW / DRFM Resilience", "QTNSD Immunity (+30 dB J/S)", sr.ACCENT_EMERALD),
+                    ("Identification / IFF", "Holographic ID + Bell-CHSH S=2.85", sr.ACCENT_CYAN_SOFT),
+                    ("Collision Audit", "0 Open Shells / 0 Collisions", sr.ACCENT_EMERALD),
+                ]),
+            ],
+            fonts,
+        )
+
+        sr.draw_frame_chrome(
+            canvas,
+            fonts,
+            title="QEMWS Tactical Integration — A-50EI Phalcon AEW&C",
+            subtitle="Conformal R=2000 mm Fuselage Arrays  |  QTNSD ECM/DRFM Immunity  |  Dual Optical Sync",
+            domain_badge="AEW&C // DOMAIN-04",
+            status_badge="B-REP INTEGRATED",
+            footer_left="Asset: QEMWS_AEWC_Conformal_Array.glb (OpenCASCADE / build123d)  |  Renderer: PyVista VTK PBR",
+            accent_rgb=sr.ACCENT_EMERALD,
+        )
+        sr.finish_output(canvas, save_path, show=show)
 
 
-def main():
-    import argparse
-    import os
+def main() -> None:
     parser = argparse.ArgumentParser(description="QEMWS AEW&C CAD Simulation")
     parser.add_argument("--save", default=None, help="Save render PNG and exit headless")
     args, _ = parser.parse_known_args()
     headless = bool(args.save or os.environ.get("QEMWS_HEADLESS"))
-    save_path = args.save or (os.path.join(os.path.dirname(os.path.dirname(__file__)), "cad_output", "renders", "sim_awacs.png") if headless else None)
+    save_path = args.save or (str(SCRIPT_DIR.parent / "cad_output" / "renders" / "sim_awacs.png") if headless else None)
 
-    print()
+    print("\n" + "=" * 70)
+    print("  QEMWS AEW&C CAD SIMULATION | Platform: A-50EI Phalcon (PBR)")
     print("=" * 70)
-    print("  QEMWS AEW&C (AIRBORNE EARLY WARNING) CAD SIMULATION")
-    print("  Platform: A-50EI Phalcon (IL-76 based)")
-    print("=" * 70)
-    print()
-    
-    sim = AEWCADSimulation()
-    sim.run(save_path=save_path, show=not headless)
+    AEWCADSimulation().run(save_path=save_path, show=not headless)
 
 
 if __name__ == "__main__":
