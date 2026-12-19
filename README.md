@@ -3,7 +3,7 @@
 # QEMWS — Quantum Electromagnetic Metamaterial Warfare System
 
 **Deterministic Quantum Observer-Effect State Discrimination & Non-Cryogenic X-Band Holographic Radar**  
-*Parametric OpenCASCADE B-Rep CAD Suite &bull; IEEE TAES Manuscript &bull; Google Cirq &amp; Qiskit Verification*
+*Parametric OpenCASCADE B-Rep CAD Suite &bull; DRDO PDR-to-CDR TDP &bull; Google Cirq &amp; Qiskit Verification*
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Runtime-Slayers/quantum-radar/ci.yml?label=CI%20Tests&logo=github)](.github/workflows/ci.yml)
 [![Security](https://img.shields.io/github/actions/workflow/status/Runtime-Slayers/quantum-radar/security.yml?label=Security%20CI&logo=github)](.github/workflows/security.yml)
@@ -12,7 +12,6 @@
 [![CAD](https://img.shields.io/badge/CAD-7%2F7%20Assemblies%20%7C%200%2F0%20Collisions-00b4d8)](hardware/pdr_evidence/sprint1/cad_zero_collision_audit.json)
 [![KiCad DRC](https://img.shields.io/badge/KiCad%207.0.11-0%20DRC%20Errors-2563eb)](hardware/pdr_evidence/sprint3/fab/kicad_drc_fab_summary.json)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776ab?logo=python&logoColor=white)](pyproject.toml)
-[![Manuscript](https://img.shields.io/badge/IEEE%20TAES-Manuscript-b91c1c)](docs/MANUSCRIPT_QUANTUM_RADAR_Q1.md)
 [![License](https://img.shields.io/badge/License-Research%20%26%20Educational-slate)](LICENSE)
 
 <p>
@@ -22,7 +21,7 @@
   <a href="#solid-b-rep-cad-showcase">Solid B-Rep CAD</a> &bull;
   <a href="#hardware-pcb-rf-em--fea-evidence">Hardware Evidence</a> &bull;
   <a href="#tactical-platform-integration-showcase">Tactical Platforms</a> &bull;
-  <a href="#system-architecture--ieee-taes-results">IEEE TAES Results</a> &bull;
+  <a href="#system-performance--benchmark-results">Benchmarks</a> &bull;
   <a href="#quick-start">Quick Start</a>
 </p>
 
@@ -82,7 +81,7 @@ flowchart LR
 
 - **Cross-Section-Free Observer-Effect Discrimination**: Replaces energy-based backscatter with Lindblad wavefunction-collapse detection ($\text{Tr}(\rho^2): 0.9703 \to 0.5669$), resolving low-observable targets down to $\sigma \le 10^{-4}\text{ m}^2$ in thermal clutter.
 - **Cryo-Free Room-Temperature Diamond-NV Architecture**: Operates at $10.0\text{ GHz}$ (X-band) via 532 nm optically pumped Nitrogen-Vacancy ensembles inside a resonant copper WR-90 cavity and conformal **Diamond-Hull** tangent-ogive radome.
-- **Sub-10 ms Simulated Fire-Control Lock Architecture**: Pairs modeled Quantum Tensor Network State Discrimination (`0.85 ms` FPGA target) with a Photonic Fire-Control Bus (`4.50 ms`), reaching **$6.54 \pm 0.4\text{ ms}$** Monte Carlo system latency (**$464\times$** speedup over $3{,}036\text{ ms}$ classical AESA in Manuscript Table II) and **~6.8 ms** measured in the live Python tracking-loop benchmark ([`tests/benchmark_latency.py`](tests/benchmark_latency.py): `6.54 ms` modeled HW/bus budget + ~`0.2–0.3 ms` Python EKF/MTT step; software simulation timing distinct from physical RF/FPGA hardware latency).
+- **Sub-10 ms Simulated Fire-Control Lock Architecture**: Pairs modeled Quantum Tensor Network State Discrimination (`0.85 ms` FPGA target) with a Photonic Fire-Control Bus (`4.50 ms`), reaching **$6.54 \pm 0.4\text{ ms}$** Monte Carlo system latency (**$464\times$** speedup over $3{,}036\text{ ms}$ classical AESA baseline) and **~6.8 ms** measured in the live Python tracking-loop benchmark ([`tests/benchmark_latency.py`](tests/benchmark_latency.py): `6.54 ms` modeled HW/bus budget + ~`0.2–0.3 ms` Python EKF/MTT step; software simulation timing distinct from physical RF/FPGA hardware latency).
 - **Verified Quantum Circuit Benchmarking**: Achieves Bell–CHSH inequality violation **$S = 2.8510$** (finite-shot `Cirq` 2000-shot sampling around $2\sqrt{2} \approx 2.8284$) and **$F = 1.0000$** 2–10 qubit GHZ multi-node coherence in `Cirq` + `Qiskit` verification runs.
 - **Production Solid B-Rep CAD Suite (7 Assemblies, `0/0` Collisions)**: 7 parametric `build123d` / OpenCASCADE assemblies (**245 / 245 watertight solids**, `< 0.088%` volume delta, **`0` open shells & `0` interfering pairs** audited across all 7 `.step` files) with embedded VITA 48.2 OpenVPX/RFSoC, skived Cu cold plates, SmCo `0.2544 T` bias yoke, 12-layer RO4350B/FR408HR stackup, `60-bar` **`25.16 mm` half-wave CVD Diamond** Submarine Mast & AEW&C Conformal Array exported to **ISO STEP**, **`.glb`**, **watertight `.stl`**, **`.obj`/`.mtl`**, **HLR `.svg`**, plus an updated zero-CDN interactive 3D viewer ([`cad_output/qemws_cad_viewer.html`](cad_output/qemws_cad_viewer.html) &bull; [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md)).
 - **Real Open-Source EDA, EM & FEA Closure (`kicad-cli`, `openEMS`, `CalculiX`, `ngspice`, `Yosys`)**: DRC-clean 12-layer SOSA/OpenVPX KiCad PCBs (`0` errors, `24` clean Gerber/Mask/Paste/Drill files per board, `2.318 mm ENIG`), `openEMS` 3D FDTD differential feed (`S_dd11 = -11.23 dB @ 10 GHz`, `19.18 dB` X-pol, `Dmax = 7.62 dBi`, `360°` 2-bit + varactor steering), `ngspice` Rev-B LNA+limiter (`OIP3 +24.23 dBm`, `NF 1.140 dB`, `S11 <= -11.35 dB` full `8–12 GHz`, `+40 dBm` clamp `+7.28 dBm`), `CalculiX ccx 2.21` `C3D10` quadratic 3D thermal/60-bar/buckling/shock/vib (`Max Tj = 78.46 °C`, `sigma_1 SF = 8.19x`, `lambda_1 = 32.56x`, `f1 = 457.9 Hz`, exact `72.0 kg` pod FEA), ITAR-free non-US/India alternate BOM, and sub-₹6.2L Phase-0 benchtop HIL plan ([`docs/PHASE0_BENCHTOP_HIL_PLAN.md`](docs/PHASE0_BENCHTOP_HIL_PLAN.md)).
@@ -274,58 +273,34 @@ Headless multi-domain integration renders produced by [`cad_simulations/RUN_CAD_
 
 ---
 
-## System Architecture & IEEE TAES Results
+## System Performance & Benchmark Results
 
 | Parameter / Metric | Classical AESA Baseline | QEMWS Diamond-Hull + QTNSD | Source / Reference |
 | :--- | :--- | :--- | :--- |
-| **Operating Band & Architecture** | 10 GHz Energy Backscatter | 10 GHz Diamond-NV TMSV Observer Collapse | [Manuscript §II](docs/MANUSCRIPT_QUANTUM_RADAR_Q1.md) |
-| **Cryogenic Cooling Required** | N/A (Superconducting JPC needs 20 mK) | **None (Room-Temperature 300 K NV)** | [Manuscript §I](docs/MANUSCRIPT_QUANTUM_RADAR_Q1.md) |
-| **Tactical Reference Range** | 50 km (degrades sharply for $\sigma \le 10^{-4}\text{ m}^2$) | **50 km** (RCS-invariant boundary collapse) | [Table II & Fig. 5](docs/figures/fig5_latency_waterfall.png) |
-| **Beam Slew / Activation** | 45.00 ms | **0.00 ms** (1.2 ns varactor tuning) | [Manuscript Table II](docs/MANUSCRIPT_QUANTUM_RADAR_Q1.md) |
-| **Discrimination & Holography** | 830.00 ms | **0.85 ms QTNSD Holography + 0.60 ms QGNN/EKF + 0.25 ms Bell IFF** | [`scripts/generate_publication_figures.py`](scripts/generate_publication_figures.py) |
-| **Fire-Control Bus Handoff** | 811.00 ms (MIL-STD-1553B) | **4.50 ms** (Photonic Fire-Control Bus) | [`docs/SUPPLEMENTARY_INFORMATION.md`](docs/SUPPLEMENTARY_INFORMATION.md) |
-| **Total End-to-End Lock Latency** | 3,036.33 ms | **$6.54 \pm 0.4\text{ ms}$** (Table II Monte Carlo) / **~6.8 ms** ([`benchmark_latency.py`](tests/benchmark_latency.py)) | Simulated HW/bus budget (`6.54 ms`) + live Python EKF/MTT loop (`~0.2–0.3 ms`) |
+| **Operating Band & Architecture** | 10 GHz Energy Backscatter | 10 GHz Diamond-NV TMSV Observer Collapse | [`hardware/00_physics_budget/link_budget.py`](hardware/00_physics_budget/link_budget.py) |
+| **Cryogenic Cooling Required** | N/A (Superconducting JPC needs 20 mK) | **None (Room-Temperature 300 K NV)** | [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md) |
+| **Tactical Reference Range** | 50 km (degrades sharply for $\sigma \le 10^{-4}\text{ m}^2$) | **50 km** (RCS-invariant boundary collapse) | [`hardware/pdr_evidence/physics/pd_vs_range_weather.png`](hardware/pdr_evidence/physics/pd_vs_range_weather.png) |
+| **Beam Slew / Activation** | 45.00 ms | **0.00 ms** (1.2 ns varactor tuning) | [`hardware/03_metamaterial_em/`](hardware/03_metamaterial_em/) |
+| **Discrimination & Holography** | 830.00 ms | **0.85 ms QTNSD Holography + 0.60 ms QGNN/EKF + 0.25 ms Bell IFF** | [`hardware/02_fpga_rfsoc/`](hardware/02_fpga_rfsoc/) |
+| **Fire-Control Bus Handoff** | 811.00 ms (MIL-STD-1553B) | **4.50 ms** (Photonic Fire-Control Bus) | [`hardware/07_system_verification/master_audit_report.json`](hardware/07_system_verification/master_audit_report.json) |
+| **Total End-to-End Lock Latency** | 3,036.33 ms | **$6.54 \pm 0.4\text{ ms}$** (modeled budget) / **~6.8 ms** ([`benchmark_latency.py`](tests/benchmark_latency.py)) | Simulated HW/bus budget (`6.54 ms`) + live Python EKF/MTT loop (`~0.2–0.3 ms`) |
 | **Quantum Purity Shift ($\text{Tr}(\rho^2)$)** | N/A | **$0.9703 \to 0.5669$** | [`demos/demo_observer_effect.py`](demos/demo_observer_effect.py) |
-| **Bell–CHSH / 6-Qubit GHZ Fidelity** | — | **$S = 2.8510$ / $F = 1.0000$** | [`docs/MANUSCRIPT_QUANTUM_RADAR_Q1.md`](docs/MANUSCRIPT_QUANTUM_RADAR_Q1.md) |
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/figures/fig1_system_architecture.png" alt="QEMWS System Architecture" width="100%" /><br />
-      <sub><b>Fig. 1:</b> End-to-end Observer-Effect radar architecture.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/figures/fig5_latency_waterfall.png" alt="Fire-Control Latency Breakdown" width="100%" /><br />
-      <sub><b>Fig. 5:</b> Log-scale lock latency breakdown (464× speedup vs. AESA).</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/figures/fig3_roc_curves.png" alt="ROC Performance" width="100%" /><br />
-      <sub><b>Fig. 3:</b> Detection $P_D$ vs. $P_{FA}$ for $\sigma = 10^{-4}\text{ m}^2$ stealth target.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/figures/fig6_holographic_shape.png" alt="3D Holographic Reconstruction" width="100%" /><br />
-      <sub><b>Fig. 6:</b> 3D target airframe holography ("See Shape, Not Blip").</sub>
-    </td>
-  </tr>
-</table>
+| **Bell–CHSH / 6-Qubit GHZ Fidelity** | — | **$S = 2.8510$ / $F = 1.0000$** | [`quantum_verification/`](quantum_verification/) |
 
 > **Scientific Transparency Note (Simulation vs. Hardware Readiness)**:  
-> All reported detection curves, purity shifts, Cirq quantum-circuit fidelities, and latency numbers originate from numerical Lindblad master-equation simulations, quantum circuit emulations, and software pipeline benchmarks inside this repository. Specifically, `tests/benchmark_latency.py` (~6.8 ms) measures live Python tracking-loop compute (`~0.2–0.3 ms`) added to the modeled `6.54 ms` Manuscript Table II hardware/photonic-bus budget—not physical FPGA/RF hardware execution. As explicitly documented in the IEEE TAES manuscript abstract, bridging room-temperature picowatt Diamond-NV entangled pair generation up to kilowatt-class long-range atmospheric propagation remains an open experimental hardware engineering challenge.
+> All reported detection curves, purity shifts, Cirq quantum-circuit fidelities, and latency numbers originate from numerical Lindblad master-equation simulations, quantum circuit emulations, and software pipeline benchmarks inside this repository. Specifically, `tests/benchmark_latency.py` (~6.8 ms) measures live Python tracking-loop compute (`~0.2–0.3 ms`) added to the modeled `6.54 ms` hardware/photonic-bus budget—not physical FPGA/RF hardware execution. Bridging room-temperature picowatt Diamond-NV entangled pair generation up to kilowatt-class long-range atmospheric propagation remains an open experimental hardware engineering challenge.
 
 ---
 
-## Paper-to-Code Reproducibility Matrix
+## Simulation & Verification Matrix
 
-| Manuscript Claim / Artifact | Reported Result | Exact Reproducible Command | Primary Implementation |
+| Claim / Artifact | Reported Result | Exact Reproducible Command | Primary Implementation |
 | :--- | :--- | :--- | :--- |
-| **Observer-Effect Purity Collapse** (§II-C, Eq. 7–8) | $\text{Tr}(\rho^2): 0.9703 \to 0.5669$, $S(\rho): 0.1361 \to 1.2465$ | `python demos/demo_observer_effect.py` | [`demos/demo_observer_effect.py`](demos/demo_observer_effect.py) |
-| **Bell–CHSH Violation & Quantum IFF** (Table I, Fig. 4a) | $S = 2.8510$ (reported 2000-shot run; finite-shot runs $\approx 2.81\text{–}2.85$ vs. classical $2.0$) | `python quantum_verification/cirq_qemws_verification.py` | [`quantum_verification/cirq_qemws_verification.py`](quantum_verification/cirq_qemws_verification.py) |
-| **Multi-Node GHZ Entanglement Scaling** (Fig. 4b) | $F = 1.0000$ across 2–10 qubits | `python -c "from quantum_verification.advanced_quantum_tests import AdvancedQuantumTests; AdvancedQuantumTests(num_shots=2000).test_ghz_entanglement()"` | [`quantum_verification/advanced_quantum_tests.py`](quantum_verification/advanced_quantum_tests.py) |
-| **Table II Fire-Control Latency Budget** (Table II, Fig. 5) | $6.54 \pm 0.4\text{ ms}$ Monte Carlo budget; ~6.8 ms live Python loop ($464\times$ / ~450× vs. AESA) | `python tests/benchmark_latency.py` | [`tests/benchmark_latency.py`](tests/benchmark_latency.py) |
-| **Manuscript Publication Figures** (Fig. 1–6) | 6 PNG + PDF publication plots in `docs/figures/` | `MPLBACKEND=Agg python scripts/generate_publication_figures.py` | [`scripts/generate_publication_figures.py`](scripts/generate_publication_figures.py) |
-| **Parametric B-Rep Solid CAD Suite** | **245 / 245** watertight solids across 7 assemblies (`< 0.085%` B-Rep vol delta) + interactive HTML viewer | `python cad_models/qemws_brep_cad.py && pytest tests/test_cad_models.py -v` | [`cad_models/qemws_brep_cad.py`](cad_models/qemws_brep_cad.py) |
+| **Observer-Effect Purity Collapse** | $\text{Tr}(\rho^2): 0.9703 \to 0.5669$, $S(\rho): 0.1361 \to 1.2465$ | `python demos/demo_observer_effect.py` | [`demos/demo_observer_effect.py`](demos/demo_observer_effect.py) |
+| **Bell–CHSH Violation & Quantum IFF** | $S = 2.8510$ (reported 2000-shot run; finite-shot runs $\approx 2.81\text{–}2.85$ vs. classical $2.0$) | `python quantum_verification/cirq_qemws_verification.py` | [`quantum_verification/cirq_qemws_verification.py`](quantum_verification/cirq_qemws_verification.py) |
+| **Multi-Node GHZ Entanglement Scaling** | $F = 1.0000$ across 2–10 qubits | `python -c "from quantum_verification.advanced_quantum_tests import AdvancedQuantumTests; AdvancedQuantumTests(num_shots=2000).test_ghz_entanglement()"` | [`quantum_verification/advanced_quantum_tests.py`](quantum_verification/advanced_quantum_tests.py) |
+| **Fire-Control Latency Budget** | $6.54 \pm 0.4\text{ ms}$ Monte Carlo budget; ~6.8 ms live Python loop ($464\times$ / ~450× vs. AESA) | `python tests/benchmark_latency.py` | [`tests/benchmark_latency.py`](tests/benchmark_latency.py) |
+| **Parametric B-Rep Solid CAD Suite** | **245 / 245** watertight solids across 7 assemblies (`< 0.085%` B-Rep vol delta, `0/0` collisions) | `python cad_models/qemws_brep_cad.py && pytest tests/test_cad_models.py -v` | [`cad_models/qemws_brep_cad.py`](cad_models/qemws_brep_cad.py) |
 | **Tactical Platform Integration Scenes** | 5 multi-domain renders (`sim_*.png`) | `MPLBACKEND=Agg python cad_simulations/RUN_CAD_SIMULATIONS.py --save-all cad_output/renders` | [`cad_simulations/RUN_CAD_SIMULATIONS.py`](cad_simulations/RUN_CAD_SIMULATIONS.py) |
 | **68+ Scenarios, Classification & Validation** | `10/10` classification, `7/7` spec validation, full `pytest` suite | `pytest -v && python tests/test_platform_classification.py && python run_demo.py` | [`tests/`](tests/), [`run_demo.py`](run_demo.py) |
 
@@ -430,7 +405,7 @@ quantum-radar/
 ├── defensenet_integration/       # Threat prioritization, C4ISR interface & optional PyTorch GNN modules (`[ai]`)
 ├── visualization/                # Interactive 3D vehicle displays, radar HUDs & Plotly/Matplotlib suites
 ├── demos/                        # Observer-effect demonstration scripts & Jupyter/Kaggle assets
-├── docs/                         # IEEE TAES manuscript, DRDO_PDR_PACKAGE.md, PHASE0_BENCHTOP_HIL_PLAN.md & figures/
+├── docs/                         # DRDO_PDR_PACKAGE.md, PHASE0_BENCHTOP_HIL_PLAN.md & GITHUB_SECURITY_SETUP.md
 ├── scripts/                      # Zero-collision CAD audit, GitHub protection, real-solver checks & plot scripts
 ├── tests/                        # Pytest suites, 68-scenario test harness, CAD metrology tests & latency benchmark
 ├── .github/workflows/            # ci.yml, security.yml (CodeQL/Gitleaks/Bandit/pip-audit) & pages.yml
@@ -442,15 +417,14 @@ quantum-radar/
 
 ## Citation
 
-If this software, theoretical framework, or solid B-Rep CAD model suite contributes to your research, please cite:
+If this software, hardware architecture, or solid B-Rep CAD model suite contributes to your work, please cite this repository:
 
 ```bibtex
-@article{reddy2026qemws,
+@software{reddy2026qemws,
   author  = {Reddy, Bhavanam Rajendra},
-  title   = {Deterministic Quantum Observer-Effect State Discrimination: Non-Cryogenic Microwave Holography for Cross-Section-Free Aerospace Sensing},
-  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  title   = {QEMWS: Quantum Electromagnetic Metamaterial Warfare System},
   year    = {2026},
-  note    = {Submitted Manuscript; Code and B-Rep CAD available at https://github.com/Runtime-Slayers/quantum-radar}
+  url     = {https://github.com/Runtime-Slayers/quantum-radar}
 }
 ```
 

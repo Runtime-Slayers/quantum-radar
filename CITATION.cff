@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Deterministic Quantum Observer-Effect State Discrimination: Non-Cryogenic Microwave Holography for Cross-Section-Free Aerospace Sensing"
-message: "If you use QEMWS or its Diamond-Hull B-Rep CAD assets in your research, please cite the repository and IEEE TAES manuscript below."
+message: "If you use QEMWS or its Diamond-Hull B-Rep CAD assets in your research, please cite this repository."
 type: software
 authors:
   - family-names: "Reddy"
@@ -20,10 +20,10 @@ keywords:
   - digital holography
   - CAD STEP GLB
 preferred-citation:
-  type: article
+  type: software
   authors:
     - family-names: "Reddy"
       given-names: "Bhavanam Rajendra"
-  title: "Deterministic Quantum Observer-Effect State Discrimination: Non-Cryogenic Microwave Holography for Cross-Section-Free Aerospace Sensing"
-  journal: "IEEE Transactions on Aerospace and Electronic Systems (Submitted Manuscript)"
+  title: "QEMWS: Quantum Electromagnetic Metamaterial Warfare System"
   year: 2026
+  url: "https://github.com/Runtime-Slayers/quantum-radar"

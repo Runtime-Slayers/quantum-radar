@@ -45,7 +45,7 @@ When modifying CAD geometry:
 
 ## Updating Publication Figures
 
-If you modify figure scripts or latency tables, keep `docs/manuscript.tex`, `docs/SUPPLEMENTARY_INFORMATION.md`, and `scripts/generate_publication_figures.py` synchronized and regenerate figures cleanly:
+If you modify hardware evidence scripts or latency tables, keep the corresponding JSON reports and [`docs/DRDO_PDR_PACKAGE.md`](docs/DRDO_PDR_PACKAGE.md) synchronized:
 
 ```bash
 python scripts/generate_publication_figures.py
