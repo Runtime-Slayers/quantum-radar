@@ -1,0 +1,46 @@
+{
+  "assembly": "QEMWS_V2_Fluorescence_Lens_Module",
+  "step_file": "QEMWS_V2_Fluorescence_Lens_Module.step",
+  "tool": "OpenCASCADE BRepAlgoAPI_Common + BRepCheck_Analyzer",
+  "threshold_overlap_mm3": 0.001,
+  "leaf_solids": 51,
+  "total_shells": 51,
+  "open_shells": 0,
+  "invalid_solids": 0,
+  "colliding_pairs_count": 0,
+  "colliding_pairs": [],
+  "elapsed_sec": 2.36,
+  "pass": true,
+  "mesh_stats": {
+    "parts_count": 40,
+    "watertight_parts": 40,
+    "combined_watertight": true,
+    "total_triangles": 45576,
+    "volume_agreement_err_pct": 0.038,
+    "dimensions_mm": [
+      900.0,
+      420.0,
+      493.0
+    ],
+    "cad_mass_kg_solid_envelope": 112.66,
+    "cg_mm": [
+      414.94,
+      -9.72,
+      -39.56
+    ],
+    "principal_moi_kg_m2": [
+      8.89443658,
+      8.2718748,
+      2.75491357
+    ],
+    "step_kb": 1249.5,
+    "glb_kb": 807.2,
+    "stl_kb": 2178.2
+  },
+  "outputs": {
+    "step": "cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step",
+    "stl": "cad_output/stl/QEMWS_V2_Fluorescence_Lens_Module.stl",
+    "glb": "cad_output/glb/QEMWS_V2_Fluorescence_Lens_Module.glb",
+    "render": "cad_output/renders/QEMWS_V2_Fluorescence_Lens_iso.png"
+  }
+}

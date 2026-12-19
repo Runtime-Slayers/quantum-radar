@@ -20,6 +20,7 @@
   <a href="cad_output/qemws_cad_viewer.html">Interactive 3D Viewer</a> &bull;
   <a href="#solid-b-rep-cad-showcase">Solid B-Rep CAD</a> &bull;
   <a href="#hardware-pcb-rf-em--fea-evidence">Hardware Evidence</a> &bull;
+  <a href="#qemws-v2--mode-4-optical-fluorescence-lens-imaging--aircraft-cad-matcher">v2 Mode 4 Lens</a> &bull;
   <a href="#tactical-platform-integration-showcase">Tactical Platforms</a> &bull;
   <a href="#system-performance--benchmark-results">Benchmarks</a> &bull;
   <a href="#quick-start">Quick Start</a>
@@ -233,6 +234,56 @@ Real open-source solver outputs generated inside Docker `qemws-eda:sprint1` (`ki
 
 ---
 
+## QEMWS v2 — Mode 4: Optical Fluorescence-Lens Imaging & Aircraft CAD Matcher
+
+Extends v1.0 **Modes 1–3** (all-weather `50–150 km` cueing) with a **zero-electronic-RF-receiver** optical/atomic imaging lens (**no LNA, no RF mixer, no RF ADC**; strictly No-Signaling compliant). In the Channel 4A UV-LIF model, radar-absorbing coatings (RAM) absorb `355 nm` UV photons (`absorptivity_355nm = 0.88`, modeled) and re-emit Stokes-shifted Band-1 fluorescence **`29.33×` brighter** than modeled bare Al/Ti oxide. Full specification: [`docs/QEMWS_V2_FLUORESCENCE_LENS_SPEC.md`](docs/QEMWS_V2_FLUORESCENCE_LENS_SPEC.md) &bull; Hostile Audit (`VERDICT: PASS`): [`DRDO_HOSTILE_AUDIT_V2.md`](hardware/pdr_evidence/v2_fluorescence_lens/DRDO_HOSTILE_AUDIT_V2.md).
+
+| Mode 4 Gate | Verified Metric | Threshold | Artifact |
+| :--- | :--- | :--- | :--- |
+| **Channel 4A — 355 nm UV-LIF Link** | `1/R² = 100.0×` (`1→10 km`) &bull; `+58.07 dB` TDC solar rej. &bull; `16.0 km` clear alt / `0.0 km` cloud | No-Signaling &amp; Stokes-shifted | [`uv_lif_link_budget.json`](hardware/pdr_evidence/v2_fluorescence_lens/uv_lif_link_budget.json) |
+| **Channel 4B — Rb-85 Rydberg Lens** | `QuTiP` OBE `Δρ₂₂ = +0.0812` (`14.99×` contrast) &bull; `Tr err = 4.44e-16` &bull; Airy `1219 m` (10G) vs `1.44 cm` (UV) | `Δρ₂₂ > 0`, `|Tr−1| < 1e-12` | [`rydberg_lens_fluorescence.json`](hardware/pdr_evidence/v2_fluorescence_lens/rydberg_lens_fluorescence.json) |
+| **Channel 4C — 5-Class CAD Matcher** | **`85.17%`** Top-1 (`5–15 km`, `N=600`; **`96.0%`** @ `5–10 km`) &bull; **`5.45 ms` mean / `8.93 ms` p95 / `11.11 ms` p99** | `≥ 85%` @ `≤ 15 km`, `< 15 ms` | [`aircraft_matcher_metrics.json`](hardware/pdr_evidence/v2_fluorescence_lens/aircraft_matcher_metrics.json) |
+| **Channel 4D — Optical Lens B-Rep CAD** | **`51/51` valid solids** &bull; `40/40` watertight &bull; **`0` open shells, `0` collisions** (`vol err 0.038%`) | `0` open / `0` collisions | [`v2_cad_collision_audit.json`](hardware/pdr_evidence/v2_fluorescence_lens/v2_cad_collision_audit.json) |
+
+<table>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="hardware/pdr_evidence/v2_fluorescence_lens/fluorescence_aircraft_gallery.png" alt="QEMWS v2 Mode 4 Glowing UV-LIF Aircraft Images vs 3D CAD Overlays" width="98%" /><br />
+      <strong>Channel 4C: 2-Band UV-LIF Lens Images (Cyan = RAM/Skin 400–465 nm, Orange = Plume 485–560 nm) vs Ground-Truth 3D CAD Reference</strong><br />
+      <sub>F-35A &bull; J-20 &bull; Su-57 &bull; Rafale &bull; Tejas Mk2 &bull; Pure-NumPy 35-Dim Hu + Fourier + Spectral Classifier (5.45 ms mean, 0 hardcoded labels)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="cad_output/renders/QEMWS_V2_Fluorescence_Lens_iso.png" alt="QEMWS v2 Mode 4 Optical Fluorescence-Lens B-Rep CAD" width="100%" /><br />
+      <strong>Mode 4 Optical Fluorescence-Lens Module (B-Rep)</strong><br />
+      <sub>900 × 420 × 493 mm &bull; 300 mm F/2.5 CaF₂/PTFE &bull; Rb-85 Cell &bull; Timepix3 + TEC</sub><br />
+      <a href="cad_output/glb/QEMWS_V2_Fluorescence_Lens_Module.glb">3D .GLB</a> &bull;
+      <a href="cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step">.STEP</a> &bull;
+      <a href="cad_output/stl/QEMWS_V2_Fluorescence_Lens_Module.stl">.STL</a>
+    </td>
+    <td align="center" width="50%">
+      <img src="hardware/pdr_evidence/v2_fluorescence_lens/aircraft_confusion_matrix.png" alt="5x5 Confusion Matrix and Honest Operating Envelope Degradation" width="100%" /><br />
+      <strong>5×5 Confusion Matrix &amp; Operating Envelope</strong><br />
+      <sub>96.0% (5–10 km) &bull; 85.2% (5–15 km) &bull; 1.5% (20–25 km, 96% abstain) &bull; 1.0% (Cloud, 99% abstain)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="hardware/pdr_evidence/v2_fluorescence_lens/uv_lif_range_snr_curves.png" alt="Channel 4A UV-LIF Photon Return and Range-Gated SNR" width="100%" /><br />
+      <strong>Channel 4A: 355 nm UV-LIF Link Budget (1–30 km)</strong><br />
+      <sub>Exact 1/R² &bull; Beer-Lambert (4 regimes) &bull; +58.1 dB TDC Solar Rejection</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="hardware/pdr_evidence/v2_fluorescence_lens/rydberg_at_splitting_imaging.png" alt="Channel 4B QuTiP Rb-85 Rydberg AT Splitting and Airy PSF Audit" width="100%" /><br />
+      <strong>Channel 4B: QuTiP Rb-85 Rydberg Fluorescence Lens</strong><br />
+      <sub>59D₅/₂→60P₃/₂ (10.26 GHz) &bull; 29D₅/₂→30P₃/₂ (95.11 GHz) &bull; Airy Audit</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Tactical Platform Integration Showcase
 
 Headless multi-domain integration renders produced by [`cad_simulations/RUN_CAD_SIMULATIONS.py`](cad_simulations/RUN_CAD_SIMULATIONS.py) (`--save-all cad_output/renders`):
@@ -395,6 +446,7 @@ quantum-radar/
 │   ├── 05_internal_cad_thermal/  # CalculiX ccx 2.21 thermal, 60-bar C3D10 subsea & 810H shock/vib FEA
 │   ├── 06_platform_integration/  # Air/Sea/Land ICDs and qualification matrices
 │   ├── 07_system_verification/   # Master audit runner, RVTM builder & hardware architecture doc
+│   ├── 08_v2_fluorescence_lens/  # v2 Mode 4: UV-LIF, QuTiP Rb-85 Rydberg lens, CAD matcher & pytest
 │   └── pdr_evidence/             # Generated Gerbers, .dat/.frd, Touchstone, plots, SBOM & audit verdicts
 ├── docker/                       # Dockerfile.qemws-eda (openEMS, CalculiX, KiCad, ngspice, Yosys, Verilator)
 ├── cad_models/                   # OpenCASCADE B-Rep CAD generator (qemws_brep_cad.py), Fusion 360 & Blender scripts

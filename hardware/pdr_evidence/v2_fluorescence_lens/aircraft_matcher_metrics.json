@@ -1,0 +1,552 @@
+{
+  "channel": "4C_Aircraft_Fluorescence_CAD_Matcher",
+  "classifier": "Deterministic Pure-NumPy 35-Dim (7 Hu + 12 Fourier + 10 Intensity-Weighted Geom/Size + 6 Spectral/Plume) Fisher-Whitened k-NN (k=3) Prototype",
+  "zero_hardcoded_labels": true,
+  "train_test_split": "Coarse discrete CAD template grid (R={6,10,14} km, pitch={0,20,40,60} deg from planform, yaw 30 deg, roll 0, noiseless) vs continuously randomized noisy MC test frames (|pitch| in [0,60] deg planform-oblique, yaw 0-360 deg, roll +/-18 deg)",
+  "template_bank_size": 570,
+  "aircraft_classes": [
+    "F-35A",
+    "J-20",
+    "Su-57",
+    "Rafale",
+    "Tejas Mk2"
+  ],
+  "gates": {
+    "accuracy_ge_85pct_at_le_15km": true,
+    "latency_lt_15ms_mean": true,
+    "latency_lt_15ms_p95": true,
+    "latency_lt_15ms_p99": true,
+    "all_gates_pass": true
+  },
+  "primary_clear_air_5_15km": {
+    "split": "clear_air_5_15km_oblique",
+    "weather": "clear_air_elevated_5km",
+    "range_km": [
+      5.0,
+      15.0
+    ],
+    "abs_pitch_deg": [
+      0.0,
+      60.0
+    ],
+    "trials": 600,
+    "classified_count": 596,
+    "abstained_count": 4,
+    "abstain_rate_pct": 0.67,
+    "correct": 511,
+    "top1_accuracy_pct": 85.17,
+    "per_class_accuracy_pct": {
+      "F-35A": 95.0,
+      "J-20": 85.0,
+      "Su-57": 94.17,
+      "Rafale": 62.5,
+      "Tejas Mk2": 89.17
+    },
+    "confusion_matrix": [
+      [
+        114,
+        3,
+        3,
+        0,
+        0
+      ],
+      [
+        13,
+        102,
+        5,
+        0,
+        0
+      ],
+      [
+        1,
+        6,
+        113,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        75,
+        44
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        107
+      ]
+    ],
+    "latency_ms_mean": 5.449,
+    "latency_ms_median": 4.865,
+    "latency_ms_p95": 8.926,
+    "latency_ms_p99": 11.111
+  },
+  "operating_envelope": {
+    "clear_air_5_10km": {
+      "split": "clear_air_5_10km_oblique",
+      "weather": "clear_air_elevated_5km",
+      "range_km": [
+        5.0,
+        10.0
+      ],
+      "abs_pitch_deg": [
+        0.0,
+        60.0
+      ],
+      "trials": 250,
+      "classified_count": 250,
+      "abstained_count": 0,
+      "abstain_rate_pct": 0.0,
+      "correct": 240,
+      "top1_accuracy_pct": 96.0,
+      "per_class_accuracy_pct": {
+        "F-35A": 100.0,
+        "J-20": 94.0,
+        "Su-57": 90.0,
+        "Rafale": 98.0,
+        "Tejas Mk2": 98.0
+      },
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          47,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          49,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          49
+        ]
+      ],
+      "latency_ms_mean": 5.217,
+      "latency_ms_median": 4.475,
+      "latency_ms_p95": 9.518,
+      "latency_ms_p99": 12.47
+    },
+    "clear_air_10_15km": {
+      "split": "clear_air_10_15km_oblique",
+      "weather": "clear_air_elevated_5km",
+      "range_km": [
+        10.0,
+        15.0
+      ],
+      "abs_pitch_deg": [
+        0.0,
+        60.0
+      ],
+      "trials": 250,
+      "classified_count": 249,
+      "abstained_count": 1,
+      "abstain_rate_pct": 0.4,
+      "correct": 189,
+      "top1_accuracy_pct": 75.6,
+      "per_class_accuracy_pct": {
+        "F-35A": 90.0,
+        "J-20": 72.0,
+        "Su-57": 90.0,
+        "Rafale": 44.0,
+        "Tejas Mk2": 82.0
+      },
+      "confusion_matrix": [
+        [
+          45,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          36,
+          9,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          28
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          41
+        ]
+      ],
+      "latency_ms_mean": 5.44,
+      "latency_ms_median": 4.617,
+      "latency_ms_p95": 10.454,
+      "latency_ms_p99": 14.106
+    },
+    "clear_air_20_25km": {
+      "split": "clear_air_20_25km_oblique",
+      "weather": "clear_air_elevated_5km",
+      "range_km": [
+        20.0,
+        25.0
+      ],
+      "abs_pitch_deg": [
+        0.0,
+        60.0
+      ],
+      "trials": 200,
+      "classified_count": 8,
+      "abstained_count": 192,
+      "abstain_rate_pct": 96.0,
+      "correct": 3,
+      "top1_accuracy_pct": 1.5,
+      "per_class_accuracy_pct": {
+        "F-35A": 2.5,
+        "J-20": 0.0,
+        "Su-57": 0.0,
+        "Rafale": 0.0,
+        "Tejas Mk2": 5.0
+      },
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "latency_ms_mean": 1.496,
+      "latency_ms_median": 0.968,
+      "latency_ms_p95": 4.331,
+      "latency_ms_p99": 6.875
+    },
+    "clear_air_edge_on_0_25deg": {
+      "split": "clear_air_5_15km_nose_tail_edge_on",
+      "weather": "clear_air_elevated_5km",
+      "range_km": [
+        5.0,
+        15.0
+      ],
+      "abs_pitch_deg": [
+        60.0,
+        90.0
+      ],
+      "trials": 150,
+      "classified_count": 148,
+      "abstained_count": 2,
+      "abstain_rate_pct": 1.33,
+      "correct": 68,
+      "top1_accuracy_pct": 45.33,
+      "per_class_accuracy_pct": {
+        "F-35A": 100.0,
+        "J-20": 13.33,
+        "Su-57": 13.33,
+        "Rafale": 6.67,
+        "Tejas Mk2": 93.33
+      },
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          4,
+          0,
+          13
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          27
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          28
+        ]
+      ],
+      "latency_ms_mean": 3.76,
+      "latency_ms_median": 3.435,
+      "latency_ms_p95": 6.099,
+      "latency_ms_p99": 6.768
+    },
+    "surface_horizontal_23km_vis_5_12km": {
+      "split": "surface_23km_vis_5_12km",
+      "weather": "clear_air_23km",
+      "range_km": [
+        5.0,
+        12.0
+      ],
+      "abs_pitch_deg": [
+        0.0,
+        60.0
+      ],
+      "trials": 150,
+      "classified_count": 53,
+      "abstained_count": 97,
+      "abstain_rate_pct": 64.67,
+      "correct": 31,
+      "top1_accuracy_pct": 20.67,
+      "per_class_accuracy_pct": {
+        "F-35A": 36.67,
+        "J-20": 20.0,
+        "Su-57": 16.67,
+        "Rafale": 6.67,
+        "Tejas Mk2": 23.33
+      },
+      "confusion_matrix": [
+        [
+          11,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          6,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          5,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          7
+        ]
+      ],
+      "latency_ms_mean": 1.907,
+      "latency_ms_median": 1.051,
+      "latency_ms_p95": 4.332,
+      "latency_ms_p99": 5.871
+    },
+    "light_haze_8km_vis_5_15km": {
+      "split": "light_haze_8km_5_15km",
+      "weather": "light_haze_8km",
+      "range_km": [
+        5.0,
+        15.0
+      ],
+      "abs_pitch_deg": [
+        0.0,
+        60.0
+      ],
+      "trials": 150,
+      "classified_count": 6,
+      "abstained_count": 144,
+      "abstain_rate_pct": 96.0,
+      "correct": 1,
+      "top1_accuracy_pct": 0.67,
+      "per_class_accuracy_pct": {
+        "F-35A": 0.0,
+        "J-20": 0.0,
+        "Su-57": 0.0,
+        "Rafale": 0.0,
+        "Tejas Mk2": 3.33
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "latency_ms_mean": 1.037,
+      "latency_ms_median": 0.683,
+      "latency_ms_p95": 2.289,
+      "latency_ms_p99": 4.331
+    },
+    "heavy_cloud_0p1km_vis_5_15km": {
+      "split": "heavy_cloud_0p1km_5_15km",
+      "weather": "heavy_cloud_0p1km",
+      "range_km": [
+        5.0,
+        15.0
+      ],
+      "abs_pitch_deg": [
+        0.0,
+        60.0
+      ],
+      "trials": 100,
+      "classified_count": 1,
+      "abstained_count": 99,
+      "abstain_rate_pct": 99.0,
+      "correct": 1,
+      "top1_accuracy_pct": 1.0,
+      "per_class_accuracy_pct": {
+        "F-35A": 0.0,
+        "J-20": 0.0,
+        "Su-57": 0.0,
+        "Rafale": 0.0,
+        "Tejas Mk2": 5.0
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "latency_ms_mean": 0.866,
+      "latency_ms_median": 0.636,
+      "latency_ms_p95": 1.956,
+      "latency_ms_p99": 2.622
+    }
+  },
+  "total_mc_frames_evaluated": 1850
+}
