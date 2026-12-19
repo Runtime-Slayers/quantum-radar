@@ -1,0 +1,47 @@
+{
+  "boards": [
+    {
+      "board": "rf_frontend_12layer_ro4350b.kicad_pcb",
+      "fence_vias": 142,
+      "nets": 42,
+      "tracks": 382
+    },
+    {
+      "board": "rfsoc_3u_openvpx_carrier.kicad_pcb",
+      "nets": 24,
+      "tracks": 172,
+      "diff_pairs": 5
+    }
+  ],
+  "drc_and_fab": [
+    {
+      "pcb_file": "hardware/04_pcb_electronics/kicad/rf_frontend_12layer_ro4350b.kicad_pcb",
+      "drc_report_written": true,
+      "drc_total_items": 47,
+      "drc_errors": 0,
+      "drc_warnings_lib_fp": 47,
+      "unconnected_pads": 0,
+      "footprint_errors": 0,
+      "gerber_and_drill_files": 24,
+      "cpl_components": 37,
+      "step_bytes": 37119,
+      "svg_bytes": 617502,
+      "pass": true
+    },
+    {
+      "pcb_file": "hardware/04_pcb_electronics/kicad/rfsoc_3u_openvpx_carrier.kicad_pcb",
+      "drc_report_written": true,
+      "drc_total_items": 26,
+      "drc_errors": 0,
+      "drc_warnings_lib_fp": 26,
+      "unconnected_pads": 0,
+      "footprint_errors": 0,
+      "gerber_and_drill_files": 24,
+      "cpl_components": 21,
+      "step_bytes": 37104,
+      "svg_bytes": 283644,
+      "pass": true
+    }
+  ],
+  "all_drc_clean": true
+}

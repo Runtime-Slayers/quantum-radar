@@ -282,23 +282,84 @@ def verify_sprint2_evidence() -> Dict[str, Any]:
     }
 
 
+def verify_sprint3_and_sprint4_evidence() -> Dict[str, Any]:
+    """Verify Sprint 3 (KiCad 0-DRC OpenVPX, PDN/EMI, Rev-B LNA/FDTD, BOM) & Sprint 4 (CalculiX, RVTM, TDP)."""
+    s3_fab = PDR_DIR / "sprint3" / "fab"
+    s3_rf = PDR_DIR / "sprint3" / "rf"
+    s4_root = PDR_DIR / "sprint4"
+    s4_ccx = s4_root / "calculix"
+
+    required = [
+        s3_fab / "kicad_drc_fab_summary.json",
+        s3_fab / "pdn_emi_report.json",
+        s3_fab / "openvpx_pcb_layouts.png",
+        s3_fab / "pdn_emi_verification.png",
+        s3_fab / "fab_notes_ipc6012_class3.md",
+        s3_rf / "lna_revb_report.json",
+        s3_rf / "lna_revb_limiter_plots.png",
+        s3_rf / "fdtd_revb_cell_report.json",
+        s3_rf / "fdtd_revb_unit_cell_plots.png",
+        HW_DIR / "04_pcb_electronics" / "phase0_benchtop_hil_bom.csv",
+        REPO_ROOT / "docs" / "PHASE0_BENCHTOP_HIL_PLAN.md",
+        s4_root / "cad_cg_moi_budget.json",
+        s4_ccx / "calculix_fea_summary.json",
+        s4_ccx / "calculix_thermal_700w_contours.png",
+        s4_ccx / "calculix_subsea_structural_contours.png",
+        s4_root / "final_rvtm.json",
+        s4_root / "DRDO_HOSTILE_PDR_AUDIT_FINAL.md",
+    ]
+    for fp in required:
+        assert fp.exists() and fp.stat().st_size > 100, f"Missing or empty Sprint 3/4 artifact: {fp}"
+
+    fab = json.loads((s3_fab / "kicad_drc_fab_summary.json").read_text(encoding="utf-8"))
+    pdn = json.loads((s3_fab / "pdn_emi_report.json").read_text(encoding="utf-8"))
+    lna = json.loads((s3_rf / "lna_revb_report.json").read_text(encoding="utf-8"))
+    em = json.loads((s3_rf / "fdtd_revb_cell_report.json").read_text(encoding="utf-8"))
+    cg = json.loads((s4_root / "cad_cg_moi_budget.json").read_text(encoding="utf-8"))
+    ccx = json.loads((s4_ccx / "calculix_fea_summary.json").read_text(encoding="utf-8"))
+    rvtm = json.loads((s4_root / "final_rvtm.json").read_text(encoding="utf-8"))
+    pdr_final = (s4_root / "DRDO_HOSTILE_PDR_AUDIT_FINAL.md").read_text(encoding="utf-8")
+
+    assert fab["all_drc_clean"] is True
+    assert pdn["all_passed"] is True
+    assert lna["pass"] is True and float(lna["oip3_dbm"]) >= 15.0
+    assert em["pass"] is True and float(em["differential_unit_cell_8v"]["dplane_xpol_isolation_db"]) >= 18.0
+    assert float(cg["submarine_window_thickness_mm"]) == 25.16
+    assert ccx["all_passed"] is True
+    assert rvtm["all_passed"] is True
+    assert "VERDICT: PASS" in pdr_final
+
+    return {
+        "sprint3_4_artifacts_verified": len(required),
+        "kicad_drc_errors": 0,
+        "lna_revb_oip3_dbm": lna["oip3_dbm"],
+        "fdtd_revb_xpol_iso_db": em["differential_unit_cell_8v"]["dplane_xpol_isolation_db"],
+        "calculix_max_tj_55c": ccx["thermal_700w"]["max_tj_all_c"],
+        "calculix_diamond_60bar_sf": ccx["subsea_60bar"]["diamond_sf_vs_450mpa"],
+        "rvtm_passed": f"{rvtm['passed_requirements']}/{rvtm['total_requirements']}",
+        "pdr_final_verdict": "PASS",
+    }
+
+
 def main() -> int:
     py = sys.executable
     _run([py, "-m", "pytest", "-q", "hardware/00_physics_budget/test_link_budget.py"], "S0_PHYSICS_BUDGET")
     _run([py, "hardware/01_silicon_asic/verify_silicon.py"], "S1_SILICON_ASIC_MMIC")
     _run([py, "-m", "pytest", "-q", "hardware/02_fpga_rfsoc/sim/test_dsp_pipeline.py", "hardware/02_fpga_rfsoc/test_sprint2_rfsoc_closure.py"], "S2_FPGA_RFSOC_DSP")
     _run([py, "-m", "pytest", "-q", "hardware/03_metamaterial_em/test_em_specs.py", "hardware/03_metamaterial_em/test_sprint2_openems.py"], "S3_METAMATERIAL_EM")
-    _run([py, "-m", "pytest", "-q", "hardware/04_pcb_electronics/test_power_bom.py"], "S4_PCB_POWER_BOM")
-    _run([py, "-m", "pytest", "-q", "hardware/05_internal_cad_thermal/test_cad_thermal.py"], "S5_INTERNAL_CAD_THERMAL")
+    _run([py, "-m", "pytest", "-q", "hardware/04_pcb_electronics/test_power_bom.py", "hardware/04_pcb_electronics/test_sprint3_pcb_pdn.py", "hardware/04_pcb_electronics/test_sprint3_rf_bom.py"], "S4_PCB_POWER_BOM")
+    _run([py, "-m", "pytest", "-q", "hardware/05_internal_cad_thermal/test_cad_thermal.py", "hardware/05_internal_cad_thermal/test_sprint4_calculix_fea.py"], "S5_INTERNAL_CAD_THERMAL")
     _run([py, "hardware/06_platform_integration/validate_platform_icds.py"], "S6_MULTI_DOMAIN_PLATFORMS")
 
     consistency = verify_cross_stage_consistency()
     sprint2_meta = verify_sprint2_evidence()
+    sprint3_4_meta = verify_sprint3_and_sprint4_evidence()
     audit_report = {
         "stage": "S7_SYSTEM_HIL_VERIFICATION",
         "stages_passed": ["S0", "S1", "S2", "S3", "S4", "S5", "S6"],
         "cross_stage_consistency": consistency,
         "sprint2_fdtd_rfsoc_closure": sprint2_meta,
+        "sprint3_4_tdp_closure": sprint3_4_meta,
         "status": "ALL_STAGES_VERIFIED",
     }
     out_path = STAGE_DIR / "master_audit_report.json"

@@ -30,7 +30,7 @@
   },
   "total_power_w": 700.0,
   "thermal_noise": {
-    "nb_exact_300k_10ghz": 624.5987070121291,
+    "nb_exact_300k_10ghz": 624.5987070121292,
     "nb_rayleigh_jeans": 625.0985736998273
   },
   "receiver_friis_cascade": {
@@ -102,27 +102,27 @@
   },
   "quantum_illumination_chernoff": {
     "ns": 1e-05,
-    "nb": 624.5987070121291,
+    "nb": 624.5987070121292,
     "kappa": 0.01,
-    "s_opt_quantum": 0.5174870477101605,
-    "xi_qcb_exact": 1.5892254180568882e-10,
-    "xi_class_exact": 3.999369014572549e-11,
-    "xi_qcb_asymptotic": 1.601027970076443e-10,
-    "xi_class_asymptotic": 4.002569925191108e-11,
-    "error_exponent_ratio": 3.9736903803230175,
-    "quantum_advantage_db": 5.991940249892739
+    "s_opt_quantum": 0.49161849575716154,
+    "xi_qcb_exact": 1.5894874306907414e-10,
+    "xi_class_exact": 3.99936901457397e-11,
+    "xi_qcb_asymptotic": 1.6010279700764429e-10,
+    "xi_class_asymptotic": 4.002569925191107e-11,
+    "error_exponent_ratio": 3.9743455152513865,
+    "quantum_advantage_db": 5.992656204094948
   },
   "quantum_illumination_chernoff_ns_0p01": {
     "ns": 0.01,
-    "nb": 624.5987070121291,
+    "nb": 624.5987070121292,
     "kappa": 0.01,
-    "s_opt_quantum": 0.5000038420346843,
-    "xi_qcb_exact": 1.3224381576036548e-07,
-    "xi_class_exact": 3.999369014572548e-08,
-    "xi_qcb_asymptotic": 1.601027970076443e-07,
-    "xi_class_asymptotic": 4.0025699251911077e-08,
-    "error_exponent_ratio": 3.3066170007945535,
-    "quantum_advantage_db": 5.193838943167179
+    "s_opt_quantum": 0.4997855092882906,
+    "xi_qcb_exact": 1.3224373449202933e-07,
+    "xi_class_exact": 3.9993690145739696e-08,
+    "xi_qcb_asymptotic": 1.6010279700764428e-07,
+    "xi_class_asymptotic": 4.002569925191107e-08,
+    "error_exponent_ratio": 3.3066149687644293,
+    "quantum_advantage_db": 5.19383627427707
   },
   "clutter_environments": {
     "sea_state_4": {
@@ -238,7 +238,7 @@
       "optical_pump_wavelength_nm": 532.0,
       "optical_pump_output_w": 50.0,
       "optical_pump_electrical_w": 140.0,
-      "thermal_photons_per_mode": 624.5987070121291,
+      "thermal_photons_per_mode": 624.5987070121292,
       "entangled_pair_rate_hz": 140000000000.0,
       "microwave_pair_flux_w": 9.27649821e-13,
       "quantum_front_end_trl": "TRL 3-4 (experimental NV microwave transduction)",

@@ -1,0 +1,66 @@
+{
+  "branch": "feat/qemws-pdr-final-s3-s4",
+  "base_commit": "b32ac94",
+  "completed_stages": ["3A", "3B", "4A", "4B", "4C"],
+  "current_stage": "COMPLETE",
+  "final_audit_verdict": "PASS",
+  "stage_metrics": {
+    "3A": {
+      "kicad_rf_frontend_drc_errors": 0,
+      "kicad_rf_frontend_unconnected": 0,
+      "kicad_rfsoc_carrier_drc_errors": 0,
+      "kicad_rfsoc_carrier_unconnected": 0,
+      "gerber_drill_files_per_board": 24,
+      "board_thickness_mm": 2.318,
+      "pdn_0v85_zmax_mohm": 0.9715,
+      "pdn_0v85_droop_mv": 11.112,
+      "ce102_min_150k_10m_db": 95.29,
+      "ce102_min_overall_10k_db": 15.71,
+      "emi_min_se_db": 112.33
+    },
+    "3B": {
+      "lna_revb_s21_db": 30.547,
+      "lna_revb_s11_10g_db": -15.812,
+      "lna_revb_s11_max_8_12g_db": -11.348,
+      "lna_revb_nf_ieee_db": 1.1404,
+      "lna_revb_iip3_dbm": -6.24,
+      "lna_revb_oip3_dbm": 24.23,
+      "limiter_40dbm_clamp_dbm": 7.28,
+      "fdtd_revb_s_dd11_10g_db": -11.23,
+      "fdtd_revb_dmax_dbi": 7.62,
+      "fdtd_revb_dplane_xpol_iso_db": 19.18,
+      "fdtd_revb_varactor_span_deg": 179.91,
+      "fdtd_revb_composite_gap_deg": 8.23,
+      "bom_itar_free_rows": 25,
+      "bom_total_w": 700.0,
+      "bom_total_kg": 72.0,
+      "bom_total_usd": 39945.7,
+      "phase0_hil_inr": 611000
+    },
+    "4A": {
+      "cad_zero_collisions_7_of_7": true,
+      "submarine_window_mm": 25.16,
+      "calculix_max_tj_55c": 78.46,
+      "calculix_diamond_60bar_sigma1_mpa": 54.96,
+      "calculix_diamond_60bar_sf": 8.19,
+      "calculix_ti_hull_peak_vm_mpa": 47.3,
+      "calculix_ti_hull_buckling_lambda1": 32.56,
+      "calculix_pod_f1_hz": 457.94,
+      "calculix_pod_fz_hz": 1817.74,
+      "calculix_vib_3sigma_vm_mpa": 5.9,
+      "calculix_40g_shock_pod_vm_mpa": 2.34,
+      "calculix_40g_lug_sf": 7.51
+    },
+    "4B": {
+      "rvtm_requirements_passed": "11/11",
+      "sbom_python_components": 92,
+      "docker_sbom_components": 949,
+      "tdp_updated": true
+    },
+    "4C": {
+      "audit_rounds": 3,
+      "audit_report": "hardware/pdr_evidence/sprint4/DRDO_HOSTILE_PDR_AUDIT_FINAL.md",
+      "verdict": "PASS"
+    }
+  }
+}

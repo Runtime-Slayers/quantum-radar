@@ -4,16 +4,16 @@
     "total_load_w": 700.0,
     "fem_coldplate": {
       "n_nodes": 1501,
-      "n_tetrahedra": 4367,
-      "coldplate_min_temp_c": -34.279456269849106,
-      "coldplate_mean_top_temp_c": -32.26263450479573,
-      "coldplate_max_temp_c": -29.693221273284646,
+      "n_tetrahedra": 4364,
+      "coldplate_min_temp_c": -34.279155637062544,
+      "coldplate_mean_top_temp_c": -32.26267813088885,
+      "coldplate_max_temp_c": -29.69298114401293,
       "footprint_plate_temps_c": {
-        "RFSoC_ZU49DR": -30.324863687184475,
-        "GaN_PA_Array_16ch": -31.75487068618219,
-        "Optical_Pump_532nm_Waste": -31.665153804910926,
-        "Vicor_DCDC_Bricks": -32.52317899646032,
-        "Aux_LNA_Mix_Helm_Cool": -31.3485774780206
+        "RFSoC_ZU49DR": -30.324671357458456,
+        "GaN_PA_Array_16ch": -31.75434555850804,
+        "Optical_Pump_532nm_Waste": -31.66369365096289,
+        "Vicor_DCDC_Bricks": -32.523229641137846,
+        "Aux_LNA_Mix_Helm_Cool": -31.348657787594586
       },
       "coolant_temp_c": -35.0,
       "heat_load_w": 700.0
@@ -28,17 +28,17 @@
       },
       "GaN_PA_Array_16ch": {
         "power_w": 224.0,
-        "local_plate_temp_c": -31.755,
-        "case_temp_c": -26.155,
-        "junction_temp_c": -13.835,
-        "margin_to_85c": 98.835
+        "local_plate_temp_c": -31.754,
+        "case_temp_c": -26.154,
+        "junction_temp_c": -13.834,
+        "margin_to_85c": 98.834
       },
       "Optical_Pump_532nm_Waste": {
         "power_w": 140.0,
-        "local_plate_temp_c": -31.665,
-        "case_temp_c": -26.765,
-        "junction_temp_c": -16.965,
-        "margin_to_85c": 101.965
+        "local_plate_temp_c": -31.664,
+        "case_temp_c": -26.764,
+        "junction_temp_c": -16.964,
+        "margin_to_85c": 101.964
       },
       "Vicor_DCDC_Bricks": {
         "power_w": 70.0,
@@ -55,7 +55,7 @@
         "margin_to_85c": 104.269
       }
     },
-    "max_junction_temp_c": -13.835,
+    "max_junction_temp_c": -13.834,
     "all_below_85c": true
   },
   "hot_p55c": {
@@ -63,16 +63,16 @@
     "total_load_w": 700.0,
     "fem_coldplate": {
       "n_nodes": 1501,
-      "n_tetrahedra": 4367,
-      "coldplate_min_temp_c": 60.72054373015091,
-      "coldplate_mean_top_temp_c": 62.737365495204244,
-      "coldplate_max_temp_c": 65.30677872671532,
+      "n_tetrahedra": 4364,
+      "coldplate_min_temp_c": 60.7208443629374,
+      "coldplate_mean_top_temp_c": 62.737321869111064,
+      "coldplate_max_temp_c": 65.30701885598708,
       "footprint_plate_temps_c": {
-        "RFSoC_ZU49DR": 64.67513631281548,
-        "GaN_PA_Array_16ch": 63.24512931381774,
-        "Optical_Pump_532nm_Waste": 63.3348461950891,
-        "Vicor_DCDC_Bricks": 62.4768210035397,
-        "Aux_LNA_Mix_Helm_Cool": 63.6514225219793
+        "RFSoC_ZU49DR": 64.67532864254152,
+        "GaN_PA_Array_16ch": 63.24565444149187,
+        "Optical_Pump_532nm_Waste": 63.336306349036924,
+        "Vicor_DCDC_Bricks": 62.476770358862154,
+        "Aux_LNA_Mix_Helm_Cool": 63.65134221240528
       },
       "coolant_temp_c": 60.0,
       "heat_load_w": 700.0
@@ -87,17 +87,17 @@
       },
       "GaN_PA_Array_16ch": {
         "power_w": 224.0,
-        "local_plate_temp_c": 63.245,
-        "case_temp_c": 68.845,
-        "junction_temp_c": 81.165,
-        "margin_to_85c": 3.835
+        "local_plate_temp_c": 63.246,
+        "case_temp_c": 68.846,
+        "junction_temp_c": 81.166,
+        "margin_to_85c": 3.834
       },
       "Optical_Pump_532nm_Waste": {
         "power_w": 140.0,
-        "local_plate_temp_c": 63.335,
-        "case_temp_c": 68.235,
-        "junction_temp_c": 78.035,
-        "margin_to_85c": 6.965
+        "local_plate_temp_c": 63.336,
+        "case_temp_c": 68.236,
+        "junction_temp_c": 78.036,
+        "margin_to_85c": 6.964
       },
       "Vicor_DCDC_Bricks": {
         "power_w": 70.0,
@@ -114,7 +114,7 @@
         "margin_to_85c": 9.269
       }
     },
-    "max_junction_temp_c": 81.165,
+    "max_junction_temp_c": 81.166,
     "all_below_85c": true
   }
 }

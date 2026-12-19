@@ -1,0 +1,121 @@
+* QEMWS Sprint 3B: Rev-B X-Band Low-Noise High-OIP3 LNA + Dual-Stage PIN/Schottky Limiter
+* Closes Sprint 2 Worker 3 Action Item #2: OIP3 >= +15.0 dBm, NF <= 1.40 dB, +40 dBm Clamp <= +14 dBm
+
+.options reltol=1e-5 abstol=1e-13 vntol=1e-9
+
+.MODEL DLIM_PIN D(
++ IS=2.0e-13  N=1.08   RS=0.65   CJO=22f
++ VJ=0.75     M=0.35   TT=0.2n   BV=60    IBV=1e-5 )
+
+.MODEL QHBT_LIN NPN(
++ IS=1.2e-16  BF=180   NF=1.0   VAF=55   VAR=15
++ IKF=0.45    ISE=5e-15 NE=2.0  BR=12    NR=1.0
++ IKR=0.04    RE=0.12   RC=0.65 RB=0.85  RBM=0.06
++ IRB=0.03    TF=0.85p  TR=8n   CJE=24f  VJE=0.9
++ MJE=0.5     CJC=8.5f  VJC=0.5 MJC=0.33 XTF=1.0
++ VTF=1.5     ITF=0.2   PTF=0.0 KF=0.0   AF=1.0
++ FC=0.5      XCJC=0.5  CJS=0   VJS=0.75 MJS=0.5 )
+
+Vcc vcc 0 DC 5.0
+Vb1 vb1 0 DC 0.915
+Vb2 vb2 0 DC 2.65
+Vb3 vb3 0 DC 1.02
+Vb4 vb4 0 DC 3.05
+
+* Coherent FFT bin frequencies for T=40.96 ns (df=24.4140625 MHz): k1=409, k2=413 -> zero leakage!
+* Two-tone -45 dBm/tone (V_oc = 3.56 mV peak each @ 9.98535 GHz & 10.08301 GHz)
+Vin  src mid DC 0 AC 2.0 SIN(0 3.56m 9.9853515625G)
+Vin2 mid 0   DC 0 AC 0   SIN(0 3.56m 10.0830078125G)
+Rs   src ant 50
+
+* Dual-Stage Anti-Parallel Limiter (Low-C PIN/Schottky 50-Ohm Line)
+Cin_lim ant lim_n1 4.7p
+Dlim1a lim_n1 0 DLIM_PIN
+Dlim1b 0 lim_n1 DLIM_PIN
+Llim_qw lim_n1 lim_n2 0.28n
+Clim_sh lim_n2 0 0.04p
+Dlim2a lim_n2 0 DLIM_PIN
+Dlim2b 0 lim_n2 DLIM_PIN
+
+* Low-loss Broadband X-Band Input Noise & Power Match (S11 <= -10 dB across 8.0-12.0 GHz)
+Cin  lim_n2 n_in 1.15p
+Lin  n_in   b1   0.70n
+Rbg1 b1     vb1  1.5k
+Cbp1 vb1    0    100p
+
+* Stage 1 Low-Noise High-Linearity Cascode (4x area, Ic ~ 15 mA, Re1+Ls1 matched to 50 Ohm)
+Q1 c1 b1 e1 0 QHBT_LIN 4.0
+Re1 e1 e1g 1.0
+Ls1 e1g 0 0.095n
+Q2 c2 vb2 c1 0 QHBT_LIN 4.0
+Rbg2 vb2 0 100k
+Cbp2 vb2 0 100p
+
+* Stage 1 Broadband 10 GHz Interstage Tank
+Ltank1 c2 vcc 1.55n
+Rtank1 c2 vcc 150
+Ccpl   c2 b3  1.15p
+
+* Stage 2 High-OIP3 Output Cascode (12x area, Ic ~ 42 mA, linearizing Re2 + Ls2)
+Rbg3 b3 vb3 680
+Cbp3 vb3 0 100p
+Q3 c3 b3 e3 0 QHBT_LIN 12.0
+Re2 e3 e3g 2.6
+Ls2 e3g 0 0.12n
+Q4 c4 vb4 c3 0 QHBT_LIN 12.0
+Rbg4 vb4 0 100k
+Cbp4 vb4 0 100p
+
+* Output 10 GHz Match -> 50 Ohm Load
+Ltank2 c4 vcc 1.25n
+Rtank2 c4 vcc 110
+Cout   c4 out 0.65p
+Lout   out 0  0.60n
+Rload  out 0  50
+
+.control
+set noaskquit
+set wr_vecnames
+set wr_singlescale
+op
+ac lin 401 8G 12G
+let s21_db = db(v(out))
+let s11_db = db(v(ant) - 1.0)
+let lim_loss_db = db(v(ant)) - db(v(lim_n2))
+meas ac s21_10g find s21_db at=10G
+meas ac s11_10g find s11_db at=10G
+meas ac lim_loss_10g find lim_loss_db at=10G
+print s21_10g s11_10g lim_loss_10g
+wrdata lna_revb_ac.txt s21_db s11_db lim_loss_db
+
+noise v(out) Vin lin 41 9.5G 10.5G
+setplot noise1
+let inoise_v2 = inoise_spectrum * inoise_spectrum
+let f_27c = inoise_v2 / (4 * 1.380649e-23 * 300.15 * 50)
+let f_ieee = 1.0 + (f_27c - 1.0) * (300.15 / 290.0)
+let nf_in_db = 10*log10(f_ieee)
+let nf_10g = nf_in_db[20]
+print nf_10g inoise_v2[20]
+wrdata lna_revb_nf.txt nf_in_db
+
+* Two-tone FFT with EXACT 16384 samples (zero_padding = 0!) and coherent bins k1=409, k2=413
+tran 2.5p 50.9575n 10n 2.5p
+linearize v(out)
+set specwindow=hann
+fft v(out)
+let vout_mag = mag(v(out))
+meas sp v_fund1 MAX vout_mag from=9.97G to=10.03G
+meas sp v_fund2 MAX vout_mag from=10.07G to=10.13G
+meas sp v_im3_lo MAX vout_mag from=9.87G to=9.93G
+meas sp v_im3_hi MAX vout_mag from=10.17G to=10.23G
+let p_in_dbm = -45.0
+let v_fund = 0.5 * (v_fund1 + v_fund2)
+let v_im3 = max(v_im3_lo, v_im3_hi)
+let imd3_dbc = 20*log10(v_fund / (v_im3 + 1e-18))
+let p_fund_dbm = 10*log10((v_fund * v_fund) / (2 * 50) * 1000)
+let iip3_dbm = p_in_dbm + 0.5 * imd3_dbc
+let oip3_dbm = p_fund_dbm + 0.5 * imd3_dbc
+print v_fund v_im3 imd3_dbc p_fund_dbm iip3_dbm oip3_dbm
+quit
+.endc
+.end

@@ -42,7 +42,7 @@
     ],
     "phase_agility_deg": 292.0475342891283,
     "s11_10ghz_db_by_v": [
-      -10.16642940429639,
+      -10.166429404296387,
       -14.659885259110585,
       -23.102434370373803,
       -36.99379892663831,
@@ -78,7 +78,7 @@
       "grating_lobe_free_limit_deg": 86.9856402173587,
       "grating_lobe_free_at_60deg": true,
       "max_sidelobe_db": -18.261931269133324,
-      "scan_loss_db": -3.913389943631755,
+      "scan_loss_db": -3.9133899436317545,
       "taper_efficiency": 0.728267452197898
     },
     "steered_minus_60deg": {
@@ -88,7 +88,7 @@
       "grating_lobe_free_limit_deg": 86.9856402173587,
       "grating_lobe_free_at_60deg": true,
       "max_sidelobe_db": -18.26193126913331,
-      "scan_loss_db": -3.913389943631755,
+      "scan_loss_db": -3.9133899436317545,
       "taper_efficiency": 0.728267452197898
     }
   }

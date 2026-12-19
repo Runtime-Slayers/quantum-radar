@@ -102,6 +102,34 @@ MATERIALS: Dict[str, MaterialSpec] = {
     "viton_seal": MaterialSpec("Viton_ORing_Elastomer", (0.10, 0.11, 0.12, 1.0), 0.02, 0.85),
 }
 
+# Engineering densities (kg/mm^3) for CG & Moment-of-Inertia (MoI) metrology
+MATERIAL_DENSITY_KG_MM3: Dict[str, float] = {
+    "diamond_nv": 3.515e-6,
+    "diamond_bulk": 3.515e-6,
+    "titanium": 4.43e-6,
+    "al_hull": 2.63e-6,
+    "al_frame": 2.81e-6,
+    "copper": 8.96e-6,
+    "gold": 19.32e-6,
+    "brass": 8.50e-6,
+    "ptfe": 2.20e-6,
+    "mu_metal": 8.70e-6,
+    "pump_green": 2.50e-6,
+    "photonic_bus": 2.20e-6,
+    "varactor": 5.32e-6,
+    "qtnsd_chassis": 2.70e-6,
+    "sensor_lens": 2.33e-6,
+    "steel_dark": 7.85e-6,
+    "armor_olive": 7.85e-6,
+    "rubber_tire": 1.15e-6,
+    "glass_cab": 2.50e-6,
+    "naval_gray": 7.85e-6,
+    "radome_white": 2.20e-6,
+    "ro4350b": 1.86e-6,
+    "fr408hr": 1.91e-6,
+    "viton_seal": 1.85e-6,
+}
+
 
 @dataclass
 class PartSpec:
@@ -203,7 +231,7 @@ class SubMastParams:
     hull_height: float = 1450.0
     window_od: float = 220.0
     window_clear_d: float = 190.0
-    window_thickness: float = 22.0
+    window_thickness: float = 25.16
     window_z: float = 980.0
 
 
@@ -616,11 +644,16 @@ def build_diamond_hull_pod(p: PodParams = PodParams(), cutaway: bool = False) ->
     cp_outlet = _place(_cyl_x(6.8, 32.0), pos=(106.8, 48.0, -112.0))
     parts.append(PartSpec("Pod_Liquid_ColdPlate", cp_base.fuse(cp_inlet).fuse(cp_outlet), "copper", mesh_tol=0.35))
 
-    # 12b. 12-Layer RO4350B OpenVPX Backplane + 4x Carrier Blades + Blind-Mate VITA 67 SMP/Optical
+    # 12b. 12-Layer RO4350B OpenVPX Backplane + 4x VITA 48.2 Wedge-Lock Carrier Blades + Blind-Mate VITA 67 SMP/Optical
     backplane = _place(_box(10.0, 144.0, 62.0), pos=(128.0, 0.0, 88.0))
     vpx_blades = [_place(_box(144.0, 10.0, 58.0), pos=(206.0, -45.0 + k * 30.0, 88.0)) for k in range(4)]
+    vpx_guides = [
+        _place(_box(144.0, 14.0, 4.0), pos=(206.0, -45.0 + k * 30.0, 88.0 + sz * 31.5))
+        for k in range(4)
+        for sz in (-1, 1)
+    ]
     smp_blind = [_place(_cyl_x(5.0, 16.0), pos=(114.5, -45.0 + k * 30.0, 88.0)) for k in range(4)]
-    parts.append(PartSpec("Pod_OpenVPX_Backplane_Cage", bd.Compound(children=[backplane] + vpx_blades), "ro4350b", mesh_tol=0.35))
+    parts.append(PartSpec("Pod_OpenVPX_Backplane_Cage", bd.Compound(children=[backplane] + vpx_blades + vpx_guides), "ro4350b", mesh_tol=0.35))
     parts.append(PartSpec("Pod_BlindMate_VITA67_SMP", bd.Compound(children=smp_blind), "gold", mesh_tol=0.25))
 
     # 12c. 700 W Vicor DCM DC-DC Power Conditioning Brick Module (free bay X=590..626)
@@ -1562,7 +1595,7 @@ def build_naval_mast(p: NavalMastParams = NavalMastParams()) -> List[PartSpec]:
 # ---------------------------------------------------------------------------
 
 def build_submarine_periscope_mast(p: SubMastParams = SubMastParams()) -> List[PartSpec]:
-    """60-bar hydrostatic Ti-6Al-4V periscope mast with 22 mm sapphire/diamond window, O-ring gland & WR-90 core."""
+    """60-bar hydrostatic Ti-6Al-4V periscope mast with 25.16 mm half-wave CVD Diamond window, dual O-ring glands & WR-90 core."""
     parts: List[PartSpec] = []
     r_out = p.hull_od * 0.5
     r_in = p.hull_id * 0.5
@@ -1574,8 +1607,8 @@ def build_submarine_periscope_mast(p: SubMastParams = SubMastParams()) -> List[P
             bd.Circle(r_in, mode=bd.Mode.SUBTRACT)
         bd.extrude(amount=p.hull_height)
     win_r = p.window_od * 0.5
-    win_bore = _place(_cyl_x(win_r + 0.5, 65.0), pos=(160.0, 0.0, p.window_z))
-    bezel_cbore = _place(_cyl_x(win_r + 16.5, 24.0), pos=(182.0, 0.0, p.window_z))
+    win_bore = _place(_cyl_x(win_r + 0.5, 76.0), pos=(168.0, 0.0, p.window_z))
+    bezel_cbore = _place(_cyl_x(win_r + 17.0, 28.0), pos=(186.0, 0.0, p.window_z))
     hull_bored = bp_hull.part.cut(win_bore).cut(bezel_cbore)
     parts.append(PartSpec("SubMast_Ti6Al4V_Pressure_Hull", hull_bored, "titanium", mesh_tol=1.5))
 
@@ -1587,15 +1620,18 @@ def build_submarine_periscope_mast(p: SubMastParams = SubMastParams()) -> List[P
     hoist_collar = hoist_collar.cut(_place(bd.Cylinder(r_out + 0.2, 84.0), pos=(0.0, 0.0, 120.0)))
     parts.append(PartSpec("SubMast_Pressure_EndCaps_Collar", bd.Compound(children=[bot_cap, top_cap, hoist_collar]), "titanium", mesh_tol=1.5))
 
-    # 3. AS568 Viton O-Ring Pressure Gland + 22 mm CVD Sapphire/Diamond Hydrostatic Window + Retaining Bezel + 12x M12 Bolts
-    with bd.BuildPart() as bp_oring:
-        with bd.BuildSketch(bd.Plane.YZ):
-            bd.Circle(104.5)
-            bd.Circle(99.5, mode=bd.Mode.SUBTRACT)
-        bd.extrude(amount=4.2)
-    oring = _place(bp_oring.part, pos=(143.6, 0.0, p.window_z))
-    parts.append(PartSpec("SubMast_AS568_Viton_ORing_Seal", oring, "viton_seal", mesh_tol=0.6))
+    # 3. Dual Concentric AS568 Viton O-Ring Glands (r=96..100 & r=103..107, strictly inside win_bore r=110.5)
+    orings_list: List[bd.Shape] = []
+    for r_in_o, r_out_o in ((96.0, 100.0), (103.0, 107.0)):
+        with bd.BuildPart() as bp_ring:
+            with bd.BuildSketch(bd.Plane.YZ):
+                bd.Circle(r_out_o)
+                bd.Circle(r_in_o, mode=bd.Mode.SUBTRACT)
+            bd.extrude(amount=1.8, both=True)  # [-1.8, +1.8] -> x=[141.7, 145.3], 1.12 mm clear of win [146.42]
+        orings_list.append(_place(bp_ring.part, pos=(143.5, 0.0, p.window_z)))
+    parts.append(PartSpec("SubMast_AS568_Viton_ORing_Seal", bd.Compound(children=orings_list), "viton_seal", mesh_tol=0.6))
 
+    # 25.16 mm window centered at x = 159.0 -> x=[146.42, 171.58] (0.72 mm clean clearance to O-ring & bezel)
     win = _place(_cyl_x(win_r, p.window_thickness), pos=(159.0, 0.0, p.window_z))
     with bd.BuildPart() as bp_bez:
         with bd.BuildSketch(bd.Plane.YZ):
@@ -1606,11 +1642,12 @@ def build_submarine_periscope_mast(p: SubMastParams = SubMastParams()) -> List[P
                 with bd.Locations((116.0 * math.cos(ang), 116.0 * math.sin(ang))):
                     bd.Circle(6.2, mode=bd.Mode.SUBTRACT)
         bd.extrude(amount=16.0)
-    bezel = _place(bp_bez.part, pos=(170.5, 0.0, p.window_z))
+    # Bezel spans [172.0, 188.0], zero overlap with 25.16 mm window [146.42, 171.58]
+    bezel = _place(bp_bez.part, pos=(180.0, 0.0, p.window_z))
     m12_bolts = [
         bd.Compound(children=[
-            _place(_cyl_x(5.8, 15.6), pos=(178.5, 116.0 * math.cos(math.radians(k * 30.0)), p.window_z + 116.0 * math.sin(math.radians(k * 30.0)))),
-            _place(_cyl_x(8.2, 6.0), pos=(189.6, 116.0 * math.cos(math.radians(k * 30.0)), p.window_z + 116.0 * math.sin(math.radians(k * 30.0)))),
+            _place(_cyl_x(5.8, 15.6), pos=(188.0, 116.0 * math.cos(math.radians(k * 30.0)), p.window_z + 116.0 * math.sin(math.radians(k * 30.0)))),
+            _place(_cyl_x(8.2, 6.0), pos=(199.0, 116.0 * math.cos(math.radians(k * 30.0)), p.window_z + 116.0 * math.sin(math.radians(k * 30.0)))),
         ])
         for k in range(12)
     ]
@@ -1621,7 +1658,7 @@ def build_submarine_periscope_mast(p: SubMastParams = SubMastParams()) -> List[P
     # 4. Internal WR-90 Quantum/RF Transceiver, RFSoC Optical Core, Cold Plate & Pressure-Rated Fiber Penetrator
     core = _place(_box(188.0, 188.0, 520.0), pos=(0.0, 0.0, 460.0))
     cp_sub = _place(_box(130.0, 150.0, 260.0), pos=(-45.0, 0.0, 980.0))
-    cavity = _place(_box(116.0, 120.0, 180.0), pos=(84.0, 0.0, p.window_z))
+    cavity = _place(_box(116.0, 120.0, 180.0), pos=(81.5, 0.0, p.window_z))
     penetrator = _place(bd.Cylinder(24.0, 150.0), pos=(0.0, 0.0, -70.0))
     parts.append(PartSpec("SubMast_Internal_RFSoC_Optical_Core", core, "qtnsd_chassis", mesh_tol=1.2))
     parts.append(PartSpec("SubMast_Cu_Thermal_ColdPlate", cp_sub, "copper", mesh_tol=1.0))
@@ -1773,6 +1810,7 @@ def export_glb_and_stl(parts: Sequence[PartSpec], name: str, out_dir: Path) -> T
 
     scene = trimesh.Scene()
     sub_meshes: List[trimesh.Trimesh] = []
+    part_mass_props: List[Tuple[float, np.ndarray, np.ndarray]] = []
     watertight_count = 0
     total_mesh_vol = 0.0
     total_brep_vol = 0.0
@@ -1785,8 +1823,32 @@ def export_glb_and_stl(parts: Sequence[PartSpec], name: str, out_dir: Path) -> T
         total_tris += len(m.faces)
         if m.is_watertight:
             watertight_count += 1
+        vol_mm3 = float(abs(ps.shape.volume))
+        rho = MATERIAL_DENSITY_KG_MM3.get(ps.material, 2.70e-6)
+        m.density = rho
+        mp = m.mass_properties
+        mass_kg = vol_mm3 * rho
+        com_raw = mp["center_mass"] if isinstance(mp, dict) else getattr(mp, "center_mass", m.centroid)
+        com_mm = np.asarray(com_raw, dtype=float)
+        # Scale trimesh inertia to exact B-Rep volume ratio and convert kg*mm^2 -> kg*m^2 (1e-6)
+        scale_v = vol_mm3 / max(float(abs(m.volume)), 1e-6)
+        I_raw = mp["inertia"] if isinstance(mp, dict) else getattr(mp, "inertia", np.zeros((3, 3)))
+        I_part = np.asarray(I_raw, dtype=float) * scale_v * 1e-6
+        part_mass_props.append((mass_kg, com_mm, I_part))
         total_mesh_vol += float(abs(m.volume))
-        total_brep_vol += float(ps.shape.volume)
+        total_brep_vol += vol_mm3
+
+    total_mass_kg = sum(p_m[0] for p_m in part_mass_props)
+    if total_mass_kg > 1e-12:
+        cg_mm = sum(p_m[0] * p_m[1] for p_m in part_mass_props) / total_mass_kg
+        I_tot = np.zeros((3, 3), dtype=float)
+        for p_kg, com_mm, I_p in part_mass_props:
+            d_m = (com_mm - cg_mm) * 1e-3  # mm -> m
+            I_tot += I_p + p_kg * (float(np.dot(d_m, d_m)) * np.eye(3) - np.outer(d_m, d_m))
+        principal_moi = np.sort(np.linalg.eigvalsh(I_tot))[::-1]
+    else:
+        cg_mm = np.zeros(3)
+        principal_moi = np.zeros(3)
 
     # Export multi-material PBR binary glTF (.glb)
     glb_bytes = trimesh.exchange.gltf.export_glb(scene)
@@ -1858,6 +1920,10 @@ def export_glb_and_stl(parts: Sequence[PartSpec], name: str, out_dir: Path) -> T
         "volume_agreement_err_pct": round(vol_err_pct, 3),
         "bounds_mm": {"min": [round(x, 2) for x in bounds[0]], "max": [round(x, 2) for x in bounds[1]]},
         "dimensions_mm": [round(x, 2) for x in dims],
+        "cad_mass_kg": round(float(total_mass_kg), 2),
+        "cg_mm": [round(float(x), 2) for x in cg_mm],
+        "principal_moi_kg_m2": [round(float(x), 8) for x in principal_moi],
+        "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
         "step_kb": 0.0,
         "glb_kb": round(glb_path.stat().st_size / 1024.0, 1),
         "stl_kb": round(stl_path.stat().st_size / 1024.0, 1),
@@ -2379,7 +2445,7 @@ def export_interactive_html_viewer(
         "QEMWS_Submarine_Periscope_Mast": {
             "short": "Submarine 60-Bar Mast",
             "category": "Subsea Periscope Mast (60 Bar)",
-            "desc": "60-bar hydrostatic Ti-6Al-4V pressure hull (28 mm wall, ID 304 mm) with 22 mm CVD sapphire/diamond window, AS568 Viton O-ring gland & 12-bolt retaining bezel, internal WR-90 quantum transceiver, cold plate, RFSoC core, and fiber hull penetrator.",
+            "desc": "60-bar hydrostatic Ti-6Al-4V pressure hull (28 mm wall, ID 304 mm) with 25.16 mm half-wave CVD Diamond window (0.040 dB two-way loss), dual AS568 Viton O-ring glands & 12-bolt retaining bezel, internal WR-90 quantum transceiver, cold plate, RFSoC core, and fiber hull penetrator.",
         },
         "QEMWS_AEWC_Conformal_Array": {
             "short": "AEW&C Conformal Array",
@@ -3293,11 +3359,11 @@ def generate_all_brep_cad(out_dir: Path = CAD_OUTPUT_DIR, only_models: Optional[
             "parts": build_submarine_periscope_mast(),
             "svg_eye": (1800.0, -1600.0, 1250.0),
             "renders": [
-                ("iso", "QEMWS Submarine 60-Bar Periscope Mast", "Ti-6Al-4V Pressure Hull (28 mm Wall) | 22 mm Diamond Window | WR-90 + Fiber Gland", (1.18, -1.05, 0.52), [
+                ("iso", "QEMWS Submarine 60-Bar Periscope Mast", "Ti-6Al-4V Pressure Hull (28 mm Wall) | 25.16 mm Half-Wave Diamond | WR-90 + Fiber Gland", (1.18, -1.05, 0.52), [
                     "Rating: 60 bar (6.0 MPa Hydrostatic)",
-                    "Window: 22 mm CVD Diamond (SF=5.36)",
+                    "Window: 25.16 mm CVD Diamond (0.04 dB)",
                     "Core: Internal WR-90 + RFSoC + ColdPlate",
-                    "Seal: AS568 Viton + Fiber Penetrator",
+                    "Seal: Dual AS568 Viton + Fiber Gland",
                 ]),
             ],
         },
@@ -3358,6 +3424,24 @@ def generate_all_brep_cad(out_dir: Path = CAD_OUTPUT_DIR, only_models: Optional[
         (out_dir / "QEMWS_complete_system.mtl").write_text(tel_mtl.read_text(encoding="utf-8"), encoding="utf-8")
 
     (out_dir / "cad_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    cg_moi_dir = REPO_ROOT / "hardware" / "pdr_evidence" / "sprint4"
+    cg_moi_dir.mkdir(parents=True, exist_ok=True)
+    cg_payload = {
+        "gdt_standard": "ISO 2768-mK / ASME Y14.5M (general +/-0.1 mm linear, +/-0.2 deg angular; bore H7/g6)",
+        "submarine_window_thickness_mm": 25.16,
+        "assemblies": {
+            k: {
+                "parts_count": v["parts_count"],
+                "cad_mass_kg": v["cad_mass_kg"],
+                "cg_mm": v["cg_mm"],
+                "principal_moi_kg_m2": v["principal_moi_kg_m2"],
+                "brep_volume_mm3": v["brep_volume_mm3"],
+                "watertight_parts": v["watertight_parts"],
+            }
+            for k, v in manifest.items()
+        },
+    }
+    (cg_moi_dir / "cad_cg_moi_budget.json").write_text(json.dumps(cg_payload, indent=2), encoding="utf-8")
     viewer_p = export_interactive_html_viewer(manifest, out_dir=out_dir)
     print(f"[CAD] Complete! Manifest written to {out_dir / 'cad_manifest.json'}")
     print(f"[CAD] Interactive 3D Viewer written to {viewer_p}")

@@ -1,0 +1,159 @@
+{
+  "system": "QEMWS Production TDP (Sprints 1-4)",
+  "total_requirements": 11,
+  "passed_requirements": 11,
+  "all_passed": true,
+  "requirements": [
+    {
+      "req_id": "RTM-01",
+      "title": "No-Signaling CPTP Physics & 300 K Quantum Margin",
+      "threshold": "max_frob_delta < 1e-12",
+      "measured": 2.5849394142282115e-26,
+      "artifact": "hardware/pdr_evidence/sprint1/dual_mode_physics_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-02",
+      "title": "7-Assembly B-Rep CAD Zero Collisions & Watertightness",
+      "threshold": "0 open shells, 0 collisions across 7/7 STEP assemblies",
+      "measured": {
+        "open_shells": 0,
+        "collisions": 0
+      },
+      "artifact": "hardware/pdr_evidence/sprint1/cad_zero_collision_audit.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-03",
+      "title": "25.16 mm Half-Wave CVD Diamond Window CAD + CG/MoI Metrology",
+      "threshold": "window=25.16 mm, 7 assemblies CG/MoI computed",
+      "measured": {
+        "window_mm": 25.16,
+        "assemblies": 7
+      },
+      "artifact": "hardware/pdr_evidence/sprint4/cad_cg_moi_budget.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-04",
+      "title": "openEMS 3D FDTD 3x3 Coupled Subarray Passivity & Scan",
+      "threshold": "SV_max <= 1.0, no scan blindness to +/-60 deg",
+      "measured": 0.93876,
+      "artifact": "hardware/pdr_evidence/sprint2/em/fdtd_subarray_coupling_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-05",
+      "title": "Rev-B Differential FDTD S_dd11 <= -10 dB, X-Pol >= 18 dB & 2-Bit 360-Deg Steering",
+      "threshold": "S_dd11(10G) <= -10.0 dB, X-pol iso >= 18.0 dB, max gap <= 15.0 deg, passivity 0 viol",
+      "measured": {
+        "s_dd11_10g_db": -11.23,
+        "dmax_dbi": 7.62,
+        "xpol_iso_db": 19.18,
+        "composite_gap_deg": 8.23,
+        "varactor_span_deg": 179.91
+      },
+      "artifact": "hardware/pdr_evidence/sprint3/rf/fdtd_revb_cell_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-06",
+      "title": "XCZU49DR RFSoC 256-Ch RTL Headroom < 70% & AXI Backpressure",
+      "threshold": "all resources < 70%, 0 mismatch bit-exact parity",
+      "measured": {
+        "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
+        "lut_used": 107330,
+        "lut_cap": 425280,
+        "lut_pct": 25.24,
+        "ff_used": 36803,
+        "ff_cap": 850560,
+        "ff_pct": 4.33,
+        "dsp48e2_used": 1034,
+        "dsp48e2_cap": 4272,
+        "dsp48e2_pct": 24.2,
+        "bram36_used": 16,
+        "bram36_cap": 1080,
+        "bram36_pct": 1.48,
+        "uram_used": 0,
+        "uram_cap": 80,
+        "uram_pct": 0.0
+      },
+      "artifact": "hardware/pdr_evidence/sprint2/rtl/rfsoc_xczu49dr_closure.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-07",
+      "title": "SOSA / OpenVPX 12-Layer KiCad 7.0.11 0-DRC & Gerbers/CPL",
+      "threshold": "0 DRC errors, 0 unconnected pads on both boards",
+      "measured": [
+        {
+          "board": "rf_frontend_12layer_ro4350b.kicad_pcb",
+          "drc": 0,
+          "unconn": 0,
+          "gerbers": 24
+        },
+        {
+          "board": "rfsoc_3u_openvpx_carrier.kicad_pcb",
+          "drc": 0,
+          "unconn": 0,
+          "gerbers": 24
+        }
+      ],
+      "artifact": "hardware/pdr_evidence/sprint3/fab/kicad_drc_fab_summary.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-08",
+      "title": "ngspice Core 0.85 V PDN Impedance & MIL-STD-461G EMI Shielding",
+      "threshold": "Z_pdn <= 1.667 mOhm, droop <= 25 mV, SE >= 45 dB",
+      "measured": {
+        "z_max_mohm": 0.9715,
+        "droop_mv": 11.112,
+        "min_se_db": 112.33
+      },
+      "artifact": "hardware/pdr_evidence/sprint3/fab/pdn_emi_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-09",
+      "title": "Rev-B X-Band LNA OIP3 >= +15 dBm, NF <= 1.4 dB & +40 dBm PIN Clamp",
+      "threshold": "S21 >= 20 dB, NF <= 1.4 dB, OIP3 >= +15 dBm, +40 dBm -> <= +14 dBm",
+      "measured": {
+        "s21_db": 30.547,
+        "nf_db": 1.14,
+        "oip3_dbm": 24.23,
+        "clamp_40dbm_dbm": 7.28
+      },
+      "artifact": "hardware/pdr_evidence/sprint3/rf/lna_revb_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-10",
+      "title": "CalculiX ccx 2.21 3D Thermal (700 W), 60-Bar Subsea & MIL-STD-810H Shock/Vib",
+      "threshold": "Tj < 85 C, 60bar SF >= 3.0, lambda1 >= 5.0, f1 > 100 Hz, 3-sig < Yield/1.5",
+      "measured": {
+        "max_tj_55c": 78.46,
+        "diamond_60bar_sf": 8.19,
+        "ti_hull_buckling_lambda1": 32.56,
+        "pod_f1_hz": 457.94,
+        "vib_3sigma_mpa": 5.9,
+        "lug_40g_sf": 7.51
+      },
+      "artifact": "hardware/pdr_evidence/sprint4/calculix/calculix_fea_summary.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-11",
+      "title": "ITAR-Free Non-US/Indian Alternate BOM (700 W / 72 kg) & Sub-8L Phase-0 Benchtop HIL",
+      "threshold": "All 25 BOM rows non-US/India alternates, 700.0 W, 72.0 kg; Phase-0 <= INR 800k",
+      "measured": {
+        "bom_rows": 25,
+        "bom_total_w": 700.0,
+        "bom_total_kg": 72.0,
+        "phase0_total_inr": 611000.0
+      },
+      "artifact": "hardware/04_pcb_electronics/bom_complete.csv",
+      "pass": true
+    }
+  ]
+}

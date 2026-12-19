@@ -4,9 +4,9 @@
     "parts_count": 79,
     "watertight_parts": 79,
     "combined_watertight": true,
-    "triangles": 45734,
-    "brep_volume_mm3": 35236388.37,
-    "mesh_volume_mm3": 35205589.66,
+    "triangles": 45830,
+    "brep_volume_mm3": 35300900.37,
+    "mesh_volume_mm3": 35270110.16,
     "volume_agreement_err_pct": 0.087,
     "bounds_mm": {
       "min": [
@@ -25,11 +25,23 @@
       375.0,
       418.0
     ],
-    "step_kb": 7185.1,
-    "glb_kb": 786.8,
-    "stl_kb": 2266.0,
-    "obj_kb": 1563.8,
-    "svg_kb": 22.1,
+    "cad_mass_kg": 173.83,
+    "cg_mm": [
+      523.7,
+      1.15,
+      -6.96
+    ],
+    "principal_moi_kg_m2": [
+      24.721,
+      24.603,
+      2.18
+    ],
+    "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
+    "step_kb": 7345.6,
+    "glb_kb": 796.6,
+    "stl_kb": 2270.7,
+    "obj_kb": 1499.6,
+    "svg_kb": 21.9,
     "renders": [
       "cad_output/renders/QEMWS_Diamond_Hull_Pod_iso.png"
     ]
@@ -39,9 +51,9 @@
     "parts_count": 69,
     "watertight_parts": 69,
     "combined_watertight": true,
-    "triangles": 35348,
-    "brep_volume_mm3": 29999813.54,
-    "mesh_volume_mm3": 29981396.46,
+    "triangles": 35444,
+    "brep_volume_mm3": 30064325.54,
+    "mesh_volume_mm3": 30045908.46,
     "volume_agreement_err_pct": 0.061,
     "bounds_mm": {
       "min": [
@@ -60,11 +72,23 @@
       367.5,
       365.18
     ],
-    "step_kb": 6887.2,
-    "glb_kb": 644.7,
-    "stl_kb": 1757.3,
-    "obj_kb": 1199.0,
-    "svg_kb": 63.4,
+    "cad_mass_kg": 153.9,
+    "cg_mm": [
+      496.02,
+      12.37,
+      -18.27
+    ],
+    "principal_moi_kg_m2": [
+      20.2026,
+      19.9581,
+      1.6062
+    ],
+    "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
+    "step_kb": 7043.4,
+    "glb_kb": 646.6,
+    "stl_kb": 1762.0,
+    "obj_kb": 1150.1,
+    "svg_kb": 65.9,
     "renders": [
       "cad_output/renders/QEMWS_Diamond_Hull_Pod_Cutaway_cutaway.png",
       "cad_output/renders/QEMWS_Diamond_Hull_Pod_Cutaway_side.png"
@@ -96,11 +120,23 @@
       45.0,
       10.3
     ],
-    "step_kb": 3720.0,
+    "cad_mass_kg": 0.06,
+    "cg_mm": [
+      0.0,
+      -0.0,
+      3.42
+    ],
+    "principal_moi_kg_m2": [
+      1.9e-05,
+      1.007e-05,
+      1.005e-05
+    ],
+    "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
+    "step_kb": 3719.9,
     "glb_kb": 2812.1,
     "stl_kb": 1095.2,
-    "obj_kb": 5259.6,
-    "svg_kb": 31.2,
+    "obj_kb": 5025.9,
+    "svg_kb": 30.8,
     "renders": [
       "cad_output/renders/QEMWS_Metamaterial_UnitCell_macro.png"
     ]
@@ -111,8 +147,8 @@
     "watertight_parts": 43,
     "combined_watertight": true,
     "triangles": 48874,
-    "brep_volume_mm3": 34133541851.12,
-    "mesh_volume_mm3": 34126828266.76,
+    "brep_volume_mm3": 34133542036.65,
+    "mesh_volume_mm3": 34126828257.25,
     "volume_agreement_err_pct": 0.02,
     "bounds_mm": {
       "min": [
@@ -131,11 +167,23 @@
       4300.0,
       4874.68
     ],
-    "step_kb": 9605.8,
+    "cad_mass_kg": 228550.21,
+    "cg_mm": [
+      8634.72,
+      -2.34,
+      1984.81
+    ],
+    "principal_moi_kg_m2": [
+      2555187.1433,
+      2531869.3189,
+      292214.7162
+    ],
+    "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
+    "step_kb": 9631.5,
     "glb_kb": 887.4,
     "stl_kb": 2357.1,
-    "obj_kb": 1724.5,
-    "svg_kb": 163.5,
+    "obj_kb": 1652.5,
+    "svg_kb": 161.6,
     "renders": [
       "cad_output/renders/QEMWS_Mobile_8x8_TEL_iso.png",
       "cad_output/renders/QEMWS_Mobile_8x8_TEL_rear.png"
@@ -167,11 +215,23 @@
       2420.56,
       5222.0
     ],
-    "step_kb": 4813.3,
+    "cad_mass_kg": 20633.98,
+    "cg_mm": [
+      -3.24,
+      2.19,
+      1831.68
+    ],
+    "principal_moi_kg_m2": [
+      52314.2519,
+      52250.8739,
+      12690.3463
+    ],
+    "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
+    "step_kb": 4821.1,
     "glb_kb": 952.7,
     "stl_kb": 2448.6,
-    "obj_kb": 1847.2,
-    "svg_kb": 74.2,
+    "obj_kb": 1769.1,
+    "svg_kb": 73.2,
     "renders": [
       "cad_output/renders/QEMWS_Naval_Mast_Module_iso.png"
     ]
@@ -181,10 +241,10 @@
     "parts_count": 10,
     "watertight_parts": 10,
     "combined_watertight": true,
-    "triangles": 16992,
-    "brep_volume_mm3": 78990734.97,
-    "mesh_volume_mm3": 78948381.07,
-    "volume_agreement_err_pct": 0.054,
+    "triangles": 17644,
+    "brep_volume_mm3": 79138096.29,
+    "mesh_volume_mm3": 79093662.21,
+    "volume_agreement_err_pct": 0.056,
     "bounds_mm": {
       "min": [
         -204.0,
@@ -202,11 +262,23 @@
       408.0,
       1637.0
     ],
-    "step_kb": 466.6,
-    "glb_kb": 305.7,
-    "stl_kb": 813.4,
-    "obj_kb": 542.4,
-    "svg_kb": 14.9,
+    "cad_mass_kg": 352.88,
+    "cg_mm": [
+      0.29,
+      0.0,
+      723.4
+    ],
+    "principal_moi_kg_m2": [
+      70.0203,
+      69.7494,
+      6.9543
+    ],
+    "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
+    "step_kb": 480.6,
+    "glb_kb": 317.2,
+    "stl_kb": 845.2,
+    "obj_kb": 537.6,
+    "svg_kb": 14.7,
     "renders": [
       "cad_output/renders/QEMWS_Submarine_Periscope_Mast_iso.png"
     ]
@@ -237,11 +309,23 @@
       606.95,
       138.05
     ],
-    "step_kb": 1430.5,
+    "cad_mass_kg": 153.73,
+    "cg_mm": [
+      0.0,
+      -0.76,
+      40.5
+    ],
+    "principal_moi_kg_m2": [
+      25.519,
+      21.7041,
+      4.0605
+    ],
+    "gdt_standard": "ISO 2768-mK / ASME Y14.5M",
+    "step_kb": 1430.6,
     "glb_kb": 36.3,
     "stl_kb": 80.0,
-    "obj_kb": 52.6,
-    "svg_kb": 27.1,
+    "obj_kb": 50.0,
+    "svg_kb": 26.8,
     "renders": [
       "cad_output/renders/QEMWS_AEWC_Conformal_Array_iso.png"
     ]

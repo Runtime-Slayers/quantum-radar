@@ -1,0 +1,32 @@
+{
+  "pdn_0v85_core": {
+    "nominal_v": 0.85,
+    "transient_step_a": 15.0,
+    "max_ripple_mv": 25.0,
+    "z_target_mohm": 1.667,
+    "z_max_10k_100m_mohm": 0.9715,
+    "z_max_10k_500m_mohm": 0.9715,
+    "transient_droop_mv": 11.112,
+    "pdn_pass": true
+  },
+  "ce102_28v_filter": {
+    "attenuation_150khz_db": 137.3,
+    "attenuation_10mhz_db": 95.29,
+    "min_attenuation_150k_10m_db": 95.29,
+    "min_attenuation_overall_db": 15.71,
+    "ce102_pass": true
+  },
+  "emi_mil_std_461g": {
+    "wgbc_cutoff_ghz": 43.93,
+    "min_enclosure_se_100mhz_18ghz_db": 112.33,
+    "rs103_200vpm_required_se_db": 40.0,
+    "rs103_margin_db": 72.33,
+    "mil_std_461g_pass": true
+  },
+  "artifacts": {
+    "pdn_cir": "hardware/pdr_evidence/sprint3/fab/pdn_core_0v85.cir",
+    "ce102_cir": "hardware/pdr_evidence/sprint3/fab/pdn_28v_ce102.cir",
+    "plot_png": "hardware/pdr_evidence/sprint3/fab/pdn_emi_verification.png"
+  },
+  "all_passed": true
+}

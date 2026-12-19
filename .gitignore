@@ -94,11 +94,7 @@ cad_output/qemws_antenna_fusion360.json
 *.hdf5
 *.nc
 
-# Explicitly track curated publication figures, manuscript PDF, and CAD renders
-!docs/manuscript.pdf
-!docs/figures/
-!docs/figures/*.png
-!docs/figures/*.pdf
+# Explicitly track curated CAD renders
 !cad_output/renders/
 !cad_output/renders/*.png
 !hardware/pdr_evidence/

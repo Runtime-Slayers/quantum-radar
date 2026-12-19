@@ -17,7 +17,7 @@
       1.4
     ],
     "pod_mass_kg": 72.0,
-    "max_junction_temp_p55c": 81.165,
+    "max_junction_temp_p55c": 81.166,
     "fpga_pipeline_ms": 0.016524,
     "total_modeled_lock_ms": 6.543564,
     "submarine_60bar_window_clamped_sf": 5.362880886426591,
@@ -44,6 +44,16 @@
       "worker_3_integration_redteam"
     ],
     "pdr_sprint2_verdict": "PASS"
+  },
+  "sprint3_4_tdp_closure": {
+    "sprint3_4_artifacts_verified": 17,
+    "kicad_drc_errors": 0,
+    "lna_revb_oip3_dbm": 24.23,
+    "fdtd_revb_xpol_iso_db": 19.18,
+    "calculix_max_tj_55c": 78.46,
+    "calculix_diamond_60bar_sf": 8.19,
+    "rvtm_passed": "11/11",
+    "pdr_final_verdict": "PASS"
   },
   "status": "ALL_STAGES_VERIFIED"
 }
