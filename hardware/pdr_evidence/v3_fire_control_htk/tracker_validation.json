@@ -1,0 +1,96 @@
+{
+  "S1_Quadcopter_CV": {
+    "kind": "CV",
+    "n_steps": 80,
+    "dt_s": 0.1,
+    "steady_state_rmse_m": 0.0828,
+    "final_pos_err_m": 0.0116,
+    "final_3sigma_ellipsoid_m": [
+      0.2736,
+      0.0205,
+      0.0204
+    ],
+    "final_3sigma_ellipsoid_mm": [
+      273.58,
+      20.48,
+      20.39
+    ],
+    "mean_single_scan_crlb_1sigma_m": 0.3876,
+    "final_model_probs": {
+      "CV": 0.9352,
+      "CT": 0.0561,
+      "HGV": 0.0087
+    },
+    "dominant_model": "CV",
+    "final_ecef_m": [
+      1333232.5,
+      6072057.778,
+      1426795.622
+    ]
+  },
+  "S4_StealthFighter_CT": {
+    "kind": "CT",
+    "n_steps": 80,
+    "dt_s": 0.1,
+    "steady_state_rmse_m": 0.1418,
+    "final_pos_err_m": 0.2159,
+    "final_3sigma_ellipsoid_m": [
+      0.4674,
+      0.0925,
+      0.0811
+    ],
+    "final_3sigma_ellipsoid_mm": [
+      467.39,
+      92.51,
+      81.11
+    ],
+    "mean_single_scan_crlb_1sigma_m": 0.6738,
+    "final_model_probs": {
+      "CV": 0.022,
+      "CT": 0.9758,
+      "HGV": 0.0021
+    },
+    "dominant_model": "CT",
+    "final_ecef_m": [
+      1326261.151,
+      6079916.481,
+      1438512.051
+    ]
+  },
+  "S5_HGV_SkipGlide": {
+    "kind": "HGV",
+    "n_steps": 80,
+    "dt_s": 0.05,
+    "steady_state_rmse_m": 4.6792,
+    "final_pos_err_m": 3.7487,
+    "final_3sigma_ellipsoid_m": [
+      10.1178,
+      6.4996,
+      0.5306
+    ],
+    "final_3sigma_ellipsoid_mm": [
+      10117.78,
+      6499.58,
+      530.61
+    ],
+    "mean_single_scan_crlb_1sigma_m": 10.6617,
+    "final_model_probs": {
+      "CV": 0.1114,
+      "CT": 0.184,
+      "HGV": 0.7047
+    },
+    "dominant_model": "HGV",
+    "final_ecef_m": [
+      1328310.946,
+      6097336.744,
+      1443873.71
+    ]
+  },
+  "geodetic_roundtrip_error_m": 9.516314961695431e-11,
+  "micro_doppler_quadcopter_example": {
+    "wavelength_m": 0.0299792458,
+    "v_tip_mps": 141.3716694115407,
+    "f_micro_max_hz": 9431.302598782568,
+    "blade_flash_hz": 360.0
+  }
+}

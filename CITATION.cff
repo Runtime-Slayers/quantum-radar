@@ -9,8 +9,8 @@ authors:
     affiliation: "School of Artificial Intelligence, Amrita Vishwa Vidyapeetham"
 repository-code: "https://github.com/Runtime-Slayers/quantum-radar"
 url: "https://github.com/Runtime-Slayers/quantum-radar"
-version: "2.1.0"
-date-released: "2026-04-01"
+version: "3.0.0"
+date-released: "2026-12-20"
 keywords:
   - quantum radar
   - quantum illumination
@@ -18,7 +18,10 @@ keywords:
   - diamond nitrogen-vacancy
   - metamaterial phased array
   - digital holography
-  - CAD STEP GLB
+  - hypersonic glide vehicle
+  - fire control
+  - hit-to-kill guidance
+  - IMM-UKF
 preferred-citation:
   type: software
   authors:

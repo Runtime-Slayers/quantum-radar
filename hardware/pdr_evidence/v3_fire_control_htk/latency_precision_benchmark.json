@@ -1,0 +1,106 @@
+{
+  "system": "QEMWS v3.0 \u2014 Fire-Control & Millimetre HTK Benchmark",
+  "latency_benchmark": {
+    "n_trials": 200,
+    "rtl_v21_latency_ns": {
+      "mean_frame_end_latency_ns": 55.25,
+      "max_frame_end_latency_ns": 197.5,
+      "max_frame_end_latency_ms": 0.0001975
+    },
+    "stages_mean_ms": {
+      "mode4_rtl_max_ms": 0.000198,
+      "imm_ukf_track_lock_ms": 7.9329,
+      "threat_id_ms": 0.02557,
+      "pip_trajectory_solve_ms": 0.5509,
+      "hmac_auth_sign_verify_ms": 0.0971
+    },
+    "total_electronic_ms": {
+      "mean": 8.6066,
+      "p95": 13.4997,
+      "p99": 14.6932,
+      "max": 16.3904
+    },
+    "gate_a_threshold_ms": 30.0,
+    "gate_a_pass": true,
+    "pqc_backend": "simulated_pqc_hkdf_sha384",
+    "physical_mechanical_delays_ms": {
+      "note": "Honest separation: NOT included in electronic reaction-time gate",
+      "squib_rocket_ignition_range_ms": [
+        50.0,
+        150.0
+      ],
+      "canister_exit_range_ms": [
+        200.0,
+        400.0
+      ],
+      "total_mechanical_range_ms": [
+        250.0,
+        550.0
+      ],
+      "total_electronic_plus_mechanical_range_ms": [
+        258.61,
+        558.61
+      ]
+    }
+  },
+  "hgv_pinn_residual": {
+    "mean_residual_g": 1.3457595187290667e-06,
+    "max_residual_g": 1.9741554305202e-06
+  },
+  "pip_s5_example": {
+    "x_int_m": 7644.253,
+    "y_int_m": 7649.651,
+    "z_int_m": 25618.961,
+    "t_intercept_s": 13.2819,
+    "closing_velocity_mps": 3212.83,
+    "residual_m": 0.0,
+    "converged": true,
+    "method": "brent_damped_newton"
+  },
+  "auth_bus_audit": {
+    "pqc_backend": "simulated_pqc_hkdf_sha384",
+    "valid_packet_accepted": true,
+    "replay_rejected": true,
+    "replay_reason": "replay_detected",
+    "tamper_rejected": true,
+    "tamper_reason": "hmac_mismatch"
+  },
+  "gate_b_nominal_mm_threshold": 10.0,
+  "gate_b_nominal_pass_all": true,
+  "gate_b_diagnostics": {
+    "S1": {
+      "mean_mm": 0.0494,
+      "p95_mm": 0.079,
+      "max_mm": 0.0857,
+      "root_cause_note": "PASS"
+    },
+    "S2": {
+      "mean_mm": 1.0942,
+      "p95_mm": 1.1288,
+      "max_mm": 1.1394,
+      "root_cause_note": "PASS"
+    },
+    "S3": {
+      "mean_mm": 0.52,
+      "p95_mm": 0.5318,
+      "max_mm": 0.5393,
+      "root_cause_note": "PASS"
+    },
+    "S4": {
+      "mean_mm": 1.5851,
+      "p95_mm": 1.6965,
+      "max_mm": 1.7246,
+      "root_cause_note": "PASS"
+    }
+  },
+  "gate_c_s5_stress_audit": {
+    "miss_mean_mm": 7.7726,
+    "miss_p95_mm": 8.2663,
+    "miss_max_mm": 8.4426,
+    "airframe_radius_mm": 600.0,
+    "body_hit_rate_pct": 100.0,
+    "theoretical_pure_lag_floor_mm": 0.063,
+    "theoretical_filter_plus_lag_floor_mm": 6.276,
+    "jink_executed_runs": 50
+  }
+}

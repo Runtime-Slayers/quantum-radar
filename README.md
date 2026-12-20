@@ -8,7 +8,8 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/Runtime-Slayers/quantum-radar/ci.yml?label=CI%20Tests&logo=github)](.github/workflows/ci.yml)
 [![Security](https://img.shields.io/github/actions/workflow/status/Runtime-Slayers/quantum-radar/security.yml?label=Security%20CI&logo=github)](.github/workflows/security.yml)
 [![DRDO PDR Audit](https://img.shields.io/badge/DRDO%20PDR%20Audit-VERDICT%3A%20PASS-16a34a)](hardware/pdr_evidence/sprint4/DRDO_HOSTILE_PDR_AUDIT_FINAL.md)
-[![RVTM](https://img.shields.io/badge/RVTM-11%2F11%20PASS-0ea5e9)](hardware/pdr_evidence/sprint4/final_rvtm.json)
+[![RVTM](https://img.shields.io/badge/RVTM-24%2F24%20PASS-0ea5e9)](hardware/pdr_evidence/v3_fire_control_htk/unified_rvtm_v3.json)
+[![Fire Control](https://img.shields.io/badge/Fire--Control-8.61%20ms%20mean%20%7C%2014.69%20ms%20p99-10b981)](hardware/pdr_evidence/v3_fire_control_htk/latency_precision_benchmark.json)
 [![CAD](https://img.shields.io/badge/CAD-7%2F7%20Assemblies%20%7C%200%2F0%20Collisions-00b4d8)](hardware/pdr_evidence/sprint1/cad_zero_collision_audit.json)
 [![KiCad DRC](https://img.shields.io/badge/KiCad%207.0.11-0%20DRC%20Errors-2563eb)](hardware/pdr_evidence/sprint3/fab/kicad_drc_fab_summary.json)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776ab?logo=python&logoColor=white)](pyproject.toml)
@@ -22,6 +23,8 @@
   <a href="#hardware-pcb-rf-em--fea-evidence">Hardware Evidence</a> &bull;
   <a href="#qemws-v2--mode-4-optical-fluorescence-lens-imaging--aircraft-cad-matcher">v2 Mode 4 Lens</a> &bull;
   <a href="#qemws-v22--modes-14-closed-loop-engagement--tactical-replay-console">v2.2 Tactical Console</a> &bull;
+  <a href="#qemws-v30--3d-localization-sub-30ms-fire-control--htk-intercept-engine">v3.0 Fire-Control &amp; HTK</a> &bull;
+  <a href="https://runtime-slayers.github.io/quantum-radar/qemws_tactical_console.html">Live Pages Demo</a> &bull;
   <a href="#tactical-platform-integration-showcase">Tactical Platforms</a> &bull;
   <a href="#system-performance--benchmark-results">Benchmarks</a> &bull;
   <a href="#quick-start">Quick Start</a>
@@ -501,6 +504,48 @@ A real-time closed-loop engagement scheduler fusing all four QEMWS sensing modes
 | **S1: `Stealth_Cloud_Ingress_DRFM`** | F-35A (`RAM 88%`), cloud `120→15 km` | `7.123 m` | `100.0%` (`36/36`) | `100.0%` (`55/55`) | `100.0%` (`5/5`) | `4.823 ms` |
 | **S2: `NonStealth_ClearAir_Duel`** | Rafale (`RAM 18%`), clear `22→6 km` | `4.379 m` | N/A | N/A | `55.56%` (`15/27`) | `6.062 ms` |
 | **S3: `Heavy_Cloud_AllWeather_Fallback`** | J-20 (`RAM 85%`), cloud `90→8 km` | `6.575 m` | `100.0%` (`39/39`) | `100.0%` (`48/48`) | N/A (`0` false IDs) | `2.021 ms` |
+
+---
+
+## QEMWS v3.0 — 3D Localization, Sub-30ms Fire-Control & HTK Intercept Engine
+
+Extends the verified v2.2 closed-loop Modes 1–4 stack with real 3D multi-sensor IMM-UKF localization, USSA76/Edquist HGV skip-glide dynamics, exact Predicted Intercept Point (PIP) solving, QuantumGuard-style HMAC-SHA256 authenticated launch packets, a 2 kHz terminal Hit-to-Kill (HTK) ZEM-SMG engagement simulator, and a Link-16 J3.2-inspired zero-dependency UDP/WebSocket telemetry bridge (`hardware/10_v3_fire_control_htk/`).
+
+```mermaid
+flowchart LR
+    M124["Mode 1 + Mode 2 + Mode 4\n(197.5 ns RTL @ 250 MHz)"] --> IMM["3-Model IMM-UKF (ENU/ECEF)\nCV • CT • HGV (USSA76/Edquist)"]
+    IMM --> PIP["3D RK4 Predictor + Exact PIP\nBrent + Damped Newton (0.55 ms)"]
+    PIP --> AUTH["HMAC-SHA256 Launch Bus\nHKDF-SHA384 PQC Sim (0.10 ms)"]
+    AUTH --> HTK["Midcourse APN → 2 kHz ZEM-SMG\n0.8 ms 60g DACS • 0.02 px Seeker"]
+    IMM --> J32["UDP / RFC 6455 WS Bridge\nLink-16 J3.2 Schema"]
+    HTK --> CON["Zero-CDN Console + Pages\n24/24 Unified RVTM"]
+```
+
+- **Live Interactive Demo (GitHub Pages / Zero-CDN):** [`docs/qemws_tactical_console.html`](docs/qemws_tactical_console.html) &bull; `https://runtime-slayers.github.io/quantum-radar/qemws_tactical_console.html`
+- **Unified 24/24 RVTM (`RTM-01..24`):** [`unified_rvtm_v3.json`](hardware/pdr_evidence/v3_fire_control_htk/unified_rvtm_v3.json) &bull; **Hostile Audit:** [`HOSTILE_AUDIT_V3.md`](hardware/pdr_evidence/v3_fire_control_htk/HOSTILE_AUDIT_V3.md)
+
+<p align="center">
+  <img src="hardware/pdr_evidence/v3_fire_control_htk/htk_bullseye_summary.png" alt="QEMWS v3.0 Reaction-Time Waterfall and HTK Miss Distance" width="94%" />
+</p>
+
+| Gate / Scenario | Metric | Verified Result | Threshold / Physical Ref | Status |
+| :--- | :--- | :---: | :---: | :---: |
+| **Electronic Reaction (N=200)** | Mean / p99 / Max | **`8.607` / `14.693` / `16.390 ms`** | `<= 30.0 ms` (incl. `197.5 ns` RTL) | **PASS** |
+| **Physical Delays (Separated)** | Ignition + Canister Exit | **`250 – 550 ms`** | `50–150` ign + `200–400` exit | **HONEST** |
+| **S1: Quadcopter** (`0.005 m²`, 1g) | Mean / p95 / Max | **`0.049` / `0.079` / `0.086 mm`** | `< 10.0 mm` (`R=350 mm`) | **PASS** |
+| **S2: Cruise Missile** (`M0.85`, 2g) | Mean / p95 / Max | **`1.094` / `1.129` / `1.139 mm`** | `< 10.0 mm` (`R=250 mm`) | **PASS** |
+| **S3: Ballistic Missile** (`M3.5`) | Mean / p95 / Max | **`0.520` / `0.532` / `0.539 mm`** | `< 10.0 mm` (`R=400 mm`) | **PASS** |
+| **S4: Stealth F-35A** (`M1.6`, 5g) | Mean / p95 / Max | **`1.585` / `1.696` / `1.725 mm`** | `< 10.0 mm` (`R=1200 mm`) | **PASS** |
+| **S5: HGV Stress** (`M7`, 20g jink) | Mean / p95 / Max | **`7.773` / `8.266` / `8.443 mm`** | `100%` body-hit vs `R=600 mm` | **PASS** |
+
+#### One-Command Reproducibility (v3.0)
+
+```bash
+python hardware/10_v3_fire_control_htk/latency_and_precision_benchmark.py && \
+python hardware/10_v3_fire_control_htk/upgrade_tactical_console_v3.py && \
+python hardware/10_v3_fire_control_htk/build_unified_rvtm_v3.py && \
+pytest hardware/10_v3_fire_control_htk -q
+```
 
 ---
 
