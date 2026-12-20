@@ -137,6 +137,7 @@ class PartSpec:
     shape: bd.Shape
     material: str
     mesh_tol: float = 0.35
+    density_kg_mm3: Optional[float] = None
 
 
 # ---------------------------------------------------------------------------
@@ -1824,7 +1825,7 @@ def export_glb_and_stl(parts: Sequence[PartSpec], name: str, out_dir: Path) -> T
         if m.is_watertight:
             watertight_count += 1
         vol_mm3 = float(abs(ps.shape.volume))
-        rho = MATERIAL_DENSITY_KG_MM3.get(ps.material, 2.70e-6)
+        rho = ps.density_kg_mm3 if ps.density_kg_mm3 is not None else MATERIAL_DENSITY_KG_MM3.get(ps.material, 2.70e-6)
         m.density = rho
         mp = m.mass_properties
         mass_kg = vol_mm3 * rho

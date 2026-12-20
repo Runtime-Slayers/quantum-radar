@@ -252,8 +252,9 @@ def compute_pixel_link_budget(
     a_beam_m2 = 0.25 * math.pi * ((r_m * spec.beam_divergence_mrad * 1e-3) ** 2)
     px_size_m = r_m * spec.ifov_rad
     a_px_m2 = px_size_m**2
-    fill_factor = min(1.0, target_area_m2 / a_px_m2)
-    resolved_pixels = max(1.0, target_area_m2 / a_px_m2)
+    a_illuminated_m2 = min(target_area_m2, a_beam_m2)
+    fill_factor = min(1.0, a_illuminated_m2 / a_px_m2)
+    resolved_pixels = max(1.0, a_illuminated_m2 / a_px_m2)
 
     if band == 1:
         eta_fl = sig.eff_yield_band1

@@ -44,16 +44,16 @@ module mode4_optical_top #(
   output logic         stat_fifo_almost_empty
 );
 
-  // Unpacker -> CDC FIFO wires (tpx_aclk domain)
+  // Unpacker -> CDC FIFO wires (tpx_aclk domain; tuser[1]=frame_use_tot, tuser[0]=pixel_valid)
   logic [31:0] unp_tdata;
-  logic [0:0]  unp_tuser;
+  logic [1:0]  unp_tuser;
   logic        unp_tvalid;
   logic        unp_tready;
   logic        unp_tlast;
 
   // CDC FIFO -> Moments wires (dsp_aclk domain)
   logic [31:0] cdc_tdata;
-  logic [0:0]  cdc_tuser;
+  logic [1:0]  cdc_tuser;
   logic        cdc_tvalid;
   logic        cdc_tready;
   logic        cdc_tlast;
@@ -64,6 +64,7 @@ module mode4_optical_top #(
     .cfg_gate_en       (cfg_gate_en),
     .cfg_toa_min       (cfg_toa_min),
     .cfg_toa_max       (cfg_toa_max),
+    .cfg_use_tot       (cfg_use_tot),
     .s_axis_tdata      (s_axis_tpx_tdata),
     .s_axis_tvalid     (s_axis_tpx_tvalid),
     .s_axis_tready     (s_axis_tpx_tready),
@@ -78,11 +79,11 @@ module mode4_optical_top #(
     .stat_frame_cnt    (stat_frame_cnt)
   );
 
-  // Reuse v1.0 dual-clock Gray-coded AXI4-Stream CDC async FIFO
+  // Reuse v1.0 dual-clock Gray-coded AXI4-Stream CDC async FIFO (TUSER_WIDTH=2 carries per-frame cfg_use_tot)
   axi_stream_cdc_fifo #(
     .TDATA_WIDTH (32),
     .DEPTH       (CDC_DEPTH),
-    .TUSER_WIDTH (1)
+    .TUSER_WIDTH (2)
   ) u_cdc_fifo (
     .s_axis_aclk         (tpx_aclk),
     .s_axis_aresetn      (tpx_aresetn),
@@ -102,26 +103,13 @@ module mode4_optical_top #(
     .m_axis_almost_empty (stat_fifo_almost_empty)
   );
 
-  // 2-FF CDC synchronizer for cfg_use_tot into dsp_aclk domain
-  logic cfg_use_tot_s1;
-  logic cfg_use_tot_dsp;
-
-  always_ff @(posedge dsp_aclk or negedge dsp_aresetn) begin
-    if (!dsp_aresetn) begin
-      cfg_use_tot_s1  <= 1'b0;
-      cfg_use_tot_dsp <= 1'b0;
-    end else begin
-      cfg_use_tot_s1  <= cfg_use_tot;
-      cfg_use_tot_dsp <= cfg_use_tot_s1;
-    end
-  end
-
+  // Use the per-frame weighting mode carried through the CDC FIFO (cdc_tuser[1])
   fluorescence_centroid_moments u_moments (
     .aclk               (dsp_aclk),
     .aresetn            (dsp_aresetn),
-    .cfg_use_tot        (cfg_use_tot_dsp),
+    .cfg_use_tot        (cdc_tuser[1]),
     .s_axis_tdata       (cdc_tdata),
-    .s_axis_tuser       (cdc_tuser),
+    .s_axis_tuser       (cdc_tuser[0]),
     .s_axis_tvalid      (cdc_tvalid),
     .s_axis_tready      (cdc_tready),
     .s_axis_tlast       (cdc_tlast),

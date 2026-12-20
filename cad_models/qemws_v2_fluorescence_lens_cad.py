@@ -152,7 +152,7 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
     bolts_compound = bolt_solids[0]
     for b in bolt_solids[1:]:
         bolts_compound = bolts_compound + b
-    parts.append(PartSpec("Ti_M8_Flange_Bolts_x12", bolts_compound, "brass", 0.45))
+    parts.append(PartSpec("Ti_M8_Flange_Bolts_x12", bolts_compound, "brass", 0.45, density_kg_mm3=4.43e-6))
 
     # Outer 300 mm PTFE RF-dielectric meniscus lens element (transparent to 10/94 GHz RF!)
     ptfe_lens = _meniscus_lens_x(radius=149.0, thick=18.0, sag_front=14.0, sag_back=8.0, x_front_apex=20.0)
@@ -164,7 +164,7 @@ def build_v2_fluorescence_lens_parts() -> List[PartSpec]:
 
     # CaF2 front biconvex UV/VIS optical objective lens element
     caf2_lens = _biconvex_lens_x(radius=148.5, edge_t=14.0, sag=12.0, x_center=92.0)
-    parts.append(PartSpec("CaF2_Front_Objective_Doublet", caf2_lens, "diamond_nv", 0.50))
+    parts.append(PartSpec("CaF2_Front_Objective_Doublet", caf2_lens, "diamond_nv", 0.50, density_kg_mm3=3.18e-6))
 
     # Spacer ring between CaF2 and Fused Silica corrector
     spacer = _tube_x(140.0, 150.5, 22.0, 118.0)

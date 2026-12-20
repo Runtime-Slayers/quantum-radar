@@ -155,7 +155,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.7404479041582228,
           "t_down_fl": 0.7925735261959095,
@@ -166,15 +166,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 14.32351892736046,
           "snr_px_dwell": 143.23518927360462,
-          "rx_photons_total_dwell": 69293880.00176558,
-          "snr_total_dwell": 8286.756025083092
+          "rx_photons_total_dwell": 6802910.761008732,
+          "snr_total_dwell": 2596.4771196802594
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.5482630987723047,
           "t_down_fl": 0.628172794426618,
@@ -185,15 +185,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 5.3482237989587675,
           "snr_px_dwell": 53.482237989587674,
-          "rx_photons_total_dwell": 2541610.330151801,
-          "snr_total_dwell": 1547.0858109056003
+          "rx_photons_total_dwell": 998088.0426866033,
+          "snr_total_dwell": 969.4922592241019
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.40596026241324573,
           "t_down_fl": 0.4978731267390427,
@@ -204,8 +204,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 2.5304027339918704,
           "snr_px_dwell": 25.304027339918704,
-          "rx_photons_total_dwell": 294630.70213512884,
-          "snr_total_dwell": 487.98134518326304
+          "rx_photons_total_dwell": 260327.71387960966,
+          "snr_total_dwell": 458.69543899831393
         },
         {
           "range_km": 4.0,
@@ -727,7 +727,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.7404479041582228,
           "t_down_fl": 0.7925735261959095,
@@ -738,15 +738,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 2.360769284109672,
           "snr_px_dwell": 23.607692841096725,
-          "rx_photons_total_dwell": 2362291.3636965537,
-          "snr_total_dwell": 1365.8039751361587
+          "rx_photons_total_dwell": 231917.41230711588,
+          "snr_total_dwell": 427.9453577099639
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.5482630987723047,
           "t_down_fl": 0.628172794426618,
@@ -757,15 +757,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 0.6064462585125857,
           "snr_px_dwell": 6.064462585125857,
-          "rx_photons_total_dwell": 86645.80670972048,
-          "snr_total_dwell": 175.4272889261425
+          "rx_photons_total_dwell": 34025.72872795238,
+          "snr_total_dwell": 109.93275064103263
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.40596026241324573,
           "t_down_fl": 0.4978731267390427,
@@ -776,8 +776,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 0.18419347115081358,
           "snr_px_dwell": 1.8419347115081357,
-          "rx_photons_total_dwell": 10044.228481879392,
-          "snr_total_dwell": 35.52121431846245
+          "rx_photons_total_dwell": 8874.808427713966,
+          "snr_total_dwell": 33.38943005995707
         },
         {
           "range_km": 4.0,
@@ -1299,7 +1299,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 1115.702479338843,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.7404479041582228,
           "t_down_fl": 0.8337514021621621,
@@ -1310,8 +1310,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 14.677739420613944,
           "snr_px_dwell": 146.77739420613943,
-          "rx_photons_total_dwell": 24325145.687683284,
-          "snr_total_dwell": 4902.678021550659
+          "rx_photons_total_dwell": 7164346.780305679,
+          "snr_total_dwell": 2660.6879753169765
         },
         {
           "range_km": 2.0,
@@ -1882,7 +1882,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.9370674633774034,
           "t_down_fl": 0.9588697805724845,
@@ -1893,15 +1893,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 17.75116183779187,
           "snr_px_dwell": 177.5116183779187,
-          "rx_photons_total_dwell": 106094116.38905902,
-          "snr_total_dwell": 10269.791107725674
+          "rx_photons_total_dwell": 10415765.51990526,
+          "snr_total_dwell": 3217.8185956473994
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.8780954309205613,
           "t_down_fl": 0.9194312560951247,
@@ -1912,15 +1912,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 8.328893473017992,
           "snr_px_dwell": 83.28893473017992,
-          "rx_photons_total_dwell": 5958017.958049444,
-          "snr_total_dwell": 2409.3069768619357
+          "rx_photons_total_dwell": 2339708.180870524,
+          "snr_total_dwell": 1509.809247616966
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.8228346580560184,
           "t_down_fl": 0.8816148467834161,
@@ -1931,8 +1931,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 5.164381631073912,
           "snr_px_dwell": 51.64381631073912,
-          "rx_photons_total_dwell": 1057468.0682359904,
-          "snr_total_dwell": 995.9370741729837
+          "rx_photons_total_dwell": 934350.1634744935,
+          "snr_total_dwell": 936.1665112032271
         },
         {
           "range_km": 4.0,
@@ -2454,7 +2454,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.9370674633774034,
           "t_down_fl": 0.9588697805724845,
@@ -2465,15 +2465,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 3.0339045379005367,
           "snr_px_dwell": 30.339045379005366,
-          "rx_photons_total_dwell": 3616844.8768997407,
-          "snr_total_dwell": 1755.2409318180887
+          "rx_photons_total_dwell": 355082.91545131576,
+          "snr_total_dwell": 549.9670685606106
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.8780954309205613,
           "t_down_fl": 0.9194312560951247,
@@ -2484,15 +2484,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 1.169585744860008,
           "snr_px_dwell": 11.695857448600076,
-          "rx_photons_total_dwell": 203114.24856986737,
-          "snr_total_dwell": 338.32718646939435
+          "rx_photons_total_dwell": 79762.77889331331,
+          "snr_total_dwell": 212.01512292013473
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.8228346580560184,
           "t_down_fl": 0.8816148467834161,
@@ -2503,8 +2503,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 0.5742686625012979,
           "snr_px_dwell": 5.742686625012979,
-          "rx_photons_total_dwell": 36050.04778077241,
-          "snr_total_dwell": 110.7461633120718
+          "rx_photons_total_dwell": 31852.846482085013,
+          "snr_total_dwell": 104.09979909935306
         },
         {
           "range_km": 4.0,
@@ -3026,7 +3026,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 1115.702479338843,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.9370674633774034,
           "t_down_fl": 0.9714164644666048,
@@ -3037,8 +3037,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 17.857196894746977,
           "snr_px_dwell": 178.5719689474698,
-          "rx_photons_total_dwell": 35867465.00337615,
-          "snr_total_dwell": 5964.684631164865
+          "rx_photons_total_dwell": 10563840.427265204,
+          "snr_total_dwell": 3237.039961616486
         },
         {
           "range_km": 2.0,
@@ -3609,7 +3609,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.42149810390347037,
           "t_down_fl": 0.5125587194480263,
@@ -3620,15 +3620,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 8.62430334141248,
           "snr_px_dwell": 86.24303341412478,
-          "rx_photons_total_dwell": 25509389.259125624,
-          "snr_total_dwell": 4989.520943773007
+          "rx_photons_total_dwell": 2504378.4341884824,
+          "snr_total_dwell": 1563.3592843156218
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.1776606515942207,
           "t_down_fl": 0.26271644088220053,
@@ -3639,15 +3639,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 1.6810140932153954,
           "snr_px_dwell": 16.810140932153956,
-          "rx_photons_total_dwell": 344444.55957111187,
-          "snr_total_dwell": 486.26855369294776
+          "rx_photons_total_dwell": 135263.06223969712,
+          "snr_total_dwell": 304.72362643766644
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.07488362778521909,
           "t_down_fl": 0.1346576025165238,
@@ -3658,8 +3658,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 0.26203757677745637,
           "snr_px_dwell": 2.620375767774564,
-          "rx_photons_total_dwell": 14699.194773082296,
-          "snr_total_dwell": 50.533240217735454
+          "rx_photons_total_dwell": 12987.81065047523,
+          "snr_total_dwell": 47.50051827693603
         },
         {
           "range_km": 4.0,
@@ -4181,7 +4181,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.42149810390347037,
           "t_down_fl": 0.5125587194480263,
@@ -4192,15 +4192,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 1.2277897658874812,
           "snr_px_dwell": 12.277897658874815,
-          "rx_photons_total_dwell": 869638.2701974644,
-          "snr_total_dwell": 710.3278385431214
+          "rx_photons_total_dwell": 85376.5375291528,
+          "snr_total_dwell": 222.56598054371406
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.1776606515942207,
           "t_down_fl": 0.26271644088220053,
@@ -4211,15 +4211,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 0.0987301627813447,
           "snr_px_dwell": 0.9873016278134468,
-          "rx_photons_total_dwell": 11742.428167196998,
-          "snr_total_dwell": 28.55976856786657
+          "rx_photons_total_dwell": 4611.240758171493,
+          "snr_total_dwell": 17.897180852283014
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.07488362778521909,
           "t_down_fl": 0.1346576025165238,
@@ -4230,8 +4230,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 0.009792392442911559,
           "snr_px_dwell": 0.0979239244291156,
-          "rx_photons_total_dwell": 501.10891271871463,
-          "snr_total_dwell": 1.8884364819334538
+          "rx_photons_total_dwell": 442.766272175292,
+          "snr_total_dwell": 1.7751031051721589
         },
         {
           "range_km": 4.0,
@@ -4753,7 +4753,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 1115.702479338843,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 0.42149810390347037,
           "t_down_fl": 0.5929056493374946,
@@ -4764,8 +4764,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 9.25817060492714,
           "snr_px_dwell": 92.58170604927138,
-          "rx_photons_total_dwell": 9847037.192234892,
-          "snr_total_dwell": 3092.4264455053303
+          "rx_photons_total_dwell": 2900191.8471328686,
+          "snr_total_dwell": 1678.2627416976159
         },
         {
           "range_km": 2.0,
@@ -5336,7 +5336,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 1.0242356026838822e-17,
           "t_down_fl": 1.0242356026838822e-17,
@@ -5347,15 +5347,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 2.699141138098378e-32,
           "snr_px_dwell": 2.6991411380983776e-31,
-          "rx_photons_total_dwell": 1.2386840504339732e-26,
-          "snr_total_dwell": 1.5615662744691312e-29
+          "rx_photons_total_dwell": 1.2160752228006935e-27,
+          "snr_total_dwell": 4.892832720368147e-30
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 1.0490585698052155e-34,
           "t_down_fl": 1.0490585698052155e-34,
@@ -5366,15 +5366,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 7.078892855089768e-67,
           "snr_px_dwell": 7.078892855089767e-66,
-          "rx_photons_total_dwell": 8.121575739929975e-62,
-          "snr_total_dwell": 2.047718103188308e-64
+          "rx_photons_total_dwell": 3.1893353350171372e-62,
+          "snr_total_dwell": 1.2832170239813932e-64
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 1.074483136495144e-51,
           "t_down_fl": 1.074483136495144e-51,
@@ -5385,8 +5385,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 3.300521428606636e-101,
           "snr_px_dwell": 3.300521428606636e-100,
-          "rx_photons_total_dwell": 1.682964667712749e-96,
-          "snr_total_dwell": 6.364966591688902e-99
+          "rx_photons_total_dwell": 1.4870220289699384e-96,
+          "snr_total_dwell": 5.9829769596784165e-99
         },
         {
           "range_km": 4.0,
@@ -5908,7 +5908,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 3347.1074380165287,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 1.0242356026838822e-17,
           "t_down_fl": 1.0242356026838822e-17,
@@ -5919,15 +5919,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 9.20161751624447e-34,
           "snr_px_dwell": 9.20161751624447e-33,
-          "rx_photons_total_dwell": 4.222786535570364e-28,
-          "snr_total_dwell": 5.323521390235675e-31
+          "rx_photons_total_dwell": 4.145710986820547e-29,
+          "snr_total_dwell": 1.6680111546709597e-31
         },
         {
           "range_km": 2.0,
           "omega_lens_sr": 1.7671458676442587e-08,
           "a_beam_m2": 7.0685834705770345,
           "pixel_footprint_m": 0.14666666666666667,
-          "resolved_target_pixels": 836.7768595041322,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 1.0490585698052155e-34,
           "t_down_fl": 1.0490585698052155e-34,
@@ -5938,15 +5938,15 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 2.413258927871511e-68,
           "snr_px_dwell": 2.4132589278715112e-67,
-          "rx_photons_total_dwell": 2.7687190022488546e-63,
-          "snr_total_dwell": 6.980857169960139e-66
+          "rx_photons_total_dwell": 1.087273409664933e-63,
+          "snr_total_dwell": 4.374603490845658e-66
         },
         {
           "range_km": 3.0,
           "omega_lens_sr": 7.853981633974483e-09,
           "a_beam_m2": 15.904312808798327,
           "pixel_footprint_m": 0.22,
-          "resolved_target_pixels": 371.90082644628103,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 1.074483136495144e-51,
           "t_down_fl": 1.074483136495144e-51,
@@ -5957,8 +5957,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 1.1251777597522625e-102,
           "snr_px_dwell": 1.1251777597522627e-101,
-          "rx_photons_total_dwell": 5.7373795490207367e-98,
-          "snr_total_dwell": 2.1698749744393987e-100
+          "rx_photons_total_dwell": 5.0693932805793366e-98,
+          "snr_total_dwell": 2.039651236254006e-100
         },
         {
           "range_km": 4.0,
@@ -6480,7 +6480,7 @@
           "omega_lens_sr": 7.068583470577035e-08,
           "a_beam_m2": 1.7671458676442586,
           "pixel_footprint_m": 0.07333333333333333,
-          "resolved_target_pixels": 1115.702479338843,
+          "resolved_target_pixels": 328.601504314015,
           "fill_factor": 1.0,
           "t_up_355": 1.0242356026838822e-17,
           "t_down_fl": 1.0242356026838822e-17,
@@ -6491,8 +6491,8 @@
           "dark_counts_px_dwell": 3.1200000000000004e-07,
           "snr_px_single_pulse": 2.2886867704589767e-32,
           "snr_px_dwell": 2.2886867704589767e-31,
-          "rx_photons_total_dwell": 4.133558614946963e-27,
-          "snr_total_dwell": 7.644701957294757e-30
+          "rx_photons_total_dwell": 1.2174335041781418e-27,
+          "snr_total_dwell": 4.148786945266898e-30
         },
         {
           "range_km": 2.0,

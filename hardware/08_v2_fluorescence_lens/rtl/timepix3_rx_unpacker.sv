@@ -19,10 +19,11 @@ module timepix3_rx_unpacker (
   input  logic        aclk,
   input  logic        aresetn,
 
-  // Programmable ToF range-gate window (1.56 ns/bin)
+  // Programmable ToF range-gate window (1.56 ns/bin) & per-frame weighting mode
   input  logic        cfg_gate_en,
   input  logic [13:0] cfg_toa_min,
   input  logic [13:0] cfg_toa_max,
+  input  logic        cfg_use_tot,
 
   // AXI4-Stream Slave: raw 48-bit Timepix3 packets
   input  logic [47:0] s_axis_tdata,
@@ -32,8 +33,9 @@ module timepix3_rx_unpacker (
 
   // AXI4-Stream Master: unpacked pixel stream {5'd0, band_id, tot[9:0], y[7:0], x[7:0]}
   // m_axis_tuser[0]: 1 = accepted pixel, 0 = end-of-frame sentinel for rejected tlast
+  // m_axis_tuser[1]: frame-start latched cfg_use_tot carried through CDC FIFO per beat
   output logic [31:0] m_axis_tdata,
-  output logic [0:0]  m_axis_tuser,
+  output logic [1:0]  m_axis_tuser,
   output logic        m_axis_tvalid,
   input  logic        m_axis_tready,
   output logic        m_axis_tlast,
@@ -64,13 +66,20 @@ module timepix3_rx_unpacker (
   wire in_fire     = s_axis_tvalid & s_axis_tready;
   wire emit_beat   = in_fire & (in_gate_window | s_axis_tlast);
 
+  // Latch cfg_use_tot at sensor-frame start so queued frames carry their own mode through CDC FIFO
+  logic in_frame;
+  logic latched_use_tot;
+  wire  beat_use_tot = in_frame ? latched_use_tot : cfg_use_tot;
+
   // Suppress unused bit lint warning cleanly for reserved[6:0]
   wire _unused_ok = &{1'b0, s_axis_tdata[6:0], 1'b0};
 
   always_ff @(posedge aclk or negedge aresetn) begin
     if (!aresetn) begin
+      in_frame          <= 1'b0;
+      latched_use_tot   <= 1'b0;
       m_axis_tdata      <= 32'd0;
-      m_axis_tuser      <= 1'b0;
+      m_axis_tuser      <= 2'b00;
       m_axis_tvalid     <= 1'b0;
       m_axis_tlast      <= 1'b0;
       stat_accepted_cnt <= 32'd0;
@@ -78,6 +87,12 @@ module timepix3_rx_unpacker (
       stat_frame_cnt    <= 16'd0;
     end else begin
       if (in_fire) begin
+        if (s_axis_tlast) begin
+          in_frame <= 1'b0;
+        end else if (!in_frame) begin
+          in_frame        <= 1'b1;
+          latched_use_tot <= cfg_use_tot;
+        end
         if (in_gate_window) begin
           stat_accepted_cnt <= stat_accepted_cnt + 32'd1;
         end else begin
@@ -91,11 +106,11 @@ module timepix3_rx_unpacker (
       if (emit_beat) begin
         if (in_gate_window) begin
           m_axis_tdata <= {5'd0, pkt_band_id, pkt_tot, pkt_y, pkt_x};
-          m_axis_tuser <= 1'b1;
+          m_axis_tuser <= {beat_use_tot, 1'b1};
         end else begin
           // Deadlock-free end-of-frame marker for rejected tlast packet
           m_axis_tdata <= 32'd0;
-          m_axis_tuser <= 1'b0;
+          m_axis_tuser <= {beat_use_tot, 1'b0};
         end
         m_axis_tvalid <= 1'b1;
         m_axis_tlast  <= s_axis_tlast;

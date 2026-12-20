@@ -167,9 +167,19 @@ module tb_mode4_optical_top;
 
   integer src_seed;
   integer gap_c;
+  reg [1023:0] stim_file;
+  reg [1023:0] vcd_file;
 
   initial begin
-    $dumpfile("hardware/pdr_evidence/v2b_mode4_cdr/rtl/mode4_optical_top.vcd");
+    stim_file = "hardware/08_v2_fluorescence_lens/sim/mode4_stimulus.txt";
+    vcd_file  = "hardware/pdr_evidence/v2b_mode4_cdr/rtl/mode4_optical_top.vcd";
+    if (!$value$plusargs("STIM=%s", stim_file)) begin
+      // Keep default repo path when plusarg not supplied
+    end
+    if (!$value$plusargs("VCD=%s", vcd_file)) begin
+      // Keep default repo path when plusarg not supplied
+    end
+    $dumpfile(vcd_file);
     $dumpvars(0, tb_mode4_optical_top);
 
     tpx_aresetn          = 1'b0;
@@ -192,7 +202,7 @@ module tb_mode4_optical_top;
     dsp_aresetn = 1'b1;
     repeat (4) @(posedge dsp_aclk);
 
-    fd = $fopen("hardware/08_v2_fluorescence_lens/sim/mode4_stimulus.txt", "r");
+    fd = $fopen(stim_file, "r");
     if (fd == 0) begin
       $display("ERROR: Cannot open mode4_stimulus.txt");
       $fatal(1);

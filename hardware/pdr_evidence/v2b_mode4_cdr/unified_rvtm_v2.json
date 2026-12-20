@@ -194,7 +194,7 @@
         "sim_mismatches": 0,
         "cdc_fifo_backpressure_exercised": true,
         "max_frame_end_latency_ms": 0.000198,
-        "combined_lut_pct": 25.41,
+        "combined_lut_pct": 25.42,
         "combined_dsp_pct": 24.39,
         "combined_bram_pct": 1.48,
         "mode4_wns_250mhz_ns": 1.656,
@@ -219,10 +219,10 @@
         "invar_defocus_um": 17.02,
         "hot_soak_55c_invar_defocus_um": 31.5,
         "f1_hz": 375.75,
-        "caf2_worst_load_case": "40G_Y_SHOCK",
-        "caf2_worst_sigma1_mpa": 4.393,
-        "caf2_worst_sf": 8.19,
-        "boresight_9g_worst_urad": 4.956
+        "caf2_worst_load_case": "VIB3SIG_X",
+        "caf2_worst_sigma1_mpa": 4.888,
+        "caf2_worst_sf": 7.36,
+        "boresight_9g_worst_urad": 3.602
       },
       "artifact": "hardware/pdr_evidence/v2b_mode4_cdr/calculix/calculix_mode4_fea_summary.json",
       "pass": true

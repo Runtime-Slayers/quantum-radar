@@ -117,18 +117,18 @@ Long-Range Search (50–150 km, All-Weather)
 - **Assembly:** `QEMWS_V2_Fluorescence_Lens_Module` (`900.0 × 420.0 × 493.0 mm`, `40` PartSpecs / `51` leaf solids; widened baseplate, PTFE Rb-85 oven pedestal, UV-355 lens retainer ring, and 780/480 nm pump collars).
 - **Exports:** [`.step`](../cad_output/step/QEMWS_V2_Fluorescence_Lens_Module.step) (`1,218.3 KB`), [`.glb`](../cad_output/glb/QEMWS_V2_Fluorescence_Lens_Module.glb) (`801.8 KB`), [`.stl`](../cad_output/stl/QEMWS_V2_Fluorescence_Lens_Module.stl) (`2,220.4 KB`), [studio render](../cad_output/renders/QEMWS_V2_Fluorescence_Lens_iso.png).
 - **Audit (`BRepAlgoAPI_Common` + `BRepCheck_Analyzer`):** **`0` open shells**, **`0` invalid solids**, **`0` colliding pairs** (`> 0.001 mm³`), `40/40` watertight sub-meshes (`combined_watertight: true`, volume error `0.04%`), `45,472` triangles.
-- **Mass Note:** Unpocketed solid-envelope CAD mass is `112.29 kg` (includes thick monolithic widened baseplate & solid optical heads/pedestals). Flight-weight CNC-pocketed optronics mass target is `24–28 kg` (tracked as a CDR structural-lightweighting item).
+- **Mass Note:** Unpocketed solid-envelope CAD mass is `112.02 kg` (corrected Ti-6Al-4V bolt `4.43e-6` & CaF2 lens `3.18e-6 kg/mm³` densities while preserving display colors; thick monolithic widened baseplate & solid optical heads/pedestals). Flight-weight CNC-pocketed optronics mass target is `24–28 kg` (tracked as a CDR structural-lightweighting item).
 
 ---
 
 ## 5. Mode 4 Track-B Hardware-to-CDR Closure (v2.1, `15/15` RVTM PASS)
 
 ### 5.1 WP 5A — Timepix3 Optical Readout & Spatial Moments RTL (`mode4_rtl_closure.json`)
-- **Modules:** `timepix3_rx_unpacker.sv` (48-bit Timepix3 decoder + `1.56 ns` ToF range gate with 14-bit wrap-around & deadlock-free EOF sentinel), reused v1.0 `axi_stream_cdc_fifo.sv` (dual-clock `200 MHz` → `250 MHz`), `fluorescence_centroid_moments.sv` (3-stage fixed-point `M00/M10/M01/M20/M02/M11` + Band-1/Band-2 sums with start-of-frame `cfg_use_tot` latch, zero FP cores), and `mode4_optical_top.sv` (2-FF CDC sync on `cfg_use_tot`).
+- **Modules:** `timepix3_rx_unpacker.sv` (48-bit Timepix3 decoder + `1.56 ns` ToF range gate with 14-bit wrap-around, deadlock-free EOF sentinel, & frame-start `cfg_use_tot` latch carried on `tuser[1]`), reused v1.0 `axi_stream_cdc_fifo.sv` (dual-clock `200 MHz` → `250 MHz`, `TUSER_WIDTH=2` carrying per-frame `use_tot` across CDC), `fluorescence_centroid_moments.sv` (3-stage fixed-point `M00/M10/M01/M20/M02/M11` + Band-1/Band-2 sums, zero FP cores), and `mode4_optical_top.sv` (wires queued frame mode `cdc_tuser[1]` directly to moments).
 - **Verilator `--lint-only -Wall`:** **`0` warnings** across all 4 SV files.
-- **Icarus Verilog `12.0` (`tb_mode4_optical_top.sv`):** **`0` mismatches** across `8` synthetic UV-LIF frames (`293` accepted / `141` rejected solar photons) including circular ToF wrap-around (`F6`) and sustained CDC FIFO full/backpressure stall (`F7`); max frame-end latency = **`197.50 ns` (`0.000198 ms` vs `0.05 ms` gate)**.
-- **Flattened Yosys `synth_xilinx -flatten -family xcup`:** `mode4_optical_top` = `749 LUT`, `1,558 FF`, `8 DSP48E2`, `0 BRAM36`, `comb_loop_free = true`, **`WNS = +1.656 ns` (`Fmax = 426.62 MHz`)**.
-- **Combined XCZU49DR-2 Utilization (v1.0 `256`-ch RFSoC + v2.1 Mode 4):** **`25.41%` LUT** (`<35%`), **`4.51%` FF**, **`24.39%` DSP48E2** (`<30%`), **`1.48%` BRAM36** (`<10%`).
+- **Icarus Verilog `12.0` (`tb_mode4_optical_top.sv`):** **`0` mismatches** (including `tlast == 1` on every descriptor) across `8` synthetic UV-LIF frames (`293` accepted / `141` rejected solar photons) including circular ToF wrap-around (`F6`, `use_tot=1`) and sustained CDC FIFO full/backpressure stall (`F7`, `use_tot=0`); max frame-end latency = **`197.50 ns` (`0.000198 ms` vs `0.05 ms` gate)**. Evidence triplet staged atomically and SHA-256-bound via `evidence_run_id`.
+- **Flattened Yosys `synth_xilinx -flatten -family xcup`:** `mode4_optical_top` = `757 LUT`, `1,576 FF`, `8 DSP48E2`, `0 BRAM36`, `comb_loop_free = true`, **`WNS = +1.656 ns` (`Fmax = 426.62 MHz`)**.
+- **Combined XCZU49DR-2 Utilization (v1.0 `256`-ch RFSoC + v2.1 Mode 4):** **`25.42%` LUT** (`<35%`), **`4.51%` FF**, **`24.39%` DSP48E2** (`<30%`), **`1.48%` BRAM36** (`<10%`).
 
 ### 5.2 WP 5B — ITAR-Free Flight Optical BOM & Phase-0 Lab Bench Kit
 - **Flight BOM (`hardware/08_v2_fluorescence_lens/bom_mode4_optics.csv`):** `18` line items, **`$177,310.00`**, **`125.5 W`**, **`30.275 kg`**, **`18/18` (`100%`)** DRDO-IRDE / BEL / LASTEC / EU / non-ITAR alternates.
@@ -142,8 +142,8 @@ Long-Range Search (50–150 km, All-Weather)
   - Thermo-elastic axial defocus (`0.75 m` span): **`17.02 µm`** operating (`ΔT = +18.9 K`) / **`31.50 µm`** `+55 °C` soak (`<= 137.5 µm` `0.5 × DoF_px`) using Invar-36 rods vs `121.98 / 225.75 µm` uncompensated Ti-6Al-4V (`±50 µm` piezo + `dn/dT` balancing noted for wave-optics `5.41 µm` Rayleigh DoF).
 - **MIL-STD-810H Multi-Axis Structural (`C3D10` quadratic tets, `16,112` nodes, `8,204` elements, `31.12 kg` `5 mm` Ti-6Al-4V barrel + `CaF2` lens + `0.97 kg` `Rb-85` mount):**
   - First natural frequency **`f1 = 375.75 Hz`** (`X`-dom; `M3` `Y`-dom `704.51 Hz`; gate `>= 120 Hz`).
-  - Brittle CaF2 objective lens max tensile principal stress (7 multi-axis steps): worst **`σ₁ = 4.393 MPa`** (`40G_Y_SHOCK`, **`SF = 8.19×` vs `36 MPa`**; `40G_X` `8.49×`; `40G_Z` `11.68×`; `63.1g` Y-vib `9.02×`; `46.1g` X-vib `9.93×`; gate `>= 3.0×`).
-  - `9g` aircraft maneuver boresight tip/tilt = **`4.956 µrad`** (`9g-Y`; `3.548 µrad` `9g-X`; `6.76%` of 1 Timepix3 `73.33 µrad` IFOV pixel, gate `< 50.0 µrad`).
+  - Brittle CaF2 objective lens max tensile principal stress (7 independent `*DLOAD, OP=NEW` multi-axis steps): worst **`σ₁ = 4.888 MPa`** (`VIB3SIG_X`, **`SF = 7.36×` vs `36 MPa`**; gate `>= 3.0×`).
+  - `9g` aircraft maneuver boresight tip/tilt = **`3.602 µrad`** (`9g-Y`; `3.548 µrad` `9g-X`; `4.91%` of 1 Timepix3 `73.33 µrad` IFOV pixel, gate `< 50.0 µrad`).
 
 ### 5.4 WP 5D — Unified RVTM & Hostile CDR Audit
 - **Unified RVTM (`hardware/pdr_evidence/v2b_mode4_cdr/unified_rvtm_v2.json`):** **`15 / 15` PASS** (`RTM-01..11` v1.0 + `RTM-12..15` v2.0/v2.1).

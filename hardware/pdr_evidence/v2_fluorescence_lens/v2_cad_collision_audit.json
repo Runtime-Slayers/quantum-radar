@@ -9,7 +9,7 @@
   "invalid_solids": 0,
   "colliding_pairs_count": 0,
   "colliding_pairs": [],
-  "elapsed_sec": 2.36,
+  "elapsed_sec": 1.01,
   "pass": true,
   "mesh_stats": {
     "parts_count": 40,
@@ -22,16 +22,16 @@
       420.0,
       493.0
     ],
-    "cad_mass_kg_solid_envelope": 112.66,
+    "cad_mass_kg_solid_envelope": 112.02,
     "cg_mm": [
-      414.94,
-      -9.72,
-      -39.56
+      416.82,
+      -9.78,
+      -39.79
     ],
     "principal_moi_kg_m2": [
-      8.89443658,
-      8.2718748,
-      2.75491357
+      8.8198315,
+      8.19778105,
+      2.7476365
     ],
     "step_kb": 1249.5,
     "glb_kb": 807.2,

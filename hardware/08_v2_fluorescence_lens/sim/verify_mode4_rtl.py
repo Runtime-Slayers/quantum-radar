@@ -18,12 +18,15 @@ Runs strictly inside qemws-eda:sprint1 against real binaries:
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import random
 import re
 import subprocess
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -160,7 +163,7 @@ def build_synthetic_frames(seed: int = 20261219) -> Tuple[List[Dict[str, Any]], 
         (20, 30, 101, 150, 0),     # just above wrap max (reject)
         (22, 32, 8000, 160, 1),    # mid-gap solar background (reject)
     ]
-    add_frame("tof_wraparound_gated", 1, 16300, 100, 0, f6)
+    add_frame("tof_wraparound_gated", 1, 16300, 100, 1, f6)
 
     # Frame 7: Sustained downstream stall back-to-back burst (fills CDC FIFO & drops s_axis_tpx_tready)
     f7 = [
@@ -249,20 +252,28 @@ def run_verilator_lint(sv_files: List[Path]) -> Dict[str, Any]:
     return {"total_warnings": total_warnings, "files": results}
 
 
-def run_iverilog_sim(sv_files: List[Path]) -> Dict[str, Any]:
-    tb_sv = SIM_DIR / "tb_mode4_optical_top.sv"
-    with tempfile.TemporaryDirectory() as td:
-        sim_bin = Path(td) / "tb_mode4.vvp"
-        compile_cmd = ["iverilog", "-g2012", "-Wall", "-o", str(sim_bin)]
-        compile_cmd += [str(f.relative_to(REPO_ROOT)).replace("\\", "/") for f in sv_files]
-        compile_cmd += [str(tb_sv.relative_to(REPO_ROOT)).replace("\\", "/")]
-        cproc = subprocess.run(compile_cmd, cwd=str(REPO_ROOT), capture_output=True, text=True)
-        if cproc.returncode != 0:
-            raise RuntimeError(f"iverilog compile failed:\n{cproc.stdout}\n{cproc.stderr}")
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
-        rproc = subprocess.run(["vvp", str(sim_bin)], cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=120)
-        if rproc.returncode != 0 or "ERROR:" in rproc.stdout:
-            raise RuntimeError(f"vvp sim failed:\n{rproc.stdout}\n{rproc.stderr}")
+
+def run_iverilog_sim(sv_files: List[Path], stim_path: Path, vcd_path: Path, stage_dir: Path) -> Dict[str, Any]:
+    tb_sv = SIM_DIR / "tb_mode4_optical_top.sv"
+    sim_bin = stage_dir / "tb_mode4.vvp"
+    compile_cmd = ["iverilog", "-g2012", "-Wall", "-o", str(sim_bin)]
+    compile_cmd += [str(f.relative_to(REPO_ROOT)).replace("\\", "/") for f in sv_files]
+    compile_cmd += [str(tb_sv.relative_to(REPO_ROOT)).replace("\\", "/")]
+    cproc = subprocess.run(compile_cmd, cwd=str(REPO_ROOT), capture_output=True, text=True)
+    if cproc.returncode != 0:
+        raise RuntimeError(f"iverilog compile failed:\n{cproc.stdout}\n{cproc.stderr}")
+
+    vvp_cmd = ["vvp", str(sim_bin), f"+STIM={stim_path}", f"+VCD={vcd_path}"]
+    rproc = subprocess.run(vvp_cmd, cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=120)
+    if rproc.returncode != 0 or "ERROR:" in rproc.stdout:
+        raise RuntimeError(f"vvp sim failed:\n{rproc.stdout}\n{rproc.stderr}")
 
     desc_rows = []
     stats_line = None
@@ -457,128 +468,150 @@ def main() -> int:
         CDC_FIFO_SV,
         RTL_DIR / "mode4_optical_top.sv",
     ]
+    run_id = uuid.uuid4().hex
 
-    print("[1/5] Running Verilator --lint-only -Wall...")
-    lint_res = run_verilator_lint(sv_files)
-    print(f"      PASS: {lint_res['total_warnings']} warnings across {len(sv_files)} SV files")
+    # Stage stimulus, VCD, PNG, and JSON inside an isolated same-filesystem dir
+    # so overlapping or failing reruns never leave a mixed old/new evidence set.
+    with tempfile.TemporaryDirectory(prefix=".stage_mode4_rtl_", dir=str(OUT_DIR)) as td:
+        stage_dir = Path(td)
+        stim_stage = stage_dir / "mode4_stimulus.txt"
+        vcd_stage = stage_dir / "mode4_optical_top.vcd"
+        png_stage = stage_dir / "mode4_rtl_waveforms.png"
+        json_stage = stage_dir / "mode4_rtl_closure.json"
 
-    print("[2/5] Building 8 synthetic UV-LIF Timepix3 frames & golden Python reference...")
-    frames, expected, exp_acc, exp_rej = build_synthetic_frames()
-    stim_path = SIM_DIR / "mode4_stimulus.txt"
-    write_stimulus_file(frames, stim_path)
+        print("[1/5] Running Verilator --lint-only -Wall...")
+        lint_res = run_verilator_lint(sv_files)
+        print(f"      PASS: {lint_res['total_warnings']} warnings across {len(sv_files)} SV files")
 
-    print("[3/5] Running Icarus Verilog + vvp simulation (tb_mode4_optical_top.sv)...")
-    sim_res = run_iverilog_sim(sv_files)
-    got_desc = sim_res["descriptors"]
-    stats = sim_res["stats"]
+        print("[2/5] Building 8 synthetic UV-LIF Timepix3 frames & golden Python reference...")
+        frames, expected, exp_acc, exp_rej = build_synthetic_frames()
+        write_stimulus_file(frames, stim_stage)
 
-    mismatches = 0
-    details = []
-    if len(got_desc) != len(expected):
-        mismatches += 1
-        details.append(f"Frame count mismatch: got {len(got_desc)}, expected {len(expected)}")
-    for g, e in zip(got_desc, expected, strict=False):
-        for k in ("frame_id", "m00", "m10", "m01", "m20", "m02", "m11", "b1", "b2"):
-            if g[k] != e[k]:
+        print("[3/5] Running Icarus Verilog + vvp simulation (tb_mode4_optical_top.sv)...")
+        sim_res = run_iverilog_sim(sv_files, stim_stage, vcd_stage, stage_dir)
+        got_desc = sim_res["descriptors"]
+        stats = sim_res["stats"]
+
+        mismatches = 0
+        details = []
+        if len(got_desc) != len(expected):
+            mismatches += 1
+            details.append(f"Frame count mismatch: got {len(got_desc)}, expected {len(expected)}")
+        for g, e in zip(got_desc, expected, strict=False):
+            if g["tlast"] != 1:
                 mismatches += 1
-                details.append(f"Frame {e['frame_id']} key {k}: got {g[k]} != exp {e[k]}")
-    if stats is None or stats["accepted"] != exp_acc or stats["rejected"] != exp_rej or stats["rx_frames"] != len(frames):
-        mismatches += 1
-        details.append(f"Counter mismatch: got {stats}, exp acc={exp_acc} rej={exp_rej} frames={len(frames)}")
+                details.append(f"Frame {e['frame_id']} key tlast: got {g['tlast']} != exp 1")
+            for k in ("frame_id", "m00", "m10", "m01", "m20", "m02", "m11", "b1", "b2"):
+                if g[k] != e[k]:
+                    mismatches += 1
+                    details.append(f"Frame {e['frame_id']} key {k}: got {g[k]} != exp {e[k]}")
+        if stats is None or stats["accepted"] != exp_acc or stats["rejected"] != exp_rej or stats["rx_frames"] != len(frames):
+            mismatches += 1
+            details.append(f"Counter mismatch: got {stats}, exp acc={exp_acc} rej={exp_rej} frames={len(frames)}")
 
-    if mismatches != 0:
-        raise RuntimeError(f"RTL golden mismatch ({mismatches}):\n" + "\n".join(details))
+        if mismatches != 0:
+            raise RuntimeError(f"RTL golden mismatch ({mismatches}):\n" + "\n".join(details))
 
-    max_lat_ns = max(r["lat_ns"] for r in got_desc)
-    mean_lat_ns = float(np.mean([r["lat_ns"] for r in got_desc]))
-    print(f"      PASS: 0 mismatches across {len(got_desc)} frames (acc={exp_acc}, rej={exp_rej}), max_lat={max_lat_ns:.2f} ns ({max_lat_ns/1e6:.6f} ms)")
+        max_lat_ns = max(r["lat_ns"] for r in got_desc)
+        mean_lat_ns = float(np.mean([r["lat_ns"] for r in got_desc]))
+        print(f"      PASS: 0 mismatches across {len(got_desc)} frames (acc={exp_acc}, rej={exp_rej}), max_lat={max_lat_ns:.2f} ns ({max_lat_ns/1e6:.6f} ms)")
 
-    print("[4/5] Running Yosys synth_xilinx -family xcup + FF-to-FF STA @ 250 MHz...")
-    mod_sta = [
-        run_yosys_module([RTL_DIR / "timepix3_rx_unpacker.sv"], "timepix3_rx_unpacker"),
-        run_yosys_module([RTL_DIR / "fluorescence_centroid_moments.sv"], "fluorescence_centroid_moments"),
-        run_yosys_module(sv_files, "mode4_optical_top"),
-    ]
-    top_sta = mod_sta[-1]
-    comb_loop_free = all(m["comb_loop_free"] for m in mod_sta)
-    min_wns_ns = min(m["timing"]["wns_ns"] for m in mod_sta)
-    top_res = top_sta["resources"]
+        print("[4/5] Running Yosys synth_xilinx -family xcup + FF-to-FF STA @ 250 MHz...")
+        mod_sta = [
+            run_yosys_module([RTL_DIR / "timepix3_rx_unpacker.sv"], "timepix3_rx_unpacker"),
+            run_yosys_module([RTL_DIR / "fluorescence_centroid_moments.sv"], "fluorescence_centroid_moments"),
+            run_yosys_module(sv_files, "mode4_optical_top"),
+        ]
+        top_sta = mod_sta[-1]
+        comb_loop_free = all(m["comb_loop_free"] for m in mod_sta)
+        min_wns_ns = min(m["timing"]["wns_ns"] for m in mod_sta)
+        top_res = top_sta["resources"]
 
-    v1_data = json.loads(V1_CLOSURE_JSON.read_text(encoding="utf-8"))
-    v1_util = v1_data["xczu49dr_256ch_utilization"]
+        v1_data = json.loads(V1_CLOSURE_JSON.read_text(encoding="utf-8"))
+        v1_util = v1_data["xczu49dr_256ch_utilization"]
 
-    combined = {}
-    for k in ("lut", "ff", "dsp48e2", "bram36", "uram"):
-        used_v1 = int(v1_util[f"{k}_used"])
-        used_m4 = int(top_res[k])
-        used_tot = used_v1 + used_m4
-        cap = int(XCZU49DR_CAPACITY[k])
-        combined[f"{k}_v1"] = used_v1
-        combined[f"{k}_mode4"] = used_m4
-        combined[f"{k}_combined"] = used_tot
-        combined[f"{k}_cap"] = cap
-        combined[f"{k}_pct"] = round(100.0 * used_tot / cap, 2)
+        combined = {}
+        for k in ("lut", "ff", "dsp48e2", "bram36", "uram"):
+            used_v1 = int(v1_util[f"{k}_used"])
+            used_m4 = int(top_res[k])
+            used_tot = used_v1 + used_m4
+            cap = int(XCZU49DR_CAPACITY[k])
+            combined[f"{k}_v1"] = used_v1
+            combined[f"{k}_mode4"] = used_m4
+            combined[f"{k}_combined"] = used_tot
+            combined[f"{k}_cap"] = cap
+            combined[f"{k}_pct"] = round(100.0 * used_tot / cap, 2)
 
-    print(
-        f"      Mode 4 Top: LUT={top_res['lut']}, FF={top_res['ff']}, DSP48E2={top_res['dsp48e2']}, "
-        f"BRAM36={top_res['bram36']}, WNS={top_sta['timing']['wns_ns']} ns, Fmax={top_sta['timing']['estimated_fmax_mhz']} MHz"
-    )
-    print(
-        f"      Combined XCZU49DR: LUT={combined['lut_pct']}%, FF={combined['ff_pct']}%, "
-        f"DSP48E2={combined['dsp48e2_pct']}%, BRAM36={combined['bram36_pct']}%"
-    )
+        print(
+            f"      Mode 4 Top: LUT={top_res['lut']}, FF={top_res['ff']}, DSP48E2={top_res['dsp48e2']}, "
+            f"BRAM36={top_res['bram36']}, WNS={top_sta['timing']['wns_ns']} ns, Fmax={top_sta['timing']['estimated_fmax_mhz']} MHz"
+        )
+        print(
+            f"      Combined XCZU49DR: LUT={combined['lut_pct']}%, FF={combined['ff_pct']}%, "
+            f"DSP48E2={combined['dsp48e2_pct']}%, BRAM36={combined['bram36_pct']}%"
+        )
 
-    print("[5/5] Rendering mode4_rtl_waveforms.png from real VCD...")
-    vcd_path = OUT_DIR / "mode4_optical_top.vcd"
-    png_path = OUT_DIR / "mode4_rtl_waveforms.png"
-    parse_vcd_and_plot(vcd_path, png_path, got_desc)
+        print("[5/5] Rendering mode4_rtl_waveforms.png from real VCD...")
+        parse_vcd_and_plot(vcd_stage, png_stage, got_desc)
 
-    gates = {
-        "verilator_0_warnings": lint_res["total_warnings"] == 0,
-        "testbench_ge_4_frames": len(got_desc) >= 4,
-        "golden_0_mismatches": mismatches == 0,
-        "cdc_fifo_backpressure_exercised": bool(stats and stats["fifo_af_seen"] and stats["tpx_stall_seen"]),
-        "frame_end_latency_lt_0p05ms": (max_lat_ns / 1e6) < 0.05,
-        "comb_loops_zero": comb_loop_free,
-        "wns_gt_0ns_at_250mhz": min_wns_ns > 0.0,
-        "combined_lut_lt_35pct": combined["lut_pct"] < 35.0,
-        "combined_dsp_lt_30pct": combined["dsp48e2_pct"] < 30.0,
-        "combined_bram_lt_10pct": combined["bram36_pct"] < 10.0,
-    }
-    gates["all_gates_pass"] = all(gates.values())
+        gates = {
+            "verilator_0_warnings": lint_res["total_warnings"] == 0,
+            "testbench_ge_4_frames": len(got_desc) >= 4,
+            "golden_0_mismatches": mismatches == 0,
+            "cdc_fifo_backpressure_exercised": bool(stats and stats["fifo_af_seen"] and stats["tpx_stall_seen"]),
+            "frame_end_latency_lt_0p05ms": (max_lat_ns / 1e6) < 0.05,
+            "comb_loops_zero": comb_loop_free,
+            "wns_gt_0ns_at_250mhz": min_wns_ns > 0.0,
+            "combined_lut_lt_35pct": combined["lut_pct"] < 35.0,
+            "combined_dsp_lt_30pct": combined["dsp48e2_pct"] < 30.0,
+            "combined_bram_lt_10pct": combined["bram36_pct"] < 10.0,
+        }
+        gates["all_gates_pass"] = all(gates.values())
 
-    report = {
-        "work_package": "WP_5A_MODE4_TIMEPIX3_OPTICAL_RTL",
-        "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
-        "reused_v1_cdc_fifo": "hardware/02_fpga_rfsoc/rtl/axi_stream_cdc_fifo.sv",
-        "verilator_lint": lint_res,
-        "simulation": {
-            "simulator": "iverilog 12.0 / vvp",
-            "tpx_aclk_mhz": 200.0,
-            "dsp_aclk_mhz": 250.0,
-            "frames_verified": len(got_desc),
-            "frame_names": [f["name"] for f in frames],
-            "total_accepted_photons": exp_acc,
-            "total_rejected_solar_photons": exp_rej,
-            "bit_exact_mismatches": mismatches,
-            "cdc_fifo_almost_full_exercised": bool(stats and stats["fifo_af_seen"]),
-            "upstream_tready_stall_exercised": bool(stats and stats["tpx_stall_seen"]),
-            "mean_frame_end_latency_ns": round(mean_lat_ns, 2),
-            "max_frame_end_latency_ns": round(max_lat_ns, 2),
-            "max_frame_end_latency_ms": round(max_lat_ns / 1e6, 6),
-            "descriptors": got_desc,
-        },
-        "yosys_synthesis_modules": mod_sta,
-        "mode4_top_resources": top_res,
-        "mode4_top_timing_250mhz": top_sta["timing"],
-        "combined_xczu49dr_utilization": combined,
-        "zero_floating_point_cores": True,
-        "gates": gates,
-    }
+        report = {
+            "work_package": "WP_5A_MODE4_TIMEPIX3_OPTICAL_RTL",
+            "evidence_run_id": run_id,
+            "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
+            "reused_v1_cdc_fifo": "hardware/02_fpga_rfsoc/rtl/axi_stream_cdc_fifo.sv",
+            "verilator_lint": lint_res,
+            "simulation": {
+                "simulator": "iverilog 12.0 / vvp",
+                "tpx_aclk_mhz": 200.0,
+                "dsp_aclk_mhz": 250.0,
+                "frames_verified": len(got_desc),
+                "frame_names": [f["name"] for f in frames],
+                "total_accepted_photons": exp_acc,
+                "total_rejected_solar_photons": exp_rej,
+                "bit_exact_mismatches": mismatches,
+                "cdc_fifo_almost_full_exercised": bool(stats and stats["fifo_af_seen"]),
+                "upstream_tready_stall_exercised": bool(stats and stats["tpx_stall_seen"]),
+                "mean_frame_end_latency_ns": round(mean_lat_ns, 2),
+                "max_frame_end_latency_ns": round(max_lat_ns, 2),
+                "max_frame_end_latency_ms": round(max_lat_ns / 1e6, 6),
+                "descriptors": got_desc,
+            },
+            "yosys_synthesis_modules": mod_sta,
+            "mode4_top_resources": top_res,
+            "mode4_top_timing_250mhz": top_sta["timing"],
+            "combined_xczu49dr_utilization": combined,
+            "zero_floating_point_cores": True,
+            "artifacts_sha256": {
+                "mode4_optical_top.vcd": _sha256(vcd_stage),
+                "mode4_rtl_waveforms.png": _sha256(png_stage),
+            },
+            "gates": gates,
+        }
 
-    out_json = OUT_DIR / "mode4_rtl_closure.json"
-    out_json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {out_json.relative_to(REPO_ROOT)} — all_gates_pass={gates['all_gates_pass']}")
+        json_stage.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+        # Coherently publish matching VCD, PNG, and JSON triplet (JSON last)
+        os.replace(vcd_stage, OUT_DIR / "mode4_optical_top.vcd")
+        os.replace(png_stage, OUT_DIR / "mode4_rtl_waveforms.png")
+        os.replace(json_stage, OUT_DIR / "mode4_rtl_closure.json")
+        # Keep a reproducible copy of stimulus only after publish succeeds
+        os.replace(stim_stage, SIM_DIR / "mode4_stimulus.txt")
+
+    print(f"Wrote {(OUT_DIR / 'mode4_rtl_closure.json').relative_to(REPO_ROOT)} — all_gates_pass={gates['all_gates_pass']}")
     return 0 if gates["all_gates_pass"] else 1
 
 

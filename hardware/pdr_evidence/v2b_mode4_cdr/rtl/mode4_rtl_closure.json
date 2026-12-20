@@ -1,5 +1,6 @@
 {
   "work_package": "WP_5A_MODE4_TIMEPIX3_OPTICAL_RTL",
+  "evidence_run_id": "47a2fe55774a4ce8b97c52462c97b0de",
   "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
   "reused_v1_cdc_fifo": "hardware/02_fpga_rfsoc/rtl/axi_stream_cdc_fifo.sv",
   "verilator_lint": {
@@ -136,14 +137,14 @@
       {
         "frame_id": 6,
         "tlast": 1,
-        "m00": 4,
-        "m10": 60,
-        "m01": 100,
-        "m20": 920,
-        "m02": 2520,
-        "m11": 1520,
-        "b1": 2,
-        "b2": 2,
+        "m00": 500,
+        "m10": 7600,
+        "m01": 12600,
+        "m20": 118000,
+        "m02": 320000,
+        "m11": 194000,
+        "b1": 240,
+        "b2": 260,
         "lat_ns": 197.5
       },
       {
@@ -164,11 +165,11 @@
   "yosys_synthesis_modules": [
     {
       "top": "timepix3_rx_unpacker",
-      "total_cells": 526,
+      "total_cells": 537,
       "comb_loop_free": true,
       "resources": {
-        "lut": 70,
-        "ff": 110,
+        "lut": 73,
+        "ff": 113,
         "dsp48e2": 0,
         "bram36": 0,
         "uram": 0,
@@ -218,11 +219,11 @@
     },
     {
       "top": "mode4_optical_top",
-      "total_cells": 4061,
+      "total_cells": 4089,
       "comb_loop_free": true,
       "resources": {
-        "lut": 749,
-        "ff": 1558,
+        "lut": 757,
+        "ff": 1576,
         "dsp48e2": 8,
         "bram36": 0,
         "uram": 0,
@@ -245,8 +246,8 @@
     }
   ],
   "mode4_top_resources": {
-    "lut": 749,
-    "ff": 1558,
+    "lut": 757,
+    "ff": 1576,
     "dsp48e2": 8,
     "bram36": 0,
     "uram": 0,
@@ -268,13 +269,13 @@
   },
   "combined_xczu49dr_utilization": {
     "lut_v1": 107330,
-    "lut_mode4": 749,
-    "lut_combined": 108079,
+    "lut_mode4": 757,
+    "lut_combined": 108087,
     "lut_cap": 425280,
-    "lut_pct": 25.41,
+    "lut_pct": 25.42,
     "ff_v1": 36803,
-    "ff_mode4": 1558,
-    "ff_combined": 38361,
+    "ff_mode4": 1576,
+    "ff_combined": 38379,
     "ff_cap": 850560,
     "ff_pct": 4.51,
     "dsp48e2_v1": 1034,
@@ -294,6 +295,10 @@
     "uram_pct": 0.0
   },
   "zero_floating_point_cores": true,
+  "artifacts_sha256": {
+    "mode4_optical_top.vcd": "c2f20d66b07fb48a8d096f485e93504d5ce7f27c70ca1e01e81fc5ce252087d2",
+    "mode4_rtl_waveforms.png": "853790f698a8029bf249a55e4de0afbaeebae3246cd29fc5066e2ababc7856d8"
+  },
   "gates": {
     "verilator_0_warnings": true,
     "testbench_ge_4_frames": true,

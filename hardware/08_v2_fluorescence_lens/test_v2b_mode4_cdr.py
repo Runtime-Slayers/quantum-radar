@@ -17,6 +17,7 @@ Verifies all mandatory gates against RAW solver artifacts (zero hardcoded mocks)
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 import re
@@ -38,6 +39,13 @@ def test_wp5a_mode4_rtl_closure_and_headroom() -> None:
         assert p.stat().st_size > 1000, f"Empty/tiny WP 5A artifact: {p}"
 
     data = json.loads(json_path.read_text(encoding="utf-8"))
+    assert data.get("evidence_run_id"), "Missing evidence_run_id tying RTL evidence triplet together"
+    hashes = data.get("artifacts_sha256", {})
+    for fname, fpath in (("mode4_optical_top.vcd", vcd_path), ("mode4_rtl_waveforms.png", png_path)):
+        assert fname in hashes, f"Missing SHA-256 entry for {fname} in mode4_rtl_closure.json"
+        actual_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+        assert actual_sha == hashes[fname], f"Stale/mismatched {fname}: disk SHA-256 != JSON snapshot"
+
     assert data["verilator_lint"]["total_warnings"] == 0
     assert data["zero_floating_point_cores"] is True
 
@@ -240,10 +248,60 @@ def test_wp5c_calculix_raw_decks_and_physics_gates() -> None:
     assert m_f1 is not None, "Could not parse mode 1 from mode4_modal_c3d10.dat"
     raw_f1_hz = float(m_f1.group(1))
 
-    # Cross-check raw structural .frd has all 7 multi-axis load steps
-    st_frd_txt = (CCX_DIR / "mode4_shock_vib_9g_c3d10.frd").read_text(encoding="utf-8", errors="ignore")
-    assert st_frd_txt.count(" -4  STRESS") == 7, "Expected 7 multi-axis STRESS steps in structural .frd"
-    assert st_frd_txt.count(" -4  DISP") == 7, "Expected 7 multi-axis DISP steps in structural .frd"
+    # Cross-check raw structural .frd has 7 COMPLETE STRESS and 7 COMPLETE DISP blocks covering all inp nodes
+    st_inp_nodes: set[int] = set()
+    in_st_node = False
+    for ln in (CCX_DIR / "mode4_shock_vib_9g_c3d10.inp").read_text(encoding="utf-8").splitlines():
+        s = ln.strip()
+        if s.startswith("*NODE FILE"):
+            in_st_node = False
+            continue
+        if s.startswith("*NODE"):
+            in_st_node = True
+            continue
+        if s.startswith("*"):
+            in_st_node = False
+            continue
+        if in_st_node and s:
+            st_inp_nodes.add(int(s.split(",")[0]))
+    assert len(st_inp_nodes) == st["node_count"], (
+        f"Structural .inp node count {len(st_inp_nodes)} != summary {st['node_count']}"
+    )
+
+    stress_blocks: list[tuple[set[int], bool]] = []
+    disp_blocks: list[tuple[set[int], bool]] = []
+    cur_list: list[tuple[set[int], bool]] | None = None
+    cur_nodes: set[int] = set()
+    for ln in (CCX_DIR / "mode4_shock_vib_9g_c3d10.frd").read_text(encoding="utf-8", errors="ignore").splitlines():
+        if ln.startswith(" -4  STRESS"):
+            cur_list = stress_blocks
+            cur_nodes = set()
+            continue
+        if ln.startswith(" -4  DISP"):
+            cur_list = disp_blocks
+            cur_nodes = set()
+            continue
+        if cur_list is not None:
+            if ln.startswith(" -1"):
+                cur_nodes.add(int(ln[3:13]))
+            elif ln.startswith(" -3"):
+                cur_list.append((cur_nodes, True))
+                cur_list = None
+    if cur_list is not None:
+        cur_list.append((cur_nodes, False))
+
+    assert len(stress_blocks) == 7, f"Expected 7 STRESS blocks in structural .frd, got {len(stress_blocks)}"
+    assert len(disp_blocks) == 7, f"Expected 7 DISP blocks in structural .frd, got {len(disp_blocks)}"
+    for idx, (b_nodes, terminated) in enumerate(stress_blocks, 1):
+        assert terminated, f"STRESS step {idx} truncated (missing -3 terminator)"
+        assert b_nodes == st_inp_nodes, (
+            f"STRESS step {idx} node coverage mismatch: got {len(b_nodes)}, expected {len(st_inp_nodes)}"
+        )
+    for idx, (b_nodes, terminated) in enumerate(disp_blocks, 1):
+        assert terminated, f"DISP step {idx} truncated (missing -3 terminator)"
+        assert b_nodes == st_inp_nodes, (
+            f"DISP step {idx} node coverage mismatch: got {len(b_nodes)}, expected {len(st_inp_nodes)}"
+        )
 
     assert math.isclose(raw_f1_hz, st["f1_hz"], abs_tol=0.1)
     assert st["element_type"] == "C3D10"
@@ -269,4 +327,60 @@ def test_wp5d_unified_rvtm_15_of_15() -> None:
     assert ids == [f"RTM-{i:02d}" for i in range(1, 16)]
     for req in rvtm["requirements"]:
         assert req["pass"] is True
-        assert (REPO_ROOT / req["artifact"]).exists(), f"Missing RVTM artifact for {req['req_id']}: {req['artifact']}"
+        art = REPO_ROOT / req["artifact"]
+        assert art.exists(), f"Missing RVTM artifact for {req['req_id']}: {req['artifact']}"
+        _reconcile_rvtm_artifact(req["req_id"], art)
+
+
+def _reconcile_rvtm_artifact(req_id: str, art: Path) -> None:
+    """Independently verify live pass/gate state inside the artifact cited by each RVTM row."""
+    if art.suffix == ".csv":
+        with art.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        assert len(rows) == 25, f"{req_id}: expected 25 BOM rows in {art.name}"
+        assert math.isclose(sum(float(r["power_budget_w"]) for r in rows), 700.0, abs_tol=1e-6)
+        assert math.isclose(sum(float(r["extended_mass_kg"]) for r in rows), 72.0, abs_tol=1e-3)
+        return
+
+    payload = json.loads(art.read_text(encoding="utf-8"))
+    if req_id == "RTM-01":
+        assert payload["no_signaling_verified"] is True
+        assert payload["no_signaling_max_frob_delta"] < 1e-12
+    elif req_id == "RTM-02":
+        assert payload["all_assemblies_zero_collision_and_closed"] is True
+        assert payload["total_open_shells"] == 0 and payload["total_colliding_pairs"] == 0
+        assert payload["assemblies_audited"] == 7
+    elif req_id == "RTM-03":
+        assert math.isclose(payload["submarine_window_thickness_mm"], 25.16, abs_tol=1e-3)
+        assert len(payload["assemblies"]) == 7
+    elif req_id == "RTM-04":
+        assert payload["passivity_violations"] == 0 and payload["passivity_max_singular_value"] <= 1.0
+    elif req_id == "RTM-05":
+        assert payload["pass"] is True and payload["passivity_violations"] == 0
+    elif req_id == "RTM-06":
+        util = payload["xczu49dr_256ch_utilization"]
+        for k in ("lut_pct", "ff_pct", "dsp48e2_pct", "bram36_pct", "uram_pct"):
+            assert util[k] < 70.0, f"{req_id}: {k}={util[k]} >= 70%"
+        assert all(payload["gates"].values()), f"{req_id}: failing gate in {payload['gates']}"
+    elif req_id == "RTM-07":
+        assert payload["all_drc_clean"] is True
+    elif req_id == "RTM-08":
+        assert payload["all_passed"] is True
+    elif req_id == "RTM-09":
+        assert payload["pass"] is True
+    elif req_id == "RTM-10":
+        assert payload["all_passed"] is True
+    elif req_id == "RTM-12":
+        assert payload["no_signaling_compliance"]["requires_physical_returning_photons"] is True
+        assert payload["scaling_and_contrast_checks"]["all_regimes_monotonic_decreasing"] is True
+        ryd = json.loads((REPO_ROOT / "hardware/pdr_evidence/v2_fluorescence_lens/rydberg_lens_fluorescence.json").read_text(encoding="utf-8"))
+        assert ryd["no_signaling_compliance"]["max_density_matrix_trace_error"] < 1e-12
+        assert ryd["autler_townes_results"]["fluorescence_shift_delta_rho22"] > 0.0
+    elif req_id == "RTM-13":
+        assert payload["gates"]["all_gates_pass"] is True
+        cad_audit = json.loads((REPO_ROOT / "hardware/pdr_evidence/v2_fluorescence_lens/v2_cad_collision_audit.json").read_text(encoding="utf-8"))
+        assert cad_audit["pass"] is True and cad_audit["open_shells"] == 0 and cad_audit["colliding_pairs_count"] == 0
+    elif req_id == "RTM-14":
+        assert payload["gates"]["all_gates_pass"] is True
+    elif req_id == "RTM-15":
+        assert payload["gates"]["all_gates_pass"] is True

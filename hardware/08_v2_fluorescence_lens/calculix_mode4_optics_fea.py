@@ -634,7 +634,7 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         st_lines.extend([
             "*STEP",
             "*STATIC",
-            "*DLOAD",
+            "*DLOAD, OP=NEW",
             f"E_TI, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",
             f"E_CAF2, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",
             f"E_REAR, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",

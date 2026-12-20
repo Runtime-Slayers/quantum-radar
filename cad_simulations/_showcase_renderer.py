@@ -490,7 +490,7 @@ def make_ocean_surface(
         Z += foam * wave_amp * 0.85
     grid = pv.StructuredGrid(X, Y, Z)
     grid["foam"] = foam.ravel(order="F")
-    grid = grid.extract_surface(algorithm="dataset_surface")
+    grid = grid.extract_surface()
     return grid
 
 
