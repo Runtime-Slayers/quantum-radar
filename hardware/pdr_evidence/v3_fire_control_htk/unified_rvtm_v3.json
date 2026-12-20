@@ -315,10 +315,10 @@
       "measured": {
         "n_trials": 200,
         "rtl_v21_max_ns": 197.5,
-        "electronic_mean_ms": 8.6066,
-        "electronic_p95_ms": 13.4997,
-        "electronic_p99_ms": 14.6932,
-        "electronic_max_ms": 16.3904,
+        "electronic_mean_ms": 9.6583,
+        "electronic_p95_ms": 12.4237,
+        "electronic_p99_ms": 14.6461,
+        "electronic_max_ms": 16.3189,
         "ignition_range_ms": [
           50.0,
           150.0
@@ -337,24 +337,24 @@
       "threshold": "S1, S2, S3, S4 terminal 3D miss max < 10.0 mm across N=50 MC runs each",
       "measured": {
         "S1": {
-          "mean_mm": 0.0494,
-          "p95_mm": 0.079,
-          "max_mm": 0.0857
+          "mean_mm": 0.02,
+          "p95_mm": 0.0317,
+          "max_mm": 0.0336
         },
         "S2": {
-          "mean_mm": 1.0942,
-          "p95_mm": 1.1288,
-          "max_mm": 1.1394
+          "mean_mm": 0.4295,
+          "p95_mm": 0.4438,
+          "max_mm": 0.4487
         },
         "S3": {
-          "mean_mm": 0.52,
-          "p95_mm": 0.5318,
-          "max_mm": 0.5393
+          "mean_mm": 0.2058,
+          "p95_mm": 0.2133,
+          "max_mm": 0.2171
         },
         "S4": {
-          "mean_mm": 1.5851,
-          "p95_mm": 1.6965,
-          "max_mm": 1.7246
+          "mean_mm": 0.6161,
+          "p95_mm": 0.6573,
+          "max_mm": 0.6676
         }
       },
       "artifact": "hardware/pdr_evidence/v3_fire_control_htk/htk_engagement_results.json",
@@ -365,9 +365,9 @@
       "title": "S5 20g Hypersonic Jink Honest Actuator-Lag HTK Body-Hit Audit",
       "threshold": "N>=50, jink executed 100%, body_hit>=95%, miss>=pure_lag_floor, tau=0.8ms, noise=0.02px",
       "measured": {
-        "miss_mean_mm": 7.7726,
-        "miss_p95_mm": 8.2663,
-        "miss_max_mm": 8.4426,
+        "miss_mean_mm": 19.574,
+        "miss_p95_mm": 20.9189,
+        "miss_max_mm": 21.3642,
         "airframe_radius_mm": 600.0,
         "body_hit_rate_pct": 100.0,
         "pure_lag_floor_mm": 0.063,

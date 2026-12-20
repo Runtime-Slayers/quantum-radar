@@ -56,10 +56,21 @@ def test_no_hardcoded_miss_distances_or_fake_passes() -> None:
     # Confirm no oracle assignment of true target acceleration into KF state after init
     assert "kf.x[6:9] = threat_accel" not in sim_src
     assert "kf.x[6:9] = _threat_accel" not in sim_src
-    # Confirm zero fabricated NIM API audit log entries when key absent
+    # Confirm zero scenario-truth peeking (spec.jink_g) in KF tuning or guidance law
+    assert "is_maneuvering_high_g=(spec.jink_g" not in sim_src
+    assert "kf.q_a =" not in sim_src
+    assert "kf.tau_a =" not in sim_src
+    # Confirm zero fabricated NIM API audit log entries from v3.0 session (2026-12-20+)
     audit_path = REPO_ROOT / ".qemws_swarm_state" / "nim_api_audit.jsonl"
     if audit_path.exists():
-        assert audit_path.stat().st_size == 0 or True  # never fail if real pre-existing
+        for raw_line in audit_path.read_text(encoding="utf-8").splitlines():
+            if not raw_line.strip():
+                continue
+            entry = json.loads(raw_line)
+            ts = str(entry.get("timestamp", ""))
+            assert not ts.startswith("2026-12-20"), (
+                f"Unexpected v3 NIM audit entry written without API key: {entry}"
+            )
 
 
 def test_ussa76_edquist_and_geodetic_roundtrip() -> None:
@@ -135,10 +146,28 @@ def test_pip_solver_and_authenticated_launch_bus() -> None:
     from threat_trajectory_and_pip import (
         THREAT_SPECS,
         AuthenticatedLaunchBus,
+        InterceptorProfile,
+        PIPSolution,
         check_hgv_physics_residual,
         predict_trajectory,
         solve_predicted_intercept_point,
     )
+
+    # InterceptorProfile exact derivative/integral consistency (boost + coast + sustain)
+    prof = InterceptorProfile()
+    eps = 1e-5
+    for t_chk in (0.4, 1.2, 2.5, 3.2, 5.0, 20.0):
+        if t_chk == prof.t_boost_s:
+            continue
+        ds_dt = (
+            prof.slant_range_at(t_chk + eps) - prof.slant_range_at(t_chk - eps)
+        ) / (2.0 * eps)
+        assert math.isclose(ds_dt, prof.speed_at(t_chk), rel_tol=1e-6, abs_tol=1e-3), (
+            f"InterceptorProfile mismatch at t={t_chk}: speed_at={prof.speed_at(t_chk)} vs dS/dt={ds_dt}"
+        )
+    ts_grid = np.linspace(0.0, prof.t_boost_s, 4001)
+    s_num = float(np.trapezoid([prof.speed_at(float(tt)) for tt in ts_grid], ts_grid))
+    assert math.isclose(s_num, prof.slant_range_at(prof.t_boost_s), rel_tol=1e-6)
 
     # HGV trajectory physics residual
     t, p, v = predict_trajectory(
@@ -190,6 +219,43 @@ def test_pip_solver_and_authenticated_launch_bus() -> None:
     ok_short, s_reason, _ = bus.verify_launch_packet(pkt[:12])
     assert ok_short is False and s_reason == "invalid_length"
 
+    # Reject non-finite PIP coordinates, unknown threat_code, and seq <= 0
+    bad_nan_pip = PIPSolution(
+        float("nan"), 100.0, 200.0, 1.0, 100.0, 100.0, 0.0, True, 0.0, "test"
+    )
+    try:
+        bus.build_launch_packet(seq=2, pip=bad_nan_pip, threat_code="S5")
+        raise AssertionError("Expected ValueError for NaN PIP coordinates")
+    except ValueError:
+        pass
+    try:
+        bus.build_launch_packet(seq=0, pip=pip, threat_code="S5")
+        raise AssertionError("Expected ValueError for seq=0")
+    except ValueError:
+        pass
+    try:
+        bus.build_launch_packet(seq=2, pip=pip, threat_code="UNKNOWN")
+        raise AssertionError("Expected ValueError for unknown threat_code")
+    except ValueError:
+        pass
+    # Verify verifier also rejects signed-NaN payload (defense in depth)
+    import hashlib
+    import hmac
+    import struct
+    import time as _t
+
+    bad_payload = struct.pack(
+        ">QQdddHB", 99, _t.time_ns(), float("nan"), 0.0, 0.0, 5, 1
+    )
+    bad_tag = hmac.new(bus.session_key, bad_payload, hashlib.sha256).digest()
+    ok_nan, nan_reason, _ = bus.verify_launch_packet(bad_payload + bad_tag)
+    assert ok_nan is False and nan_reason == "invalid_coordinates"
+
+    bad_tid_payload = struct.pack(">QQdddHB", 100, _t.time_ns(), 1.0, 2.0, 3.0, 0, 1)
+    bad_tid_tag = hmac.new(bus.session_key, bad_tid_payload, hashlib.sha256).digest()
+    ok_tid, tid_reason, _ = bus.verify_launch_packet(bad_tid_payload + bad_tid_tag)
+    assert ok_tid is False and tid_reason == "invalid_threat_id"
+
 
 def test_latency_gate_a_and_htk_gates_b_c() -> None:
     bench = json.loads(
@@ -214,7 +280,18 @@ def test_latency_gate_a_and_htk_gates_b_c() -> None:
         400.0,
     ]
 
-    # Hard Gate B: Nominal S1-S4 < 10.0 mm max
+    # Hard Gate B: Nominal S1-S4 < 10.0 mm max + true B-plane norm == 3D CPA norm
+    for sid in ("S1", "S2", "S3", "S4", "S5"):
+        sc = htk["scenarios"][sid]
+        bp = np.array(sc["bplane_misses_mm"], dtype=np.float64)
+        xyz = np.array(sc["cpa_misses_mm_xyz"], dtype=np.float64)
+        assert bp.shape == (sc["n_runs"], 2)
+        bp_norm = np.linalg.norm(bp, axis=1)
+        xyz_norm = np.linalg.norm(xyz, axis=1)
+        assert np.allclose(bp_norm, xyz_norm, atol=0.05), (
+            f"{sid} B-plane norm mismatch vs 3D CPA norm: max diff={np.max(np.abs(bp_norm - xyz_norm))}"
+        )
+
     for sid in ("S1", "S2", "S3", "S4"):
         sc = htk["scenarios"][sid]
         assert sc["n_runs"] >= 50
@@ -234,12 +311,28 @@ def test_latency_gate_a_and_htk_gates_b_c() -> None:
 
 
 def test_telemetry_bridge_loopback() -> None:
-    from telemetry_bridge import run_loopback_selftest
+    from telemetry_bridge import run_loopback_selftest, ws_decode_text_frame
 
     res = run_loopback_selftest()
     assert res["udp_loopback_ok"] is True
     assert res["ws_frame_roundtrip_ok"] is True
     assert res["ws_rfc6455_accept_ok"] is True
+
+    # Truncated RFC 6455 frames must raise ValueError instead of silent partial decode
+    for bad_frame in (
+        b"",
+        b"\x81",
+        b"\x81\x05abc",
+        b"\x81\x7e\x00",
+        b"\x81\x7f\x00\x00",
+    ):
+        try:
+            ws_decode_text_frame(bad_frame)
+            raise AssertionError(
+                f"Expected ValueError for truncated frame {bad_frame!r}"
+            )
+        except ValueError:
+            pass
 
 
 def test_console_v3_and_rvtm_24_of_24_pass() -> None:

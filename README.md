@@ -9,7 +9,7 @@
 [![Security](https://img.shields.io/github/actions/workflow/status/Runtime-Slayers/quantum-radar/security.yml?label=Security%20CI&logo=github)](.github/workflows/security.yml)
 [![DRDO PDR Audit](https://img.shields.io/badge/DRDO%20PDR%20Audit-VERDICT%3A%20PASS-16a34a)](hardware/pdr_evidence/sprint4/DRDO_HOSTILE_PDR_AUDIT_FINAL.md)
 [![RVTM](https://img.shields.io/badge/RVTM-24%2F24%20PASS-0ea5e9)](hardware/pdr_evidence/v3_fire_control_htk/unified_rvtm_v3.json)
-[![Fire Control](https://img.shields.io/badge/Fire--Control-8.61%20ms%20mean%20%7C%2014.69%20ms%20p99-10b981)](hardware/pdr_evidence/v3_fire_control_htk/latency_precision_benchmark.json)
+[![Fire Control](https://img.shields.io/badge/Fire--Control-9.66%20ms%20mean%20%7C%2014.65%20ms%20p99-10b981)](hardware/pdr_evidence/v3_fire_control_htk/latency_precision_benchmark.json)
 [![CAD](https://img.shields.io/badge/CAD-7%2F7%20Assemblies%20%7C%200%2F0%20Collisions-00b4d8)](hardware/pdr_evidence/sprint1/cad_zero_collision_audit.json)
 [![KiCad DRC](https://img.shields.io/badge/KiCad%207.0.11-0%20DRC%20Errors-2563eb)](hardware/pdr_evidence/sprint3/fab/kicad_drc_fab_summary.json)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776ab?logo=python&logoColor=white)](pyproject.toml)
@@ -514,7 +514,7 @@ Extends the verified v2.2 closed-loop Modes 1–4 stack with real 3D multi-senso
 ```mermaid
 flowchart LR
     M124["Mode 1 + Mode 2 + Mode 4\n(197.5 ns RTL @ 250 MHz)"] --> IMM["3-Model IMM-UKF (ENU/ECEF)\nCV • CT • HGV (USSA76/Edquist)"]
-    IMM --> PIP["3D RK4 Predictor + Exact PIP\nBrent + Damped Newton (0.55 ms)"]
+    IMM --> PIP["3D RK4 Predictor + Exact PIP\nBrent + Damped Newton (0.60 ms)"]
     PIP --> AUTH["HMAC-SHA256 Launch Bus\nHKDF-SHA384 PQC Sim (0.10 ms)"]
     AUTH --> HTK["Midcourse APN → 2 kHz ZEM-SMG\n0.8 ms 60g DACS • 0.02 px Seeker"]
     IMM --> J32["UDP / RFC 6455 WS Bridge\nLink-16 J3.2 Schema"]
@@ -530,13 +530,13 @@ flowchart LR
 
 | Gate / Scenario | Metric | Verified Result | Threshold / Physical Ref | Status |
 | :--- | :--- | :---: | :---: | :---: |
-| **Electronic Reaction (N=200)** | Mean / p99 / Max | **`8.607` / `14.693` / `16.390 ms`** | `<= 30.0 ms` (incl. `197.5 ns` RTL) | **PASS** |
+| **Electronic Reaction (N=200)** | Mean / p99 / Max | **`9.658` / `14.646` / `16.319 ms`** | `<= 30.0 ms` (incl. `197.5 ns` RTL) | **PASS** |
 | **Physical Delays (Separated)** | Ignition + Canister Exit | **`250 – 550 ms`** | `50–150` ign + `200–400` exit | **HONEST** |
-| **S1: Quadcopter** (`0.005 m²`, 1g) | Mean / p95 / Max | **`0.049` / `0.079` / `0.086 mm`** | `< 10.0 mm` (`R=350 mm`) | **PASS** |
-| **S2: Cruise Missile** (`M0.85`, 2g) | Mean / p95 / Max | **`1.094` / `1.129` / `1.139 mm`** | `< 10.0 mm` (`R=250 mm`) | **PASS** |
-| **S3: Ballistic Missile** (`M3.5`) | Mean / p95 / Max | **`0.520` / `0.532` / `0.539 mm`** | `< 10.0 mm` (`R=400 mm`) | **PASS** |
-| **S4: Stealth F-35A** (`M1.6`, 5g) | Mean / p95 / Max | **`1.585` / `1.696` / `1.725 mm`** | `< 10.0 mm` (`R=1200 mm`) | **PASS** |
-| **S5: HGV Stress** (`M7`, 20g jink) | Mean / p95 / Max | **`7.773` / `8.266` / `8.443 mm`** | `100%` body-hit vs `R=600 mm` | **PASS** |
+| **S1: Quadcopter** (`0.005 m²`, 1g) | Mean / p95 / Max | **`0.020` / `0.032` / `0.034 mm`** | `< 10.0 mm` (`R=350 mm`) | **PASS** |
+| **S2: Cruise Missile** (`M0.85`, 2g) | Mean / p95 / Max | **`0.430` / `0.444` / `0.449 mm`** | `< 10.0 mm` (`R=250 mm`) | **PASS** |
+| **S3: Ballistic Missile** (`M3.5`) | Mean / p95 / Max | **`0.206` / `0.213` / `0.217 mm`** | `< 10.0 mm` (`R=400 mm`) | **PASS** |
+| **S4: Stealth F-35A** (`M1.6`, 5g) | Mean / p95 / Max | **`0.616` / `0.657` / `0.668 mm`** | `< 10.0 mm` (`R=1200 mm`) | **PASS** |
+| **S5: HGV Stress** (`M7`, 20g jink) | Mean / p95 / Max | **`19.574` / `20.919` / `21.364 mm`** | `100%` body-hit vs `R=600 mm` | **PASS** |
 
 #### One-Command Reproducibility (v3.0)
 

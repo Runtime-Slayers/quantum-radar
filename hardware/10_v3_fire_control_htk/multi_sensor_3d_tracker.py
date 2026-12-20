@@ -475,7 +475,12 @@ def hgv_eom_accel_tuple(
     cl_factor: float = 0.30,
     lat_deg: float = DEFAULT_ORIGIN_LAT_DEG,
 ) -> tuple[float, float, float]:
-    """Zero-allocation scalar 3D HGV acceleration in ENU: gravity + USSA76 drag/lift + Coriolis."""
+    """Zero-allocation scalar 3D HGV acceleration in ENU: gravity + USSA76 drag/lift + Coriolis.
+
+    Note: ``cl = cl_factor * sin(2 * gamma)`` preserves verbatim parity with the upstream
+    ``hgv_pinn/dynamics.py`` reference model (where negative flight-path angle ``gamma < 0``
+    yields negative ``cl`` rather than positive pull-up lift).
+    """
     alt_m = max(0.0, pz)
     g_h = gravity_at_alt(alt_m)
     phi = lat_deg * 0.017453292519943295
@@ -902,16 +907,13 @@ def run_tracker_validation(seed: int = 2026) -> dict[str, Any]:
             if kind == "CV":
                 x_true = _f_cv(x_true, dt)
             elif kind == "CT":
-                # Keep exact constant horizontal turn acceleration
-                v_h = math.hypot(x_true[3], x_true[4])
-                omega = 49.0 / max(v_h * v_h, 1.0) * v_h  # ~5g steady turn
+                # Keep exact constant horizontal 5g steady turn acceleration
                 a_mag = 5.0 * G0
                 psi = math.atan2(x_true[4], x_true[3])
                 x_true[6] = -a_mag * math.sin(psi)
                 x_true[7] = a_mag * math.cos(psi)
                 x_true[8] = 0.0
                 x_true = _f_ct(x_true, dt)
-                _ = omega
             else:
                 x_true[6:9] = 0.0
                 x_true = _f_hgv(x_true, dt)

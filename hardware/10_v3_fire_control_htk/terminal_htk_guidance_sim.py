@@ -92,7 +92,25 @@ class EngagementResult:
     final_closing_speed_mps: float
     jink_executed: bool
     cpa_rel_pos_m: tuple[float, float, float]
+    cpa_bplane_m: tuple[float, float] = (0.0, 0.0)
     trajectory_record: dict[str, Any] | None = None
+
+
+def _project_bplane(r_cpa: np.ndarray, v_cpa: np.ndarray) -> tuple[float, float]:
+    """Project 3D CPA miss vector onto the B-plane perpendicular to closing velocity."""
+    v_norm = float(np.linalg.norm(v_cpa))
+    if v_norm < 1e-6:
+        return float(r_cpa[0]), float(r_cpa[2])
+    v_hat = v_cpa / v_norm
+    # Horizontal-right unit vector in B-plane (cross of Up and v_hat)
+    b_u = np.cross(np.array([0.0, 0.0, 1.0], dtype=np.float64), v_hat)
+    bu_n = float(np.linalg.norm(b_u))
+    if bu_n < 1e-6:
+        b_u = np.array([1.0, 0.0, 0.0], dtype=np.float64)
+    else:
+        b_u /= bu_n
+    b_v = np.cross(v_hat, b_u)
+    return float(np.dot(r_cpa, b_u)), float(np.dot(r_cpa, b_v))
 
 
 def _exact_cpa_miss_m(
@@ -156,8 +174,9 @@ class _RelativeKinematicsKF:
     def __init__(self, r0: np.ndarray, v0: np.ndarray, a_t0: np.ndarray) -> None:
         self.x = np.concatenate([r0, v0, a_t0]).astype(np.float64)
         self.P = np.diag([4.0, 4.0, 4.0, 9.0, 9.0, 9.0, 25.0, 25.0, 25.0])
-        self.tau_a = 0.04  # Singer maneuver correlation time (s) for fast response
-        self.q_a = 450.0  # acceleration process noise variance rate (m^2/s^5)
+        # Single unified causal Singer model across ALL threats (no peeking at scenario truth!)
+        self.tau_a = 0.020  # 20 ms Singer maneuver correlation time
+        self.q_a = 5.0e4  # unified acceleration process noise rate (m^2/s^5)
 
     def predict(self, dt: float, a_int_known: np.ndarray) -> None:
         d = self.tau_a
@@ -396,20 +415,13 @@ def simulate_engagement(
         if (not in_terminal) and rng_m <= TERM_HANDOFF_RANGE_M:
             in_terminal = True
             t_term_start = t_s
-            # Initialize causal KF from realistic handoff IMM-UKF covariance (no oracle!)
+            # Initialize causal KF from realistic handoff IMM-UKF covariance (zero scenario peek!)
             r0_est = r_rel + rng.normal(0.0, 0.35, size=3)
             v0_est = v_rel + rng.normal(0.0, 0.50, size=3)
             a_t0_est = threat_accel(
                 p_t, v_t, spec, t_s=t_s, jink_active=False
             ) + rng.normal(0.0, 1.5, size=3)
             kf = _RelativeKinematicsKF(r0_est, v0_est, a_t0_est)
-            # Tune Singer acceleration process noise appropriately for jinking vs nominal threats
-            if spec.jink_g > 0.0:
-                kf.tau_a = 0.015
-                kf.q_a = 1.8e5
-            else:
-                kf.tau_a = 0.08
-                kf.q_a = 400.0
 
         dt = TERM_DT_S if in_terminal else MID_DT_S
 
@@ -462,6 +474,8 @@ def simulate_engagement(
                 fuel_exhausted = True
                 a_cmd = np.zeros(3, dtype=np.float64)
             else:
+                # Causal maneuver mode selection from onboard KF estimate ONLY (zero scenario peek)
+                est_maneuver_high_g = float(np.linalg.norm(a_t_hat)) > (8.0 * G0)
                 a_cmd = _compute_zem_smg_cmd(
                     r_hat=r_hat,
                     v_hat=v_hat,
@@ -469,7 +483,7 @@ def simulate_engagement(
                     a_i_actual=a_i,
                     t_go=t_go_hat,
                     tau_act=DACS_TAU_S,
-                    is_maneuvering_high_g=(spec.jink_g > 0.0),
+                    is_maneuvering_high_g=est_maneuver_high_g,
                 )
             tau_act = DACS_TAU_S
             if record_trajectory and (step_idx % 25 == 0 or t_go_true < 0.08):
@@ -538,6 +552,7 @@ def simulate_engagement(
         # Detect exact Closest Point of Approach (range stops decreasing)
         if prev_rdot < 0.0 and curr_rdot >= 0.0 and curr_range < 500.0:
             miss_m, r_cpa = _exact_cpa_miss_m(r_prev, v_prev, r_curr, v_curr, dt)
+            b_u_m, b_v_m = _project_bplane(r_cpa, 0.5 * (v_prev + v_curr))
             traj_rec = None
             if record_trajectory:
                 rec_t.append(round(t_s, 5))
@@ -567,6 +582,7 @@ def simulate_engagement(
                 final_closing_speed_mps=float(-prev_rdot),
                 jink_executed=jink_executed,
                 cpa_rel_pos_m=(float(r_cpa[0]), float(r_cpa[1]), float(r_cpa[2])),
+                cpa_bplane_m=(b_u_m, b_v_m),
                 trajectory_record=traj_rec,
             )
 
@@ -575,7 +591,10 @@ def simulate_engagement(
             break
 
     # Fallback if target never reached CPA within t_limit
-    miss_m = float(np.linalg.norm(p_t - p_i))
+    r_end = p_t - p_i
+    v_end = v_t - v_i
+    miss_m = float(np.linalg.norm(r_end))
+    b_u_m, b_v_m = _project_bplane(r_end, v_end)
     return EngagementResult(
         scenario_id=spec.scenario_id,
         miss_distance_m=miss_m,
@@ -589,11 +608,8 @@ def simulate_engagement(
         peak_actual_g=peak_actual_g,
         final_closing_speed_mps=float(max(0.0, -prev_rdot)),
         jink_executed=jink_executed,
-        cpa_rel_pos_m=(
-            float(p_t[0] - p_i[0]),
-            float(p_t[1] - p_i[1]),
-            float(p_t[2] - p_i[2]),
-        ),
+        cpa_rel_pos_m=(float(r_end[0]), float(r_end[1]), float(r_end[2])),
+        cpa_bplane_m=(b_u_m, b_v_m),
         trajectory_record=None,
     )
 
@@ -619,6 +635,13 @@ def run_monte_carlo_suite(n_runs: int = 50, seed: int = 2026) -> dict[str, Any]:
                 round(r.cpa_rel_pos_m[0] * 1000.0, 3),
                 round(r.cpa_rel_pos_m[1] * 1000.0, 3),
                 round(r.cpa_rel_pos_m[2] * 1000.0, 3),
+            ]
+            for r in results
+        ]
+        bplane_samples = [
+            [
+                round(r.cpa_bplane_m[0] * 1000.0, 3),
+                round(r.cpa_bplane_m[1] * 1000.0, 3),
             ]
             for r in results
         ]
@@ -711,6 +734,7 @@ def run_monte_carlo_suite(n_runs: int = 50, seed: int = 2026) -> dict[str, Any]:
             "theoretical_pure_lag_floor_mm": round(s5_pure_lag_floor_mm, 3),
             "theoretical_filter_plus_lag_floor_mm": round(s5_filter_delay_floor_mm, 3),
             "cpa_misses_mm_xyz": cpa_samples,
+            "bplane_misses_mm": bplane_samples,
             "sample_trajectory": sample_traj,
         }
 

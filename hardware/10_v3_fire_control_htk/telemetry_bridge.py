@@ -87,7 +87,7 @@ def ws_encode_text_frame(payload_text: str) -> bytes:
 
 
 def ws_decode_text_frame(frame: bytes) -> str:
-    """Decode an unmasked RFC 6455 WebSocket text frame (for loopback validation)."""
+    """Decode an RFC 6455 WebSocket text frame with strict bounds validation."""
     if len(frame) < 2:
         raise ValueError("WebSocket frame too short")
     b0, b1 = frame[0], frame[1]
@@ -97,11 +97,18 @@ def ws_decode_text_frame(frame: bytes) -> str:
     length = b1 & 0x7F
     idx = 2
     if length == 126:
+        if len(frame) < idx + 2:
+            raise ValueError("Truncated 16-bit WebSocket payload length")
         length = struct.unpack("!H", frame[idx : idx + 2])[0]
         idx += 2
     elif length == 127:
+        if len(frame) < idx + 8:
+            raise ValueError("Truncated 64-bit WebSocket payload length")
         length = struct.unpack("!Q", frame[idx : idx + 8])[0]
         idx += 8
+    mask_len = 4 if masked else 0
+    if len(frame) < idx + mask_len + length:
+        raise ValueError("Truncated WebSocket frame payload")
     if masked:
         mask = frame[idx : idx + 4]
         idx += 4

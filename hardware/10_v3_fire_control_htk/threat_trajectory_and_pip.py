@@ -435,14 +435,15 @@ class InterceptorProfile:
     max_flight_time_s: float = 90.0
 
     def speed_at(self, t_s: float) -> float:
+        """Exact instantaneous speed (m/s), derivative of ``slant_range_at``."""
         t = max(0.0, t_s)
         if t <= self.t_boost_s:
-            # Smooth S-curve solid booster acceleration profile
-            frac = t / self.t_boost_s
+            # Smooth integrable cosine S-curve solid-booster velocity profile
+            # v(0) = 0, a(0) = 0, v(t_boost) = v_boost_end, a(t_boost) = 0
             return (
-                self.v_boost_end_mps
-                * (0.3 + 0.7 * math.sin(0.5 * math.pi * frac))
-                * min(1.0, frac * 3.0)
+                0.5
+                * self.v_boost_end_mps
+                * (1.0 - math.cos(math.pi * t / self.t_boost_s))
             )
         t_coast = t - self.t_boost_s
         return max(
@@ -451,11 +452,18 @@ class InterceptorProfile:
         )
 
     def slant_range_at(self, t_s: float) -> float:
-        """Cumulative achievable interceptor range (m) accounting for boost & drag."""
+        """Exact cumulative achievable interceptor range (m) = integral of ``speed_at``."""
         t = max(0.0, t_s)
-        # Closed-form piecewise quadrature (fast for sub-30 ms fire control!)
         if t <= self.t_boost_s:
-            return float(0.5 * (self.v_boost_end_mps / self.t_boost_s) * t * t)
+            return float(
+                0.5
+                * self.v_boost_end_mps
+                * (
+                    t
+                    - (self.t_boost_s / math.pi)
+                    * math.sin(math.pi * t / self.t_boost_s)
+                )
+            )
         s_boost = 0.5 * self.v_boost_end_mps * self.t_boost_s
         t_c = t - self.t_boost_s
         t_floor = (self.v_boost_end_mps - self.v_min_sustain_mps) / max(
@@ -502,7 +510,9 @@ def solve_predicted_intercept_point(
     """Compute exact 3D PIP via Brent bracketed solve + damped Newton-Raphson polish.
 
     Solves ``f(t) = ||r_T(t) - r_I0|| - s_I(t) = 0`` accounting for physics-informed
-    target trajectory propagation, boost-sustain interceptor range, and gravity drop.
+    target trajectory propagation and exact boost-sustain interceptor range ``s_I(t)``.
+    Reports ballistic ``gravity_drop_comp_m = 0.5 * g0 * t^2`` as a loft-bias reference
+    for the launch controller (midcourse APN nulls gravity along the commanded flight path).
     """
     prof = profile or InterceptorProfile()
     t_max = min(float(t_max_s or prof.max_flight_time_s), prof.max_flight_time_s)
@@ -631,6 +641,9 @@ _LAUNCH_STRUCT = struct.Struct(
 _TAG_LEN = 32  # HMAC-SHA256 full 256-bit tag
 
 
+_VALID_THREAT_IDS = frozenset(THREAT_ID_MAP.values())
+
+
 class AuthenticatedLaunchBus:
     """Fast-path HMAC-SHA256 authenticated launch trigger with PQC-simulated session key."""
 
@@ -641,7 +654,6 @@ class AuthenticatedLaunchBus:
         self.pqc_backend = "simulated_pqc_hkdf_sha384"
         self.session_key, self.session_id = self._perform_pqc_handshake()
         self._rx_last_seq = 0
-        self._rx_seen_window: set[int] = set()
 
     def _perform_pqc_handshake(self) -> tuple[bytes, str]:
         initiator_nonce = secrets.token_bytes(32)
@@ -668,14 +680,21 @@ class AuthenticatedLaunchBus:
         timestamp_ns: int | None = None,
     ) -> bytes:
         """Serialize and HMAC-SHA256 authenticate a compact 77-byte fire-control packet."""
+        if int(seq) < 1:
+            raise ValueError(f"Launch packet sequence must be >= 1, got {seq}")
+        if threat_code not in THREAT_ID_MAP:
+            raise ValueError(f"Unknown threat_code: {threat_code!r}")
+        coords = (float(pip.x_int), float(pip.y_int), float(pip.z_int))
+        if not all(math.isfinite(c) for c in coords):
+            raise ValueError(f"PIP coordinates must be finite, got {coords}")
         ts_ns = time.time_ns() if timestamp_ns is None else int(timestamp_ns)
-        tid = THREAT_ID_MAP.get(threat_code, 0)
+        tid = THREAT_ID_MAP[threat_code]
         payload = _LAUNCH_STRUCT.pack(
             int(seq),
             ts_ns,
-            float(pip.x_int),
-            float(pip.y_int),
-            float(pip.z_int),
+            coords[0],
+            coords[1],
+            coords[2],
             tid,
             int(launch_cmd) & 0xFF,
         )
@@ -685,7 +704,7 @@ class AuthenticatedLaunchBus:
     def verify_launch_packet(
         self, packet: bytes, max_skew_ns: int = 2_000_000_000
     ) -> tuple[bool, str, dict[str, Any]]:
-        """Verify HMAC-SHA256 tag (constant-time), replay sequence, and timestamp freshness."""
+        """Verify HMAC-SHA256 tag (constant-time), finite coords, monotonic seq, and freshness."""
         if len(packet) != _LAUNCH_STRUCT.size + _TAG_LEN:
             return False, "invalid_length", {}
         payload = packet[: _LAUNCH_STRUCT.size]
@@ -694,15 +713,16 @@ class AuthenticatedLaunchBus:
         if not hmac.compare_digest(rx_tag, expected_tag):
             return False, "hmac_mismatch", {}
         seq, ts_ns, px, py, pz, tid, cmd = _LAUNCH_STRUCT.unpack(payload)
-        if seq <= self._rx_last_seq or seq in self._rx_seen_window:
+        if seq <= self._rx_last_seq:
             return False, "replay_detected", {}
+        if not (math.isfinite(px) and math.isfinite(py) and math.isfinite(pz)):
+            return False, "invalid_coordinates", {}
+        if tid not in _VALID_THREAT_IDS:
+            return False, "invalid_threat_id", {}
         now_ns = time.time_ns()
         if abs(now_ns - ts_ns) > max_skew_ns:
             return False, "timestamp_skew", {}
         self._rx_last_seq = seq
-        self._rx_seen_window.add(seq)
-        if len(self._rx_seen_window) > 1024:
-            self._rx_seen_window.remove(min(self._rx_seen_window))
         return (
             True,
             "ok",

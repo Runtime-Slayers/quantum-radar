@@ -209,20 +209,22 @@ def _plot_bullseye_summary(
             sp.set_color("#334155")
 
     # Left: Electronic (< 30 ms) vs Physical Mechanical Delays
+    rtl_ns = float(lat["rtl_v21_latency_ns"]["max_frame_end_latency_ns"])
     labels = [
-        "Mode 4 RTL\n(v2.1 Verified)",
-        "IMM-UKF +\nPIP + Auth",
+        "Mode 4 RTL\n(v2.1 max)",
+        "IMM-UKF +\nPIP + Auth (mean)",
         "Total Elec.\n(p99)",
         "Motor Ignition\n(Physical)",
         "Canister Exit\n(Physical)",
     ]
     vals = [
-        lat["stages_mean_ms"]["mode4_rtl_max_ms"],
-        lat["total_electronic_ms"]["mean"] - lat["stages_mean_ms"]["mode4_rtl_max_ms"],
+        rtl_ns / 1e6,
+        lat["total_electronic_ms"]["mean"] - (rtl_ns / 1e6),
         lat["total_electronic_ms"]["p99"],
         100.0,
         300.0,
     ]
+    xerrs = [0.0, 0.0, 0.0, 50.0, 100.0]  # 50-150 ms ignition, 200-400 ms canister exit
     colors = [
         "#22d3ee",
         "#38bdf8",
@@ -231,7 +233,14 @@ def _plot_bullseye_summary(
         "#f97316",
     ]
     y_pos = np.arange(len(labels))
-    bars = ax1.barh(y_pos, vals, color=colors, height=0.58)
+    bars = ax1.barh(
+        y_pos,
+        vals,
+        xerr=xerrs,
+        error_kw={"ecolor": "#e2e8f0", "elinewidth": 1.2, "capsize": 3},
+        color=colors,
+        height=0.58,
+    )
     ax1.axvline(
         30.0,
         color="#ef4444",
@@ -239,7 +248,7 @@ def _plot_bullseye_summary(
         linewidth=1.4,
         label="Electronic Gate (30.0 ms)",
     )
-    ax1.set_xlim(0.0, 385.0)
+    ax1.set_xlim(0.0, 490.0)
     ax1.set_yticks(y_pos)
     ax1.set_yticklabels(labels, color="#e2e8f0", fontsize=8.5)
     ax1.invert_yaxis()
@@ -256,9 +265,16 @@ def _plot_bullseye_summary(
         labelcolor="#f1f5f9",
         fontsize=8,
     )
-    for bar, v in zip(bars, vals):
-        txt = f"{v * 1e6:.1f} ns" if v < 0.01 else (f"{v:.2f} ms")
-        x_txt = max(v + 7.0, 36.0) if (v < 30.0 and v > 0.5) else (v + 7.0)
+    value_labels = [
+        f"{rtl_ns:.1f} ns",
+        f"{vals[1]:.2f} ms",
+        f"{vals[2]:.2f} ms",
+        "50-150 ms",
+        "200-400 ms",
+    ]
+    for bar, v, err, txt in zip(bars, vals, xerrs, value_labels):
+        right_edge = v + err
+        x_txt = max(right_edge + 8.0, 38.0) if right_edge < 30.0 else (right_edge + 8.0)
         ax1.text(
             x_txt,
             bar.get_y() + bar.get_height() / 2.0,
