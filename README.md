@@ -498,9 +498,9 @@ A real-time closed-loop engagement scheduler fusing all four QEMWS sensing modes
 
 | Scenario | Target / Weather | IMM-EKF RMSE | DRFM Reject (`+20 dB`) | Cloud Abstain | Clear `≤15 km` ID | Mean Matcher Lat. |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **S1: `Stealth_Cloud_Ingress_DRFM`** | F-35A (`RAM 88%`), cloud `120→15 km` | `7.108 m` | `100.0%` (`36/36`) | `100.0%` (`55/55`) | `100.0%` (`5/5`) | `4.884 ms` |
-| **S2: `NonStealth_ClearAir_Duel`** | Rafale (`RAM 18%`), clear `22→6 km` | `3.869 m` | N/A | N/A | `55.56%` (`15/27`) | `8.042 ms` |
-| **S3: `Heavy_Cloud_AllWeather_Fallback`** | J-20 (`RAM 85%`), cloud `90→8 km` | `6.541 m` | `100.0%` (`39/39`) | `100.0%` (`48/48`) | N/A (`0` false IDs) | `1.930 ms` |
+| **S1: `Stealth_Cloud_Ingress_DRFM`** | F-35A (`RAM 88%`), cloud `120→15 km` | `7.123 m` | `100.0%` (`36/36`) | `100.0%` (`55/55`) | `100.0%` (`5/5`) | `4.823 ms` |
+| **S2: `NonStealth_ClearAir_Duel`** | Rafale (`RAM 18%`), clear `22→6 km` | `4.379 m` | N/A | N/A | `55.56%` (`15/27`) | `6.062 ms` |
+| **S3: `Heavy_Cloud_AllWeather_Fallback`** | J-20 (`RAM 85%`), cloud `90→8 km` | `6.575 m` | `100.0%` (`39/39`) | `100.0%` (`48/48`) | N/A (`0` false IDs) | `2.021 ms` |
 
 ---
 

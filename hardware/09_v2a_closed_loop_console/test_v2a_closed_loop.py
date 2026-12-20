@@ -94,13 +94,19 @@ def test_scenario1_handoff_drfm_and_clear_air_id() -> None:
     assert all(f["mode4"]["predicted_class"] is None for f in cloud_frames)
 
     # Clear-air stealth aircraft classification below 15 km + real 64x64 frames & latency
+    rtl_closure = json.loads(
+        (REPO_ROOT / "hardware" / "pdr_evidence" / "v2b_mode4_cdr" / "rtl" / "mode4_rtl_closure.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    expected_rtl_ns = float(rtl_closure["simulation"]["max_frame_end_latency_ns"])
     clear_frames = [f for f in s1["frames"] if f["range_km"] < 15.0]
     assert len(clear_frames) >= 3
     assert sm["clear_le15_accuracy_pct"] >= 85.0
     assert sm["mode4_mean_latency_ms"] < 15.0
     for f in clear_frames:
         m4 = f["mode4"]
-        assert m4["rtl_latency_ns"] == 197.5
+        assert m4["rtl_latency_ns"] == expected_rtl_ns
         assert len(m4["frame_b1_64"]) == 64 and len(m4["frame_b1_64"][0]) == 64
         assert len(m4["frame_b2_64"]) == 64 and len(m4["frame_b2_64"][0]) == 64
         if m4["status"] == "LOCKED_ID":
@@ -205,6 +211,25 @@ def test_live_matcher_wrapper_parity_and_edge_cases() -> None:
     est_r, _ = imm.step([(49_502.0, 0.92), (55_000.0, 0.001)])
     assert abs(est_r - 49_500.0) < 25.0
 
+    # 5. Blom-Bar-Shalom IMM mixing shifts toward maneuvering model on high-G accel & stays locked
+    imm_man = TwoModelIMMEKF(r0_m=40_000.0, v0_mps=-400.0, dt_s=1.0)
+    r_m, v_m = 40_000.0, -400.0
+    for step_k in range(12):
+        accel = 0.0 if step_k < 4 else 40.0  # ~4G pull-up maneuver
+        v_m += accel * 1.0
+        r_m += v_m * 1.0
+        est_r, _ = imm_man.step([(r_m, 0.93)])
+        assert abs(est_r - r_m) < 40.0
+    assert float(imm_man.mu[1]) > 0.5, f"Expected maneuvering model dominance, got mu={imm_man.mu}"
+
+    # 6. Live IQ DRFM step rejects +20 dB coherent replay while preserving true target
+    from closed_loop_engagement_sim import _run_iq_drfm_step
+
+    iq_res = _run_iq_drfm_step(np.random.default_rng(77), True, 20.0, rgpo_offset_bins=24, vgpo_norm_doppler=0.05)
+    assert iq_res["spoof_rejected"] is True
+    assert iq_res["true_target_preserved"] is True
+    assert iq_res["auth_true"] > 0.5 and iq_res["auth_spoof"] < 0.02
+
 
 def test_tactical_console_html_integrity() -> None:
     from build_tactical_console import validate_html_self_contained
@@ -212,9 +237,20 @@ def test_tactical_console_html_integrity() -> None:
     html_text = HTML_PATH.read_text(encoding="utf-8")
     res = validate_html_self_contained(html_text)
     assert res["zero_cdn_verified"] is True, f"External CDN refs found: {res}"
+    assert res["external_css_imports"] == []
+    assert res["raw_http_urls"] == []
+    assert res["network_calls"] == []
     assert res["telemetry_scenarios"] == 3
     assert res["node_syntax_checked"] is True
     assert res["node_returncode"] == 0
+    # Ensure validator catches protocol-relative, @import, and fetch leaks
+    for bad_snip in (
+        '<script src="//cdn.example.com/lib.js"></script>',
+        "<style>@import 'other.css';</style>",
+        "<script>fetch('https://example.com');</script>",
+    ):
+        bad_html = html_text.replace("</body>", f"{bad_snip}</body>")
+        assert validate_html_self_contained(bad_html)["zero_cdn_verified"] is False
     # Ensure core tactical HUD labels are present
     for marker in ("ppiCanvas", "lensCanvas", "CLOUD_ABSTAIN", "RANGE_ABSTAIN", "CAD Wireframe", "DRFM Spoof Reject"):
         assert marker in html_text, f"Missing UI element/marker: {marker}"

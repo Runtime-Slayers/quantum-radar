@@ -238,10 +238,10 @@
           24,
           55
         ],
-        "s1_imm_ekf_rmse_m": 7.108,
+        "s1_imm_ekf_rmse_m": 7.123,
         "s1_drfm_reject_rate_pct": 100.0,
         "s1_clear_le15_accuracy_pct": 100.0,
-        "s1_mode4_mean_latency_ms": 4.884,
+        "s1_mode4_mean_latency_ms": 4.823,
         "s1_band1_ratio_ram": 0.5629,
         "s2_band1_ratio_metal": 0.3139
       },
@@ -257,7 +257,7 @@
         "s1_false_ids_in_cloud": 0,
         "s3_cloud_abstain_pct": 100.0,
         "s3_false_ids_in_cloud": 0,
-        "s3_imm_ekf_rmse_m": 6.541,
+        "s3_imm_ekf_rmse_m": 6.575,
         "s3_drfm_reject_rate_pct": 100.0
       },
       "artifact": "hardware/pdr_evidence/v2a_closed_loop/closed_loop_summary.json",
@@ -269,7 +269,7 @@
       "threshold": "HTML exists, zero external http/https refs, embedded JSON parses (3 scenarios), node --check exit 0",
       "measured": {
         "html_path": "docs/qemws_tactical_console.html",
-        "html_size_kb": 1676.0,
+        "html_size_kb": 1678.3,
         "zero_cdn_verified": true,
         "telemetry_scenarios": 3,
         "node_syntax_checked": true,

@@ -212,8 +212,9 @@ def _run_iq_drfm_step(
 ) -> dict[str, Any]:
     """Run live 32x256 complex baseband IQ pulse-compression waveform authentication.
 
-    Compares current-pulse quantum/random-noise code correlation at the true target
-    range bin against a shifted DRFM coherent replay decoy (which can only replay
+    Compares current-pulse quantum/random-noise code correlation at the normalized
+    post-CFAR true target range bin (``sig_amp = 4.0``, +12 dB per chip before CPI
+    integration) against a shifted DRFM coherent replay decoy (which can only replay
     prior pulse m-1). Zero hardcoded auth scores.
     """
     q_wave = (rng.standard_normal((n_pulses, n_samples)) + 1j * rng.standard_normal((n_pulses, n_samples))) / math.sqrt(2.0 * n_samples)
@@ -298,24 +299,49 @@ class TwoModelIMMEKF:
         self.Q2 = np.array([[dt**3 / 3.0, dt**2 / 2.0], [dt**2 / 2.0, dt]]) * 450.0
 
     def step(self, candidates: list[tuple[float, float]]) -> tuple[float, float]:
-        """Update filter using ``(range_m, auth_score)`` candidates; returns (est_range_m, est_vel_mps)."""
-        c_bar = self.trans.T @ self.mu
-        x1_p, P1_p = self.F @ self.x1, self.F @ self.P1 @ self.F.T + self.Q1
-        x2_p, P2_p = self.F @ self.x2, self.F @ self.P2 @ self.F.T + self.Q2
+        """Update filter using Blom-Bar-Shalom IMM mixing and ``(range_m, auth_score)`` gating."""
+        c_bar = np.maximum(self.trans.T @ self.mu, 1e-12)
+        states = (self.x1, self.x2)
+        covs = (self.P1, self.P2)
+        models = ((self.Q1,), (self.Q2,))
 
-        x_mix_p = self.mu[0] * x1_p + self.mu[1] * x2_p
-        s_mix = float(
-            self.mu[0] * (self.H @ P1_p @ self.H.T + self.R)[0, 0]
-            + self.mu[1] * (self.H @ P2_p @ self.H.T + self.R)[0, 0]
-        )
+        # 1. Interaction / mixing step across models i -> j
+        x_mix_in: list[np.ndarray] = []
+        P_mix_in: list[np.ndarray] = []
+        for j in range(2):
+            mu_ij = (self.trans[:, j] * self.mu) / c_bar[j]
+            x0_j = mu_ij[0] * states[0] + mu_ij[1] * states[1]
+            P0_j = np.zeros((2, 2), dtype=np.float64)
+            for i in range(2):
+                diff = (states[i] - x0_j).reshape(2, 1)
+                P0_j += mu_ij[i] * (covs[i] + diff @ diff.T)
+            x_mix_in.append(x0_j)
+            P_mix_in.append(P0_j)
+
+        # 2. Model-conditioned predictions
+        x1_p = self.F @ x_mix_in[0]
+        P1_p = self.F @ P_mix_in[0] @ self.F.T + models[0][0]
+        x2_p = self.F @ x_mix_in[1]
+        P2_p = self.F @ P_mix_in[1] @ self.F.T + models[1][0]
+
+        # 3. Combined innovation covariance including spread-of-the-means
+        x_mix_p = c_bar[0] * x1_p + c_bar[1] * x2_p
+        z_pred = float((self.H @ x_mix_p)[0])
+        s1_p = float((self.H @ P1_p @ self.H.T + self.R)[0, 0])
+        s2_p = float((self.H @ P2_p @ self.H.T + self.R)[0, 0])
+        d1 = float((self.H @ x1_p)[0]) - z_pred
+        d2 = float((self.H @ x2_p)[0]) - z_pred
+        s_mix = float(c_bar[0] * (s1_p + d1**2) + c_bar[1] * (s2_p + d2**2))
+
         # Gate by real waveform auth score AND 4.5-sigma Mahalanobis innovation bound
         auth_cands = [
             (z_c, a_c)
             for (z_c, a_c) in candidates
-            if a_c >= DRFM_AUTH_THRESHOLD and abs(z_c - float((self.H @ x_mix_p)[0])) <= 4.5 * math.sqrt(s_mix)
+            if a_c >= DRFM_AUTH_THRESHOLD and abs(z_c - z_pred) <= 4.5 * math.sqrt(s_mix)
         ]
-        z_auth = max(auth_cands, key=lambda item: item[1])[0] if auth_cands else float((self.H @ x_mix_p)[0])
+        z_auth = max(auth_cands, key=lambda item: item[1])[0] if auth_cands else z_pred
 
+        # 4. Model-conditioned measurement updates & mode probability update
         lhood = np.zeros(2, dtype=np.float64)
         for idx, (xp, Pp) in enumerate(((x1_p, P1_p), (x2_p, P2_p))):
             S = float((self.H @ Pp @ self.H.T + self.R)[0, 0])
@@ -745,7 +771,18 @@ def plot_mission_timeline(scenarios: list[dict[str, Any]], out_png: Path) -> Non
             elif st == "LOCKED_ID":
                 col = "#34d399" if pred == sc["target_aircraft"] else "#f97316"
                 ax2.axvspan(x0 - 0.5 * sc["dt_s"], x0 + 0.5 * sc["dt_s"], color=col, alpha=0.35)
-        ax2.plot(t, b1_ratio, color="#22d3ee", lw=1.8, label="Band-1 (RAM/Skin) Ratio")
+        ax2.plot(t, b1_ratio, color="#22d3ee", lw=1.8, label="B1 / (B1+B2) Ratio")
+        if row == 0:
+            from matplotlib.patches import Patch
+
+            m4_handles = [
+                Patch(facecolor="#64748b", alpha=0.45, label="CLOUD_ABSTAIN"),
+                Patch(facecolor="#f59e0b", alpha=0.40, label="RANGE_ABSTAIN"),
+                Patch(facecolor="#34d399", alpha=0.50, label="LOCKED_ID (OK)"),
+                Patch(facecolor="#f97316", alpha=0.50, label="LOCKED_ID (Err)"),
+                ax2.get_lines()[0],
+            ]
+            ax2.legend(handles=m4_handles, fontsize=6.4, loc="upper left", framealpha=0.84)
         ax2.set_ylim(-0.04, 1.05)
         ax2.set_ylabel("B1 / (B1 + B2) Ratio", fontsize=9)
         ax2.grid(True, color="#1e293b", lw=0.6)

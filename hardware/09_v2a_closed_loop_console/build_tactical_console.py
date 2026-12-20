@@ -311,8 +311,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     background: #060d18;
     border: 1px solid #1b314e;
   }
-  .spec-b1 { background: linear-gradient(90deg, #0284c7, #22d3ee); height: 100%; transition: width 0.15s ease; }
-  .spec-b2 { background: linear-gradient(90deg, #ea580c, #facc15); height: 100%; transition: width 0.15s ease; }
+  .spec-b1 { background: linear-gradient(90deg, #0284c7, #22d3ee); height: 100%; }
+  .spec-b2 { background: linear-gradient(90deg, #ea580c, #facc15); height: 100%; }
   .spec-labels {
     display: flex;
     justify-content: space-between;
@@ -341,7 +341,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     height: 100%;
     width: 0%;
     background: #334155;
-    transition: width 0.15s ease;
   }
   .prob-fill.winner {
     background: linear-gradient(90deg, #10b981, #22d3ee);
@@ -678,6 +677,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   const ppiCtx = ppiCanvas.getContext("2d");
   const lensCanvas = document.getElementById("lensCanvas");
   const lensCtx = lensCanvas.getContext("2d");
+  const lensOff = document.createElement("canvas");
+  const lensOffCtx = lensOff.getContext("2d");
 
   const elTabs = document.getElementById("scenarioTabs");
   const elScrubber = document.getElementById("scrubber");
@@ -765,6 +766,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     return [cx + Math.cos(rad) * d, cy + Math.sin(rad) * d];
   }
 
+  function drawPillLabel(ctx, text, x, y, color, align) {
+    ctx.save();
+    ctx.font = "bold 9.5px monospace";
+    ctx.textBaseline = "middle";
+    const padX = 4;
+    const h = 13;
+    const tw = ctx.measureText(text).width;
+    let bx = x;
+    if (align === "right") bx = x - tw - padX * 2;
+    else if (align === "center") bx = x - tw / 2 - padX;
+    ctx.fillStyle = "rgba(4, 10, 20, 0.88)";
+    ctx.strokeStyle = "rgba(25, 48, 79, 0.75)";
+    ctx.lineWidth = 0.8;
+    ctx.fillRect(bx, y - h / 2, tw + padX * 2, h);
+    ctx.strokeRect(bx, y - h / 2, tw + padX * 2, h);
+    ctx.fillStyle = color;
+    ctx.textAlign = "left";
+    ctx.fillText(text, bx + padX, y + 0.5);
+    ctx.restore();
+  }
+
   function drawPPI(sc, fr) {
     const w = ppiCanvas.width;
     const h = ppiCanvas.height;
@@ -774,6 +796,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const maxKm = 120;
 
     ppiCtx.clearRect(0, 0, w, h);
+    ppiCtx.textBaseline = "alphabetic";
     // Deep radar radial backdrop
     const bg = ppiCtx.createRadialGradient(cx, cy, 4, cx, cy, maxR * 1.08);
     bg.addColorStop(0, "#0a1c2e");
@@ -838,6 +861,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       ppiCtx.textAlign = "left";
       ppiCtx.fillText(km + " km", cx + 4, cy - r + 11);
     });
+    ppiCtx.save();
     for (let a = 0; a < 360; a += 30) {
       const rad = ((a - 90) * Math.PI) / 180;
       ppiCtx.beginPath();
@@ -853,6 +877,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       ppiCtx.textBaseline = "middle";
       ppiCtx.fillText(String(a).padStart(3, "0") + "\u00b0", lx, ly);
     }
+    ppiCtx.restore();
 
     // Mode 4 clear-air optical ring (15 km)
     const r15 = (15 / maxKm) * maxR;
@@ -863,7 +888,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     ppiCtx.stroke();
     ppiCtx.setLineDash([]);
 
-    // Mode 2 passive bearing line
+    // Mode 2 passive bearing line (bearing-only; no range claim before Mode 1/3)
     if (fr.modes.mode2_rydberg_ew) {
       const [bx, by] = polarToXY(maxKm, fr.azimuth_deg, cx, cy, maxR, maxKm);
       ppiCtx.save();
@@ -877,12 +902,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       ppiCtx.restore();
     }
 
-    // Track trails (up to stepIdx)
+    // Track trails (up to stepIdx) — ONLY plot IMM-EKF range track when Mode 1/3 is active
     const truePts = [];
     const ghostPts = [];
     for (let k = 0; k <= stepIdx; k++) {
       const f = sc.frames[k];
-      truePts.push(polarToXY(f.mode1_3.imm_ekf_range_km, f.azimuth_deg, cx, cy, maxR, maxKm));
+      if (f.modes.mode1_aesa_stap) {
+        truePts.push(polarToXY(f.mode1_3.imm_ekf_range_km, f.azimuth_deg, cx, cy, maxR, maxKm));
+      }
       if (f.mode1_3.drfm_active) {
         ghostPts.push(polarToXY(f.mode1_3.classical_rgpo_range_km, f.azimuth_deg, cx, cy, maxR, maxKm));
       }
@@ -898,14 +925,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       ppiCtx.restore();
     }
     if (truePts.length > 1) {
-      ppiCtx.strokeStyle = fr.modes.mode1_aesa_stap ? "#22c55e" : "#22d3ee";
+      ppiCtx.strokeStyle = "#22c55e";
       ppiCtx.lineWidth = 2.0;
       ppiCtx.beginPath();
       truePts.forEach((p, idx) => (idx === 0 ? ppiCtx.moveTo(p[0], p[1]) : ppiCtx.lineTo(p[0], p[1])));
       ppiCtx.stroke();
     }
 
-    // Rejected DRFM ghost marker
+    // Rejected DRFM ghost marker (offset label away from target & 30 km ring label)
     if (fr.mode1_3.drfm_active) {
       const [gx, gy] = polarToXY(fr.mode1_3.classical_rgpo_range_km, fr.azimuth_deg, cx, cy, maxR, maxKm);
       ppiCtx.strokeStyle = "#ef4444";
@@ -917,26 +944,45 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       ppiCtx.moveTo(gx - 4, gy - 4); ppiCtx.lineTo(gx + 4, gy + 4);
       ppiCtx.moveTo(gx + 4, gy - 4); ppiCtx.lineTo(gx - 4, gy + 4);
       ppiCtx.stroke();
-      ppiCtx.fillStyle = "#fca5a5";
-      ppiCtx.font = "bold 9.5px monospace";
-      ppiCtx.textAlign = "right";
-      ppiCtx.fillText("DRFM REJ", gx - 9, gy - 8);
+      const gAlign = gx >= cx ? "left" : "right";
+      const gDx = gx >= cx ? 10 : -10;
+      const gDy = gy >= cy ? 14 : -14;
+      drawPillLabel(ppiCtx, "DRFM REJ", gx + gDx, gy + gDy, "#fca5a5", gAlign);
     }
 
-    // True IMM-EKF target reticle
-    const [tx, ty] = polarToXY(fr.range_km, fr.azimuth_deg, cx, cy, maxR, maxKm);
-    const col = fr.mode4.status === "LOCKED_ID" ? "#facc15" : (fr.modes.mode1_aesa_stap ? "#22c55e" : "#22d3ee");
-    ppiCtx.fillStyle = col;
-    ppiCtx.beginPath();
-    ppiCtx.arc(tx, ty, 4, 0, Math.PI * 2);
-    ppiCtx.fill();
-    ppiCtx.strokeStyle = col;
-    ppiCtx.lineWidth = 1.4;
-    ppiCtx.strokeRect(tx - 8, ty - 8, 16, 16);
-    ppiCtx.font = "bold 10px monospace";
-    ppiCtx.textAlign = "left";
-    const tgtLbl = fr.mode4.predicted_class ? fr.mode4.predicted_class : (fr.modes.mode1_aesa_stap ? "TRK" : "ESM");
-    ppiCtx.fillText(tgtLbl + " " + fr.range_km.toFixed(1) + "km", tx + 12, ty + 14);
+    // Active target reticle (Mode 1/3 IMM-EKF range) OR Mode 2 bearing-only perimeter cue
+    if (fr.modes.mode1_aesa_stap) {
+      const [tx, ty] = polarToXY(fr.mode1_3.imm_ekf_range_km, fr.azimuth_deg, cx, cy, maxR, maxKm);
+      const col = fr.mode4.status === "LOCKED_ID" ? "#facc15" : "#22c55e";
+      ppiCtx.fillStyle = col;
+      ppiCtx.beginPath();
+      ppiCtx.arc(tx, ty, 4, 0, Math.PI * 2);
+      ppiCtx.fill();
+      ppiCtx.strokeStyle = col;
+      ppiCtx.lineWidth = 1.4;
+      ppiCtx.strokeRect(tx - 8, ty - 8, 16, 16);
+      const tgtLbl = fr.mode4.predicted_class ? fr.mode4.predicted_class : "TRK";
+      const tTxt = tgtLbl + " " + fr.mode1_3.imm_ekf_range_km.toFixed(1) + "km";
+      const tAlign = tx >= cx ? "left" : "right";
+      const tDx = tx >= cx ? 12 : -12;
+      const tDy = fr.mode1_3.drfm_active ? (ty >= cy ? -16 : 16) : (ty >= cy ? 14 : -14);
+      drawPillLabel(ppiCtx, tTxt, tx + tDx, ty + tDy, col, tAlign);
+    } else if (fr.modes.mode2_rydberg_ew) {
+      const [ex, ey] = polarToXY(maxKm - 2, fr.azimuth_deg, cx, cy, maxR, maxKm);
+      ppiCtx.save();
+      ppiCtx.strokeStyle = "#22d3ee";
+      ppiCtx.lineWidth = 1.8;
+      ppiCtx.beginPath();
+      ppiCtx.moveTo(ex, ey - 7);
+      ppiCtx.lineTo(ex + 7, ey);
+      ppiCtx.lineTo(ex, ey + 7);
+      ppiCtx.lineTo(ex - 7, ey);
+      ppiCtx.closePath();
+      ppiCtx.stroke();
+      ppiCtx.restore();
+      const eAlign = ex >= cx ? "left" : "right";
+      drawPillLabel(ppiCtx, "M2 BRG " + fr.azimuth_deg.toFixed(0) + "\u00b0", ex + (ex >= cx ? 10 : -10), ey, "#22d3ee", eAlign);
+    }
 
     // Radar origin marker
     ppiCtx.fillStyle = "#22d3ee";
@@ -960,11 +1006,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const abSub = document.getElementById("abstainSub");
 
     if (m4.frame_b1_64 && m4.frame_b2_64) {
-      const off = document.createElement("canvas");
-      off.width = N;
-      off.height = N;
-      const octx = off.getContext("2d");
-      const imgData = octx.createImageData(N, N);
+      if (lensOff.width !== N || lensOff.height !== N) {
+        lensOff.width = N;
+        lensOff.height = N;
+      }
+      const imgData = lensOffCtx.createImageData(N, N);
       for (let y = 0; y < N; y++) {
         const srcY = N - 1 - y; // origin="lower" -> flip Y for canvas
         const row1 = m4.frame_b1_64[srcY];
@@ -979,9 +1025,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           imgData.data[idx + 3] = 255;
         }
       }
-      octx.putImageData(imgData, 0, 0);
+      lensOffCtx.putImageData(imgData, 0, 0);
       lensCtx.imageSmoothingEnabled = false;
-      lensCtx.drawImage(off, 0, 0, W, H);
+      lensCtx.drawImage(lensOff, 0, 0, W, H);
     } else {
       // Outside 25 km cue window -> grid standby
       lensCtx.strokeStyle = "rgba(34,211,238,0.12)";
@@ -1061,12 +1107,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     else if (m4.status === "CLOUD_ABSTAIN" || m4.status === "RANGE_ABSTAIN") pM4.className = "pill abstain";
     else pM4.className = "pill";
 
-    // Spectral meter
-    const b1Pct = Math.round(m4.spectral_band1_ratio * 100);
-    const b2Pct = m4.cued ? Math.max(0, 100 - b1Pct) : 0;
-    document.getElementById("specB1Bar").style.width = (m4.cued ? b1Pct : 0) + "%";
-    document.getElementById("specB2Bar").style.width = (m4.cued ? b2Pct : 0) + "%";
-    document.getElementById("specRatioTxt").textContent = m4.cued ? "B1: " + b1Pct + "%" : "B1: --%";
+    // Spectral meter (zero both bars when cloud-abstained or zero detected photons)
+    const totPh = m4.band1_photons_total + m4.band2_photons_total;
+    const hasSpec = m4.cued && m4.status !== "CLOUD_ABSTAIN" && totPh > 0.5;
+    const b1Pct = hasSpec ? Math.round(m4.spectral_band1_ratio * 100) : 0;
+    const b2Pct = hasSpec ? Math.max(0, 100 - b1Pct) : 0;
+    document.getElementById("specB1Bar").style.width = b1Pct + "%";
+    document.getElementById("specB2Bar").style.width = b2Pct + "%";
+    document.getElementById("specRatioTxt").textContent = hasSpec ? "B1: " + b1Pct + "%" : "B1: --%";
     document.getElementById("specB1Lbl").textContent = "RAM/Skin 400\u2013465 nm: " + Math.round(m4.band1_photons_total);
     document.getElementById("specB2Lbl").textContent = "Plume 485\u2013560 nm: " + Math.round(m4.band2_photons_total);
 
@@ -1080,10 +1128,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       probRows[cls].pct.textContent = (p * 100).toFixed(1) + "%";
     });
 
-    // ID Banner
+    // ID Banner (use 1 decimal place to match Top-5 table identically)
     const idEl = document.getElementById("opticalIdVal");
     if (m4.status === "LOCKED_ID") {
-      idEl.textContent = m4.predicted_class + " (" + (m4.confidence * 100).toFixed(0) + "%)";
+      idEl.textContent = m4.predicted_class + " (" + (m4.confidence * 100).toFixed(1) + "%)";
       idEl.className = "val " + (m4.predicted_class === sc.target_aircraft ? "val-ok" : "val-warn");
     } else if (m4.status === "CLOUD_ABSTAIN") {
       idEl.textContent = "CLOUD_ABSTAIN";
@@ -1097,8 +1145,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     document.getElementById("truthVal").textContent =
       sc.target_aircraft + " (RAM " + Math.round(sc.target_ram_fraction * 100) + "%)";
-    document.getElementById("iqAuthVal").textContent =
-      m13.auth_true.toFixed(2) + " / " + m13.auth_spoof.toFixed(3);
+    document.getElementById("iqAuthVal").textContent = fr.modes.mode1_aesa_stap
+      ? m13.auth_true.toFixed(2) + " / " + m13.auth_spoof.toFixed(3)
+      : "-- / --";
 
     // Telemetry strip
     document.getElementById("mRange").textContent = fr.range_km.toFixed(2) + " km";
@@ -1137,10 +1186,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     document.getElementById("mEsm").textContent = m2.esm_snr_1mhz_db.toFixed(1) + " dB";
     document.getElementById("mEsmSub").textContent = "E = " + m2.e_inc_rms_mv_per_m.toFixed(2) + " mV/m";
-    document.getElementById("pUvT").textContent = m4.cued ? (m4.uv_two_way_transmittance * 100).toFixed(1) + "%" : "--";
+    document.getElementById("pUvT").textContent = m4.cued
+      ? (m4.uv_two_way_transmittance > 0 && m4.uv_two_way_transmittance < 1e-4
+          ? m4.uv_two_way_transmittance.toExponential(1)
+          : (m4.uv_two_way_transmittance * 100).toFixed(1) + "%")
+      : "--";
     document.getElementById("pOptSnr").textContent = m4.cued ? ("B1 " + m4.band1_snr_total.toFixed(1) + " / B2 " + m4.band2_snr_total.toFixed(1)) : "--";
     document.getElementById("pXbL").textContent = m13.xband_two_way_loss_db.toFixed(2) + " dB";
-    document.getElementById("pQcb").textContent = "+" + m13.qcb_adv_db.toFixed(2) + " dB (TRL3-4)";
+    document.getElementById("pQcb").textContent = (m13.qcb_adv_db >= 0 ? "+" : "") + m13.qcb_adv_db.toFixed(2) + " dB (TRL3-4)";
 
     drawPPI(sc, fr);
     drawLens(sc, fr);
@@ -1242,8 +1295,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 def validate_html_self_contained(html_text: str) -> dict[str, Any]:
     """Verify zero external CDN URLs, valid embedded JSON, and valid JS syntax via node --check."""
-    ext_refs = re.findall(r"""(?:src|href)\s*=\s*["']https?://[^"']+["']""", html_text, flags=re.IGNORECASE)
-    css_urls = re.findall(r"""url\(\s*["']?https?://[^)"']+["']?\s*\)""", html_text, flags=re.IGNORECASE)
+    stripped = re.sub(
+        r"""<script id="qemws-telemetry" type="application/json">.*?</script>""",
+        "",
+        html_text,
+        flags=re.DOTALL,
+    )
+    ext_refs = re.findall(r"""(?:src|href)\s*=\s*["'](?:https?:)?//[^"']+["']""", stripped, flags=re.IGNORECASE)
+    css_urls = re.findall(r"""url\(\s*["']?(?:https?:)?//[^)"']+["']?\s*\)""", stripped, flags=re.IGNORECASE)
+    css_imports = re.findall(r"""@import\b""", stripped, flags=re.IGNORECASE)
+    raw_http = re.findall(r"""https?://[^\s"'<>]+""", stripped, flags=re.IGNORECASE)
+    net_calls = re.findall(r"""\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(""", stripped)
     js_match = re.search(r"""<script id="qemws-telemetry" type="application/json">(.*?)</script>""", html_text, flags=re.DOTALL)
     if not js_match:
         raise ValueError("Missing embedded #qemws-telemetry JSON script tag")
@@ -1273,7 +1335,16 @@ def validate_html_self_contained(html_text: str) -> dict[str, Any]:
     return {
         "external_http_refs": ext_refs,
         "external_css_urls": css_urls,
-        "zero_cdn_verified": len(ext_refs) == 0 and len(css_urls) == 0,
+        "external_css_imports": css_imports,
+        "raw_http_urls": raw_http,
+        "network_calls": net_calls,
+        "zero_cdn_verified": (
+            len(ext_refs) == 0
+            and len(css_urls) == 0
+            and len(css_imports) == 0
+            and len(raw_http) == 0
+            and len(net_calls) == 0
+        ),
         "telemetry_scenarios": len(parsed_telemetry["scenarios"]),
         "node_syntax_checked": node_checked,
         "node_returncode": node_returncode,
