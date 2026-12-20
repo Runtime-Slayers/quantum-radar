@@ -1,0 +1,282 @@
+{
+  "system": "QEMWS v2.2 (Track A) \u2014 Modes 1-4 Closed-Loop Simulator & Tactical Console",
+  "base_release": "v1.0 PDR 51af952 (11/11) + v2.0 Mode 4 4805ce2 + v2.1 Track B 33b7b1e (15/15)",
+  "total_requirements": 18,
+  "passed_requirements": 18,
+  "all_passed": true,
+  "requirements": [
+    {
+      "req_id": "RTM-01",
+      "title": "No-Signaling CPTP Physics & 300 K Quantum Margin",
+      "threshold": "max_frob_delta < 1e-12",
+      "measured": 2.5849394142282115e-26,
+      "artifact": "hardware/pdr_evidence/sprint1/dual_mode_physics_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-02",
+      "title": "7-Assembly B-Rep CAD Zero Collisions & Watertightness",
+      "threshold": "0 open shells, 0 collisions across 7/7 STEP assemblies",
+      "measured": {
+        "open_shells": 0,
+        "collisions": 0
+      },
+      "artifact": "hardware/pdr_evidence/sprint1/cad_zero_collision_audit.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-03",
+      "title": "25.16 mm Half-Wave CVD Diamond Window CAD + CG/MoI Metrology",
+      "threshold": "window=25.16 mm, 7 assemblies CG/MoI computed",
+      "measured": {
+        "window_mm": 25.16,
+        "assemblies": 7
+      },
+      "artifact": "hardware/pdr_evidence/sprint4/cad_cg_moi_budget.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-04",
+      "title": "openEMS 3D FDTD 3x3 Coupled Subarray Passivity & Scan",
+      "threshold": "SV_max <= 1.0, no scan blindness to +/-60 deg",
+      "measured": 0.93876,
+      "artifact": "hardware/pdr_evidence/sprint2/em/fdtd_subarray_coupling_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-05",
+      "title": "Rev-B Differential FDTD S_dd11 <= -10 dB, X-Pol >= 18 dB & 2-Bit 360-Deg Steering",
+      "threshold": "S_dd11(10G) <= -10.0 dB, X-pol iso >= 18.0 dB, max gap <= 15.0 deg, passivity 0 viol",
+      "measured": {
+        "s_dd11_10g_db": -11.23,
+        "dmax_dbi": 7.62,
+        "xpol_iso_db": 19.18,
+        "composite_gap_deg": 8.23,
+        "varactor_span_deg": 179.91
+      },
+      "artifact": "hardware/pdr_evidence/sprint3/rf/fdtd_revb_cell_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-06",
+      "title": "XCZU49DR RFSoC 256-Ch RTL Headroom < 70% & AXI Backpressure",
+      "threshold": "all resources < 70%, 0 mismatch bit-exact parity",
+      "measured": {
+        "device": "Xilinx Zynq UltraScale+ XCZU49DR-2FFVF1760I",
+        "lut_used": 107330,
+        "lut_cap": 425280,
+        "lut_pct": 25.24,
+        "ff_used": 36803,
+        "ff_cap": 850560,
+        "ff_pct": 4.33,
+        "dsp48e2_used": 1034,
+        "dsp48e2_cap": 4272,
+        "dsp48e2_pct": 24.2,
+        "bram36_used": 16,
+        "bram36_cap": 1080,
+        "bram36_pct": 1.48,
+        "uram_used": 0,
+        "uram_cap": 80,
+        "uram_pct": 0.0
+      },
+      "artifact": "hardware/pdr_evidence/sprint2/rtl/rfsoc_xczu49dr_closure.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-07",
+      "title": "SOSA / OpenVPX 12-Layer KiCad 7.0.11 0-DRC & Gerbers/CPL",
+      "threshold": "0 DRC errors, 0 unconnected pads on both boards",
+      "measured": [
+        {
+          "board": "rf_frontend_12layer_ro4350b.kicad_pcb",
+          "drc": 0,
+          "unconn": 0,
+          "gerbers": 24
+        },
+        {
+          "board": "rfsoc_3u_openvpx_carrier.kicad_pcb",
+          "drc": 0,
+          "unconn": 0,
+          "gerbers": 24
+        }
+      ],
+      "artifact": "hardware/pdr_evidence/sprint3/fab/kicad_drc_fab_summary.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-08",
+      "title": "ngspice Core 0.85 V PDN Impedance & MIL-STD-461G EMI Shielding",
+      "threshold": "Z_pdn <= 1.667 mOhm, droop <= 25 mV, SE >= 45 dB",
+      "measured": {
+        "z_max_mohm": 0.9715,
+        "droop_mv": 11.112,
+        "min_se_db": 112.33
+      },
+      "artifact": "hardware/pdr_evidence/sprint3/fab/pdn_emi_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-09",
+      "title": "Rev-B X-Band LNA OIP3 >= +15 dBm, NF <= 1.4 dB & +40 dBm PIN Clamp",
+      "threshold": "S21 >= 20 dB, NF <= 1.4 dB, OIP3 >= +15 dBm, +40 dBm -> <= +14 dBm",
+      "measured": {
+        "s21_db": 30.547,
+        "nf_db": 1.14,
+        "oip3_dbm": 24.23,
+        "clamp_40dbm_dbm": 7.28
+      },
+      "artifact": "hardware/pdr_evidence/sprint3/rf/lna_revb_report.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-10",
+      "title": "CalculiX ccx 2.21 3D Thermal (700 W), 60-Bar Subsea & MIL-STD-810H Shock/Vib",
+      "threshold": "Tj < 85 C, 60bar SF >= 3.0, lambda1 >= 5.0, f1 > 100 Hz, 3-sig < Yield/1.5",
+      "measured": {
+        "max_tj_55c": 78.46,
+        "diamond_60bar_sf": 8.19,
+        "ti_hull_buckling_lambda1": 32.56,
+        "pod_f1_hz": 457.94,
+        "vib_3sigma_mpa": 5.9,
+        "lug_40g_sf": 7.51
+      },
+      "artifact": "hardware/pdr_evidence/sprint4/calculix/calculix_fea_summary.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-11",
+      "title": "ITAR-Free Non-US/Indian Alternate BOM (700 W / 72 kg) & Sub-8L Phase-0 Benchtop HIL",
+      "threshold": "All 25 BOM rows non-US/India alternates, 700.0 W, 72.0 kg; Phase-0 <= INR 800k",
+      "measured": {
+        "bom_rows": 25,
+        "bom_total_w": 700.0,
+        "bom_total_kg": 72.0,
+        "phase0_total_inr": 611000.0
+      },
+      "artifact": "hardware/04_pcb_electronics/bom_complete.csv",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-12",
+      "title": "Mode 4A/4B UV-LIF & Rb-85 Rydberg Fluorescence Lens Physics (No-Signaling)",
+      "threshold": "1/R^2=100x (1-10km), solar_rej>50 dB, OBE trace err<1e-12, AT shift>0",
+      "measured": {
+        "uv_vacuum_ratio_1_to_10km": 100.0,
+        "solar_rej_1p56ns_db": 58.07,
+        "ram_vs_metal_band1_ratio": 29.333,
+        "obe_max_trace_err": 4.440892098500626e-16,
+        "at_delta_rho22": 0.0811592610447582
+      },
+      "artifact": "hardware/pdr_evidence/v2_fluorescence_lens/uv_lif_link_budget.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-13",
+      "title": "Mode 4C Aircraft CAD Matcher & 4D OpenCASCADE Lens CAD Zero Collisions",
+      "threshold": "Top-1>=85% (5-15km), p99<15ms, cloud abstain>=90%, 0 open shells, 0 collisions",
+      "measured": {
+        "top1_5_15km_pct": 85.17,
+        "latency_p99_ms": 11.111,
+        "heavy_cloud_abstain_pct": 99.0,
+        "cad_open_shells": 0,
+        "cad_collisions": 0
+      },
+      "artifact": "hardware/pdr_evidence/v2_fluorescence_lens/aircraft_matcher_metrics.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-14",
+      "title": "Mode 4 Timepix3 RTL XCZU49DR Closure & ITAR-Free Optical BOM + Phase-0 <= INR 8.5L",
+      "threshold": "lint=0, 0 mismatch, lat<0.05ms, LUT<35%, DSP<30%, BRAM<10%, WNS>0, P0<=850k INR",
+      "measured": {
+        "verilator_warnings": 0,
+        "frames_verified": 8,
+        "sim_mismatches": 0,
+        "cdc_fifo_backpressure_exercised": true,
+        "max_frame_end_latency_ms": 0.000198,
+        "combined_lut_pct": 25.42,
+        "combined_dsp_pct": 24.39,
+        "combined_bram_pct": 1.48,
+        "mode4_wns_250mhz_ns": 1.656,
+        "flight_bom_rows": 18,
+        "flight_bom_usd": 177310.0,
+        "flight_bom_mass_kg": 30.275,
+        "phase0_total_inr": 795000.0
+      },
+      "artifact": "hardware/pdr_evidence/v2b_mode4_cdr/rtl/mode4_rtl_closure.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-15",
+      "title": "CalculiX ccx 2.21 Mode 4 Dual-Zone Thermal & MIL-STD-810H C3D10 Structural FEA",
+      "threshold": "C3D10, TPX3<=45C, Rb 80+/-2C, defocus<=0.5*DoF, f1>=120Hz, CaF2 s1 SF>=3.0, 9g<50urad",
+      "measured": {
+        "element_type": "C3D10",
+        "timepix3_hot_side_max_c": 38.96,
+        "rb85_min_c": 78.7,
+        "rb85_max_c": 80.78,
+        "rb85_pid_steady_state_w": 7.129,
+        "invar_defocus_um": 17.02,
+        "hot_soak_55c_invar_defocus_um": 31.5,
+        "f1_hz": 375.75,
+        "caf2_worst_load_case": "VIB3SIG_X",
+        "caf2_worst_sigma1_mpa": 4.888,
+        "caf2_worst_sf": 7.36,
+        "boresight_9g_worst_urad": 3.602
+      },
+      "artifact": "hardware/pdr_evidence/v2b_mode4_cdr/calculix/calculix_mode4_fea_summary.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-16",
+      "title": "Closed-Loop Mode 1-4 Handoff, DRFM Spoof Rejection & RAM-vs-Metal Separation",
+      "threshold": "M2<M1/3<M4 handoff, RMSE<10 m, DRFM rej>=95%, S1 <=15km ID>=85%, lat<15 ms, B1_RAM>B1_metal, steps>=40",
+      "measured": {
+        "min_steps_per_scenario": 48,
+        "s1_handoff_steps": [
+          0,
+          24,
+          55
+        ],
+        "s1_imm_ekf_rmse_m": 7.108,
+        "s1_drfm_reject_rate_pct": 100.0,
+        "s1_clear_le15_accuracy_pct": 100.0,
+        "s1_mode4_mean_latency_ms": 4.884,
+        "s1_band1_ratio_ram": 0.5629,
+        "s2_band1_ratio_metal": 0.3139
+      },
+      "artifact": "hardware/pdr_evidence/v2a_closed_loop/closed_loop_summary.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-17",
+      "title": "Honest All-Weather Cloud Abstention Fallback (Modes 1-3 Continuity)",
+      "threshold": "S1 & S3 cloud_abstain>=95%, false_ids_in_cloud==0, S3 RMSE<10 m, S3 DRFM rej>=95%",
+      "measured": {
+        "s1_cloud_abstain_pct": 100.0,
+        "s1_false_ids_in_cloud": 0,
+        "s3_cloud_abstain_pct": 100.0,
+        "s3_false_ids_in_cloud": 0,
+        "s3_imm_ekf_rmse_m": 6.541,
+        "s3_drfm_reject_rate_pct": 100.0
+      },
+      "artifact": "hardware/pdr_evidence/v2a_closed_loop/closed_loop_summary.json",
+      "pass": true
+    },
+    {
+      "req_id": "RTM-18",
+      "title": "Self-Contained Zero-CDN Tactical Replay Console Integrity",
+      "threshold": "HTML exists, zero external http/https refs, embedded JSON parses (3 scenarios), node --check exit 0",
+      "measured": {
+        "html_path": "docs/qemws_tactical_console.html",
+        "html_size_kb": 1676.0,
+        "zero_cdn_verified": true,
+        "telemetry_scenarios": 3,
+        "node_syntax_checked": true,
+        "node_returncode": 0
+      },
+      "artifact": "docs/qemws_tactical_console.html",
+      "pass": true
+    }
+  ]
+}

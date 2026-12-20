@@ -21,6 +21,7 @@
   <a href="#solid-b-rep-cad-showcase">Solid B-Rep CAD</a> &bull;
   <a href="#hardware-pcb-rf-em--fea-evidence">Hardware Evidence</a> &bull;
   <a href="#qemws-v2--mode-4-optical-fluorescence-lens-imaging--aircraft-cad-matcher">v2 Mode 4 Lens</a> &bull;
+  <a href="#qemws-v22--modes-14-closed-loop-engagement--tactical-replay-console">v2.2 Tactical Console</a> &bull;
   <a href="#tactical-platform-integration-showcase">Tactical Platforms</a> &bull;
   <a href="#system-performance--benchmark-results">Benchmarks</a> &bull;
   <a href="#quick-start">Quick Start</a>
@@ -480,6 +481,26 @@ quantum-radar/
 ├── CITATION.cff                  # Machine-readable academic citation metadata
 └── pyproject.toml                # PEP 621 package configuration
 ```
+
+---
+
+## QEMWS v2.2 — Modes 1–4 Closed-Loop Engagement & Interactive Tactical Console
+
+A real-time closed-loop engagement scheduler fusing all four QEMWS sensing modes (live imports of v1.0 EW/STAP/IMM-EKF/QI, v2.0 UV-LIF/Rb-85/CAD matcher, and v2.1 Mode 4 RTL closure — zero hardcoded labels or mocked frames) compiled into a single offline, zero-CDN HTML5/Canvas tactical replay console:
+
+- **Interactive Tactical Replay Console (Offline / Zero-CDN):** [`docs/qemws_tactical_console.html`](docs/qemws_tactical_console.html)
+- **Static Browser Preview:** [`hardware/pdr_evidence/v2a_closed_loop/tactical_console_preview.png`](hardware/pdr_evidence/v2a_closed_loop/tactical_console_preview.png)
+- **Unified 18/18 RVTM (`RTM-01..18`):** [`unified_rvtm_v2a.json`](hardware/pdr_evidence/v2a_closed_loop/unified_rvtm_v2a.json) &bull; **Hostile DRDO Audit (`VERDICT: PASS`):** [`DRDO_HOSTILE_AUDIT_V2A.md`](hardware/pdr_evidence/v2a_closed_loop/DRDO_HOSTILE_AUDIT_V2A.md)
+
+<p align="center">
+  <img src="hardware/pdr_evidence/v2a_closed_loop/closed_loop_mission_timeline.png" alt="QEMWS v2.2 Modes 1-4 Closed-Loop Mission Timeline" width="96%" />
+</p>
+
+| Scenario | Target / Weather | IMM-EKF RMSE | DRFM Reject (`+20 dB`) | Cloud Abstain | Clear `≤15 km` ID | Mean Matcher Lat. |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **S1: `Stealth_Cloud_Ingress_DRFM`** | F-35A (`RAM 88%`), cloud `120→15 km` | `7.108 m` | `100.0%` (`36/36`) | `100.0%` (`55/55`) | `100.0%` (`5/5`) | `4.884 ms` |
+| **S2: `NonStealth_ClearAir_Duel`** | Rafale (`RAM 18%`), clear `22→6 km` | `3.869 m` | N/A | N/A | `55.56%` (`15/27`) | `8.042 ms` |
+| **S3: `Heavy_Cloud_AllWeather_Fallback`** | J-20 (`RAM 85%`), cloud `90→8 km` | `6.541 m` | `100.0%` (`39/39`) | `100.0%` (`48/48`) | N/A (`0` false IDs) | `1.930 ms` |
 
 ---
 
