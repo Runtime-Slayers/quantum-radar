@@ -10,3 +10,11 @@ condition = "AND"
 paths = ['''^hardware/04_pcb_electronics/bom_complete\.csv$''']
 regexTarget = "match"
 regexes = ['''DigiKey:122-XCZU49DR-2FFVF1760I''']
+
+[[allowlists]]
+description = "Allow the public RFC 6455 WebSocket accept-key test vector."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^hardware/10_v3_fire_control_htk/telemetry_bridge\.py$''']
+regexTarget = "match"
+regexes = ['''s3pPLMBiTxaQ9kYGzzhZRbK\+xOo=''']
