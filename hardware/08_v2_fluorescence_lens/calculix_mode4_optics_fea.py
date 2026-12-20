@@ -26,7 +26,6 @@ from __future__ import annotations
 
 import json
 import math
-import os
 import re
 import sys
 from pathlib import Path
@@ -44,7 +43,6 @@ HW_DIR = STAGE_DIR.parent
 REPO_ROOT = HW_DIR.parent
 sys.path.insert(0, str(HW_DIR / "05_internal_cad_thermal"))
 from calculix_multiphysics_fea import (  # noqa: E402
-    _extract_gmsh_c3d4,
     _extract_gmsh_c3d10,
     _parse_frd_fields,
     _principal_tensile_max,
@@ -138,7 +136,7 @@ def run_dualzone_thermal_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
             vols["E_RB"].append(tag)
 
     surfs_uv_top, surfs_tpx_top, surfs_rb_top = [], [], []
-    surfs_cp_uv, surfs_cp_tpx, surfs_bay_bot = [], [], []
+    surfs_cp_uv, _surfs_cp_tpx, surfs_bay_bot = [], [], []
     surfs_oven_sides, surfs_oven_top_rim, surfs_rb_sides = [], [], []
 
     for _dim, tag in occ.getEntities(2):
@@ -632,9 +630,9 @@ def run_structural_c3d10_fea() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     ]
     job_st = "mode4_shock_vib_9g_c3d10"
     st_lines = _base_deck("QEMWS v2.1 Mode 4 Multi-Axis Structural 9g/40g/3sig-Vib (C3D10)")
-    for step_name, g_load, ax, ay, az in load_cases:
+    for _step_name, g_load, ax, ay, az in load_cases:
         st_lines.extend([
-            f"*STEP",
+            "*STEP",
             "*STATIC",
             "*DLOAD",
             f"E_TI, GRAV, {g_load * G0:.4f}, {ax}, {ay}, {az}",
@@ -885,7 +883,7 @@ def render_contour_plate(
     freqs = st_plot["freqs_hz"]
     bars = ax4.bar(modes, freqs, color="#2b6cb0", edgecolor="#1a365d", width=0.62)
     ax4.axhline(120.0, color="#c53030", linestyle="--", linewidth=1.3, label="MIL-STD-810H Gate: f₁ ≥ 120 Hz")
-    for b, f in zip(bars, freqs):
+    for b, f in zip(bars, freqs, strict=True):
         ax4.text(b.get_x() + b.get_width() / 2, f + max(freqs) * 0.02, f"{f:.0f}", ha="center", va="bottom", fontsize=7.5)
     ax4.set_ylabel("Natural Frequency (Hz)", fontsize=9)
     ax4.set_title("Ti-6Al-4V Barrel + CaF₂ Lens Modal Spectrum (C3D10)", fontsize=10, fontweight="bold")

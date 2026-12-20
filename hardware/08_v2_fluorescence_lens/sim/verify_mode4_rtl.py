@@ -425,7 +425,7 @@ def parse_vcd_and_plot(vcd_path: Path, png_path: Path, desc_rows: List[Dict[str,
         transform=ax_lat.transAxes, ha="right", va="top", fontsize=7.5,
         color="#9b2c2c", bbox=dict(boxstyle="round,pad=0.25", facecolor="#fff5f5", edgecolor="#feb2b2"),
     )
-    for b, v in zip(bars, lats):
+    for b, v in zip(bars, lats, strict=True):
         ax_lat.text(b.get_x() + b.get_width() / 2, v + max(lats) * 0.04, f"{v:.3f}", ha="center", va="bottom", fontsize=7.0)
     ax_lat.set_ylabel("Frame-End Latency (µs)", fontsize=9)
     ax_lat.set_title("Frame-End tlast → Descriptor Latency (µs)", fontsize=10, fontweight="bold")
@@ -477,7 +477,7 @@ def main() -> int:
     if len(got_desc) != len(expected):
         mismatches += 1
         details.append(f"Frame count mismatch: got {len(got_desc)}, expected {len(expected)}")
-    for g, e in zip(got_desc, expected):
+    for g, e in zip(got_desc, expected, strict=False):
         for k in ("frame_id", "m00", "m10", "m01", "m20", "m02", "m11", "b1", "b2"):
             if g[k] != e[k]:
                 mismatches += 1
