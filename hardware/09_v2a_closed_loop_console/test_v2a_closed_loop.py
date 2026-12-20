@@ -251,6 +251,13 @@ def test_tactical_console_html_integrity() -> None:
     ):
         bad_html = html_text.replace("</body>", f"{bad_snip}</body>")
         assert validate_html_self_contained(bad_html)["zero_cdn_verified"] is False
+    uppercase_script = html_text.replace("</body>", "<SCRIPT>const = ;</script \n bar></body>")
+    try:
+        validate_html_self_contained(uppercase_script)
+    except RuntimeError as exc:
+        assert "node --check failed" in str(exc)
+    else:
+        raise AssertionError("Uppercase script tags must be included in JavaScript syntax validation")
     # Ensure core tactical HUD labels are present
     for marker in ("ppiCanvas", "lensCanvas", "CLOUD_ABSTAIN", "RANGE_ABSTAIN", "CAD Wireframe", "DRFM Spoof Reject"):
         assert marker in html_text, f"Missing UI element/marker: {marker}"

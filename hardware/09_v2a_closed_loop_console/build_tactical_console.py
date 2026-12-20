@@ -1314,7 +1314,11 @@ def validate_html_self_contained(html_text: str) -> dict[str, Any]:
     # Extract executable inline JS
     exec_scripts = [
         m.group(1)
-        for m in re.finditer(r"""<script(?:\s+[^>]*)?>(.*?)</script>""", html_text, flags=re.DOTALL)
+        for m in re.finditer(
+            r"""<script(?:\s+[^>]*)?>(.*?)</script(?:\s+[^>]*)?>""",
+            html_text,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
         if 'id="qemws-telemetry"' not in m.group(0)
     ]
     node_checked = False
