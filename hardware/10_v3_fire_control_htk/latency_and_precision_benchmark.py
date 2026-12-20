@@ -272,7 +272,7 @@ def _plot_bullseye_summary(
         "50-150 ms",
         "200-400 ms",
     ]
-    for bar, v, err, txt in zip(bars, vals, xerrs, value_labels):
+    for bar, v, err, txt in zip(bars, vals, xerrs, value_labels, strict=True):
         right_edge = v + err
         x_txt = max(right_edge + 8.0, 38.0) if right_edge < 30.0 else (right_edge + 8.0)
         ax1.text(

@@ -536,7 +536,7 @@ def solve_predicted_intercept_point(
     bracket_t: tuple[float, float] | None = None
     bracket_s0 = state_prev
     n_steps = max(1, math.ceil(t_max / coarse_dt_s))
-    for i in range(n_steps):
+    for _i in range(n_steps):
         step_dt = min(coarse_dt_s, t_max - t_prev)
         px, py, pz, vx, vy, vz = rk4_step_scalar(px, py, pz, vx, vy, vz, step_dt, spec)
         t_cur = t_prev + step_dt
