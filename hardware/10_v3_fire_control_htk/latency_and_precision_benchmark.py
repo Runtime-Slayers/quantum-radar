@@ -37,13 +37,13 @@ REPO_ROOT = THIS_DIR.parents[1]
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
-from multi_sensor_3d_tracker import (
+from multi_sensor_3d_tracker import (  # noqa: E402
     ThreeModelIMMUKF,
     run_tracker_validation,
     simulate_sensor_measurements,
 )
-from terminal_htk_guidance_sim import run_monte_carlo_suite
-from threat_trajectory_and_pip import (
+from terminal_htk_guidance_sim import run_monte_carlo_suite  # noqa: E402
+from threat_trajectory_and_pip import (  # noqa: E402
     THREAT_SPECS,
     AuthenticatedLaunchBus,
     InterceptorProfile,

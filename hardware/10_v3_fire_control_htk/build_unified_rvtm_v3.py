@@ -18,8 +18,8 @@ for _p in (str(CONSOLE_V2A_DIR), str(V3_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from build_tactical_console import validate_html_self_contained
-from telemetry_bridge import run_loopback_selftest
+from build_tactical_console import validate_html_self_contained  # noqa: E402
+from telemetry_bridge import run_loopback_selftest  # noqa: E402
 
 IN_RVTM_V2A = (
     REPO_ROOT
