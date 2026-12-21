@@ -12,9 +12,13 @@ regexTarget = "match"
 regexes = ['''DigiKey:122-XCZU49DR-2FFVF1760I''']
 
 [[allowlists]]
-description = "Allow the public RFC 6455 WebSocket accept-key test vector."
+description = "Allow standard RFC 6455 Section 1.3 WebSocket handshake GUID, nonce, and accept-key test vectors."
 targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^hardware/10_v3_fire_control_htk/telemetry_bridge\.py$''']
 regexTarget = "match"
-regexes = ['''s3pPLMBiTxaQ9kYGzzhZRbK\+xOo=''']
+regexes = [
+  '''s3pPLMBiTxaQ9kYGzzhZRbK\+xOo=''',
+  '''258EAFA5-E914-47DA-95CA-C5AB0DC85B11''',
+  '''dGhlIHNhbXBsZSBub25jZQ==''',
+]

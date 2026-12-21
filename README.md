@@ -509,13 +509,13 @@ A real-time closed-loop engagement scheduler fusing all four QEMWS sensing modes
 
 ## QEMWS v3.0 — 3D Localization, Sub-30ms Fire-Control & HTK Intercept Engine
 
-Extends the verified v2.2 closed-loop Modes 1–4 stack with real 3D multi-sensor IMM-UKF localization, USSA76/Edquist HGV skip-glide dynamics, exact Predicted Intercept Point (PIP) solving, QuantumGuard-style HMAC-SHA256 authenticated launch packets, a 2 kHz terminal Hit-to-Kill (HTK) ZEM-SMG engagement simulator, and a Link-16 J3.2-inspired zero-dependency UDP/WebSocket telemetry bridge (`hardware/10_v3_fire_control_htk/`).
+Extends the verified v2.2 closed-loop Modes 1–4 stack with real 3D multi-sensor IMM-UKF localization, USSA76/Edquist HGV skip-glide dynamics, exact Predicted Intercept Point (PIP) solving, **live `quantumguard-cnsa2 v0.2.0` (`SecP384r1MLKEM1024` + `ML-DSA-87` + `AES-256-GCM`)** authenticated launch packets (`quantumguard_fire_bus.py`), a 2 kHz terminal Hit-to-Kill (HTK) ZEM-SMG engagement simulator, and a Link-16 J3.2-inspired zero-dependency UDP/WebSocket telemetry bridge (`hardware/10_v3_fire_control_htk/`).
 
 ```mermaid
 flowchart LR
     M124["Mode 1 + Mode 2 + Mode 4\n(197.5 ns RTL @ 250 MHz)"] --> IMM["3-Model IMM-UKF (ENU/ECEF)\nCV • CT • HGV (USSA76/Edquist)"]
     IMM --> PIP["3D RK4 Predictor + Exact PIP\nBrent + Damped Newton (0.60 ms)"]
-    PIP --> AUTH["HMAC-SHA256 Launch Bus\nHKDF-SHA384 PQC Sim (0.10 ms)"]
+    PIP --> AUTH["Live QuantumGuard CNSA 2.0\nAES-256-GCM Bus (0.042 ms)"]
     AUTH --> HTK["Midcourse APN → 2 kHz ZEM-SMG\n0.8 ms 60g DACS • 0.02 px Seeker"]
     IMM --> J32["UDP / RFC 6455 WS Bridge\nLink-16 J3.2 Schema"]
     HTK --> CON["Zero-CDN Console + Pages\n24/24 Unified RVTM"]
@@ -530,7 +530,7 @@ flowchart LR
 
 | Gate / Scenario | Metric | Verified Result | Threshold / Physical Ref | Status |
 | :--- | :--- | :---: | :---: | :---: |
-| **Electronic Reaction (N=200)** | Mean / p99 / Max | **`9.658` / `14.646` / `16.319 ms`** | `<= 30.0 ms` (incl. `197.5 ns` RTL) | **PASS** |
+| **Electronic Reaction (N=200)** | Mean / p99 / Max | **`2.603` / `5.440` / `7.333 ms`** | `<= 30.0 ms` (incl. `197.5 ns` RTL + `0.042 ms` live QuantumGuard AEAD) | **PASS** |
 | **Physical Delays (Separated)** | Ignition + Canister Exit | **`250 – 550 ms`** | `50–150` ign + `200–400` exit | **HONEST** |
 | **S1: Quadcopter** (`0.005 m²`, 1g) | Mean / p95 / Max | **`0.020` / `0.032` / `0.034 mm`** | `< 10.0 mm` (`R=350 mm`) | **PASS** |
 | **S2: Cruise Missile** (`M0.85`, 2g) | Mean / p95 / Max | **`0.430` / `0.444` / `0.449 mm`** | `< 10.0 mm` (`R=250 mm`) | **PASS** |

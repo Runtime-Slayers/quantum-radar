@@ -32,16 +32,16 @@ Measured with `time.perf_counter_ns()` after 10 warm-up iterations, combining ve
 | Stage | Mean (ms) | Notes |
 | :--- | :---: | :--- |
 | Mode 4 Timepix3 RTL (v2.1 verified max) | `0.0001975` | `197.5 ns` (`55.25 ns` mean) on XCZU49DR @ 250 MHz |
-| 3D 3-Model IMM-UKF Track Lock | `8.9292` | Merwe scaled UKF, CV/CT/HGV mixing, Mode 1+2+4 fusion |
-| Threat Classification & ID Check | `0.02746` | Speed + dominant IMM model gate |
-| Trajectory Prediction + Exact PIP | `0.5984` | Zero-alloc scalar RK4 + Brent + damped Newton (`0.0 m` residual) |
-| Authenticated Launch Packet (Sign + Verify) | `0.1031` | `HMAC-SHA256`, constant-time compare, finite-coord & anti-replay checks |
-| **Total Electronic Pipeline** | **`9.6583`** | **p95: `12.4237 ms` • p99: `14.6461 ms` • max: `16.3189 ms` vs. `30.0 ms` GATE (`PASS`)** |
+| 3D 3-Model IMM-UKF Track Lock | `2.3755` | Merwe scaled UKF, CV/CT/HGV mixing, Mode 1+2+4 fusion |
+| Threat Classification & ID Check | `0.00913` | Speed + dominant IMM model gate |
+| Trajectory Prediction + Exact PIP | `0.1765` | Zero-alloc scalar RK4 + Brent + damped Newton (`0.0 m` residual) |
+| Live QuantumGuard CNSA 2.0 AEAD Bus | `0.0418` | `p99 = 0.0932 ms` (`AES-256-GCM`, `live_quantumguard_cnsa2_v020`, `OpenSSL 4.0.1`; warm-standby handshake `34.4199 ms` / audit `14.7087 ms`, optional `ML-DSA-87` attestation `2.8024 ms`) |
+| **Total Electronic Pipeline** | **`2.6032`** | **p95: `4.0367 ms` • p99: `5.4401 ms` • max: `7.3332 ms` vs. `30.0 ms` GATE (`PASS`)** |
 
 ### Honest Physical Separation (NOT Included in Electronic Gate)
 - **Pyrotechnic squib / solid rocket-motor ignition delay:** `50.0 – 150.0 ms`
 - **Canister exit / launch-tube clearance:** `200.0 – 400.0 ms`
-- **Combined electronic-to-canister-exit envelope:** `259.66 – 559.66 ms`
+- **Combined electronic-to-canister-exit envelope:** `252.6 – 552.6 ms`
 
 ---
 
@@ -81,6 +81,6 @@ Single unified causal Singer KF (`tau_a = 20 ms`, `q_a = 5.0e4`) and causal high
 
 1. **Seeker optical idealizations:** The 2 kHz terminal UV-LIF/optical seeker models `0.02 px * 73.3333 urad` Gaussian centroid noise, SNR roll-off, and finite FOV, but does **not** yet model aero-optical dome refraction, strapdown gimbal jitter, structural bending coupling, or Mach-7 plasma-sheath optical attenuation on S5. Adding `50–100 urad` jitter would increase miss distance from single-digit/tens of mm to tens/hundreds of mm (still likely within S5's `600 mm` airframe radius).
 2. **Upstream `hgv_pinn` lift sign parity:** `hgv_eom_accel_tuple` preserves `CL = 0.30 * sin(2 * gamma)` verbatim from `hgv_pinn/dynamics.py`; when descending (`gamma < 0`), this produces negative `CL` (downward aerodynamic force, `-1.79 m/s^2` vertical delta at the validation point) rather than positive pull-up skip lift.
-3. **PQC backend:** Host `cryptography 46.0.4` lacks native `mlkem`/`mldsa` bindings; launch-bus session key establishment uses explicitly labeled `simulated_pqc_hkdf_sha384` (transcript-bound HKDF-SHA384) rather than native FIPS 203 ML-KEM-1024.
+3. **PQC backend (upgraded in v3.1):** Live `quantumguard-cnsa2 0.2.0` (`cryptography 50.0.0` / `OpenSSL 4.0.1 9 Jun 2026`) is integrated directly via `quantumguard_fire_bus.py` (`live_quantumguard_cnsa2_v020`): real `SecP384r1MLKEM1024` + mutual `ML-DSA-87` warm-standby handshake (`34.4199 ms` benchmark / `14.7087 ms` audit), steady-state `AES-256-GCM` launch packets (`0.0418 ms` mean / `0.0932 ms` p99), optional `ML-DSA-87` attestation (`2.8024 ms`), and `0` unauthorized launches across tamper/replay/downgrade/wrong-epoch probes.
 4. **Interceptor start condition & gravity:** `terminal_htk_guidance_sim.py` initializes the interceptor already boosted to sustain speed on the exact PIP heading without a gravity/drag term on the interceptor state, isolating midcourse-to-terminal guidance kinematics. Full vertical cold-launch tip-over kinematics are modeled separately in the `50–150 ms` ignition + `200–400 ms` canister-exit budget. `PIPSolution.gravity_drop_comp_m` is reported as a ballistic loft reference (`0.5 * g0 * t^2`).
 5. **NIM swarm directive:** `NVIDIA_API_KEY` / `NIM_API_KEY*` were unset in the execution environment; all synthesis, derivation, and testing were executed locally with zero fabricated API audit logs.

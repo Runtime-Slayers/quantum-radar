@@ -1,5 +1,5 @@
 {
-  "system": "QEMWS v3.0 \u2014 Fire-Control & Millimetre HTK Benchmark",
+  "system": "QEMWS v3.1 \u2014 Live QuantumGuard CNSA 2.0 Fire-Control & Millimetre HTK Benchmark",
   "latency_benchmark": {
     "n_trials": 200,
     "rtl_v21_latency_ns": {
@@ -7,22 +7,33 @@
       "max_frame_end_latency_ns": 197.5,
       "max_frame_end_latency_ms": 0.0001975
     },
+    "quantumguard_handshake_ms": 34.4199,
+    "quantumguard_provenance": {
+      "pqc_backend": "live_quantumguard_cnsa2_v020",
+      "suite_id": "SecP384r1MLKEM1024+MLDSA87",
+      "quantumguard_version": "0.2.0",
+      "cryptography_version": "50.0.0",
+      "openssl_version": "OpenSSL 4.0.1 9 Jun 2026",
+      "handshake_ms": 34.4199,
+      "session_id": "41da570356b92175acf99b11"
+    },
     "stages_mean_ms": {
       "mode4_rtl_max_ms": 0.000198,
-      "imm_ukf_track_lock_ms": 8.9292,
-      "threat_id_ms": 0.02746,
-      "pip_trajectory_solve_ms": 0.5984,
-      "hmac_auth_sign_verify_ms": 0.1031
+      "imm_ukf_track_lock_ms": 2.3755,
+      "threat_id_ms": 0.00913,
+      "pip_trajectory_solve_ms": 0.1765,
+      "live_quantumguard_aead_bus_ms": 0.0418,
+      "live_quantumguard_aead_bus_p99_ms": 0.0932
     },
     "total_electronic_ms": {
-      "mean": 9.6583,
-      "p95": 12.4237,
-      "p99": 14.6461,
-      "max": 16.3189
+      "mean": 2.6032,
+      "p95": 4.0367,
+      "p99": 5.4401,
+      "max": 7.3332
     },
     "gate_a_threshold_ms": 30.0,
     "gate_a_pass": true,
-    "pqc_backend": "simulated_pqc_hkdf_sha384",
+    "pqc_backend": "live_quantumguard_cnsa2_v020",
     "physical_mechanical_delays_ms": {
       "note": "Honest separation: NOT included in electronic reaction-time gate",
       "squib_rocket_ignition_range_ms": [
@@ -38,8 +49,8 @@
         550.0
       ],
       "total_electronic_plus_mechanical_range_ms": [
-        259.66,
-        559.66
+        252.6,
+        552.6
       ]
     }
   },
@@ -58,12 +69,25 @@
     "method": "brent_damped_newton"
   },
   "auth_bus_audit": {
-    "pqc_backend": "simulated_pqc_hkdf_sha384",
+    "pqc_backend": "live_quantumguard_cnsa2_v020",
+    "suite_id": "SecP384r1MLKEM1024+MLDSA87",
+    "quantumguard_version": "0.2.0",
+    "cryptography_version": "50.0.0",
+    "openssl_version": "OpenSSL 4.0.1 9 Jun 2026",
+    "handshake_ms": 14.7087,
+    "session_id": "d79168ee46747f1022def0c3",
     "valid_packet_accepted": true,
     "replay_rejected": true,
     "replay_reason": "replay_detected",
     "tamper_rejected": true,
-    "tamper_reason": "hmac_mismatch"
+    "tamper_reason": "aead_tag_mismatch",
+    "downgrade_rejected": true,
+    "downgrade_reason": "downgrade_or_invalid_magic",
+    "wrong_epoch_rejected": true,
+    "wrong_epoch_reason": "epoch_mismatch",
+    "mldsa87_attestation_verified": true,
+    "mldsa87_attestation_sign_verify_ms": 2.8024,
+    "unauthorized_launches": 0
   },
   "gate_b_nominal_mm_threshold": 10.0,
   "gate_b_nominal_pass_all": true,
