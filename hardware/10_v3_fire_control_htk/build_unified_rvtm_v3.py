@@ -6,6 +6,7 @@ and computes RTM-19..24 strictly from live v3.0 evidence artifacts (ZERO hardcod
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -99,9 +100,15 @@ def build_rvtm_v3() -> dict[str, Any]:
         and ("bullseyeCanvas" in html_text)
     )
     rtm24_pass = bool(
-        auth["valid_packet_accepted"] is True
+        auth["pqc_backend"] == "live_quantumguard_cnsa2_v020"
+        and "simulated" not in json.dumps(auth).lower()
+        and auth["valid_packet_accepted"] is True
         and auth["replay_rejected"] is True
         and auth["tamper_rejected"] is True
+        and auth["downgrade_rejected"] is True
+        and auth["wrong_epoch_rejected"] is True
+        and auth["mldsa87_attestation_verified"] is True
+        and auth["unauthorized_launches"] == 0
         and bridge_chk["udp_loopback_ok"] is True
         and bridge_chk["ws_frame_roundtrip_ok"] is True
         and html_chk["zero_cdn_verified"] is True
@@ -209,16 +216,22 @@ def build_rvtm_v3() -> dict[str, Any]:
 
     reqs = list(base["requirements"]) + new_reqs
     passed = sum(1 for r in reqs if r["pass"])
+    run_id = hashlib.sha256(
+        json.dumps({"bench": bench["auth_bus_audit"], "lat": lat["total_electronic_ms"], "htk": nom_max}, sort_keys=True).encode("utf-8")
+    ).hexdigest()[:16]
     rvtm = {
-        "system": "QEMWS v3.0 — 3D Localization, Trajectory Prediction, Sub-30ms Fire-Control & HTK Engine",
-        "base_release": "v1.0 PDR (11/11) + v2.0 Mode 4 + v2.1 Track B (15/15) + v2.2 Track A (18/18)",
+        "system": "QEMWS v3.1 — Live QuantumGuard CNSA 2.0 Fire-Control & Millimetre HTK Engine",
+        "run_id": run_id,
+        "base_release": "v1.0 PDR (11/11) + v2.0 Mode 4 + v2.1 Track B (15/15) + v2.2 Track A (18/18) + v3.1 Live QuantumGuard",
         "total_requirements": len(reqs),
         "passed_requirements": passed,
         "all_passed": passed == len(reqs),
         "requirements": reqs,
     }
     OUT_RVTM_V3.parent.mkdir(parents=True, exist_ok=True)
-    OUT_RVTM_V3.write_text(json.dumps(rvtm, indent=2), encoding="utf-8")
+    tmp_path = OUT_RVTM_V3.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(rvtm, indent=2), encoding="utf-8")
+    tmp_path.replace(OUT_RVTM_V3)
     return rvtm
 
 

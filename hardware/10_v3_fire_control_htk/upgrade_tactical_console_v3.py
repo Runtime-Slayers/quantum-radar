@@ -259,7 +259,7 @@ V3_TAB_JS = """<script>
     ["Mode 4 RTL (v2.1 max)", st.mode4_rtl_max_ms, "#22d3ee", lat.rtl_v21_latency_ns.max_frame_end_latency_ns.toFixed(1) + " ns"],
     ["IMM-UKF Track Lock (mean)", st.imm_ukf_track_lock_ms, "#38bdf8", st.imm_ukf_track_lock_ms.toFixed(2) + " ms"],
     ["PIP + Threat ID (mean)", st.pip_trajectory_solve_ms + st.threat_id_ms, "#60a5fa", (st.pip_trajectory_solve_ms + st.threat_id_ms).toFixed(2) + " ms"],
-    ["HMAC Auth Verify (mean)", st.hmac_auth_sign_verify_ms, "#818cf8", st.hmac_auth_sign_verify_ms.toFixed(3) + " ms"],
+    ["QuantumGuard CNSA 2.0 AEAD", st.live_quantumguard_aead_bus_ms, "#818cf8", st.live_quantumguard_aead_bus_ms.toFixed(3) + " ms"],
     ["Total Electronic (p99)", elP99, "#10b981", elP99.toFixed(2) + " ms"],
     ["Motor Ignition (Phys.)", 150.0, "#f59e0b", "50-150 ms"],
     ["Canister Exit (Phys.)", 400.0, "#f97316", "200-400 ms"],

@@ -168,12 +168,15 @@ def benchmark_electronic_reaction_pipeline(
     return {
         "n_trials": n_trials,
         "rtl_v21_latency_ns": rtl,
+        "quantumguard_handshake_ms": bus.handshake_ms,
+        "quantumguard_provenance": bus.provenance_dict(),
         "stages_mean_ms": {
             "mode4_rtl_max_ms": round(rtl["max_frame_end_latency_ms"], 6),
             "imm_ukf_track_lock_ms": round(float(np.mean(stage_track_ms)), 4),
             "threat_id_ms": round(float(np.mean(stage_id_ms)), 5),
             "pip_trajectory_solve_ms": round(float(np.mean(stage_pip_ms)), 4),
-            "hmac_auth_sign_verify_ms": round(float(np.mean(stage_auth_ms)), 4),
+            "live_quantumguard_aead_bus_ms": round(float(np.mean(stage_auth_ms)), 4),
+            "live_quantumguard_aead_bus_p99_ms": round(float(np.percentile(stage_auth_ms, 99)), 4),
         },
         "total_electronic_ms": {
             "mean": round(mean_ms, 4),
@@ -364,14 +367,35 @@ def run_full_benchmark(
         json.dumps(htk_res, indent=2), encoding="utf-8"
     )
 
-    # Adversarial launch bus tamper/replay check
+    # Adversarial live QuantumGuard spoofing, replay, downgrade, wrong-epoch & ML-DSA-87 attestation audit
+    from quantumguard_fire_bus import build_raw_unauthenticated_downgrade_frame
+
     bus = AuthenticatedLaunchBus()
     good_pkt = bus.build_launch_packet(seq=1, pip=pip_s5, threat_code="S5")
     ok_good, _, _ = bus.verify_launch_packet(good_pkt)
     ok_replay, replay_reason, _ = bus.verify_launch_packet(good_pkt)
-    bad_pkt = bytearray(good_pkt)
-    bad_pkt[20] ^= 0xFF
+    pkt2 = bus.build_launch_packet(seq=2, pip=pip_s5, threat_code="S5")
+    bad_pkt = bytearray(pkt2)
+    bad_pkt[24] ^= 0x01  # 1-bit flip inside AES-256-GCM encrypted PIP ciphertext
     ok_tamper, tamper_reason, _ = bus.verify_launch_packet(bytes(bad_pkt))
+    ok_downgrade, dg_reason, _ = bus.verify_launch_packet(
+        build_raw_unauthenticated_downgrade_frame(seq=9)
+    )
+    # Wrong-epoch frame test (advance sender epoch only without receiver)
+    bus._tx_ch.ratchet()
+    wrong_ep_pkt = bus.build_launch_packet(seq=3, pip=pip_s5, threat_code="S5")
+    ok_epoch, ep_reason, _ = bus.verify_launch_packet(wrong_ep_pkt)
+    # Audited per-engagement ML-DSA-87 attestation check on fresh bus
+    att_bus = AuthenticatedLaunchBus()
+    t_att0 = time.perf_counter_ns()
+    att_pkt = att_bus.build_launch_packet(
+        seq=1, pip=pip_s5, threat_code="S5", attest_mldsa87=True
+    )
+    ok_att, _, _ = att_bus.verify_launch_packet(
+        att_pkt, require_mldsa87_attestation=True
+    )
+    mldsa87_attest_ms = round((time.perf_counter_ns() - t_att0) / 1e6, 4)
+    unauthorized = bus.authorized_launches - 1
 
     nominal_pass_all = all(
         htk_res["scenarios"][sid]["miss_max_mm"] < NOMINAL_MISS_GATE_MM
@@ -392,7 +416,7 @@ def run_full_benchmark(
     }
 
     summary = {
-        "system": "QEMWS v3.0 — Fire-Control & Millimetre HTK Benchmark",
+        "system": "QEMWS v3.1 — Live QuantumGuard CNSA 2.0 Fire-Control & Millimetre HTK Benchmark",
         "latency_benchmark": lat_res,
         "hgv_pinn_residual": hgv_residual,
         "pip_s5_example": {
@@ -406,12 +430,19 @@ def run_full_benchmark(
             "method": pip_s5.method,
         },
         "auth_bus_audit": {
-            "pqc_backend": bus.pqc_backend,
+            **bus.provenance_dict(),
             "valid_packet_accepted": ok_good,
             "replay_rejected": (not ok_replay),
             "replay_reason": replay_reason,
             "tamper_rejected": (not ok_tamper),
             "tamper_reason": tamper_reason,
+            "downgrade_rejected": (not ok_downgrade),
+            "downgrade_reason": dg_reason,
+            "wrong_epoch_rejected": (not ok_epoch),
+            "wrong_epoch_reason": ep_reason,
+            "mldsa87_attestation_verified": ok_att,
+            "mldsa87_attestation_sign_verify_ms": mldsa87_attest_ms,
+            "unauthorized_launches": unauthorized,
         },
         "gate_b_nominal_mm_threshold": NOMINAL_MISS_GATE_MM,
         "gate_b_nominal_pass_all": nominal_pass_all,

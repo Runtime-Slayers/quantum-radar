@@ -202,29 +202,44 @@ def test_pip_solver_and_authenticated_launch_bus() -> None:
     assert pip_unreach.converged is False
     assert pip_unreach.method == "closest_approach_fallback"
 
-    # Authenticated launch bus: valid, replay, bit-flip tamper, truncated packet
+    # Live QuantumGuard CNSA 2.0 launch bus: valid, replay, 1-bit tamper, downgrade, wrong-epoch & ML-DSA-87 attestation
+    from quantumguard_fire_bus import build_raw_unauthenticated_downgrade_frame
+
     bus = AuthenticatedLaunchBus()
+    assert bus.pqc_backend == "live_quantumguard_cnsa2_v020"
+    assert bus.handshake_ms > 0.0
+
     pkt = bus.build_launch_packet(seq=1, pip=pip, threat_code="S5")
     ok, reason, meta = bus.verify_launch_packet(pkt)
     assert ok is True and reason == "ok" and meta["threat_id"] == 5
+    assert meta["pqc_backend"] == "live_quantumguard_cnsa2_v020"
+    assert bus.authorized_launches == 1
 
+    # (a) Replayed launch-order packet
     ok_rep, rep_reason, _ = bus.verify_launch_packet(pkt)
     assert ok_rep is False and rep_reason == "replay_detected"
 
-    bad = bytearray(pkt)
-    bad[10] ^= 0x01
+    # (b) 1-bit tampered PIP coordinates in flight (inside AES-256-GCM ciphertext)
+    pkt2 = bus.build_launch_packet(seq=2, pip=pip, threat_code="S5")
+    bad = bytearray(pkt2)
+    bad[24] ^= 0x01
     ok_t, t_reason, _ = bus.verify_launch_packet(bytes(bad))
-    assert ok_t is False and t_reason == "hmac_mismatch"
+    assert ok_t is False and t_reason == "aead_tag_mismatch"
 
+    # (c) Truncated & downgraded unauthenticated launch commands
     ok_short, s_reason, _ = bus.verify_launch_packet(pkt[:12])
     assert ok_short is False and s_reason == "invalid_length"
+    ok_dg, dg_reason, _ = bus.verify_launch_packet(
+        build_raw_unauthenticated_downgrade_frame(seq=3)
+    )
+    assert ok_dg is False and dg_reason == "downgrade_or_invalid_magic"
 
-    # Reject non-finite PIP coordinates, unknown threat_code, and seq <= 0
+    # (d) Reject non-finite PIP coordinates, unknown threat_code, and seq <= 0
     bad_nan_pip = PIPSolution(
         float("nan"), 100.0, 200.0, 1.0, 100.0, 100.0, 0.0, True, 0.0, "test"
     )
     try:
-        bus.build_launch_packet(seq=2, pip=bad_nan_pip, threat_code="S5")
+        bus.build_launch_packet(seq=3, pip=bad_nan_pip, threat_code="S5")
         raise AssertionError("Expected ValueError for NaN PIP coordinates")
     except ValueError:
         pass
@@ -234,27 +249,35 @@ def test_pip_solver_and_authenticated_launch_bus() -> None:
     except ValueError:
         pass
     try:
-        bus.build_launch_packet(seq=2, pip=pip, threat_code="UNKNOWN")
+        bus.build_launch_packet(seq=3, pip=pip, threat_code="UNKNOWN")
         raise AssertionError("Expected ValueError for unknown threat_code")
     except ValueError:
         pass
-    # Verify verifier also rejects signed-NaN payload (defense in depth)
-    import hashlib
-    import hmac
-    import struct
-    import time as _t
 
-    bad_payload = struct.pack(
-        ">QQdddHB", 99, _t.time_ns(), float("nan"), 0.0, 0.0, 5, 1
+    # (e) Wrong-epoch session frame rejection (ratchet TX only, RX stays at epoch 0)
+    bus._tx_ch.ratchet()
+    wrong_ep_pkt = bus.build_launch_packet(seq=4, pip=pip, threat_code="S5")
+    ok_ep, ep_reason, _ = bus.verify_launch_packet(wrong_ep_pkt)
+    assert ok_ep is False and ep_reason == "epoch_mismatch"
+    # Zero unauthorized launches ever occurred
+    assert bus.authorized_launches == 1
+
+    # (f) Audited per-engagement ML-DSA-87 attestation + 1-bit signature flip rejection
+    att_bus = AuthenticatedLaunchBus()
+    att_pkt = att_bus.build_launch_packet(
+        seq=1, pip=pip, threat_code="S5", attest_mldsa87=True
     )
-    bad_tag = hmac.new(bus.session_key, bad_payload, hashlib.sha256).digest()
-    ok_nan, nan_reason, _ = bus.verify_launch_packet(bad_payload + bad_tag)
-    assert ok_nan is False and nan_reason == "invalid_coordinates"
-
-    bad_tid_payload = struct.pack(">QQdddHB", 100, _t.time_ns(), 1.0, 2.0, 3.0, 0, 1)
-    bad_tid_tag = hmac.new(bus.session_key, bad_tid_payload, hashlib.sha256).digest()
-    ok_tid, tid_reason, _ = bus.verify_launch_packet(bad_tid_payload + bad_tid_tag)
-    assert ok_tid is False and tid_reason == "invalid_threat_id"
+    bad_att = bytearray(att_pkt)
+    bad_att[-1] ^= 0x01
+    ok_bad_att, bad_att_reason, _ = att_bus.verify_launch_packet(
+        bytes(bad_att), require_mldsa87_attestation=True
+    )
+    assert ok_bad_att is False and bad_att_reason == "mldsa87_sig_invalid"
+    ok_att, att_reason, att_meta = att_bus.verify_launch_packet(
+        att_pkt, require_mldsa87_attestation=True
+    )
+    assert ok_att is True and att_reason == "ok" and att_meta["mldsa87_attested"] is True
+    assert att_bus.authorized_launches == 1
 
 
 def test_latency_gate_a_and_htk_gates_b_c() -> None:

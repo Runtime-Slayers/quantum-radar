@@ -18,18 +18,11 @@ Features:
 
 from __future__ import annotations
 
-import hashlib
-import hmac
 import math
-import secrets
-import struct
-import time
 from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from multi_sensor_3d_tracker import (
     DEFAULT_ORIGIN_LAT_DEG,
     G0,
@@ -40,6 +33,7 @@ from multi_sensor_3d_tracker import (
     speed_of_sound_ussa76,
     ussa76_density,
 )
+from quantumguard_fire_bus import QuantumGuardFireBus
 from scipy.optimize import brentq
 
 
@@ -633,106 +627,14 @@ def solve_predicted_intercept_point(
 
 
 # ---------------------------------------------------------------------------
-# QuantumGuard-Style Authenticated Fire-Control Launch Packet
+# Live QuantumGuard CNSA 2.0 Authenticated Fire-Control Launch Bus (v3.1)
 # ---------------------------------------------------------------------------
-_LAUNCH_STRUCT = struct.Struct(
-    ">QQdddHB"
-)  # seq, ts_ns, pip_x, pip_y, pip_z, threat_id, cmd
-_TAG_LEN = 32  # HMAC-SHA256 full 256-bit tag
+class AuthenticatedLaunchBus(QuantumGuardFireBus):
+    """Backward-compatible wrapper backed by live ``quantumguard-cnsa2`` (>= 0.2.0).
 
+    Uses real ``SecP384r1MLKEM1024`` + mutual ``ML-DSA-87`` warm-standby handshake
+    and ``AES-256-GCM`` per-command authentication (zero simulated HKDF fallback).
+    """
 
-_VALID_THREAT_IDS = frozenset(THREAT_ID_MAP.values())
-
-
-class AuthenticatedLaunchBus:
-    """Fast-path HMAC-SHA256 authenticated launch trigger with PQC-simulated session key."""
-
-    def __init__(self, context: bytes = b"QEMWS-V3-LAUNCH-BUS-CNSA2") -> None:
-        self.context = context
-        # Simulated PQC transcript-bound HKDF-SHA384 session key handshake
-        # (Auto-documents backend honestly; no fake ML-KEM claim on OpenSSL builds lacking it)
-        self.pqc_backend = "simulated_pqc_hkdf_sha384"
-        self.session_key, self.session_id = self._perform_pqc_handshake()
-        self._rx_last_seq = 0
-
-    def _perform_pqc_handshake(self) -> tuple[bytes, str]:
-        initiator_nonce = secrets.token_bytes(32)
-        responder_nonce = secrets.token_bytes(32)
-        # Simulated KEM shared secret (32 B) bound into HKDF-SHA384 transcript
-        simulated_kem_ss = secrets.token_bytes(32)
-        salt = hashlib.sha384(initiator_nonce + responder_nonce + self.context).digest()
-        hkdf = HKDF(
-            algorithm=hashes.SHA384(),
-            length=32,
-            salt=salt,
-            info=b"QEMWS-V3-FIRE-CONTROL-HMAC-KEY",
-        )
-        key = hkdf.derive(simulated_kem_ss)
-        sess_id = hashlib.sha256(salt).hexdigest()[:16]
-        return key, sess_id
-
-    def build_launch_packet(
-        self,
-        seq: int,
-        pip: PIPSolution,
-        threat_code: str,
-        launch_cmd: int = 1,
-        timestamp_ns: int | None = None,
-    ) -> bytes:
-        """Serialize and HMAC-SHA256 authenticate a compact 77-byte fire-control packet."""
-        if int(seq) < 1:
-            raise ValueError(f"Launch packet sequence must be >= 1, got {seq}")
-        if threat_code not in THREAT_ID_MAP:
-            raise ValueError(f"Unknown threat_code: {threat_code!r}")
-        coords = (float(pip.x_int), float(pip.y_int), float(pip.z_int))
-        if not all(math.isfinite(c) for c in coords):
-            raise ValueError(f"PIP coordinates must be finite, got {coords}")
-        ts_ns = time.time_ns() if timestamp_ns is None else int(timestamp_ns)
-        tid = THREAT_ID_MAP[threat_code]
-        payload = _LAUNCH_STRUCT.pack(
-            int(seq),
-            ts_ns,
-            coords[0],
-            coords[1],
-            coords[2],
-            tid,
-            int(launch_cmd) & 0xFF,
-        )
-        tag = hmac.new(self.session_key, payload, hashlib.sha256).digest()
-        return payload + tag
-
-    def verify_launch_packet(
-        self, packet: bytes, max_skew_ns: int = 2_000_000_000
-    ) -> tuple[bool, str, dict[str, Any]]:
-        """Verify HMAC-SHA256 tag (constant-time), finite coords, monotonic seq, and freshness."""
-        if len(packet) != _LAUNCH_STRUCT.size + _TAG_LEN:
-            return False, "invalid_length", {}
-        payload = packet[: _LAUNCH_STRUCT.size]
-        rx_tag = packet[_LAUNCH_STRUCT.size :]
-        expected_tag = hmac.new(self.session_key, payload, hashlib.sha256).digest()
-        if not hmac.compare_digest(rx_tag, expected_tag):
-            return False, "hmac_mismatch", {}
-        seq, ts_ns, px, py, pz, tid, cmd = _LAUNCH_STRUCT.unpack(payload)
-        if seq <= self._rx_last_seq:
-            return False, "replay_detected", {}
-        if not (math.isfinite(px) and math.isfinite(py) and math.isfinite(pz)):
-            return False, "invalid_coordinates", {}
-        if tid not in _VALID_THREAT_IDS:
-            return False, "invalid_threat_id", {}
-        now_ns = time.time_ns()
-        if abs(now_ns - ts_ns) > max_skew_ns:
-            return False, "timestamp_skew", {}
-        self._rx_last_seq = seq
-        return (
-            True,
-            "ok",
-            {
-                "seq": seq,
-                "timestamp_ns": ts_ns,
-                "pip_enu_m": [px, py, pz],
-                "threat_id": tid,
-                "launch_cmd": cmd,
-                "session_id": self.session_id,
-                "tag_hex": rx_tag.hex(),
-            },
-        )
+    def __init__(self, context: bytes = b"QEMWS-V31-FIRE-CONTROL-CNSA2") -> None:
+        super().__init__(threat_id_map=THREAT_ID_MAP, context=context)
