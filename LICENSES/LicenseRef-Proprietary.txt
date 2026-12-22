@@ -1,0 +1,208 @@
+QEMWS QUANTUM RADAR SYSTEM - PROPRIETARY LICENSE
+================================================
+
+Copyright (c) 2026 Runtime-Slayers Organization
+All Rights Reserved
+
+IMPORTANT LEGAL NOTICE
+======================
+
+This software and associated documentation files (the "System") contain 
+SENSITIVE DEFENSE TECHNOLOGY and PROPRIETARY QUANTUM ALGORITHMS developed 
+by Runtime-Slayers. This is NOT open-source software.
+
+THE SYSTEM IS PROVIDED FOR EDUCATIONAL AND RESEARCH PURPOSES ONLY.
+
+TERMS AND CONDITIONS
+====================
+
+1. OWNERSHIP AND COPYRIGHT
+   - All code, algorithms, designs, and documentation are the exclusive 
+     property of Runtime-Slayers.
+   - Copyright protection applies to all contents including but not limited to:
+     * Quantum measurement discrimination algorithms
+     * Observer effect detection methods
+     * Defensenet GNN integration
+     * Attack pattern recognition systems
+     * All source code and documentation
+
+2. PROHIBITED USES
+   The following actions are STRICTLY PROHIBITED without explicit written 
+   permission from Runtime-Slayers:
+
+   a) COMMERCIAL USE
+      - Using this System for any commercial purpose
+      - Integrating this System into commercial products
+      - Selling, licensing, or sublicensing this System
+      - Using this System to provide commercial services
+
+   b) MILITARY/DEFENSE APPLICATIONS
+      - Deploying this System in military operations
+      - Using this System in defense systems without authorization
+      - Weaponization or integration into weapons systems
+      - Use by military or defense contractors without license
+
+   c) REDISTRIBUTION AND REPLICATION
+      - Copying and publishing under different names
+      - Redistributing modified or unmodified versions
+      - Creating derivative works for distribution
+      - Claiming authorship or ownership
+
+   d) REVERSE ENGINEERING
+      - Reverse engineering the quantum algorithms
+      - Extracting proprietary methods for other projects
+      - Replicating the System architecture elsewhere
+
+   e) UNAUTHORIZED MODIFICATIONS
+      - Removing or altering copyright notices
+      - Removing or altering attribution
+      - Distributing modified versions as original work
+
+3. PERMITTED USES (With Restrictions)
+   The following uses are permitted ONLY with proper attribution:
+
+   a) EDUCATIONAL USE
+      - Studying the code for learning purposes
+      - Using in academic research with citation
+      - Teaching quantum computing concepts
+      - Classroom demonstrations (educational institutions only)
+
+   b) NON-COMMERCIAL RESEARCH
+      - Personal research projects (non-commercial)
+      - Academic publications WITH PROPER CITATION
+      - Thesis/dissertation research WITH ATTRIBUTION
+      
+   c) VIEWING AND ANALYSIS
+      - Reading and analyzing the code
+      - Understanding the algorithms
+      - Learning from the implementation
+
+4. ATTRIBUTION REQUIREMENTS
+   If permitted use requires attribution, you MUST include:
+   
+   "Based on QEMWS Quantum Radar System
+    Copyright (c) 2026 Runtime-Slayers
+    https://github.com/Runtime-Slayers/quantum-radar
+    
+    Quantum measurement discrimination and observer effect detection
+    algorithms developed by Runtime-Slayers. Used with permission
+    for [educational/research] purposes only."
+
+5. NO WARRANTY
+   THE SYSTEM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS 
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+   
+   Runtime-Slayers SHALL NOT BE LIABLE for any damages arising from the use 
+   or inability to use this System.
+
+6. SENSITIVE TECHNOLOGY NOTICE
+   This System contains:
+   - Quantum entanglement algorithms
+   - Measurement discrimination techniques
+   - AI-powered threat detection systems
+   - Multi-target tracking algorithms
+   - Defense-grade pattern recognition
+   
+   These are considered SENSITIVE TECHNOLOGIES and are subject to:
+   - Export control regulations
+   - National security considerations
+   - Intellectual property protection
+
+7. LICENSING FOR AUTHORIZED USE
+   For commercial, military, or defense applications, contact:
+   
+   Runtime-Slayers Organization
+   https://github.com/Runtime-Slayers
+   
+   Commercial License Available:
+   - Full commercial rights
+   - Military/defense deployment rights
+   - Modification and integration rights
+   - Redistribution rights (with conditions)
+   - Technical support and updates
+
+8. VIOLATION AND ENFORCEMENT
+   Unauthorized use, copying, modification, or distribution of this System
+   constitutes:
+   - Copyright infringement
+   - Violation of intellectual property rights
+   - Breach of this license agreement
+   
+   Violators will be subject to:
+   - Legal action for copyright infringement
+   - Damages and legal fees
+   - Injunctive relief
+   - Criminal penalties where applicable
+
+9. JURISDICTION
+   This license shall be governed by and construed in accordance with the
+   laws applicable to intellectual property protection.
+
+10. ACKNOWLEDGMENT
+    By accessing, viewing, or using this System, you acknowledge that you have
+    read, understood, and agree to be bound by these terms and conditions.
+
+11. RESTRICTED PARTIES
+    This System SHALL NOT be used by:
+    - Entities on restricted/sanctioned lists
+    - Organizations engaged in unauthorized weapons development
+    - Parties intending to violate international law
+    - Any party prohibited by export control regulations
+
+12. TECHNOLOGY TRANSFER RESTRICTIONS
+    Transfer of this technology to foreign nationals or entities may be
+    subject to export control laws and requires prior authorization.
+
+13. MODIFICATIONS TO LICENSE
+    Runtime-Slayers reserves the right to modify this license at any time.
+    Continued use after modifications constitutes acceptance of new terms.
+
+14. SEVERABILITY
+    If any provision of this license is found to be unenforceable, the
+    remaining provisions shall remain in full force and effect.
+
+SUMMARY
+=======
+✗ NO commercial use
+✗ NO military use without license
+✗ NO redistribution
+✗ NO copying under other names
+✗ NO removal of attribution
+✗ NO reverse engineering for replication
+
+✓ Educational study allowed
+✓ Academic research with citation
+✓ Personal learning permitted
+✓ Viewing code allowed
+
+FOR LICENSING INQUIRIES
+=======================
+Contact Runtime-Slayers for:
+- Commercial licensing
+- Military/defense applications
+- Custom modifications
+- Technical support contracts
+
+Repository: https://github.com/Runtime-Slayers/quantum-radar
+Organization: https://github.com/Runtime-Slayers
+
+---
+
+PATENT NOTICE
+=============
+Certain methods and algorithms in this System may be subject to patent
+protection. Use without proper authorization may constitute patent
+infringement.
+
+TRADE SECRET NOTICE
+==================
+This System contains trade secrets and confidential information of
+Runtime-Slayers. Unauthorized disclosure or use is prohibited.
+
+---
+
+© 2026 Runtime-Slayers. All Rights Reserved.
+
+PROPRIETARY AND CONFIDENTIAL - DEFENSE TECHNOLOGY
+DO NOT DISTRIBUTE WITHOUT AUTHORIZATION

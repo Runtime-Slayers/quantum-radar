@@ -2,6 +2,17 @@
 
 # QEMWS — Quantum Electromagnetic Metamaterial Warfare System
 
+<!-- STANDARDS_BADGES_START -->
+[![CI](https://github.com/Runtime-Slayers/quantum-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Runtime-Slayers/quantum-radar/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Runtime-Slayers/quantum-radar/actions/workflows/codeql.yml/badge.svg)](https://github.com/Runtime-Slayers/quantum-radar/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Runtime-Slayers/quantum-radar/badge)](https://scorecard.dev/viewer/?uri=github.com/Runtime-Slayers/quantum-radar)
+[![REUSE status](https://api.reuse.software/badge/github.com/Runtime-Slayers/quantum-radar)](https://api.reuse.software/info/github.com/Runtime-Slayers/quantum-radar)
+[![codecov](https://codecov.io/gh/Runtime-Slayers/quantum-radar/graph/badge.svg)](https://codecov.io/gh/Runtime-Slayers/quantum-radar)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Runtime-Slayers/quantum-radar/blob/main/quantum_verification/kaggle_notebook.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Runtime-Slayers/quantum-radar/HEAD)
+<!-- STANDARDS_BADGES_END -->
+
 **Deterministic Quantum Observer-Effect State Discrimination & Non-Cryogenic X-Band Holographic Radar**  
 *Parametric OpenCASCADE B-Rep CAD Suite &bull; DRDO PDR-to-CDR TDP &bull; Google Cirq &amp; Qiskit Verification*
 
